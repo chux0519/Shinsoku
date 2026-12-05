@@ -539,3 +539,107 @@ class KbScene extends StatelessWidget {
     );
   }
 }
+
+/// The profile control in the status row, as in research A: the name in
+/// text-secondary + an up/down chevron, no fill. [dimmed] while listening
+/// (no switching mid-dictation).
+class KbProfile extends StatelessWidget {
+  const KbProfile(this.name, {super.key, this.dimmed = false});
+
+  final String name;
+  final bool dimmed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = kbColors(context);
+    final color = dimmed ? c.textTertiary : c.textSecondary;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(name, style: TextStyle(fontSize: 13, color: color)),
+        const SizedBox(width: 2),
+        Icon(Icons.unfold_more, size: 16, color: color),
+        const SizedBox(width: 4),
+      ],
+    );
+  }
+}
+
+/// A status-row chip (research A's "What I said"): raised pill, icon + label.
+class KbChip extends StatelessWidget {
+  const KbChip(this.label, {super.key, this.icon});
+
+  final String label;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) => KbPill(label, icon: icon);
+}
+
+/// Research A #53 B: the live-text pane in place of Insert + Record (raised,
+/// radius 14, 1.5 pt outline: danger = mic live, warning = stopped with a
+/// problem), with a right column of two stacked keys where Delete was.
+class KbPaneBody extends StatelessWidget {
+  const KbPaneBody({
+    super.key,
+    required this.pane,
+    required this.top,
+    required this.bottom,
+    this.outline,
+  });
+
+  final Widget pane;
+  final Widget top;
+  final Widget bottom;
+
+  /// Null = no outline.
+  final Color? outline;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = kbColors(context);
+    return Column(
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final column = (box.maxWidth - kbSpacing) * 0.3;
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                      decoration: BoxDecoration(
+                        color: c.raised,
+                        borderRadius: BorderRadius.circular(14),
+                        border: outline == null
+                            ? null
+                            : Border.all(color: outline!, width: 1.5),
+                      ),
+                      child: pane,
+                    ),
+                  ),
+                  const SizedBox(width: kbSpacing),
+                  SizedBox(
+                    width: column,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(flex: 3, child: top),
+                        const SizedBox(height: kbSpacing),
+                        Expanded(flex: 2, child: bottom),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: kbSpacing),
+        SizedBox(height: kbEditRow, child: KbKeyboard.editRow()),
+      ],
+    );
+  }
+}

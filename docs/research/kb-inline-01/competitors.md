@@ -91,9 +91,9 @@ undo / redo, modes, errors.
 2. **Never insert into the wrong field** — Wispr's ~3 s / same-app rule matches KB4; adopt a short return window plus
    "same host" check, otherwise latest dictation + journal.
 3. **Error shows instead of text, Retry resends the saved audio** — Wispr; we have the journal (KB3), so Retry is
-   cheap and offline-safe (→ #58 card).
+   cheap and offline-safe (→ #58 pane `58b`).
 4. **Fix the text just inserted, only while the cursor is right after it** — Hisoyaka K9; 豆包's one-tap
-   "恢复原文" is the same idea for raw vs polished (→ #57 fix row).
+   "恢复原文" is the same idea for raw vs polished (→ now KB7 + DESIGN: Undo on the Insert key, "What I said" chip; Redo in #57).
 5. **A visible mode pill with a short-lived override** — Wispr's pill; our profile pill already exists; consider
    whether a manual pick should expire (→ #56 open question).
 6. **Live words while speaking** — 豆包 / 微信 / Hisoyaka all show them; research A covers placement.
