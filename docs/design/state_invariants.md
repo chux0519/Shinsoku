@@ -131,7 +131,7 @@ same seeds and `SHINSOKU_MODEL_SEEDS` as PR) with named regressions; mirror read
 
 ## KB. Recording inside the keyboard (kb-inline-01)
 Events: `tap_record`, `tap_stop`, `chunk` (≈ 85 ms PCM from the web view), `partial(words)`, `final(words)`,
-`recognition_done` (provider closed the stream after finish; the last final has arrived), `polish_ok(text)`, `polish_fail`, `drop` (network / provider error), `no_audio(3 s)`, `no_ping(3 s)`,
+`mic_stopped` (page confirmed its tracks stopped after a flushing stop), `recognition_done` (provider closed the stream after finish; the last final has arrived), `polish_ok(text)`, `polish_fail`, `drop` (network / provider error), `no_audio(3 s)`, `no_ping(3 s)`,
 `start_timeout`, `mic_denied`, `low_memory`, `dismiss` (keyboard hidden / host switched), `kill` (extension
 process ends), `relaunch`, `toggle_kill_switch`, `app_recover(action)`. Conditions: Full Access, kill switch,
 provider (Soniox / Bailian / Apple on-device), key present. Seeded model test: pure Swift state machine in the
