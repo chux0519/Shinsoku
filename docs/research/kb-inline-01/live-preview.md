@@ -83,8 +83,8 @@ handle marked text well.
   partial (≈ every 100–300 ms); cheap. The extension budget (~48–90 MB, Hisoyaka research) is spent on the web
   view + network client, not here.
 - **Privacy.** Today the keyboard never shows dictated text on screen (`updateInsertKey`: "Never shows the text
-  itself"). The pane shows the person's own words while they speak; that rule needs a dated exception in
-  DESIGN.md (coordinator).
+  itself"). Approved exception: DESIGN.md §6 "Keyboard dictated text" (user 2026-12-05). DESIGN allows the pane to
+  scroll its own text; the mockups show the last whole lines only (see open question 5).
 - **Invariants.** KB5: committed text only grows in the pane; on `drop` the pane keeps committed + pending.
   KB2: the outline / dot show only while a track is live.
 
@@ -94,3 +94,5 @@ handle marked text well.
 3. Profile switch during recording: dimmed (recommended) or allowed (affects polish only)?
 4. Is the danger outline on the pane enough "mic is live" signal, or also a level meter (DESIGN §4 allows the
    level meter as the only loop)?
+5. Long dictations: last lines behind "…" only (mockups), or let the person scroll back inside the pane (DESIGN
+   allows it; costs a scroll view and VoiceOver focus handling)?

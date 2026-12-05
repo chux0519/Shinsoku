@@ -56,7 +56,7 @@ polished version).
 **Follow the profile's Auto commit:** on → A (insert on Stop + Undo), off → B (review then insert). Default
 profiles: Dictation / Chat / translation = A, Review = B. This reuses an existing, already-explained setting
 instead of a new one. Reject C (moving text under the caret, send-on-return risk).
-Undo rules (proposed as invariant KB7 for the coordinator, shared with #54):
+Undo rules (now invariant **KB7** in `docs/design/state_invariants.md`, user 2026-12-05; shared with #54):
 1. Undo / swap deletes only what the keyboard itself inserted (text + suffix), and only while
    `documentContextBeforeInput` ends with exactly that text and `selectedText` is empty.
 2. If the host reports less context than the inserted text (iOS may cut it for long text), no Undo: never a

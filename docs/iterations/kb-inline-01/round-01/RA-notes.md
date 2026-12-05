@@ -37,7 +37,8 @@ open ../build/ui-review/kb-inline-01/round-01/research-a/iphone
 1. #53: pane (B) vs status line (A) as the first step; live words in landscape; profile switch while recording.
 2. #54: A + C; wording "What I said" / "As spoken"; keep raw in the app's history too (app scope).
 3. #55: tie to the profile's Auto commit; Undo on the Insert key vs a chip; Undo lifetime; Chat's newline suffix.
-4. DESIGN.md needs a dated exception if the keyboard shows dictated text on screen (today it never does).
+4. ~~DESIGN exception~~ and KB7: approved by the user 2026-12-05 (PR #66); docs reference them. Still open: pane
+   scrolling (DESIGN allows it, mockups show last lines only).
 
 ## Round 2 (coordinator review of #64)
 - Pane: the top fade made committed text look dimmed (read as pending before committed). Removed; dimmed = pending
