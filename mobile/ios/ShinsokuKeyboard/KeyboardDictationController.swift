@@ -2,25 +2,8 @@ import Foundation
 import OSLog
 import UIKit
 
-/// Recognition + polishing as the keyboard needs them (K3 implements this with the Swift Soniox / Bailian /
-/// polish clients). Callbacks may arrive on any thread; the controller hops to the main actor.
-protocol KeyboardDictationBackend: AnyObject {
-    /// Opens the provider stream for 16 kHz mono PCM16. `onEvent` reports words, the end, or a drop.
-    func startRecognition(onEvent: @escaping (KeyboardRecognitionEvent) -> Void)
-    func sendAudio(_ pcm16k: Data)
-    /// No more audio: the provider sends its last finals, then `.done`.
-    func finishRecognition()
-    func cancelRecognition()
-    func polish(_ text: String, completion: @escaping (Result<String, Error>) -> Void)
-}
-
-enum KeyboardRecognitionEvent: Equatable {
-    case partial(String)
-    case final(String)
-    case done
-    /// Network / provider error (never carries a key or the request).
-    case dropped
-}
+// `KeyboardDictationBackend` / `KeyboardRecognitionEvent`: KeyboardDictationBackend.swift (Foundation only,
+// so the host-run ClientChecks compile K3's backend against it).
 
 /// kb-inline-01 K1: runs one in-keyboard dictation — feeds `KeyboardDictationSession` with taps, recorder,
 /// provider and lifecycle events, and performs the effects it returns. Not wired into the UI yet (K5): the view

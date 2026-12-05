@@ -365,6 +365,17 @@ final class ProviderDictationBackend: KeyboardDictationBackend {
     }
 }
 
+// MARK: Key presence (K1 gate)
+
+/// K1's `KeyboardKeyPresence` from the shared keychain (K2): whether the provider's key is there; never the value.
+struct SharedKeychainKeyPresence: KeyboardKeyPresence {
+    var group: String? = KeychainKeys.sharedGroup()
+
+    func hasKey(provider: String) -> Bool {
+        KeychainKeys.key(provider == "soniox" ? .sonioxApiKey : .bailianApiKey, group: group).isPresent
+    }
+}
+
 // MARK: Production transports
 
 final class DispatchProviderScheduler: ProviderScheduler {

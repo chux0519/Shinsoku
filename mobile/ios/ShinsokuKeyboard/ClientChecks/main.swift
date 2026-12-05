@@ -433,6 +433,8 @@ do {
     if case .failure? = noProfile {} else { check(false, "no profile → polish fails (raw text inserted)") }
 }
 
+check(!SharedKeychainKeyPresence(group: nil).hasKey(provider: "soniox"), "no group → no key (app path)")
+
 if failures > 0 {
     print("\(failures) check(s) failed")
     exit(1)
