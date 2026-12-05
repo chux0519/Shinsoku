@@ -71,3 +71,23 @@ cd mobile/ios && xcrun -sdk iphoneos swiftc -typecheck -swift-version 5 -target 
 5. **Memory floors** (40 MB start / 20 MB keep) are Hisoyaka's; move them with the tier B `mem …` numbers.
 6. `dismiss` is per dictation: if the keyboard comes back in the same host while finishing, the text is still
    kept rather than inserted (KB4 "never into a different field" wins over convenience). Confirm.
+
+## Round 1 review follow-up (coordinator, 2026-12-05)
+Decisions: (1) `recognitionDone` joins the KB alphabet (coordinator, on main); (2) backend protocol stays a
+proposal for K3; (3) `kb.micDenied` written by the app → K5; (4) flushing stop on tap Stop; (5) floors OK;
+(6) keep, don't insert, after dismiss.
+
+Done for (4):
+- New effect `flushMic(reason)` (only on `tap_stop` while recording) and new event **`micStopped`** (the recorder
+  finished the flushing stop: the page posted its last chunk, or the recorder's 0.5 s cap). **Please add
+  `micStopped` to the KB alphabet too.** While flushing (`session.flushing`), chunks are still sent to the
+  provider and `finishRecognition` waits for `micStopped` (or `noPing` / `noAudio` / `lowMemory`, so a silent
+  page can't hang it). `dismiss` while flushing → hard `stopMic("dismiss")` + `finishRecognition`. Every other
+  stop (dismiss, failures, drop, stray chunks, kill switch path) keeps the hard `stopNow`.
+- Controller: `flushMic` → `WebAudioRecorder.stop(reason:)` (≤ 0.5 s), its `.stopped("user")` → `micStopped`.
+- Model test: `flushMic` counts as mic commanded off (page done ≤ 0.5 s, KB2 allows 3 s); new check
+  "no `finishRecognition` while flushing". Named regressions R21 (stop flushes, last chunk kept, last words
+  inserted, later chunk is a stray), R22 (dismiss while flushing), R23 (only tap Stop flushes), R24 (page
+  stopped while flushing still finishes). Mutation (finish immediately on Stop) → R21 + all three seeds fail.
+- Re-verified: `SessionChecks/run.sh` OK (1/7/42); iOS 15 typecheck Swift 5 + 6, no diagnostics in K1 files;
+  `review_lint.py` ok.

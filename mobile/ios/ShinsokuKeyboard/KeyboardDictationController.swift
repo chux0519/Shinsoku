@@ -99,6 +99,9 @@ final class KeyboardDictationController {
             recorder.start(in: host)
         case .stopMic(let reason):
             recorder.stopNow(reason: reason)
+        case .flushMic(let reason):
+            // The page posts its last chunk, then `.stopped` (≤ 0.5 s) → `micStopped` → finishRecognition.
+            recorder.stop(reason: reason)
         case .startRecognition:
             let generation = session.generation
             backend?.startRecognition { [weak self] event in
@@ -144,11 +147,12 @@ final class KeyboardDictationController {
     }
 
     private func audio(_ pcm16k: Data) {
-        guard session.phase == .starting || session.phase == .recording else { return send(.chunk) }
+        let live = session.phase == .starting || session.phase == .recording || session.flushing
+        guard live else { return send(.chunk) } // a stray: the session stops the page again (KB2)
         if session.phase == .starting { KeyboardMemory.mark("capture_audio") }
         send(.chunk)
         backend?.sendAudio(pcm16k)
-        if KeyboardMemory.available < KeyboardMemory.keepMinimum { send(.lowMemory) }
+        if session.phase == .recording, KeyboardMemory.available < KeyboardMemory.keepMinimum { send(.lowMemory) }
     }
 
     private func recorderEvent(_ event: WebAudioRecorder.Event) {
@@ -161,7 +165,7 @@ final class KeyboardDictationController {
             switch reason {
             case "no_audio": send(.noAudio)
             case "deadman", "web_process_ended", "page": send(.noPing)
-            default: break // our own stop; the session already moved on
+            default: send(.micStopped) // our own stop: ends a flush; ignored otherwise
             }
         }
     }

@@ -166,6 +166,37 @@ do { // A second dictation after a dismissed one inserts again (dismiss is per d
     check(deliveries(fx) == [.keepAsLatest("a", .raw), .insert("b", .raw)], "R20 dismiss is per dictation")
 }
 
+do { // KB3 (coordinator 2026-12-05): tap Stop flushes; the last chunk reaches the provider before finishing.
+    var s = S()
+    var fx = run([.tapRecord(ok, polish: false), .chunk, .final("first "), .tapStop], on: &s)
+    check(fx.last == .flushMic("user") && !fx.contains(.finishRecognition) && s.flushing && !s.micOn,
+          "R21 tap stop → flush, provider not finished yet")
+    fx = run([.chunk], on: &s)
+    check(fx.isEmpty && s.phase == .finishing, "R21 last chunk while flushing is kept, not a stray")
+    fx = run([.micStopped], on: &s)
+    check(fx == [.finishRecognition] && !s.flushing, "R21 page done → finish recognition")
+    fx = run([.final("last"), .recognitionDone], on: &s)
+    check(deliveries(fx) == [.insert("first last", .raw)], "R21 last words kept")
+    fx = run([.chunk], on: &s)
+    check(fx == [.stopMic("stray_chunk")], "R21 chunk after the dictation is a stray")
+}
+do { // Dismiss while flushing: hard stop now, then finish (kept, not inserted).
+    let (s, fx) = run([.tapRecord(ok, polish: false), .chunk, .final("x"), .tapStop, .dismiss])
+    check(Array(fx.suffix(2)) == [.stopMic("dismiss"), .finishRecognition] && !s.flushing, "R22 dismiss while flushing")
+}
+do { // Failures and the kill switch path keep the hard stop.
+    let (_, a) = run([.tapRecord(ok, polish: false), .chunk, .noAudio])
+    let (_, b) = run([.tapRecord(ok, polish: false), .chunk, .dismiss])
+    let (_, c) = run([.tapRecord(ok, polish: false), .chunk, .drop])
+    let (_, d) = run([.tapRecord(ok, polish: false), .micDenied])
+    check(!(a + b + c + d).contains { if case .flushMic = $0 { return true } else { return false } },
+          "R23 only tap Stop flushes")
+}
+do { // A recorder that never reports the flush still ends: its 0.5 s cap posts micStopped; dead-man too.
+    let (_, fx) = run([.tapRecord(ok, polish: false), .chunk, .tapStop, .noPing])
+    check(fx.last == .finishRecognition, "R24 page stopped while flushing → finish")
+}
+
 // MARK: Seeded model test
 
 /// SplitMix64: same sequence on every machine.
@@ -184,7 +215,7 @@ struct Rng {
 
 let words = ["hello ", "world ", "你好", "テスト ", "a ", ""]
 func randomEvent(_ r: inout Rng) -> E {
-    switch r.int(22) {
+    switch r.int(23) {
     case 0, 1:
         let c = KeyboardRecordConditions(killSwitchOn: r.chance(85), fullAccess: r.chance(90), keyPresent: r.chance(85),
                                          freeMemoryBytes: r.chance(90) ? KeyboardMemory.startMinimum + 1 : 1 << 20,
@@ -205,6 +236,7 @@ func randomEvent(_ r: inout Rng) -> E {
     case 18: return .lowMemory
     case 19: return .dismiss
     case 20: return r.chance(50) ? .kill : .relaunch
+    case 21: return .micStopped
     default: return .tapRecord(ok, polish: r.chance(50))
     }
 }
@@ -251,7 +283,9 @@ func modelRun(seed: UInt64, steps: Int) -> String? {
         for f in fx {
             switch f {
             case .startMic: m.micLive = true
-            case .stopMic: m.micLive = false
+            case .stopMic, .flushMic: m.micLive = false // flush: commanded off, page done within 0.5 s (KB2: 3 s)
+            case .finishRecognition:
+                if s.flushing { return fail("KB3 finishRecognition while the page still flushes") }
             case .openApp: m.openedApp = true
             case .polish(let t): m.sentToPolish = t
             case .insert, .keepAsLatest, .nothingHeard: m.deliveredCount += 1

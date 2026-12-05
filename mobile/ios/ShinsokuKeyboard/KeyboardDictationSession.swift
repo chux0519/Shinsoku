@@ -44,6 +44,8 @@ struct KeyboardDictationSession {
         case kill
         /// A new keyboard instance came up.
         case relaunch
+        /// The recorder finished a flushing stop (the page posted its last chunk, or the 0.5 s cap passed).
+        case micStopped
     }
 
     /// How the delivered text came about (K5 shows a status for everything but `.polished` / `.raw`).
@@ -60,8 +62,11 @@ struct KeyboardDictationSession {
     enum Effect: Equatable {
         /// Load the hidden web view and ask for the mic.
         case startMic
-        /// Stop the page's tracks and tear the web view down (idempotent).
+        /// Stop the page's tracks and tear the web view down now (idempotent).
         case stopMic(String)
+        /// Tap Stop: stop the tracks but let the page post its last chunk first (≤ 0.5 s, KB3; KB2 allows 3 s);
+        /// `micStopped` follows. Chunks until then still go to the provider.
+        case flushMic(String)
         case startRecognition
         /// No more audio: ask the provider for its last words.
         case finishRecognition
@@ -88,6 +93,8 @@ struct KeyboardDictationSession {
     /// Bumped on every Record tap that starts or falls back; lets checks tell dictations apart.
     private(set) var generation = 0
     private var polishWanted = false
+    /// After `flushMic`, until `micStopped`: the last chunks may still arrive and `finishRecognition` waits.
+    private(set) var flushing = false
     /// The raw text sent to polishing (the fallback when polishing fails).
     private var rawText = ""
 
@@ -167,7 +174,11 @@ struct KeyboardDictationSession {
             commit(words)
             return []
         case .tapStop:
-            return stopRecording("user")
+            // Flushing stop: the last words are not lost (KB3); the provider finishes once the page is done.
+            micOn = false
+            flushing = true
+            phase = .finishing
+            return [.flushMic("user")]
         case .noAudio:
             return stopRecording("no_audio")
         case .noPing:
@@ -194,6 +205,7 @@ struct KeyboardDictationSession {
             commit(words)
             return []
         case .recognitionDone:
+            flushing = false // the provider ended on its own; the page's flush ends by itself
             let text = preview
             guard polishWanted, !text.isEmpty else { return deliver(text, .raw) }
             rawText = text
@@ -203,9 +215,15 @@ struct KeyboardDictationSession {
             return deliver(preview, .interrupted)
         case .dismiss:
             dismissed = true
-            return []
+            guard flushing else { return [] }
+            flushing = false
+            return [.stopMic("dismiss"), .finishRecognition]
+        case .micStopped, .noPing, .noAudio, .lowMemory:
+            guard flushing else { return [] }
+            flushing = false
+            return [.finishRecognition]
         case .chunk:
-            return [.stopMic("stray_chunk")]
+            return flushing ? [] : [.stopMic("stray_chunk")]
         default:
             return []
         }
@@ -247,6 +265,7 @@ struct KeyboardDictationSession {
     private mutating func end(_ effects: [Effect]) -> [Effect] {
         phase = .idle
         micOn = false
+        flushing = false
         return effects
     }
 
