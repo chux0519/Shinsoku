@@ -833,6 +833,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proUnlockShort => '获取 Pro';
+
+  @override
+  String get recoveredTitle => '已恢复的听写';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 条',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody => '键盘在转写完成前停止了。音频会保留在这台 iPhone 上，直到你插入或丢弃。';
+
+  @override
+  String get recoveredInsert => '插入';
+
+  @override
+  String get recoveredDiscard => '丢弃';
+
+  @override
+  String get recoveredTranscribing => '正在转写…';
+
+  @override
+  String get recoveredFailed => '转写失败。';
+
+  @override
+  String get recoveredTryAgain => '重试';
+
+  @override
+  String get recoveredInserted => '已加入草稿。可从键盘插入。';
+
+  @override
+  String get recoveredCopied => '已拷贝。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1663,6 +1705,48 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get proUnlockShort => '获取 Pro';
+
+  @override
+  String get recoveredTitle => '已恢复的听写';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 条',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody => '键盘在转写完成前停止了。音频会保留在这台 iPhone 上，直到你插入或丢弃。';
+
+  @override
+  String get recoveredInsert => '插入';
+
+  @override
+  String get recoveredDiscard => '丢弃';
+
+  @override
+  String get recoveredTranscribing => '正在转写…';
+
+  @override
+  String get recoveredFailed => '转写失败。';
+
+  @override
+  String get recoveredTryAgain => '重试';
+
+  @override
+  String get recoveredInserted => '已加入草稿。可从键盘插入。';
+
+  @override
+  String get recoveredCopied => '已拷贝。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2494,4 +2578,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get proUnlockShort => '取得 Pro';
+
+  @override
+  String get recoveredTitle => '已復原的聽寫';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 則',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody => '鍵盤在轉寫完成前停止了。音訊會保留在這部 iPhone 上，直到你插入或捨棄。';
+
+  @override
+  String get recoveredInsert => '插入';
+
+  @override
+  String get recoveredDiscard => '捨棄';
+
+  @override
+  String get recoveredTranscribing => '正在轉寫…';
+
+  @override
+  String get recoveredFailed => '無法轉寫。';
+
+  @override
+  String get recoveredTryAgain => '再試一次';
+
+  @override
+  String get recoveredInserted => '已加入草稿。可從鍵盤插入。';
+
+  @override
+  String get recoveredCopied => '已拷貝。';
 }

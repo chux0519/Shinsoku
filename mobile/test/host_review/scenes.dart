@@ -1,5 +1,8 @@
 // Scenes for the tier-A host review (see host_review_test.dart). Each scene
 // builds a real screen with fake data: no network, no plugins.
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shinsoku_mobile/app/shell_scaffold.dart';
@@ -7,6 +10,8 @@ import 'package:shinsoku_mobile/features/drafts/draft_editor_page.dart';
 import 'package:shinsoku_mobile/features/drafts/drafts_view.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/features/record/record_view.dart';
+import 'package:shinsoku_mobile/features/record/recovered_card.dart';
+import 'package:shinsoku_mobile/services/recovered_dictations.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
@@ -92,6 +97,7 @@ Widget _recordView({
   bool microphoneAllowed = true,
   _StatusOf? status,
   LiveTranscript? live,
+  RecoveredDictations? recovered,
 }) => Builder(
   builder: (context) => RecordView(
     transcript: live == null ? null : ValueNotifier(live),
@@ -111,6 +117,7 @@ Widget _recordView({
       'Dictation',
       ProfileSource.byDefault,
     ),
+    recovered: recovered == null ? null : RecoveredCard(recovered: recovered),
   ),
 );
 
@@ -119,6 +126,7 @@ Widget _record({
   bool microphoneAllowed = true,
   _StatusOf? status,
   LiveTranscript? live,
+  RecoveredDictations? recovered,
 }) => _tab(
   0,
   record: _recordView(
@@ -126,8 +134,51 @@ Widget _record({
     microphoneAllowed: microphoneAllowed,
     status: status,
     live: live,
+    recovered: recovered,
   ),
 );
+
+/// kb-inline-01 K4: the keyboard left undelivered dictations (no disk, no
+/// network: the card's state is set directly).
+class _NoJournals implements RecoveryJournalSource {
+  const _NoJournals();
+  @override
+  Future<List<RecoveredDictation>> list() async => const [];
+  @override
+  Future<void> remove(String id) async {}
+  @override
+  Future<Uint8List> audio(RecoveredDictation d) async => Uint8List(0);
+}
+
+RecoveredDictations _recovered(
+  RecoveredPhase phase, {
+  int count = 1,
+  String? text,
+  Object? error,
+}) {
+  final now = DateTime.now();
+  return RecoveredDictations(
+    source: const _NoJournals(),
+    transcribe: (_, _) async => '',
+    makeLatest: (_, _) async {},
+    copy: (_) async {},
+  )..debugShow(
+    [
+      for (var i = 0; i < count; i++)
+        RecoveredDictation(
+          id: 'example-$i',
+          startedAt: DateTime(now.year, now.month, now.day, 10, 42 - i),
+          seconds: 35.0 + 60 * i,
+          provider: 'soniox',
+          profileId: 'dictation',
+          paths: const ['/example/a-0.wav'],
+        ),
+    ],
+    phase: phase,
+    text: text,
+    error: error,
+  );
+}
 
 /// Live words as a streaming provider sends them: committed sentences, then
 /// the interim words still being recognised.
@@ -343,6 +394,20 @@ final scenes = <String, SceneBuilder>{
   'use-in-apps-locked': () =>
       _pro(UseInAppsView(onOpenShortcuts: () async => true), owned: false),
   'nearby-locked': () => _pro(_tab(2), owned: false),
+  // kb-inline-01 K4: the keyboard stopped before a dictation was delivered.
+  'record-recovered': () =>
+      _record(recovered: _recovered(RecoveredPhase.ready, count: 2)),
+  'record-recovered-working': () =>
+      _record(recovered: _recovered(RecoveredPhase.working)),
+  'record-recovered-copied': () => _record(
+    recovered: _recovered(RecoveredPhase.transcribed, text: sampleTranscript),
+  ),
+  'record-recovered-failed': () => _record(
+    recovered: _recovered(
+      RecoveredPhase.failed,
+      error: const SocketException('example'),
+    ),
+  ),
 };
 
 Widget _fieldRules() => FieldRulesView(
@@ -360,7 +425,7 @@ const _nearbyProfiles = [
 ];
 
 /// Scenes also rendered at the Dynamic Type review size.
-const largeTextScenes = {'record-idle', 'settings'};
+const largeTextScenes = {'record-idle', 'settings', 'record-recovered'};
 
 /// Scenes also rendered on the inner display with a fake fold.
 const foldScenes = {
@@ -369,6 +434,7 @@ const foldScenes = {
   'record-listening-live',
   'record-result',
   'record-editing',
+  'record-recovered',
   'drafts-list',
   'settings',
 };

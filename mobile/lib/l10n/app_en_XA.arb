@@ -253,5 +253,16 @@
   "proLockedFieldRules": "[Fîélđ rüléš ñééđ Šhîñšökü Prö. Rüléš ýöü šéţ àré képţ àñđ àpplý àĝàîñ öñçé Prö îš üñlöçkéđ. lörém îpšüm đölör šîţ àméţ çöñšéçţé]",
   "proLockedUseInApps": "[Šwîţçhîñĝ pröfîléš fröm Šhörţçüţš ñééđš Šhîñšökü Prö. lörém îpšüm đölör šî]",
   "proLockedDesktop": "[Üšé ţhîš îPhöñé àš à wîréléšš mîçröphöñé för Šhîñšökü öñ ýöür Màç ör PÇ: špéàk héré, ţhé ţéxţ làñđš öñ ţhé çömpüţér. Đéškţöp îš pàrţ öf Šhîñšökü Prö. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñĝ élîţ šéđ]",
-  "proUnlockShort": "[Ĝéţ Prö lö]"
+  "proUnlockShort": "[Ĝéţ Prö lö]",
+  "recoveredTitle": "[Réçövéréđ đîçţàţîöñ lörém î]",
+  "recoveredMeta": "[{time} ·  lö{duration}]",
+  "recoveredMore": "[{count, plural, =1{1 möré lö} other{{count} möré lö}}]",
+  "recoveredBody": "[Ţhé kéýböàrđ šţöppéđ béföré ţhîš wàš ţràñšçrîbéđ. Ţhé àüđîö šţàýš öñ ţhîš îPhöñé üñţîl ýöü îñšérţ ör đîšçàrđ îţ. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpî]",
+  "recoveredInsert": "[Îñšérţ lö]",
+  "recoveredDiscard": "[Đîšçàrđ lö]",
+  "recoveredTranscribing": "[Ţràñšçrîbîñĝ… löré]",
+  "recoveredFailed": "[Çöülđñ'ţ ţràñšçrîbé. lörém î]",
+  "recoveredTryAgain": "[Ţrý àĝàîñ lör]",
+  "recoveredInserted": "[Àđđéđ ţö Đràfţš. Îñšérţ îţ fröm ţhé kéýböàrđ. lörém îpšüm đölör]",
+  "recoveredCopied": "[Çöpîéđ. lö]"
 }

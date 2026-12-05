@@ -39,6 +39,7 @@ class RecordView extends StatefulWidget {
     this.onOpenMicrophoneSettings,
     this.onOpenSettings,
     this.profileReason,
+    this.recovered,
     super.key,
   });
 
@@ -78,6 +79,10 @@ class RecordView extends StatefulWidget {
 
   /// "Chat · set by you": which profile is active and why (profile-01).
   final String? profileReason;
+
+  /// kb-inline-01 K4: the "Recovered" card (`RecoveredCard`), shown above the
+  /// transcript while idle and not editing.
+  final Widget? recovered;
 
   @override
   State<RecordView> createState() => RecordViewState();
@@ -315,6 +320,10 @@ class RecordViewState extends State<RecordView> {
                         ),
                       ),
                     const SizedBox(height: SkSpace.l),
+                    if (widget.recovered != null &&
+                        !editing &&
+                        widget.captureState == CaptureState.idle)
+                      widget.recovered!,
                     // Keyed: the header and selector come and go with focus;
                     // the field must keep its element (and the IME link).
                     Expanded(

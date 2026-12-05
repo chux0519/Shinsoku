@@ -1639,6 +1639,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get Pro'**
   String get proUnlockShort;
+
+  /// Title of the Record screen card for a keyboard dictation that stopped before its text was delivered (kb-inline-01 K4).
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered dictation'**
+  String get recoveredTitle;
+
+  /// Recovered card metadata: when the dictation started and how long its audio is (m:ss).
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {duration}'**
+  String recoveredMeta(String time, String duration);
+
+  /// Recovered card metadata: more recovered dictations waiting behind this one.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more} other{{count} more}}'**
+  String recoveredMore(int count);
+
+  /// Recovered card body before it is transcribed.
+  ///
+  /// In en, this message translates to:
+  /// **'The keyboard stopped before this was transcribed. The audio stays on this iPhone until you insert or discard it.'**
+  String get recoveredBody;
+
+  /// Recovered card button: transcribe the audio and make it the latest dictation (keyboard Insert key, Drafts, clipboard).
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get recoveredInsert;
+
+  /// Recovered card button: delete the recovered audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get recoveredDiscard;
+
+  /// Recovered card while the audio is being transcribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribing…'**
+  String get recoveredTranscribing;
+
+  /// Recovered card: transcription failed; followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t transcribe.'**
+  String get recoveredFailed;
+
+  /// Recovered card button after a failed transcription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get recoveredTryAgain;
+
+  /// Snack bar after Insert on the Recovered card.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Drafts. Insert it from the keyboard.'**
+  String get recoveredInserted;
+
+  /// Snack bar after Copy on the Recovered card.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get recoveredCopied;
 }
 
 class _AppLocalizationsDelegate

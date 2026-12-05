@@ -1089,5 +1089,62 @@
   "proUnlockShort": "Get Pro",
   "@proUnlockShort": {
     "description": "Short button next to Cancel in the profile editor without Pro: opens the Shinsoku Pro sheet."
+  },
+  "recoveredTitle": "Recovered dictation",
+  "@recoveredTitle": {
+    "description": "Title of the Record screen card for a keyboard dictation that stopped before its text was delivered (kb-inline-01 K4)."
+  },
+  "recoveredMeta": "{time} · {duration}",
+  "@recoveredMeta": {
+    "description": "Recovered card metadata: when the dictation started and how long its audio is (m:ss).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveredMore": "{count, plural, =1{1 more} other{{count} more}}",
+  "@recoveredMore": {
+    "description": "Recovered card metadata: more recovered dictations waiting behind this one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveredBody": "The keyboard stopped before this was transcribed. The audio stays on this iPhone until you insert or discard it.",
+  "@recoveredBody": {
+    "description": "Recovered card body before it is transcribed."
+  },
+  "recoveredInsert": "Insert",
+  "@recoveredInsert": {
+    "description": "Recovered card button: transcribe the audio and make it the latest dictation (keyboard Insert key, Drafts, clipboard)."
+  },
+  "recoveredDiscard": "Discard",
+  "@recoveredDiscard": {
+    "description": "Recovered card button: delete the recovered audio."
+  },
+  "recoveredTranscribing": "Transcribing…",
+  "@recoveredTranscribing": {
+    "description": "Recovered card while the audio is being transcribed."
+  },
+  "recoveredFailed": "Couldn't transcribe.",
+  "@recoveredFailed": {
+    "description": "Recovered card: transcription failed; followed by the reason."
+  },
+  "recoveredTryAgain": "Try again",
+  "@recoveredTryAgain": {
+    "description": "Recovered card button after a failed transcription."
+  },
+  "recoveredInserted": "Added to Drafts. Insert it from the keyboard.",
+  "@recoveredInserted": {
+    "description": "Snack bar after Insert on the Recovered card."
+  },
+  "recoveredCopied": "Copied.",
+  "@recoveredCopied": {
+    "description": "Snack bar after Copy on the Recovered card."
   }
 }

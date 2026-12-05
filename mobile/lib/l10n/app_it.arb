@@ -253,5 +253,16 @@
   "proLockedFieldRules": "Le regole dei campi richiedono Shinsoku Pro. Le regole impostate restano salvate e tornano attive quando sblocchi Pro.",
   "proLockedUseInApps": "Per cambiare profilo da Comandi Rapidi serve Shinsoku Pro.",
   "proLockedDesktop": "Usa questo iPhone come microfono wireless per Shinsoku sul tuo Mac o PC: parli qui e il testo arriva sul computer. Computer fa parte di Shinsoku Pro.",
-  "proUnlockShort": "Ottieni Pro"
+  "proUnlockShort": "Ottieni Pro",
+  "recoveredTitle": "Dettatura recuperata",
+  "recoveredMeta": "{time} · {duration}",
+  "recoveredMore": "{count, plural, =1{1 altra} other{altre {count}}}",
+  "recoveredBody": "La tastiera si è fermata prima della trascrizione. L’audio resta su questo iPhone finché non lo inserisci o lo elimini.",
+  "recoveredInsert": "Inserisci",
+  "recoveredDiscard": "Elimina",
+  "recoveredTranscribing": "Trascrizione…",
+  "recoveredFailed": "Trascrizione non riuscita.",
+  "recoveredTryAgain": "Riprova",
+  "recoveredInserted": "Aggiunto alle bozze. Inseriscilo dalla tastiera.",
+  "recoveredCopied": "Copiato."
 }

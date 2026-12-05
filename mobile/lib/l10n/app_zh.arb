@@ -253,5 +253,16 @@
   "proLockedFieldRules": "输入框规则需要 Shinsoku Pro。你设置的规则会保留，解锁 Pro 后会再次生效。",
   "proLockedUseInApps": "通过“快捷指令”切换模式需要 Shinsoku Pro。",
   "proLockedDesktop": "把这部 iPhone 用作 Mac 或 PC 上 Shinsoku 的无线麦克风：在这里说话，文字就会出现在电脑上。电脑功能属于 Shinsoku Pro。",
-  "proUnlockShort": "获取 Pro"
+  "proUnlockShort": "获取 Pro",
+  "recoveredTitle": "已恢复的听写",
+  "recoveredMeta": "{time} · {duration}",
+  "recoveredMore": "{count, plural, other{另有 {count} 条}}",
+  "recoveredBody": "键盘在转写完成前停止了。音频会保留在这台 iPhone 上，直到你插入或丢弃。",
+  "recoveredInsert": "插入",
+  "recoveredDiscard": "丢弃",
+  "recoveredTranscribing": "正在转写…",
+  "recoveredFailed": "转写失败。",
+  "recoveredTryAgain": "重试",
+  "recoveredInserted": "已加入草稿。可从键盘插入。",
+  "recoveredCopied": "已拷贝。"
 }

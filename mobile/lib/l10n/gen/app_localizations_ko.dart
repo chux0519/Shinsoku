@@ -848,4 +848,47 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Pro 받기';
+
+  @override
+  String get recoveredTitle => '복구된 받아쓰기';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '외 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      '받아쓰기가 끝나기 전에 키보드가 종료되었습니다. 삽입하거나 삭제할 때까지 오디오는 이 iPhone에 보관됩니다.';
+
+  @override
+  String get recoveredInsert => '삽입';
+
+  @override
+  String get recoveredDiscard => '삭제';
+
+  @override
+  String get recoveredTranscribing => '받아쓰는 중…';
+
+  @override
+  String get recoveredFailed => '받아쓰지 못했습니다.';
+
+  @override
+  String get recoveredTryAgain => '다시 시도';
+
+  @override
+  String get recoveredInserted => '임시 저장에 추가했습니다. 키보드에서 삽입하세요.';
+
+  @override
+  String get recoveredCopied => '복사했습니다.';
 }

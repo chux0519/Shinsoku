@@ -893,4 +893,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Obtener Pro';
+
+  @override
+  String get recoveredTitle => 'Dictado recuperado';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count más',
+      one: '1 más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'El teclado se detuvo antes de transcribir esto. El audio se queda en este iPhone hasta que lo insertes o lo descartes.';
+
+  @override
+  String get recoveredInsert => 'Insertar';
+
+  @override
+  String get recoveredDiscard => 'Descartar';
+
+  @override
+  String get recoveredTranscribing => 'Transcribiendo…';
+
+  @override
+  String get recoveredFailed => 'No se pudo transcribir.';
+
+  @override
+  String get recoveredTryAgain => 'Reintentar';
+
+  @override
+  String get recoveredInserted =>
+      'Añadido a Borradores. Insértalo desde el teclado.';
+
+  @override
+  String get recoveredCopied => 'Copiado.';
 }

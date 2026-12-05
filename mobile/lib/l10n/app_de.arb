@@ -253,5 +253,16 @@
   "proLockedFieldRules": "Feldregeln brauchen Shinsoku Pro. Deine Regeln bleiben erhalten und gelten wieder, sobald Pro freigeschaltet ist.",
   "proLockedUseInApps": "Zum Wechseln von Profilen über Kurzbefehle brauchst du Shinsoku Pro.",
   "proLockedDesktop": "Nutze dieses iPhone als drahtloses Mikrofon für Shinsoku auf deinem Mac oder PC: Du sprichst hier, der Text landet auf dem Computer. Computer gehört zu Shinsoku Pro.",
-  "proUnlockShort": "Pro holen"
+  "proUnlockShort": "Pro holen",
+  "recoveredTitle": "Wiederhergestelltes Diktat",
+  "recoveredMeta": "{time} · {duration}",
+  "recoveredMore": "{count, plural, =1{1 weiteres} other{{count} weitere}}",
+  "recoveredBody": "Die Tastatur wurde beendet, bevor dies transkribiert war. Die Aufnahme bleibt auf diesem iPhone, bis du sie einfügst oder verwirfst.",
+  "recoveredInsert": "Einfügen",
+  "recoveredDiscard": "Verwerfen",
+  "recoveredTranscribing": "Wird transkribiert …",
+  "recoveredFailed": "Transkription fehlgeschlagen.",
+  "recoveredTryAgain": "Erneut versuchen",
+  "recoveredInserted": "Zu Entwürfen hinzugefügt. Füge es über die Tastatur ein.",
+  "recoveredCopied": "Kopiert."
 }
