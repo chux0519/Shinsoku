@@ -129,6 +129,34 @@ same seeds and `SHINSOKU_MODEL_SEEDS` as PR) with named regressions; mirror read
   (`{owned, updatedAt}`), written only by `ProStore` (and, in Debug builds, by the scene fixture
   `-ShinsokuSceneProFixture` through `ProStore`). A missing or malformed mirror is not Pro.
 
+## KB. Recording inside the keyboard (kb-inline-01)
+Events: `tap_record`, `tap_stop`, `chunk` (≈ 85 ms PCM from the web view), `partial(words)`, `final(words)`,
+`polish_ok(text)`, `polish_fail`, `drop` (network / provider error), `no_audio(3 s)`, `no_ping(3 s)`,
+`start_timeout`, `mic_denied`, `low_memory`, `dismiss` (keyboard hidden / host switched), `kill` (extension
+process ends), `relaunch`, `toggle_kill_switch`, `app_recover(action)`. Conditions: Full Access, kill switch,
+provider (Soniox / Bailian / Apple on-device), key present. Seeded model test: pure Swift state machine in the
+keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard/<Name>Checks/run.sh`, seeds
+1 / 7 / 42), named regressions next to it.
+- **KB1 One path per tap.** A Record tap either starts recording inside the keyboard or opens the app (today's
+  `openDictationApp`), never both and never neither. The app path is taken when the kill switch is off, Full
+  Access is missing, the provider's key is missing, memory is below the start minimum, the mic is denied, or the
+  recorder has not delivered audio before the start timeout.
+- **KB2 The mic never outlives the session.** After `tap_stop`, any failure, `dismiss`, or `kill`, the page has
+  stopped its tracks within 3 s (dead-man: no native ping for 3 s → page stops; no audio for 3 s → native stops).
+  No state shows "recording" while no track is live, and none is live while the state is not recording.
+- **KB3 Nothing heard is lost.** Every chunk is in the App Group recovery journal before it is sent to the
+  provider. The journal of a dictation is deleted only after its text was inserted, or the user discarded it in
+  the app. After `kill`, the app offers the journal as "Recovered … Copy · Insert · Try again".
+- **KB4 Insert once, into the field it was made for.** A finished dictation inserts exactly once: the polished
+  text when polishing succeeds, otherwise the raw text with a status saying polishing failed. If the keyboard
+  was dismissed or the host changed before the text is ready, nothing is inserted there; the text becomes the
+  latest dictation (Insert key, app) and the journal is kept per KB3.
+- **KB5 Committed text only grows; a drop keeps it.** Inside the keyboard, L1 holds for the live preview, and on
+  `drop` the dictation ends with committed + pending as its text (L2), never empty while words were shown.
+- **KB6 Keys stay in the keychain.** The keyboard reads provider keys only from the shared keychain access
+  group; no key value is written to the App Group, UserDefaults, logs, or the journal. The one-time migration
+  into the shared group keeps every existing key (an upgraded install records with the same keys, no re-entry).
+
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.
 - Three layers: pure model test → real UI driven with fakes (clock, network, payments) → device scenario
