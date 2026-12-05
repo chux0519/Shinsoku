@@ -45,8 +45,13 @@ check below on an upgraded install (coordinator, tier B).**
   changed, and a fault-free launch completes the move.
 - `mobile/ios/ShinsokuKeyboard/KeychainChecks/run.sh` (host): group validation, key never in
   `description` / `debugDescription`.
-- Builds: keyboard target signed Release (`xcodebuild -target ShinsokuKeyboard -sdk iphoneos`), and
-  `flutter build ios --debug` (see the PR for the result).
+
+## Exact source tested
+`41ef8bf` (K2 commit): `flutter analyze` no issues; `tool/test_diff.sh` no new failures (0 known);
+`shared_keychain_test.dart` 17/17; `KeychainChecks/run.sh` all passed; `python3 tool/review_lint.py` all ok;
+`flutter build ios --debug` ✓ — signed Runner entitlement `keychain-access-groups` =
+[`DKSW9646HG.net.potafree.shinsoku`, `DKSW9646HG.net.potafree.shinsoku.shared`], Info.plist groups expanded;
+keyboard appex (Release, iphoneos) entitlement = [`DKSW9646HG.net.potafree.shinsoku.shared`].
 
 ## Device check for the coordinator (tier B, upgraded install — required before merge)
 1. On a physical iPhone install the **current main** build with the dev bundle id; in Settings enter a Soniox
