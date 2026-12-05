@@ -28,6 +28,10 @@
 		8A6D123801B1C0D000000001 /* ProfileKeyboardSceneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D123901B1C0D000000001 /* ProfileKeyboardSceneTests.swift */; };
 		8A6D123A01B1C0D000000001 /* LiveSceneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D123B01B1C0D000000001 /* LiveSceneTests.swift */; };
 		8A6D125A01B1C0D000000001 /* StoreSceneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D125B01B1C0D000000001 /* StoreSceneTests.swift */; };
+		8A6D127201B1C0D000000001 /* KeyboardDictationBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D127301B1C0D000000001 /* KeyboardDictationBackend.swift */; };
+		8A6D127401B1C0D000000001 /* KeyboardProviderConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D127501B1C0D000000001 /* KeyboardProviderConfig.swift */; };
+		8A6D127601B1C0D000000001 /* ProviderWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D127701B1C0D000000001 /* ProviderWire.swift */; };
+		8A6D127801B1C0D000000001 /* ProviderClients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D127901B1C0D000000001 /* ProviderClients.swift */; };
 		8A6D127001B1C0D000000001 /* KeychainKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D127101B1C0D000000001 /* KeychainKeys.swift */; };
 		8A6D124001B1C0D000000001 /* KeyboardProfileResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */; };
 		8A6D124201B1C0D000000001 /* KeyboardProfileButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D124301B1C0D000000001 /* KeyboardProfileButton.swift */; };
@@ -137,6 +141,10 @@
 		8A6D125101B1C0D000000001 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		8A6D125301B1C0D000000001 /* Shinsoku.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Shinsoku.storekit; sourceTree = "<group>"; };
 		8A6D125501B1C0D000000001 /* ProSceneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSceneTests.swift; sourceTree = "<group>"; };
+		8A6D127301B1C0D000000001 /* KeyboardDictationBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDictationBackend.swift; sourceTree = "<group>"; };
+		8A6D127501B1C0D000000001 /* KeyboardProviderConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProviderConfig.swift; sourceTree = "<group>"; };
+		8A6D127701B1C0D000000001 /* ProviderWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderWire.swift; sourceTree = "<group>"; };
+		8A6D127901B1C0D000000001 /* ProviderClients.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderClients.swift; sourceTree = "<group>"; };
 		8A6D127101B1C0D000000001 /* KeychainKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainKeys.swift; sourceTree = "<group>"; };
 		8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProfileResolver.swift; sourceTree = "<group>"; };
 		8A6D124301B1C0D000000001 /* KeyboardProfileButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProfileButton.swift; sourceTree = "<group>"; };
@@ -218,6 +226,10 @@
 				8A6D121B01B1C0D000000001 /* KeyboardTheme.swift */,
 				8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */,
 				8A6D127101B1C0D000000001 /* KeychainKeys.swift */,
+				8A6D127901B1C0D000000001 /* ProviderClients.swift */,
+				8A6D127701B1C0D000000001 /* ProviderWire.swift */,
+				8A6D127501B1C0D000000001 /* KeyboardProviderConfig.swift */,
+				8A6D127301B1C0D000000001 /* KeyboardDictationBackend.swift */,
 				8A6D124301B1C0D000000001 /* KeyboardProfileButton.swift */,
 				8A6D120601B1C0D000000001 /* Info.plist */,
 				8A6D120801B1C0D000000001 /* ShinsokuKeyboard.entitlements */,
@@ -618,6 +630,10 @@
 				8A6D124201B1C0D000000001 /* KeyboardProfileButton.swift in Sources */,
 				8A6D124401B1C0D000000001 /* ProfileGroup.swift in Sources */,
 				8A6D127001B1C0D000000001 /* KeychainKeys.swift in Sources */,
+				8A6D127801B1C0D000000001 /* ProviderClients.swift in Sources */,
+				8A6D127601B1C0D000000001 /* ProviderWire.swift in Sources */,
+				8A6D127401B1C0D000000001 /* KeyboardProviderConfig.swift in Sources */,
+				8A6D127201B1C0D000000001 /* KeyboardDictationBackend.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

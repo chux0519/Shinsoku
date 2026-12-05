@@ -1,0 +1,55 @@
+{
+ "description": "First frame of a Soniox realtime session (PCM streaming). `settings` uses ProviderSettings field names; absent fields take the defaults.",
+ "cases": [
+  {
+   "name": "no_hints",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox"
+   },
+   "expected_url": "wss://stt-rt.soniox.com/transcribe-websocket",
+   "expected_frame": {
+    "api_key": "example-key",
+    "model": "stt-rt-v4",
+    "audio_format": "pcm_s16le",
+    "sample_rate": 16000,
+    "num_channels": 1,
+    "enable_endpoint_detection": true,
+    "max_endpoint_delay_ms": 900,
+    "client_reference_id": "shinsoku-mobile-live-recording"
+   },
+   "expected_finish_frame": ""
+  },
+  {
+   "name": "hints_and_model",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox",
+    "sonioxModel": "example-model",
+    "sonioxLanguageHints": "ja, en"
+   },
+   "expected_url": "wss://stt-rt.soniox.com/transcribe-websocket",
+   "expected_frame": {
+    "api_key": "example-key",
+    "model": "example-model",
+    "audio_format": "pcm_s16le",
+    "sample_rate": 16000,
+    "num_channels": 1,
+    "enable_endpoint_detection": true,
+    "max_endpoint_delay_ms": 900,
+    "language_hints": [
+     "ja",
+     "en"
+    ],
+    "client_reference_id": "shinsoku-mobile-live-recording"
+   },
+   "expected_finish_frame": ""
+  }
+ ]
+}
