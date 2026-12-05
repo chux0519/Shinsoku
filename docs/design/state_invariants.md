@@ -131,7 +131,7 @@ same seeds and `SHINSOKU_MODEL_SEEDS` as PR) with named regressions; mirror read
 
 ## KB. Recording inside the keyboard (kb-inline-01)
 Events: `tap_record`, `tap_stop`, `chunk` (≈ 85 ms PCM from the web view), `partial(words)`, `final(words)`,
-`polish_ok(text)`, `polish_fail`, `drop` (network / provider error), `no_audio(3 s)`, `no_ping(3 s)`,
+`mic_stopped` (page confirmed its tracks stopped after a flushing stop), `recognition_done` (provider closed the stream after finish; the last final has arrived), `polish_ok(text)`, `polish_fail`, `drop` (network / provider error), `no_audio(3 s)`, `no_ping(3 s)`,
 `start_timeout`, `mic_denied`, `low_memory`, `dismiss` (keyboard hidden / host switched), `kill` (extension
 process ends), `relaunch`, `toggle_kill_switch`, `app_recover(action)`. Conditions: Full Access, kill switch,
 provider (Soniox / Bailian / Apple on-device), key present. Seeded model test: pure Swift state machine in the
@@ -156,6 +156,12 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
 - **KB6 Keys stay in the keychain.** The keyboard reads provider keys only from the shared keychain access
   group; no key value is written to the App Group, UserDefaults, logs, or the journal. The one-time migration
   into the shared group keeps every existing key (an upgraded install records with the same keys, no re-entry).
+
+- **KB7 Undo only removes what the keyboard inserted.** Undo (and the polished ↔ raw swap) deletes exactly
+  the text + suffix the keyboard inserted, and only while the host's context before the caret ends with exactly
+  that text and nothing is selected; if the host reports less context than that text, Undo is not offered (never
+  a blind delete count). Undo never deletes the dictation itself (Insert puts it back; the journal follows KB3).
+  A different host or field never offers Undo for it.
 
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.
