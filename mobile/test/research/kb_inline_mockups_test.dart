@@ -31,11 +31,13 @@ const _polished =
 const _committed =
     'so um I think we should move the meeting to thursday afternoon because';
 const _pending = ' uh the design review';
+
+/// A long dictation: the pane shows whole lines from the end; earlier lines
+/// are dropped and marked with a leading ellipsis (no fade: dimmed text means
+/// pending only).
 const _longCommitted =
-    'okay so for the trip I booked the train on friday morning and the hotel '
-    'is near the station, we can check in after three, then on saturday we '
-    'could do the museum in the morning and the market in the afternoon, and '
-    'sunday is free so maybe';
+    '…we could do the museum in the morning and the market in the '
+    'afternoon, and sunday is free so maybe';
 const _hostBefore = 'Hi Sam, ';
 
 /// A device's keyboard: full width, the width inside the safe area, height.
@@ -61,10 +63,10 @@ const _devices = {
   'iphone': _Device(402, 226),
   // iPhone 17 landscape: 874 wide, 62 pt safe area each side, 176 pt keyboard.
   'iphone-landscape': _Device(874, 176, insetL: 62, insetR: 62),
-  // iPhone Duo folded (outer display), trailing inset as in host review.
-  'duo-outer': _Device(466, 226, insetR: 84),
+  // iPhone Duo folded (outer display): keys use the full keyboard width.
+  'duo-outer': _Device(466, 226),
   // iPhone Duo unfolded, landscape: hinge at the centre (fake, as host review).
-  'duo-inner-landscape': _Device(951, 226, insetR: 84, hingeX: 475.5),
+  'duo-inner-landscape': _Device(951, 226, hingeX: 475.5),
 };
 
 const _hostHeight = 132.0;
@@ -232,8 +234,9 @@ class _Kb {
   );
 
   /// The live-text pane: committed in text colour, pending in tertiary
-  /// (DESIGN §7), bottom-aligned so the newest words stay in view; older
-  /// lines fade out at the top.
+  /// (DESIGN §7). Committed text always comes first and pending is only the
+  /// tail (L1 / KB5); when the text is longer than the pane, the keyboard
+  /// keeps whole lines from the end behind a leading ellipsis.
   Widget pane({
     String committed = '',
     String pending = '',
@@ -272,21 +275,8 @@ class _Kb {
         children: [
           ?header,
           Expanded(
-            child: ShaderMask(
-              shaderCallback: (r) => LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Colors.transparent, Colors.black, Colors.black],
-                stops: const [0, 0.22, 1],
-              ).createShader(r),
-              blendMode: BlendMode.dstIn,
-              child: ClipRect(
-                child: OverflowBox(
-                  alignment: Alignment.bottomLeft,
-                  maxHeight: double.infinity,
-                  child: SizedBox(width: double.infinity, child: text),
-                ),
-              ),
+            child: ClipRect(
+              child: Align(alignment: Alignment.topLeft, child: text),
             ),
           ),
         ],

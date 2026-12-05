@@ -28,8 +28,9 @@ The status row shows `● 0:07 …the tail of the live text`; the main row becom
 ### B. A live-text pane in place of Insert + Record (recommended)
 While recording, the main row turns into a pane (raised, radius 14, 1.5 pt danger outline = "mic is live")
 with **Stop** (danger, the largest key) and Cancel stacked where Delete was. Committed words in text colour,
-pending in text-tertiary (DESIGN §7, same as the app's `SkTranscriptArea`); bottom-aligned so the newest words
-stay in view, older lines fade out at the top; no scrolling (DESIGN §6). Status row: `● Listening · 0:07`;
+pending in text-tertiary (DESIGN §7, same as the app's `SkTranscriptArea`). Committed always comes first and
+pending is only the tail (L1 / KB5); dimmed text means pending, nothing else. When the text outgrows the pane, the
+pane keeps whole lines from the end behind a leading "…"; no fade, no scrolling (DESIGN §6). Status row: `● Listening · 0:07`;
 the profile is shown dimmed (no switching mid-dictation). The edit row stays, so nothing jumps.
 After Stop the same pane shows the raw words dimmed with "Polishing…" (as the app does), and the Stop slot
 becomes **As spoken** (skip the wait, insert the raw words; see #54 option C).
@@ -67,13 +68,15 @@ handle marked text well.
 - **Height.** Keep 216 / 226 / 176 pt (no height change while recording: a keyboard that grows pushes the
   host's content and reflows the field). Portrait pane ≈ 122 pt → 4 lines at 17 / 1.35; landscape ≈ 72 pt →
   2 lines at 15. Never below 15 pt in the pane.
+- **Width.** Keys and pane use the full keyboard width on the iPhone Duo (folded and unfolded). iPhone landscape
+  keeps the side safe-area insets (62 pt), as today's keyboard does (`safeAreaLayoutGuide`) and the system keyboard.
 - **iPhone Duo.** Folded = iPhone rules. Unfolded: the keyboard spans both panes; nothing text-bearing may cross
   the hinge (M05, DESIGN §6): pane on the leading side, Stop / Cancel / space / return on the trailing side
   (mockup), using the display-feature data, not a width guess. Posture change keeps recording (M05).
 - **Light / dark.** Pane on raised, outline danger: contrast checked in both (mockups above / in build/).
 - **VoiceOver.** Don't announce partials. The pane is one element, label "Live text", value = committed text,
   trait `updatesFrequently`; announce only state changes ("Listening", "Polishing", "Inserted"). Stop is the
-  first focus after Record. Reduce Motion: no fade animation, the top fade is static.
+  first focus after Record. Reduce Motion: no animation when lines drop off the top.
 - **Dynamic Type.** Keyboard extensions get the host's size category; the pane caps at the size that still
   shows 2 lines (≈ 22 pt), the keys keep today's fixed sizes.
 - **Memory.** One `UILabel` / `UITextView` (non-editable), no scroll view, attributed string rebuilt per

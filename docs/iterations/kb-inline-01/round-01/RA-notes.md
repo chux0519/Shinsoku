@@ -38,3 +38,10 @@ open ../build/ui-review/kb-inline-01/round-01/research-a/iphone
 2. #54: A + C; wording "What I said" / "As spoken"; keep raw in the app's history too (app scope).
 3. #55: tie to the profile's Auto commit; Undo on the Insert key vs a chip; Undo lifetime; Chat's newline suffix.
 4. DESIGN.md needs a dated exception if the keyboard shows dictated text on screen (today it never does).
+
+## Round 2 (coordinator review of #64)
+- Pane: the top fade made committed text look dimmed (read as pending before committed). Removed; dimmed = pending
+  only, committed always first; long text keeps whole lines from the end behind a leading "…".
+- iPhone Duo renders (folded, unfolded): keys and pane now use the full keyboard width. iPhone landscape keeps the
+  62 pt side safe-area insets on purpose (today's keyboard pins to `safeAreaLayoutGuide`, as the system keyboard).
+- All 32 renders regenerated, images in `docs/research/kb-inline-01/img/` refreshed; flutter analyze clean, lint ok.
