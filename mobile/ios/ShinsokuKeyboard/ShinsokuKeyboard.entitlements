@@ -6,5 +6,9 @@
 	<array>
 		<string>group.net.potafree.shinsoku</string>
 	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)net.potafree.shinsoku.shared</string>
+	</array>
 </dict>
 </plist>

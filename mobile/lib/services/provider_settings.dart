@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shinsoku_mobile/services/shared_keychain.dart';
 
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 
@@ -121,11 +121,13 @@ class ProviderSettings {
 }
 
 class ProviderSettingsStore {
-  static const _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  ProviderSettingsStore({SharedKeychain? keychain})
+    : _storage = _KeychainAdapter(keychain ?? SharedKeychain.instance);
 
-  static const _prefix = 'provider_settings.';
+  /// K2: in the keychain group shared with the keyboard (KB6).
+  final _KeychainAdapter _storage;
+
+  static const _prefix = providerSettingsPrefix;
 
   /// Storage key (without prefix) → full key, for code that writes single
   /// settings (first-launch region defaults).
@@ -223,4 +225,15 @@ class ProviderSettingsStore {
       write('bailianLanguageHint', settings.bailianLanguageHint),
     ]);
   }
+}
+
+class _KeychainAdapter {
+  const _KeychainAdapter(this._keychain);
+
+  final SharedKeychain _keychain;
+
+  Future<String?> read({required String key}) => _keychain.read(key);
+
+  Future<void> write({required String key, required String value}) =>
+      _keychain.write(key, value);
 }

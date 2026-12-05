@@ -9,11 +9,10 @@
 import 'dart:convert';
 import 'dart:ui' show Locale;
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
+import 'package:shinsoku_mobile/services/shared_keychain.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 
 /// Written last; once present, region defaults never run again (R2).
@@ -29,16 +28,16 @@ abstract class SettingsStorage {
 class SecureSettingsStorage implements SettingsStorage {
   const SecureSettingsStorage();
 
-  static const _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
-
+  /// Only the key names matter to [planRegionSetup]; values are not read.
   @override
-  Future<Map<String, String>> readAll() => _storage.readAll();
+  Future<Map<String, String>> readAll() async => {
+    for (final key in await SharedKeychain.instance.keys()) key: '',
+  };
 
+  /// K2: provider settings and profiles go to the shared keychain group.
   @override
   Future<void> write(String key, String value) =>
-      _storage.write(key: key, value: value);
+      SharedKeychain.instance.write(key, value);
 }
 
 enum RegionSetupOutcome {

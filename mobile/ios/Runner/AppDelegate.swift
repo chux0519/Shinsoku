@@ -270,6 +270,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
 
     ProfileGroupChannel.register(messenger: messenger)
     ProStore.shared.register(messenger: messenger)
+    KeychainGroupChannel.register(messenger: messenger)
 
     let router = DeepLinkRouter(messenger: messenger)
     registrar.addSceneDelegate(router)
@@ -437,6 +438,37 @@ enum ProfileGroupChannel {
           return
         }
         UIApplication.shared.open(url, options: [:]) { opened in result(opened) }
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+}
+
+/// kb-inline-01 K2: the full keychain access-group names for Dart (`shared_keychain.dart`), from Info.plist
+/// (`$(AppIdentifierPrefix)` expanded at build time). `shared` is listed by the app and the keyboard; `legacy` is
+/// the app's own group, where items without a group were written before K2. Returns nil when a name was not
+/// expanded, so Dart leaves every item where it is.
+enum KeychainGroupChannel {
+  static let channelName = "net.potafree.shinsoku/keychain"
+
+  static func groups(_ info: [String: Any]? = Bundle.main.infoDictionary) -> [String: String]? {
+    guard
+      let shared = info?["ShinsokuKeychainGroup"] as? String,
+      let legacy = info?["ShinsokuKeychainLegacyGroup"] as? String,
+      shared.hasSuffix(".net.potafree.shinsoku.shared"), !shared.hasPrefix("net.potafree."),
+      !legacy.isEmpty, !legacy.hasPrefix("net.potafree."), shared != legacy,
+      !shared.contains("$("), !legacy.contains("$(")
+    else { return nil }
+    return ["shared": shared, "legacy": legacy]
+  }
+
+  static func register(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "groups":
+        result(groups())
       default:
         result(FlutterMethodNotImplemented)
       }
