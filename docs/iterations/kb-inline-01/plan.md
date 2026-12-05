@@ -1,6 +1,6 @@
 # Iteration kb-inline-01 — record inside the keyboard, then rethink the keyboard
 
-Status: **draft, waiting for the user's confirmation.** Base: `main` 8142c83 (1.0.0 released).
+Status: **confirmed by the user 2026-12-05.** Base: `main` 8142c83 (1.0.0 released).
 Source: plan from the Hisoyaka coordinator (2026-12-05), refined here.
 
 ## Goal
@@ -33,9 +33,10 @@ redo, errors); the redesign itself is a later scope decision.
 | K4 | Recovery journal (App Group WAV segments; app shows "Recovered … Copy · Insert · Try again") | Opus | A + B | |
 | K5 | Wire K1–K4 into today's keyboard UI (minimal: Record → recording → polishing → inserted) | Opus | B | |
 | K6 | Privacy policy / store text / review notes: keyboard sends audio to the user's recognition provider and text to the polishing provider, only while dictating | Sonnet | A | |
+| K8 | iOS on-device recognition (Speech) as a provider: app Settings + keyboard; spike in the keyboard first (memory, authorization from the app) | Opus | A + B | |
 | K7 | Tier B on a physical iPhone: Notes + Messages, airplane mode, keyboard killed mid-recording, mic denied, low memory, kill switch off | coordinator | B | |
 
-Order: K0 → K1 ∥ K2 ∥ K3 → K4 → K5 → K6 → K7.
+Order: K0 → K1 ∥ K2 ∥ K3 → K4 ∥ K8 → K5 → K6 → K7.
 
 ## Research sub-issues (label `research`, no implementation until the user picks)
 Each ends in `docs/research/kb-inline-01/<topic>.md` + host-rendered mockups (tier A) for the user.
@@ -50,7 +51,7 @@ Each ends in `docs/research/kb-inline-01/<topic>.md` + host-rendered mockups (ti
 ## Workers (max 4 at a time, `tool/spawn_worker.sh`)
 - Wave 1: K1, K2+K3 (one worker, both touch the keyboard target), research A (1–3), research B (4–7).
 - Wave 2: K4, K5, K6 as slots free up. `ios/Runner.xcodeproj` and entitlements: one writer at a time (K2 first).
-- Note: AGENTS.md says max 2 workers; the user raised it to 4 for this iteration.
+- AGENTS.md says max 2 workers; the user raised it to 4 for this iteration, adjusted to CPU load.
 
 ## Acceptance
 - Tier A: `flutter analyze`, `python3 tool/review_lint.py`, `tool/test_diff.sh` no new failures; keyboard
@@ -62,10 +63,13 @@ Each ends in `docs/research/kb-inline-01/<topic>.md` + host-rendered mockups (ti
 - No key value in logs, App Group, repo, or IPA (M06 check still passes).
 - Research: 7 docs + mockups delivered; user picks the redesign scope (new confirmation).
 
-## Open decisions (user)
-1. Keychain migration of existing keys into a shared access group: OK? (data migration → not a plain revert,
-   so this PR is merged only after your OK and a tier B check on an upgraded install).
-2. Bailian realtime in the keyboard too, or Soniox only first?
-3. Recovery journal (K4) in this iteration, or later?
-4. Kill switch default on?
-5. 4 workers at once (AGENTS.md says 2): confirm for this iteration.
+## Decisions (user, 2026-12-05)
+1. Migrate existing keys into a shared keychain access group (K2). Data migration → merged only after a tier B
+   check on an upgraded install.
+2. Providers in the keyboard: Soniox, Bailian realtime, **and iOS on-device recognition** (new: K8, app +
+   keyboard; spike first on keyboard memory and Speech authorization).
+3. Recovery journal (K4) in this iteration.
+4. Kill switch "Record inside the keyboard" default on; any failure falls back to opening the app.
+5. Up to 4 workers, adjusted to CPU load (check `uptime` / load before each spawn; fewer when the load is high).
+6. Shared core: this iteration is a **Swift port** + shared JSON fixtures. A shared C++ protocol/workflow core
+   (transport stays native) is evaluated as its own iteration later (issue linked from #60).
