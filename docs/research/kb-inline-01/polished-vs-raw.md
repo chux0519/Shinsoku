@@ -67,9 +67,8 @@ Polish failed → raw is inserted, status "Polishing failed — inserted as spok
 - **Correctness.** Swap = `deleteBackward` × inserted length (+ suffix) then `insertText`; only when the context
   check passes. Hosts may cut `documentContextBeforeInput` (long text) → no chip rather than a guess. Grapheme
   count must match what `deleteBackward` removes (emoji / CJK: test on device, tier B).
-- **Invariants.** KB4 insert-once holds: a swap replaces, it does not insert again. New invariant proposal for
-  the coordinator: "KB7 The keyboard only deletes text it inserted itself, and only while the text before the
-  caret ends with exactly that text."
+- **Invariants.** KB4 insert-once holds: a swap replaces, it does not insert again. KB7 (approved 2026-12-05) covers the
+  swap: it deletes only what the keyboard inserted, only while the context before the caret ends with it.
 
 ## Open questions for the user
 1. A + C as recommended? Or should a profile be able to insert raw by default ("As spoken" profile)?
