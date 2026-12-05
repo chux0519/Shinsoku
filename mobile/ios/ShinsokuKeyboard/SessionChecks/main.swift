@@ -1,0 +1,360 @@
+import Foundation
+
+// Host-side checks for the in-keyboard dictation (kb-inline-01 K1; not part of any Xcode target):
+// KeyboardDictationSession (group KB of docs/design/state_invariants.md), KeyboardRecordGate, the kill switch
+// default and PCMResampler. Seeded model test (seeds 1 / 7 / 42, or SHINSOKU_MODEL_SEEDS=<n,...>) + named
+// regressions. Run:
+//   mobile/ios/ShinsokuKeyboard/SessionChecks/run.sh
+
+typealias S = KeyboardDictationSession
+typealias E = KeyboardDictationSession.Event
+typealias F = KeyboardDictationSession.Effect
+
+var failures = 0
+func check(_ condition: Bool, _ name: String, line: Int = #line) {
+    if !condition {
+        failures += 1
+        print("FAIL \(name) (line \(line))")
+    }
+}
+
+let ok = KeyboardRecordConditions.allClear
+func cond(_ edit: (inout KeyboardRecordConditions) -> Void) -> KeyboardRecordConditions {
+    var c = ok
+    edit(&c)
+    return c
+}
+
+/// Runs events; returns every effect, in order.
+func run(_ events: [E], on s: inout S) -> [F] { events.flatMap { s.handle($0) } }
+func run(_ events: [E]) -> (S, [F]) {
+    var s = S()
+    let fx = run(events, on: &s)
+    return (s, fx)
+}
+func deliveries(_ fx: [F]) -> [F] {
+    fx.filter {
+        switch $0 {
+        case .insert, .keepAsLatest, .nothingHeard: return true
+        default: return false
+        }
+    }
+}
+func opensApp(_ fx: [F]) -> Bool { fx.contains { if case .openApp = $0 { return true } else { return false } } }
+
+// MARK: Gate (KB1 conditions)
+
+check(KeyboardRecordGate.canRecordHere(ok), "all clear → in keyboard")
+check(KeyboardRecordGate.fallbackReason(cond { $0.killSwitchOn = false }) == .killSwitchOff, "kill switch off")
+check(KeyboardRecordGate.fallbackReason(cond { $0.fullAccess = false }) == .noFullAccess, "no full access")
+check(KeyboardRecordGate.fallbackReason(cond { $0.keyPresent = false }) == .noKey, "no key")
+check(KeyboardRecordGate.fallbackReason(cond { $0.freeMemoryBytes = KeyboardMemory.startMinimum - 1 }) == .lowMemory,
+      "below start minimum")
+check(KeyboardRecordGate.fallbackReason(cond { $0.micDenied = true }) == .micDenied, "mic denied")
+let allBad = KeyboardRecordConditions(killSwitchOn: false, fullAccess: false, keyPresent: false, freeMemoryBytes: 0,
+                                      micDenied: true)
+check(KeyboardRecordGate.fallbackReason(allBad) == .killSwitchOff, "kill switch is reported first")
+check(!NoProviderKeys().hasKey(provider: "soniox"), "stub key reader: no key until K2")
+
+// Kill switch default (App Group bool, default true when absent).
+let suite = "example-shinsoku-checks-\(UUID().uuidString)"
+if let d = UserDefaults(suiteName: suite) {
+    check(KeyboardRecordSettings.recordInKeyboard(d), "kill switch absent → on")
+    d.set(false, forKey: KeyboardRecordSettings.recordInKeyboardKey)
+    check(!KeyboardRecordSettings.recordInKeyboard(d), "kill switch stored off")
+    d.set(true, forKey: KeyboardRecordSettings.recordInKeyboardKey)
+    check(KeyboardRecordSettings.recordInKeyboard(d), "kill switch stored on")
+    d.set("yes", forKey: KeyboardRecordSettings.recordInKeyboardKey)
+    check(KeyboardRecordSettings.recordInKeyboard(d), "kill switch malformed → on")
+    check(!KeyboardRecordSettings.micDenied(d), "mic denied absent → unknown (allowed)")
+    d.removePersistentDomain(forName: suite)
+}
+check(KeyboardRecordSettings.recordInKeyboard(nil), "no App Group → kill switch on (Full Access gate decides)")
+
+// MARK: Named regressions
+
+do { // KB1: kill switch off → app path only.
+    let (s, fx) = run([.tapRecord(cond { $0.killSwitchOn = false }, polish: true)])
+    check(fx == [.openApp(.killSwitchOff)] && s.phase == .idle && !s.micOn, "R1 kill switch off → app, no mic")
+}
+do { // KB1: NotAllowedError while starting → stop + app.
+    let (s, fx) = run([.tapRecord(ok, polish: true), .micDenied])
+    check(fx == [.startMic, .startRecognition, .stopMic("mic_denied"), .cancelRecognition, .openApp(.micDenied)]
+          && s.phase == .idle, "R2 mic denied while starting → app")
+}
+do { // KB1: no audio before the start timeout → app.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .startTimeout])
+    check(fx.last == .openApp(.startTimeout), "R3 start timeout → app")
+}
+do { // KB1: never both — a failure after audio never opens the app.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .startTimeout, .micDenied, .lowMemory, .drop])
+    check(!opensApp(fx), "R4 failure after audio keeps the in-keyboard path")
+}
+do { // KB2 + KB4: dismissed while recording → mic off, then kept, not inserted.
+    let (s, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("hello "), .dismiss, .recognitionDone,
+                       .polishOk("Hello.")])
+    check(fx.contains(.stopMic("dismiss")), "R5 dismiss stops the mic")
+    check(deliveries(fx) == [.keepAsLatest("Hello.", .polished)] && s.phase == .idle, "R5 dismissed → kept, not inserted")
+}
+do { // KB4: dismissed while polishing → not inserted.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("a"), .tapStop, .recognitionDone, .dismiss,
+                       .polishOk("A.")])
+    check(deliveries(fx) == [.keepAsLatest("A.", .polished)], "R6 dismiss while polishing")
+}
+do { // KB4: polishing fails → raw text with a status.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("raw words"), .tapStop, .recognitionDone,
+                       .polishFail])
+    check(deliveries(fx) == [.insert("raw words", .polishFailed)], "R7 polish fail → raw")
+}
+do { // KB4: insert once even when the polisher answers twice.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("x"), .tapStop, .recognitionDone,
+                       .polishOk("X."), .polishOk("X!"), .polishFail])
+    check(deliveries(fx) == [.insert("X.", .polished)], "R8 one insert per dictation")
+}
+do { // KB5: drop keeps committed + pending.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("one "), .partial("two"), .drop])
+    check(fx.contains(.stopMic("drop")), "R9 drop stops the mic")
+    check(deliveries(fx) == [.insert("one two", .interrupted)], "R9 drop → committed + pending")
+}
+do { // KB5: drop after stop, while the provider finishes.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .partial("only pending"), .tapStop, .drop])
+    check(deliveries(fx) == [.insert("only pending", .interrupted)], "R10 drop while finishing keeps pending")
+}
+do { // KB2: a chunk after the session ended stops the page again.
+    let (_, fx) = run([.tapRecord(ok, polish: false), .chunk, .tapStop, .recognitionDone, .chunk])
+    check(fx.last == .stopMic("stray_chunk"), "R11 stray chunk → stop mic")
+}
+do { // KB2: the page's dead-man (no ping) ends recording.
+    let (s, fx) = run([.tapRecord(ok, polish: false), .chunk, .final("hi"), .noPing])
+    check(s.phase == .finishing && !s.micOn && fx.contains(.finishRecognition), "R12 no ping → finishing")
+}
+do { // KB2: native dead-man (no audio).
+    let (s, _) = run([.tapRecord(ok, polish: false), .chunk, .noAudio])
+    check(s.phase == .finishing && !s.micOn, "R13 no audio → finishing")
+}
+do { // Cancel while starting: neither app nor insert.
+    let (s, fx) = run([.tapRecord(ok, polish: true), .tapStop])
+    check(!opensApp(fx) && deliveries(fx).isEmpty && s.phase == .idle && !s.micOn, "R14 cancel while starting")
+}
+do { // No polishing profile → raw text inserted directly.
+    let (_, fx) = run([.tapRecord(ok, polish: false), .chunk, .final("plain"), .tapStop, .recognitionDone])
+    check(deliveries(fx) == [.insert("plain", .raw)] && !fx.contains(.polish("plain")), "R15 no polish → raw")
+}
+do { // Nothing heard → nothing inserted, no polish call.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .tapStop, .recognitionDone])
+    check(deliveries(fx) == [.nothingHeard], "R16 nothing heard")
+}
+do { // Kill mid-recording: fresh state, mic off, nothing inserted later.
+    var s = S()
+    var fx = run([.tapRecord(ok, polish: true), .chunk, .final("lost?"), .kill], on: &s)
+    fx += run([.relaunch, .recognitionDone, .polishOk("late")], on: &s)
+    check(s.phase == .idle && !s.micOn && deliveries(fx).isEmpty, "R17 kill → nothing inserted afterwards")
+}
+do { // Low memory while starting → app; while recording → finish with what was heard.
+    let (_, a) = run([.tapRecord(ok, polish: true), .lowMemory])
+    check(a.last == .openApp(.lowMemory), "R18 low memory while starting → app")
+    let (_, b) = run([.tapRecord(ok, polish: false), .chunk, .final("kept"), .lowMemory, .recognitionDone])
+    check(deliveries(b) == [.insert("kept", .raw)], "R18 low memory while recording keeps words")
+}
+do { // Provider fails before any audio → app (nothing to keep).
+    let (_, fx) = run([.tapRecord(ok, polish: true), .drop])
+    check(fx.last == .openApp(.providerFailed), "R19 provider fails while starting → app")
+}
+do { // A second dictation after a dismissed one inserts again (dismiss is per dictation).
+    let (_, fx) = run([.tapRecord(ok, polish: false), .chunk, .final("a"), .dismiss, .recognitionDone,
+                       .tapRecord(ok, polish: false), .chunk, .final("b"), .tapStop, .recognitionDone])
+    check(deliveries(fx) == [.keepAsLatest("a", .raw), .insert("b", .raw)], "R20 dismiss is per dictation")
+}
+
+// MARK: Seeded model test
+
+/// SplitMix64: same sequence on every machine.
+struct Rng {
+    var state: UInt64
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
+    }
+    mutating func int(_ n: Int) -> Int { Int(next() % UInt64(n)) }
+    mutating func chance(_ percent: Int) -> Bool { int(100) < percent }
+}
+
+let words = ["hello ", "world ", "你好", "テスト ", "a ", ""]
+func randomEvent(_ r: inout Rng) -> E {
+    switch r.int(22) {
+    case 0, 1:
+        let c = KeyboardRecordConditions(killSwitchOn: r.chance(85), fullAccess: r.chance(90), keyPresent: r.chance(85),
+                                         freeMemoryBytes: r.chance(90) ? KeyboardMemory.startMinimum + 1 : 1 << 20,
+                                         micDenied: r.chance(10))
+        return .tapRecord(c, polish: r.chance(70))
+    case 2: return .tapStop
+    case 3, 4, 5: return .chunk
+    case 6, 7: return .partial(words[r.int(words.count)] + words[r.int(words.count)])
+    case 8, 9: return .final(words[r.int(words.count)])
+    case 10: return .recognitionDone
+    case 11: return .polishOk(r.chance(90) ? "Polished \(r.int(100))." : "")
+    case 12: return .polishFail
+    case 13: return .drop
+    case 14: return .noAudio
+    case 15: return .noPing
+    case 16: return .startTimeout
+    case 17: return .micDenied
+    case 18: return .lowMemory
+    case 19: return .dismiss
+    case 20: return r.chance(50) ? .kill : .relaunch
+    default: return .tapRecord(ok, polish: r.chance(50))
+    }
+}
+
+/// Reference bookkeeping per dictation, kept outside the machine.
+struct Model {
+    var micLive = false          // what the page would be doing given the effects so far
+    var heardAudio = false       // a chunk arrived while recording in this dictation
+    var deliveredCount = 0
+    var openedApp = false
+    var dismissed = false
+    var finals = ""              // concatenation of finals accepted in this dictation
+    var lastPending = ""
+    var sentToPolish: String?
+    var polishAnswered: String?
+}
+
+func modelRun(seed: UInt64, steps: Int) -> String? {
+    var r = Rng(state: seed)
+    var s = S()
+    var m = Model()
+    var trace: [E] = []
+    func fail(_ why: String) -> String {
+        "seed \(seed) step \(trace.count): \(why)\n  trace: \(trace.suffix(14).map { "\($0)" }.joined(separator: " → "))"
+    }
+    for _ in 0..<steps {
+        let ev = randomEvent(&r)
+        let before = s
+        trace.append(ev)
+        let fx = s.handle(ev)
+
+        // Bookkeeping that depends on the phase the event arrived in.
+        let newDictation = before.phase == .idle && { if case .tapRecord = ev { return true } else { return false } }()
+        if newDictation { m = Model() }
+        if ev == .kill || ev == .relaunch { m.micLive = false; m = Model() }
+        if ev == .noPing && (before.phase == .starting || before.phase == .recording) { m.micLive = false }
+        if ev == .dismiss && before.phase != .idle { m.dismissed = true }
+        if ev == .chunk && before.phase == .starting { m.heardAudio = true }
+        if before.phase == .recording || before.phase == .finishing {
+            if case .final(let w) = ev { m.finals += w; m.lastPending = "" }
+            if case .partial(let w) = ev { m.lastPending = w }
+        }
+        if before.phase == .polishing, case .polishOk(let t) = ev, m.polishAnswered == nil { m.polishAnswered = t }
+        for f in fx {
+            switch f {
+            case .startMic: m.micLive = true
+            case .stopMic: m.micLive = false
+            case .openApp: m.openedApp = true
+            case .polish(let t): m.sentToPolish = t
+            case .insert, .keepAsLatest, .nothingHeard: m.deliveredCount += 1
+            default: break
+            }
+        }
+
+        // KB1: an accepted tap yields exactly one path; the app path exactly when the gate says so.
+        if newDictation, case .tapRecord(let c, _) = ev {
+            let starts = fx.contains(.startMic), opens = opensApp(fx)
+            if starts == opens { return fail("KB1 tap gave \(starts ? "both paths" : "no path")") }
+            if opens != (KeyboardRecordGate.fallbackReason(c) != nil) { return fail("KB1 gate mismatch") }
+        }
+        // KB1: the app opens only before audio was heard (never both).
+        if opensApp(fx) && (m.heardAudio || !(before.phase == .idle || before.phase == .starting)) {
+            return fail("KB1 app opened after recording began")
+        }
+        // KB2: the mic is live exactly while starting or recording, and agrees with the machine.
+        let shouldBeLive = s.phase == .starting || s.phase == .recording
+        if m.micLive != shouldBeLive || s.micOn != shouldBeLive {
+            return fail("KB2 mic live=\(m.micLive) commanded=\(s.micOn) in \(s.phase)")
+        }
+        // KB4: one delivery per dictation; never an insert once dismissed; the right text.
+        if m.deliveredCount > 1 { return fail("KB4 delivered twice") }
+        for f in fx {
+            switch f {
+            case .insert(let text, let status), .keepAsLatest(let text, let status):
+                if case .insert = f, m.dismissed { return fail("KB4 inserted after dismiss") }
+                if case .keepAsLatest = f, !m.dismissed { return fail("KB4 kept although still in the field") }
+                let raw = m.finals + m.lastPending
+                switch status {
+                case .polished:
+                    if text != m.polishAnswered { return fail("KB4 polished text differs") }
+                case .polishFailed:
+                    if text != m.sentToPolish { return fail("KB4 raw fallback differs from what was polished") }
+                case .raw, .interrupted:
+                    // L2/KB5: committed + pending, nothing lost, nothing doubled.
+                    if text != raw { return fail("KB5 delivered \(text.debugDescription) ≠ \(raw.debugDescription)") }
+                }
+            case .nothingHeard:
+                if !(m.finals + m.lastPending).isEmpty && m.sentToPolish == nil {
+                    return fail("KB5 words shown but nothing delivered")
+                }
+            default: break
+            }
+        }
+        // KB5: committed only grows within a dictation.
+        if !newDictation && s.generation == before.generation && s.phase != .idle && !s.committed.hasPrefix(before.committed) {
+            return fail("KB5 committed shrank")
+        }
+        if s.phase != .idle && s.committed != m.finals { return fail("KB5 committed ≠ accepted finals") }
+    }
+    return nil
+}
+
+let seeds: [UInt64] = ProcessInfo.processInfo.environment["SHINSOKU_MODEL_SEEDS"]
+    .map { $0.split(separator: ",").compactMap { UInt64($0.trimmingCharacters(in: .whitespaces)) } } ?? [1, 7, 42]
+for seed in seeds {
+    if let why = modelRun(seed: seed, steps: 20_000) {
+        failures += 1
+        print("FAIL model \(why)")
+    }
+}
+
+// MARK: Resampler
+
+do {
+    var r48 = PCMResampler(inputRate: 48_000)
+    let ramp = (0..<4096).map { Int16($0 % 300) }
+    let out = r48.process(ramp)
+    check(out.count == 1365, "48k: 4096 in → 1365 out (\(out.count))")
+    check(out[0] == 1 && out[1] == 4, "48k: mean of 3 samples")
+    let constant = [Int16](repeating: -1234, count: 4096)
+    var rc = PCMResampler(inputRate: 44_100)
+    check(rc.process(constant).allSatisfy { $0 == -1234 }, "44.1k: DC level kept")
+
+    // Chunking doesn't change the result (state carries across chunks).
+    let long = (0..<20_000).map { Int16(truncatingIfNeeded: ($0 * 7919) % 65_536) }
+    for rate in [44_100.0, 48_000.0, 16_000.0, 8_000.0] {
+        var whole = PCMResampler(inputRate: rate)
+        let a = whole.process(long)
+        var parts = PCMResampler(inputRate: rate)
+        var b: [Int16] = []
+        var k = 0
+        for size in [1, 4096, 7, 333, 4096, 4096, 10_000] where k < long.count {
+            let end = min(long.count, k + size)
+            b += parts.process(Array(long[k..<end]))
+            k = end
+        }
+        check(a == b, "\(Int(rate)): chunked == whole")
+        let expected = Int(Double(long.count) * 16_000 / rate)
+        check(abs(a.count - expected) <= 1, "\(Int(rate)): length \(a.count) ≈ \(expected)")
+    }
+    // Data path: little-endian bytes.
+    var rd = PCMResampler(inputRate: 16_000)
+    let bytes = PCMResampler.encode([1, -2, 300])
+    check(rd.process(bytes) == bytes, "16k data passthrough")
+    check(bytes == Data([1, 0, 0xFE, 0xFF, 0x2C, 0x01]), "little-endian encoding")
+}
+
+if failures == 0 {
+    print("SessionChecks OK (seeds \(seeds.map(String.init).joined(separator: "/")))")
+} else {
+    print("SessionChecks: \(failures) failure(s)")
+    exit(1)
+}
