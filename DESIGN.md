@@ -78,6 +78,10 @@ Own component layer (`mobile/lib/ui/`), new UI uses it, not raw Material widgets
 - Keyboard extension: fixed height that fits the system keyboard; top row status + mode; primary row
   Record (largest key) and Insert/Paste; edit row Return, Delete, Next keyboard (globe). No scrolling, no
   settings inside the keyboard beyond mode switching.
+- Keyboard dictated text (exception, user 2026-12-05, kb-inline-01): the keyboard may show the text being
+  dictated — a live-text pane in place of the primary row while recording or polishing (committed text in
+  text-primary, pending tail in text-tertiary), and after insert a status chip to swap polished ↔ "What I said".
+  Same fixed height, no scrolling of keys; the pane itself may scroll its text. Undo reuses the Insert key.
 
 ## 7. Screens
 - **Record (home):** status line + profile reason line; the middle is one borderless text area

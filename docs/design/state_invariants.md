@@ -157,6 +157,12 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
   group; no key value is written to the App Group, UserDefaults, logs, or the journal. The one-time migration
   into the shared group keeps every existing key (an upgraded install records with the same keys, no re-entry).
 
+- **KB7 Undo only removes what the keyboard inserted.** Undo (and the polished ↔ raw swap) deletes exactly
+  the text + suffix the keyboard inserted, and only while the host's context before the caret ends with exactly
+  that text and nothing is selected; if the host reports less context than that text, Undo is not offered (never
+  a blind delete count). Undo never deletes the dictation itself (Insert puts it back; the journal follows KB3).
+  A different host or field never offers Undo for it.
+
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.
 - Three layers: pure model test → real UI driven with fakes (clock, network, payments) → device scenario
