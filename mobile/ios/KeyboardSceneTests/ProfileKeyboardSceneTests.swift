@@ -9,8 +9,10 @@ import XCTest
 /// Checks PR1 (Record uses the shown profile), PR2 (strict precedence: manual > automation > field rule >
 /// default) and PR4 (read-only without Full Access) of `docs/design/state_invariants.md`.
 ///
-/// Profiles: the app's built-in list (`defaultVoiceProfiles`): Dictation (`dictation`, the default), Chat,
-/// Review, ZH -> EN. A simulator whose profiles were edited in the app fails at the first name check.
+/// Profiles: the app's built-in list (`defaultVoiceProfiles`): Dictation (`dictation`, the default), Chat, Review,
+/// and a translation profile whose name depends on the region defaults ("ZH -> EN", "Translate -> EN", …), so the
+/// scene only names the three it uses. A simulator whose profiles were edited in the app fails at the first name
+/// check.
 ///
 /// Seed (Runner Debug launch argument `-ShinsokuSceneResetSelection`, `AppDelegate.applySceneProfileArguments`):
 /// the selection is removed, so Dart's launch sync publishes the list and writes the default selection.
@@ -28,7 +30,8 @@ import XCTest
 /// NO`), so the Record key says "Open Shinsoku" and opens `<scheme>://dictation?profile=…`; the teardown resets it.
 final class ProfileKeyboardSceneTests: SceneTestCase {
     private enum Profile {
-        static let names = ["Dictation", "Chat", "Review", "ZH -> EN"]
+        /// The built-ins the scene picks (the fourth one's name varies with the region defaults).
+        static let used = ["Dictation", "Chat", "Review"]
         static let defaultName = "Dictation"
         static let chat = "Chat"
         static let review = "Review"
@@ -265,13 +268,19 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         )).firstMatch
     }
 
-    /// The tray is open with every profile and exactly `selected` selected.
+    /// The tray is open with the profiles the scene uses, every cell named, and exactly `selected` selected.
     private func expectTray(selected: String, step: String) {
         require(kb("kb.tray.close"), "\(step)-tray", timeout: 5)
-        let missing = Profile.names.filter { !trayCell($0).exists }
-        check(missing.isEmpty, "\(step)-cells", "\(step): tray misses \(missing)")
-        check(trayCell(selected).isSelected, "\(step)-selected", "\(step): '\(selected)' should be selected")
-        print("SCENE \(step): tray open, \(selected) selected")
+        let cells = safari.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'kb.tray.' AND NOT identifier IN {'kb.tray.close', 'kb.tray.all'}"
+        )).allElementsBoundByIndex
+        let names = cells.map(\.label)
+        let picked = cells.filter(\.isSelected).map(\.label)
+        print("SCENE \(step): tray \(names), selected \(picked)")
+        let missing = Profile.used.filter { !names.contains($0) }
+        check(missing.isEmpty, "\(step)-cells", "\(step): tray \(names) misses \(missing)")
+        check(!names.contains(""), "\(step)-names", "\(step): a tray cell has no name: \(names)")
+        check(picked == [selected], "\(step)-selected", "\(step): selected \(picked), expected [\(selected)]")
     }
 
     private func expectTrayClosed(step: String) {

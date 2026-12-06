@@ -107,3 +107,12 @@ SCENE lines) and the `FAIL-*` files of any failed look.
 1. The script uninstalls the other flavor by default (the simulators are dedicated); `SCENE_KEEP_OTHER_FLAVOR=1`
    keeps it.
 2. `KeyboardSceneTests` 7b asserts the no-key state (it no longer only logs it).
+
+## Round 2 (coordinator sim run on 9aff81a, iPhone 17 iOS 27.2)
+KeyboardSceneTests PASS (34 phases), InlineDictationSceneTests PASS (26), LiveSceneTests PASS (22).
+ProfileKeyboardSceneTests FAIL `tray-open-cells`: the 4th built-in is "Translate -> EN" on that simulator (its name
+follows the region defaults; "ZH -> EN" elsewhere). Fix: the tray check no longer lists every built-in by name. It
+asserts that the three profiles the scene picks (Dictation, Chat, Review) are there, that every cell has a name and
+that exactly the expected profile is selected, and it logs the whole list (`SCENE tray-…: tray [...]`). The test
+runner cannot read the App Group, so it can't take the names from there; a seed would change the profiles PR1/PR2
+are checked against.
