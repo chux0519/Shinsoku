@@ -87,6 +87,8 @@
   "settingsSectionKeyboard": "Teclado",
   "settingsKeyboardSetup": "Configurar teclado",
   "settingsKeyboardSetupSubtitle": "Adicione o Shinsoku e permita o Acesso Total",
+  "settingsRecordInKeyboard": "Gravar no teclado",
+  "settingsRecordInKeyboardSubtitle": "Desativado, o teclado abre o Shinsoku para gravar.",
   "settingsApiKey": "Chave de API",
   "settingsShowKey": "Mostrar chave",
   "settingsHideKey": "Ocultar chave",

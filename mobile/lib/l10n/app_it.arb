@@ -87,6 +87,8 @@
   "settingsSectionKeyboard": "Tastiera",
   "settingsKeyboardSetup": "Configura la tastiera",
   "settingsKeyboardSetupSubtitle": "Aggiungi Shinsoku e consenti l’accesso completo",
+  "settingsRecordInKeyboard": "Registra nella tastiera",
+  "settingsRecordInKeyboardSubtitle": "Se disattivato, la tastiera apre Shinsoku per registrare.",
   "settingsApiKey": "Chiave API",
   "settingsShowKey": "Mostra chiave",
   "settingsHideKey": "Nascondi chiave",

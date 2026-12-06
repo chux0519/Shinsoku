@@ -87,6 +87,8 @@
   "settingsSectionKeyboard": "キーボード",
   "settingsKeyboardSetup": "キーボードの設定",
   "settingsKeyboardSetupSubtitle": "Shinsokuを追加してフルアクセスを許可",
+  "settingsRecordInKeyboard": "キーボード内で録音",
+  "settingsRecordInKeyboardSubtitle": "オフにすると、キーボードはShinsokuを開いて録音します。",
   "settingsApiKey": "APIキー",
   "settingsShowKey": "キーを表示",
   "settingsHideKey": "キーを隠す",

@@ -1,0 +1,58 @@
+import UIKit
+
+// kb-inline-01 K5a: host-rendered evidence of the keyboard UI (tier A). Builds the real KeyboardViewController for Mac
+// Catalyst with SHINSOKU_HOST_RENDER, puts it into each K5a scene and writes PNGs (no simulator, no host app, no
+// recorder or provider). Not part of any Xcode target. Run: mobile/ios/ShinsokuKeyboard/RenderChecks/run.sh <out dir>
+
+let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/k5a-render")
+try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+let scenes = ["idle", "listening", "listening-long", "polishing", "inserted", "as-said", "polish-failed", "undone",
+              "review"]
+// iPhone 17 portrait (402 pt, 226 keyboard), iPhone landscape (874 − 2 × 62 safe area, 176), iPhone Duo folded
+// outer (466 pt wide, 226).
+let canvases: [(name: String, size: CGSize)] = [
+    ("iphone", CGSize(width: 402, height: 226)),
+    ("iphone-landscape", CGSize(width: 750, height: 176)),
+    ("duo-outer", CGSize(width: 466, height: 226)),
+]
+var written = 0
+for style in [UIUserInterfaceStyle.dark, .light] {
+    let traits = UITraitCollection(traitsFrom: [
+        UITraitCollection(userInterfaceStyle: style),
+        UITraitCollection(verticalSizeClass: .regular),
+        UITraitCollection(displayScale: 2),
+    ])
+    KeyboardTheme.forcedStyle = style
+    traits.performAsCurrent {
+        for canvas in canvases {
+            for scene in scenes {
+                let vc = KeyboardViewController()
+                vc.overrideUserInterfaceStyle = style
+                vc.view.overrideUserInterfaceStyle = style
+                vc.view.frame = CGRect(origin: .zero, size: canvas.size)
+                vc.sceneCompact = canvas.size.height < 200 // landscape: compact height
+                vc.renderScene(scene)
+                vc.view.setNeedsLayout()
+                vc.view.layoutIfNeeded()
+                vc.renderScene(scene) // again after layout: the pane fits its text to the laid-out size
+                vc.view.layoutIfNeeded()
+                // Without a window UIKit doesn't deliver trait changes: let every view re-resolve its colours.
+                func retrait(_ v: UIView) {
+                    v.overrideUserInterfaceStyle = style
+                    v.traitCollectionDidChange(nil)
+                    v.subviews.forEach(retrait)
+                }
+                retrait(vc.view)
+                let format = UIGraphicsImageRendererFormat()
+                format.scale = 2
+                let image = UIGraphicsImageRenderer(bounds: vc.view.bounds, format: format).image { ctx in
+                    vc.view.layer.render(in: ctx.cgContext)
+                }
+                let file = out.appendingPathComponent("\(canvas.name)-\(scene)-\(style == .dark ? "dark" : "light").png")
+                try! image.pngData()!.write(to: file)
+                written += 1
+            }
+        }
+    }
+}
+print("RenderChecks: wrote \(written) images to \(out.path)")

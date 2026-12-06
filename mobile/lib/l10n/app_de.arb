@@ -87,6 +87,8 @@
   "settingsSectionKeyboard": "Tastatur",
   "settingsKeyboardSetup": "Tastatur einrichten",
   "settingsKeyboardSetupSubtitle": "Shinsoku hinzufügen und vollen Zugriff erlauben",
+  "settingsRecordInKeyboard": "In der Tastatur aufnehmen",
+  "settingsRecordInKeyboardSubtitle": "Wenn aus, öffnet die Tastatur Shinsoku zum Aufnehmen.",
   "settingsApiKey": "API-Schlüssel",
   "settingsShowKey": "Schlüssel einblenden",
   "settingsHideKey": "Schlüssel ausblenden",

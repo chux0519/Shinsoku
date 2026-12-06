@@ -280,6 +280,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsKeyboardSetupSubtitle => 'Shinsokuを追加してフルアクセスを許可';
 
   @override
+  String get settingsRecordInKeyboard => 'キーボード内で録音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'オフにすると、キーボードはShinsokuを開いて録音します。';
+
+  @override
   String get settingsApiKey => 'APIキー';
 
   @override

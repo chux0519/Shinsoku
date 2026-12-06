@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
+import 'package:shinsoku_mobile/features/settings/record_in_keyboard_row.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
@@ -31,6 +32,7 @@ class SettingsView extends StatefulWidget {
     this.fieldRules = const FieldRules(),
     this.onFieldRulesChanged,
     this.onOpenShortcuts,
+    this.recordInKeyboardPreview,
     super.key,
   });
 
@@ -55,6 +57,10 @@ class SettingsView extends StatefulWidget {
   final FieldRules fieldRules;
   final Future<void> Function(FieldRules rules)? onFieldRulesChanged;
   final Future<bool> Function()? onOpenShortcuts;
+
+  /// Host renders / tests: show this value for "Record inside the keyboard"
+  /// instead of loading it from the App Group.
+  final bool? recordInKeyboardPreview;
 
   @override
   State<SettingsView> createState() => _SettingsViewState();
@@ -350,21 +356,8 @@ class _SettingsViewState extends State<SettingsView> {
           onOpenShortcuts: widget.onOpenShortcuts,
         ),
         gap,
-        SkSection(
-          label: l.settingsSectionKeyboard,
-          children: [
-            SkListRow(
-              leading: Icons.keyboard_alt_outlined,
-              title: l.settingsKeyboardSetup,
-              subtitle: l.settingsKeyboardSetupSubtitle,
-              chevron: true,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (context) => const KeyboardSetupView(),
-                ),
-              ),
-            ),
-          ],
+        SettingsKeyboardSection(
+          recordInKeyboardPreview: widget.recordInKeyboardPreview,
         ),
       ],
     );
@@ -544,6 +537,37 @@ class SettingsProfilesSection extends StatelessWidget {
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Settings › Keyboard: the setup guide and "Record inside the keyboard"
+/// (kb-inline-01 K5a).
+class SettingsKeyboardSection extends StatelessWidget {
+  const SettingsKeyboardSection({this.recordInKeyboardPreview, super.key});
+
+  /// See [SettingsView.recordInKeyboardPreview].
+  final bool? recordInKeyboardPreview;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SkSection(
+      label: l.settingsSectionKeyboard,
+      children: [
+        SkListRow(
+          leading: Icons.keyboard_alt_outlined,
+          title: l.settingsKeyboardSetup,
+          subtitle: l.settingsKeyboardSetupSubtitle,
+          chevron: true,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => const KeyboardSetupView(),
+            ),
+          ),
+        ),
+        RecordInKeyboardRow(initialValue: recordInKeyboardPreview),
       ],
     );
   }

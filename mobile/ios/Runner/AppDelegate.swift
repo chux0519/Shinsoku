@@ -217,6 +217,9 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     registerChannels(engineBridge.pluginRegistry)
   }
 
+  /// App Group key of "Record inside the keyboard" (`KeyboardRecordSettings.recordInKeyboardKey` in the keyboard).
+  static let recordInKeyboardKey = "kb.recordInKeyboard"
+
   /// The one place where Shinsoku's own platform channels are registered: keyboard bridge, profiles
   /// (profile-01), store (pricing-01), deep links, division regions (U4). Add new channels here.
   private func registerChannels(_ registry: FlutterPluginRegistry) {
@@ -246,6 +249,18 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
           return
         }
         AppDelegate.publishLatestText(text)
+        result(nil)
+      case "recordInKeyboard":
+        // kb-inline-01 K5a kill switch; the keyboard reads the same App Group key (KeyboardRecordSettings).
+        result(ProfileGroup.defaults?.object(forKey: AppDelegate.recordInKeyboardKey) as? Bool)
+      case "setRecordInKeyboard":
+        guard let value = (call.arguments as? [String: Any])?["value"] as? Bool, let shared = ProfileGroup.defaults
+        else {
+          result(FlutterError(code: "invalid-arguments", message: "Missing value or App Group.", details: nil))
+          return
+        }
+        shared.set(value, forKey: AppDelegate.recordInKeyboardKey)
+        Self.log.notice("recordInKeyboard=\(value, privacy: .public)")
         result(nil)
 #if DEBUG
       case "sceneLiveFixture":

@@ -294,6 +294,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoutez Shinsoku et autorisez l’accès complet';
 
   @override
+  String get settingsRecordInKeyboard => 'Enregistrer dans le clavier';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'Si désactivé, le clavier ouvre Shinsoku pour enregistrer.';
+
+  @override
   String get settingsApiKey => 'Clé API';
 
   @override

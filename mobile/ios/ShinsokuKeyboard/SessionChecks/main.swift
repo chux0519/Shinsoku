@@ -234,6 +234,63 @@ do { // Polishing fails → raw text inserted → deleted (the words are in the 
     check(fx.suffix(2) == [.insert("raw", .polishFailed), .closeJournal(keep: false)], "R30 polish fail → deleted")
 }
 
+// MARK: K5a — Cancel and As spoken (coordinator, 2026-12-06)
+
+/// Effects without K4's journal effects; the journal close is asserted on its own.
+func noJournal(_ fx: [F]) -> [F] {
+    fx.filter {
+        switch $0 {
+        case .openJournal, .closeJournal: return false
+        default: return true
+        }
+    }
+}
+let deleted = F.closeJournal(keep: false)
+
+do { // Cancel while starting: hard stop, nothing kept, no app; the empty journal is deleted.
+    let (s, fx) = run([.tapRecord(ok, polish: true), .tapCancel])
+    check(noJournal(fx).suffix(2) == [.stopMic("cancelled"), .cancelRecognition] && s.phase == .idle && !s.micOn
+          && fx.last == deleted && !opensApp(fx), "R31 cancel while starting")
+}
+do { // Cancel while recording: hard stop (not a flush), words kept as latest, never inserted; journal deleted after.
+    let (s, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("hello "), .partial("wor"), .tapCancel])
+    check(Array(fx.suffix(4)) == [.stopMic("cancelled"), .cancelRecognition, .keepAsLatest("hello wor", .cancelled),
+                                  deleted] && s.phase == .idle && !s.micOn, "R32 cancel while recording keeps the words")
+    let (_, silent) = run([.tapRecord(ok, polish: true), .chunk, .tapCancel])
+    check(silent.suffix(2) == [.nothingHeard, deleted], "R32 cancel with no words → nothing heard, journal deleted")
+}
+do { // Cancel while finishing (flushing and after the flush): the page stops now; kept, not inserted.
+    let (_, a) = run([.tapRecord(ok, polish: false), .chunk, .final("a "), .tapStop, .tapCancel])
+    check(Array(a.suffix(4)) == [.stopMic("cancelled"), .cancelRecognition, .keepAsLatest("a ", .cancelled), deleted],
+          "R33 cancel while flushing")
+    var s = S()
+    let b = run([.tapRecord(ok, polish: false), .chunk, .final("a "), .tapStop, .micStopped, .tapCancel], on: &s)
+    check(Array(b.suffix(3)) == [.cancelRecognition, .keepAsLatest("a ", .cancelled), deleted],
+          "R33 cancel after the flush")
+    check(run([.final("late "), .recognitionDone], on: &s).isEmpty, "R33 late provider words after cancel ignored")
+}
+do { // Cancel while polishing: the spoken words are kept; a late polish answer does nothing.
+    var s = S()
+    let fx = run([.tapRecord(ok, polish: true), .chunk, .final("raw "), .tapStop, .micStopped, .recognitionDone,
+                  .tapCancel], on: &s)
+    check(fx.suffix(2) == [.keepAsLatest("raw ", .cancelled), deleted], "R34 cancel while polishing keeps the spoken words")
+    check(run([.polishOk("Late.")], on: &s).isEmpty, "R34 late polish after cancel ignored")
+}
+do { // As spoken: deliver the raw words now; the late polish answer is ignored (KB4 once).
+    var s = S()
+    let fx = run([.tapRecord(ok, polish: true), .chunk, .final("um so "), .tapStop, .micStopped, .recognitionDone,
+                  .tapAsSpoken], on: &s)
+    check(fx.suffix(2) == [.insert("um so ", .raw), deleted] && s.phase == .idle, "R35 as spoken inserts the spoken words")
+    check(run([.polishOk("So."), .polishFail], on: &s).isEmpty, "R35 late polish after as spoken ignored")
+    let (r, other) = run([.tapRecord(ok, polish: true), .chunk, .final("x "), .tapAsSpoken])
+    check(deliveries(other).isEmpty && r.phase == .recording, "R35 as spoken only while polishing")
+}
+do { // As spoken after a dismiss while polishing: kept, not inserted (KB4 wins).
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("x "), .tapStop, .micStopped, .recognitionDone,
+                       .dismiss, .tapAsSpoken])
+    check(fx.suffix(2) == [.keepAsLatest("x ", .raw), deleted], "R36 as spoken after dismiss is kept")
+}
+
 // MARK: Seeded model test
 
 /// SplitMix64: same sequence on every machine.
@@ -252,7 +309,7 @@ struct Rng {
 
 let words = ["hello ", "world ", "你好", "テスト ", "a ", ""]
 func randomEvent(_ r: inout Rng) -> E {
-    switch r.int(23) {
+    switch r.int(25) {
     case 0, 1:
         let c = KeyboardRecordConditions(killSwitchOn: r.chance(85), fullAccess: r.chance(90), keyPresent: r.chance(85),
                                          freeMemoryBytes: r.chance(90) ? KeyboardMemory.startMinimum + 1 : 1 << 20,
@@ -274,6 +331,8 @@ func randomEvent(_ r: inout Rng) -> E {
     case 19: return .dismiss
     case 20: return r.chance(50) ? .kill : .relaunch
     case 21: return .micStopped
+    case 22: return .tapCancel
+    case 23: return .tapAsSpoken
     default: return .tapRecord(ok, polish: r.chance(50))
     }
 }
@@ -290,6 +349,7 @@ struct Model {
     var sentToPolish: String?
     var polishAnswered: String?
     var journalOpen = false      // KB3: what the effects so far did to this dictation's journal
+    var cancelled = false        // Cancel tapped while the dictation ran (K5a)
 }
 
 func modelRun(seed: UInt64, steps: Int) -> String? {
@@ -315,6 +375,7 @@ func modelRun(seed: UInt64, steps: Int) -> String? {
         if ev == .chunk && live && !m.journalOpen { return fail("KB3 chunk forwarded without an open journal") }
         if ev == .noPing && (before.phase == .starting || before.phase == .recording) { m.micLive = false }
         if ev == .dismiss && before.phase != .idle { m.dismissed = true }
+        if ev == .tapCancel && before.phase != .idle { m.cancelled = true }
         if ev == .chunk && before.phase == .starting { m.heardAudio = true }
         if before.phase == .recording || before.phase == .finishing {
             if case .final(let w) = ev { m.finals += w; m.lastPending = "" }
@@ -391,14 +452,23 @@ func modelRun(seed: UInt64, steps: Int) -> String? {
         for f in fx {
             switch f {
             case .insert(let text, let status), .keepAsLatest(let text, let status):
-                if case .insert = f, m.dismissed { return fail("KB4 inserted after dismiss") }
-                if case .keepAsLatest = f, !m.dismissed { return fail("KB4 kept although still in the field") }
+                if case .insert = f, m.dismissed || m.cancelled { return fail("KB4 inserted after dismiss/cancel") }
+                if case .keepAsLatest = f, !m.dismissed && !m.cancelled {
+                    return fail("KB4 kept although still in the field")
+                }
+                if (status == .cancelled) != m.cancelled { return fail("cancel status without a cancel (or vice versa)") }
                 let raw = m.finals + m.lastPending
                 switch status {
                 case .polished:
                     if text != m.polishAnswered { return fail("KB4 polished text differs") }
                 case .polishFailed:
                     if text != m.sentToPolish { return fail("KB4 raw fallback differs from what was polished") }
+                case .cancelled:
+                    // Cancel keeps exactly what was shown (or what went to polishing), never polished text.
+                    if text != (m.sentToPolish ?? (m.finals + m.lastPending)) { return fail("cancel kept other text") }
+                case .raw where m.sentToPolish != nil:
+                    // As spoken while polishing: exactly the words sent to polishing, not the polish answer.
+                    if text != m.sentToPolish { return fail("as spoken ≠ the spoken words") }
                 case .raw, .interrupted:
                     // L2/KB5: committed + pending, nothing lost, nothing doubled.
                     if text != raw { return fail("KB5 delivered \(text.debugDescription) ≠ \(raw.debugDescription)") }
@@ -425,6 +495,238 @@ for seed in seeds {
     if let why = modelRun(seed: seed, steps: 20_000) {
         failures += 1
         print("FAIL model \(why)")
+    }
+}
+
+// MARK: KB7 — Undo / swap only remove what the keyboard inserted (K5a)
+
+/// A host field as `UITextDocumentProxy` shows it: characters with their author (0 = the person, n > 0 = the
+/// keyboard's n-th insert), a caret, a selection, a document id, and how much context the host reports.
+struct FakeHost {
+    var chars: [(c: Character, owner: Int)] = []
+    var caret = 0
+    var selection = 0
+    var doc = "doc-1"
+    /// nil = full context; 0 = the host reports nothing (secure field); n = only the last n characters.
+    var contextLimit: Int?
+    var now = Date(timeIntervalSince1970: 1_000_000)
+    var nextOwner = 1
+
+    func snapshot() -> KeyboardHostSnapshot {
+        var before = String(chars[..<caret].map(\.c))
+        if let limit = contextLimit { before = String(before.suffix(limit)) }
+        let end = min(chars.count, caret + selection)
+        let selected = String(chars[caret..<end].map(\.c))
+        let after = String(chars[end...].map(\.c))
+        return KeyboardHostSnapshot(contextBefore: contextLimit == 0 ? nil : before,
+                                    contextAfter: contextLimit == 0 ? nil : after,
+                                    selectedText: selected.isEmpty ? nil : selected, documentId: doc, now: now)
+    }
+    mutating func type(_ text: String, owner: Int) {
+        chars.removeSubrange(caret..<min(chars.count, caret + selection))
+        selection = 0
+        for c in text { chars.insert((c, owner), at: caret); caret += 1 }
+    }
+    mutating func deleteBackward() {
+        if selection > 0 { chars.removeSubrange(caret..<caret + selection); selection = 0; return }
+        guard caret > 0 else { return }
+        chars.remove(at: caret - 1)
+        caret -= 1
+    }
+}
+
+/// Applies the keyboard's edits; returns why they broke KB7, or nil. `placement` = owner id of the record's text.
+func applyKeyboard(_ edits: [KeyboardHostEdit], _ h: inout FakeHost, placement: inout Int) -> String? {
+    for edit in edits {
+        switch edit {
+        case .deleteBackward(let n):
+            if h.selection > 0 { return "KB7 deleted with a selection" }
+            if n > h.caret { return "KB7 deleted past the start" }
+            let gone = h.chars[(h.caret - n)..<h.caret]
+            if gone.contains(where: { $0.owner != placement }) { return "KB7 deleted text the keyboard did not insert" }
+            if h.chars.filter({ $0.owner == placement }).count != n { return "KB7 deleted only part of the insert" }
+            for _ in 0..<n { h.deleteBackward() }
+        case .insert(let text):
+            placement = h.nextOwner
+            h.nextOwner += 1
+            h.type(text, owner: placement)
+        }
+    }
+    return nil
+}
+
+func ins(_ polished: String?, _ spoken: String, _ suffix: KeyboardCommitSuffix = .space, doc: String? = "doc-1",
+         at: Date = Date(timeIntervalSince1970: 1_000_000)) -> KeyboardInsertion {
+    KeyboardInsertion(polished: polished, spoken: spoken, suffix: suffix, documentId: doc, at: at, inField: false)
+}
+
+do { // Named regressions.
+    var h = FakeHost()
+    h.type("Hi ", owner: 0)
+    var p = 0
+    var (r, e) = KeyboardInsertRules.insert(ins("Hello.", "hello um"), h.snapshot())
+    check(e == [.insert("Hello. ")] && applyKeyboard(e, &h, placement: &p) == nil, "U1 insert polished + suffix")
+    guard let (r2, e2) = KeyboardInsertRules.swap(r, h.snapshot()) else { fatalError("U2 swap refused") }
+    check(e2 == [.deleteBackward(7), .insert("hello um ")] && applyKeyboard(e2, &h, placement: &p) == nil,
+          "U2 What I said replaces exactly the inserted text")
+    r = r2
+    guard let (r3, e3) = KeyboardInsertRules.undo(r, h.snapshot()) else { fatalError("U3 undo refused") }
+    check(applyKeyboard(e3, &h, placement: &p) == nil && String(h.chars.map(\.c)) == "Hi ", "U3 undo restores the field")
+    check(KeyboardInsertRules.undo(r3, h.snapshot()) == nil, "U3 no second undo")
+    guard let (r4, e4) = KeyboardInsertRules.reinsert(r3, h.snapshot()) else { fatalError("U4 reinsert refused") }
+    check(e4 == [.insert("hello um ")] && r4.inField, "U4 Insert after Undo puts the same variant back")
+    _ = applyKeyboard(e4, &h, placement: &p)
+    r = r4
+
+    var typed = h
+    typed.type("x", owner: 0)
+    check(!KeyboardInsertRules.canTakeBack(r, typed.snapshot()), "U5 typing after the insert → no undo")
+    var moved = h
+    moved.caret = 1
+    check(!KeyboardInsertRules.canTakeBack(r, moved.snapshot()), "U6 caret moved → no undo")
+    var selected = h
+    selected.caret -= 2
+    selected.selection = 2
+    check(!KeyboardInsertRules.canTakeBack(r, selected.snapshot()), "U7 selection → no undo")
+    var selSnap = h.snapshot()   // a host whose before/after context still match but reports a selection
+    selSnap.selectedText = "um"
+    check(!KeyboardInsertRules.canTakeBack(r, selSnap) && KeyboardInsertRules.canTakeBack(r, h.snapshot()),
+          "U7 selected text alone → no undo")
+    var short = h
+    short.contextLimit = 4
+    check(!KeyboardInsertRules.canTakeBack(r, short.snapshot()), "U8 host reports less context → no undo")
+    var secure = h
+    secure.contextLimit = 0
+    check(!KeyboardInsertRules.canTakeBack(r, secure.snapshot()), "U9 no context → no undo")
+    var other = h
+    other.doc = "doc-2"
+    check(!KeyboardInsertRules.canTakeBack(r, other.snapshot()), "U10 another field → no undo")
+    var later = h
+    later.now += KeyboardInsertRules.lifetime
+    check(!KeyboardInsertRules.canTakeBack(r, later.snapshot()), "U11 10 min later → no undo")
+    check(KeyboardInsertRules.canTakeBack(r, h.snapshot()), "U12 untouched field → undo offered")
+
+    // Found by the KB7 model (seeds 1, 7): the same dictation inserted twice, caret moved back behind the first
+    // copy: the context before still ends with the text, but it is not the copy this record placed.
+    var dup = FakeHost()
+    var dp = 0
+    let (d1, de1) = KeyboardInsertRules.insert(ins(nil, "ab"), dup.snapshot())
+    _ = applyKeyboard(de1, &dup, placement: &dp)
+    _ = d1
+    let (d2, de2) = KeyboardInsertRules.insert(ins(nil, "ab"), dup.snapshot())
+    _ = applyKeyboard(de2, &dup, placement: &dp)
+    dup.caret = 3
+    check(!KeyboardInsertRules.canTakeBack(d2, dup.snapshot()), "U17 earlier identical copy → no undo")
+
+    // Same text typed by the person earlier: only the trailing copy (ours) goes.
+    var twice = FakeHost()
+    twice.type("ok ", owner: 0)
+    var tp = 0
+    let (rt, et) = KeyboardInsertRules.insert(ins(nil, "ok"), twice.snapshot())
+    _ = applyKeyboard(et, &twice, placement: &tp)
+    if let (_, eu) = KeyboardInsertRules.undo(rt, twice.snapshot()) {
+        check(applyKeyboard(eu, &twice, placement: &tp) == nil && String(twice.chars.map(\.c)) == "ok ",
+              "U13 duplicate text: only ours removed")
+    } else { check(false, "U13 undo refused") }
+
+    // Emoji / CJK / combining marks: one deleteBackward per Character.
+    var wide = FakeHost()
+    var wp = 0
+    let (rw, ew) = KeyboardInsertRules.insert(ins("你好😀", "ni hao", .newline), wide.snapshot())
+    _ = applyKeyboard(ew, &wide, placement: &wp)
+    let undoWide = KeyboardInsertRules.undo(rw, wide.snapshot())
+    check(undoWide?.1 == [.deleteBackward(4)], "U14 grapheme count (你好😀 + newline = 4)")
+    let noSwap = ins(nil, "same")
+    check(!noSwap.canSwap && KeyboardInsertRules.swap(noSwap, FakeHost().snapshot()) == nil, "U15 not polished → no swap")
+    check(!ins("same", "same").canSwap, "U15 polish equal to spoken → no swap")
+    // Coordinator 2026-12-06: a newline suffix is not added on auto insert when the return key is Send.
+    check(KeyboardInsertRules.autoInsertSuffix(.newline, returnKeyIsSend: true) == .none, "U19 send key → no newline")
+    check(KeyboardInsertRules.autoInsertSuffix(.newline, returnKeyIsSend: false) == .newline, "U19 other keys keep it")
+    check(KeyboardInsertRules.autoInsertSuffix(.space, returnKeyIsSend: true) == .space, "U19 space suffix unaffected")
+    let chat = KeyboardInsertion(polished: "On my way.", spoken: "on my way",
+                                 suffix: KeyboardInsertRules.autoInsertSuffix(.newline, returnKeyIsSend: true),
+                                 documentId: "doc-1", at: Date(timeIntervalSince1970: 1_000_000), inField: false)
+    check(KeyboardInsertRules.insert(chat, FakeHost().snapshot()).1 == [.insert("On my way.")],
+          "U19 chat profile in a send-on-return field inserts no newline")
+    let profiles = #"[{"id":"dictation","intent":"x","commitSuffix":"space","autoCommit":true},"# +
+        #"{"id":"review","intent":"y","commitSuffix":"none","autoCommit":false},{"id":"old","intent":"z"}]"#
+    check(KeyboardPolishProfile.resolve(id: "review", json: profiles)?.autoCommit == false, "U18 review profile: no auto commit")
+    check(KeyboardPolishProfile.resolve(id: "dictation", json: profiles)?.autoCommit == true, "U18 auto commit on")
+    check(KeyboardPolishProfile.resolve(id: "old", json: profiles)?.autoCommit == true, "U18 absent → auto commit (Dart default)")
+    var review = ins("A.", "a")
+    review.toggleInReview()
+    check(review.text == "a" && !review.inField, "U16 review toggles the shown variant before insert")
+}
+
+func kb7Run(seed: UInt64, steps: Int) -> String? {
+    var r = Rng(state: seed)
+    var h = FakeHost()
+    var record: KeyboardInsertion?
+    var placement = 0
+    let spoken = ["ab ", "你好", "😀 ok", "cafe\u{301}", "ab"]
+    let polished: [String?] = [nil, "Ab.", "你好。", "😀 OK!", "ab"]
+    let userText = ["x", "y", "z!", "x y"]
+    var trace: [String] = []
+    for step in 0..<steps {
+        let ev = r.int(14)
+        trace.append("\(ev)")
+        func fail(_ why: String) -> String { "seed \(seed) step \(step): \(why)\n  events: \(trace.suffix(16).joined(separator: " "))" }
+        switch ev {
+        case 0: // a dictation finishes and is inserted
+            let i = r.int(spoken.count)
+            let suffix: KeyboardCommitSuffix = [.space, .newline, .none][r.int(3)]
+            let new = KeyboardInsertion(polished: polished[i], spoken: spoken[i], suffix: suffix, documentId: h.doc,
+                                        at: h.now, inField: false)
+            let (next, edits) = KeyboardInsertRules.insert(new, h.snapshot())
+            if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+            record = next
+        case 1: h.type(userText[r.int(userText.count)], owner: 0)
+        case 2: h.deleteBackward()
+        case 3: h.caret = r.int(h.chars.count + 1); h.selection = 0
+        case 4: h.selection = r.int(max(1, h.chars.count - h.caret + 1))
+        case 5: h.selection = 0
+        case 6: // focus another field, or back
+            h.doc = h.doc == "doc-1" ? "doc-2" : "doc-1"
+        case 7: h.contextLimit = [nil, nil, 0, 3, 8][r.int(5)]
+        case 8: h.now += Double(r.int(400))
+        case 9, 10: // Undo
+            guard let rec = record else { continue }
+            let snap = h.snapshot()
+            if let (next, edits) = KeyboardInsertRules.undo(rec, snap) {
+                if (snap.contextBefore?.count ?? -1) < rec.inserted.count { return fail("KB7 undo with short context") }
+                if snap.documentId != rec.documentId { return fail("KB7 undo in another field") }
+                if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+                record = next
+            }
+        case 11, 12: // What I said / Back to
+            guard let rec = record else { continue }
+            if let (next, edits) = KeyboardInsertRules.swap(rec, h.snapshot()) {
+                if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+                if next.variant == rec.variant { return fail("swap did not toggle") }
+                record = next
+            }
+        default: // Insert key after Undo
+            guard let rec = record, let (next, edits) = KeyboardInsertRules.reinsert(rec, h.snapshot()) else { continue }
+            if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+            record = next
+        }
+        // Undo is offered whenever the untouched insert sits at the caret (not only "never wrong", also useful).
+        if let rec = record, rec.inField, h.selection == 0, h.contextLimit == nil, h.doc == rec.documentId,
+           h.now.timeIntervalSince(rec.insertedAt) < KeyboardInsertRules.lifetime,
+           h.snapshot().contextAfter == rec.contextAfter,
+           h.caret >= rec.inserted.count,
+           h.chars[(h.caret - rec.inserted.count)..<h.caret].allSatisfy({ $0.owner == placement }),
+           h.chars.filter({ $0.owner == placement }).count == rec.inserted.count,
+           !KeyboardInsertRules.canTakeBack(rec, h.snapshot()) {
+            return fail("KB7 undo not offered for an untouched insert at the caret")
+        }
+    }
+    return nil
+}
+for seed in seeds {
+    if let why = kb7Run(seed: seed, steps: 20_000) {
+        failures += 1
+        print("FAIL KB7 model \(why)")
     }
 }
 

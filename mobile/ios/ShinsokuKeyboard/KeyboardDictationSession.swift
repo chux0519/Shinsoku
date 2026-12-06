@@ -46,6 +46,11 @@ struct KeyboardDictationSession {
         case relaunch
         /// The recorder finished a flushing stop (the page posted its last chunk, or the 0.5 s cap passed).
         case micStopped
+        /// K5a: Cancel while starting, recording, finishing or polishing. Hard stop, insert nothing; words heard so
+        /// far become the latest dictation (`keepAsLatest`, status `cancelled`) so nothing is lost (KB3/KB4).
+        case tapCancel
+        /// K5a: "As spoken" while polishing: deliver the spoken words now; a late polish answer is ignored.
+        case tapAsSpoken
     }
 
     /// How the delivered text came about (K5 shows a status for everything but `.polished` / `.raw`).
@@ -57,6 +62,8 @@ struct KeyboardDictationSession {
         case polishFailed = "polish_failed"
         /// Recognition dropped: committed + pending (KB5).
         case interrupted
+        /// The person cancelled: committed + pending (or the text sent to polishing), kept, never inserted.
+        case cancelled
     }
 
     enum Effect: Equatable {
@@ -101,8 +108,9 @@ struct KeyboardDictationSession {
     private var polishWanted = false
     /// After `flushMic`, until `micStopped`: the last chunks may still arrive and `finishRecognition` waits.
     private(set) var flushing = false
-    /// The raw text sent to polishing (the fallback when polishing fails).
-    private var rawText = ""
+    /// The raw text sent to polishing (the fallback when polishing fails). Kept after the delivery so the UI can
+    /// offer "What I said" for a polished insert (K5a, #54).
+    private(set) var rawText = ""
     /// KB3: this dictation's journal is open (from the accepted tap until the dictation ends).
     private(set) var journalOpen = false
 
@@ -156,7 +164,7 @@ struct KeyboardDictationSession {
         case .chunk:
             phase = .recording
             return []
-        case .tapStop:
+        case .tapStop, .tapCancel:
             return end([.stopMic("cancelled"), .cancelRecognition])
         case .dismiss:
             // Nowhere to open the app from; nothing was heard.
@@ -200,6 +208,9 @@ struct KeyboardDictationSession {
         case .drop:
             micOn = false
             return [.stopMic("drop")] + deliver(preview, .interrupted)
+        case .tapCancel:
+            micOn = false
+            return [.stopMic("cancelled"), .cancelRecognition] + keep(preview, .cancelled)
         default:
             return []
         }
@@ -233,6 +244,9 @@ struct KeyboardDictationSession {
             return [.finishRecognition]
         case .chunk:
             return flushing ? [] : [.stopMic("stray_chunk")]
+        case .tapCancel:
+            let stop: [Effect] = flushing ? [.stopMic("cancelled")] : []
+            return stop + [.cancelRecognition] + keep(preview, .cancelled)
         default:
             return []
         }
@@ -244,6 +258,10 @@ struct KeyboardDictationSession {
             return deliver(text.isEmpty ? rawText : text, text.isEmpty ? .polishFailed : .polished)
         case .polishFail, .drop:
             return deliver(rawText, .polishFailed)
+        case .tapAsSpoken:
+            return deliver(rawText, .raw)
+        case .tapCancel:
+            return keep(rawText, .cancelled)
         case .dismiss:
             dismissed = true
             return []
@@ -279,6 +297,11 @@ struct KeyboardDictationSession {
         guard journalOpen else { return effects }
         journalOpen = false
         return effects + [.closeJournal(keep: keepJournal)]
+    }
+
+    /// Cancel: the one delivery is `keepAsLatest` (never an insert), or `nothingHeard` when no words came.
+    private mutating func keep(_ text: String, _ status: TextStatus) -> [Effect] {
+        end([text.isEmpty ? .nothingHeard : .keepAsLatest(text, status)])
     }
 
     /// The one delivery of this dictation (KB4); back to idle.

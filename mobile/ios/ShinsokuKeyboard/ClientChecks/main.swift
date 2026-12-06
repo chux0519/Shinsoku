@@ -402,7 +402,8 @@ do {
          {"id":"p-3","name":"C","intent":"Prompt three."}]
         """
     check(KeyboardPolishProfile.resolve(id: "p-2", json: json)
-          == KeyboardPolishProfile(id: "p-2", intent: "Prompt two.", commitSuffix: .newline), "profile by id")
+          == KeyboardPolishProfile(id: "p-2", intent: "Prompt two.", commitSuffix: .newline, autoCommit: false),
+          "profile by id")
     check(KeyboardPolishProfile.resolve(id: "gone", json: json)?.id == "p-1", "missing id → first (PR3)")
     check(KeyboardPolishProfile.resolve(id: "p-3", json: json)?.commitSuffix == .space, "suffix default space")
     check(KeyboardPolishProfile.resolve(id: nil, json: "nope") == nil, "unreadable list → nil")

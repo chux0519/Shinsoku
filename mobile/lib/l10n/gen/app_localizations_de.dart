@@ -293,6 +293,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Shinsoku hinzufügen und vollen Zugriff erlauben';
 
   @override
+  String get settingsRecordInKeyboard => 'In der Tastatur aufnehmen';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'Wenn aus, öffnet die Tastatur Shinsoku zum Aufnehmen.';
+
+  @override
   String get settingsApiKey => 'API-Schlüssel';
 
   @override
