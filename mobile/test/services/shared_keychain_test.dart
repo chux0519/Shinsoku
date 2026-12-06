@@ -5,8 +5,9 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shinsoku_mobile/services/shared_keychain.dart';
 
-const _shared = 'EXAMPLETEAM.net.potafree.shinsoku.shared';
-const _legacy = 'EXAMPLETEAM.net.potafree.shinsoku';
+// Example ids only (review_lint R09): real ones come from Info.plist.
+const _shared = 'EXAMPLE123.example.app.shared';
+const _legacy = 'EXAMPLE123.example.app';
 const _groups = KeychainGroups(shared: _shared, legacy: _legacy);
 
 /// Models iOS keychain group semantics as used by flutter_secure_storage:
@@ -118,27 +119,25 @@ void main() {
     expect(SharedKeychain.isSharedItem('region_defaults.v1'), isFalse);
   });
 
-  test('group names must carry a team prefix and differ', () {
+  test('group names: team prefix, shared = legacy.shared', () {
     expect(_groups.valid, isTrue);
-    expect(
-      const KeychainGroups(
-        shared: 'net.potafree.shinsoku.shared',
-        legacy: _legacy,
-      ).valid,
-      isFalse,
-      reason: 'unexpanded AppIdentifierPrefix',
-    );
-    expect(
-      const KeychainGroups(
-        shared: r'$(AppIdentifierPrefix)net.potafree.shinsoku.shared',
-        legacy: _legacy,
-      ).valid,
-      isFalse,
-    );
-    expect(
-      const KeychainGroups(shared: _legacy, legacy: _legacy).valid,
-      isFalse,
-    );
+    for (final (shared, legacy, why) in [
+      ('example.app.shared', 'example.app', 'unexpanded AppIdentifierPrefix'),
+      (
+        r'$(AppIdentifierPrefix)example.app.shared',
+        r'$(AppIdentifierPrefix)example.app',
+        'literal variable',
+      ),
+      ('EXAMPLE123.example.app.dev.shared', _legacy, 'other flavor'),
+      (_legacy, _legacy, 'same group'),
+      ('EXAMPLE123.other.shared', _legacy, 'other app'),
+    ]) {
+      expect(
+        KeychainGroups(shared: shared, legacy: legacy).valid,
+        isFalse,
+        reason: why,
+      );
+    }
   });
 
   test('upgrade: shared items move, others stay, values unchanged', () async {

@@ -10,7 +10,8 @@
 // to an ungrouped read, so a failed or partial migration never hides a key.
 //
 // Only iOS has access groups: elsewhere (and when the app cannot tell its
-// group names) everything stays exactly as before.
+// group names) everything stays exactly as before. The group names come from
+// Info.plist per build flavor (dev builds have their own), never from code.
 import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
@@ -33,15 +34,12 @@ class KeychainGroups {
   /// The app's own group, where items without a group were written before K2.
   final String legacy;
 
-  /// Both names present, distinct, and carrying a team prefix.
+  /// `legacy` is `<team>.<bundle id>` with the team prefix expanded, and
+  /// `shared` is `legacy.shared` — true for every build flavor
+  /// (mobile/ios/Flavor.xcconfig), false for unexpanded or mixed names.
   bool get valid =>
-      shared.isNotEmpty &&
-      legacy.isNotEmpty &&
-      shared != legacy &&
-      !shared.startsWith('net.potafree.') &&
-      !legacy.startsWith('net.potafree.') &&
-      !shared.contains(r'$(') &&
-      !legacy.contains(r'$(');
+      RegExp(r'^[A-Z0-9]{10}\.[A-Za-z0-9][A-Za-z0-9.-]*$').hasMatch(legacy) &&
+      shared == '$legacy.shared';
 }
 
 /// The keychain operations the shared store needs. `group: null` is the

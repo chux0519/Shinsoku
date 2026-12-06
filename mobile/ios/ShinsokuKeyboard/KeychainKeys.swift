@@ -4,7 +4,7 @@ import Security
 /// kb-inline-01 K2: read-only access to the keychain items the app shares with the keyboard (invariant KB6).
 ///
 /// The app (Dart, `mobile/lib/services/shared_keychain.dart`) keeps provider settings and voice profiles in the
-/// access group `<team>.net.potafree.shinsoku.shared`, written by flutter_secure_storage: generic passwords with
+/// access group `<team>.<bundle base>.shared` (per flavor, mobile/ios/Flavor.xcconfig), written by flutter_secure_storage: generic passwords with
 /// service `flutter_secure_storage_service`, account = storage key, value = UTF-8. The keyboard never writes,
 /// never logs a value, and never copies a key anywhere else (App Group, UserDefaults, journal).
 /// Needs Full Access; without it every read returns nil. Foundation + Security only (host-compilable).
@@ -29,16 +29,26 @@ enum KeychainKeys {
         static let missing = ProviderKey(value: "")
     }
 
-    /// The shared group from Info.plist (`$(AppIdentifierPrefix)` expanded at build time). Nil when the build
-    /// did not expand the team prefix: reading without the right group could return another app's item.
+    /// The shared group from Info.plist (`$(SHINSOKU_KEYCHAIN_GROUP)`, team prefix expanded at build time). Nil
+    /// unless it is exactly `<team>.<base>.shared` for this build's App Group `group.<base>`: a mismatch or an
+    /// unexpanded prefix could read another flavor's (or app's) items.
     static func sharedGroup(_ info: [String: Any]? = Bundle.main.infoDictionary) -> String? {
-        guard let group = info?[groupInfoKey] as? String, isValidGroup(group) else { return nil }
+        guard
+            let group = info?[groupInfoKey] as? String,
+            let appGroup = info?[appGroupInfoKey] as? String,
+            isValidGroup(group, appGroup: appGroup)
+        else { return nil }
         return group
     }
 
-    static func isValidGroup(_ group: String) -> Bool {
-        !group.isEmpty && !group.contains("$(") && !group.hasPrefix("net.potafree.")
-            && group.hasSuffix(".net.potafree.shinsoku.shared")
+    static let appGroupInfoKey = "ShinsokuAppGroup"
+
+    static func isValidGroup(_ group: String, appGroup: String) -> Bool {
+        guard appGroup.hasPrefix("group."), !appGroup.contains("$("),
+            group.range(of: #"^[A-Z0-9]{10}\."#, options: .regularExpression) != nil
+        else { return false }
+        let base = appGroup.dropFirst("group.".count)
+        return !base.isEmpty && group.dropFirst(11) == base + ".shared"
     }
 
     /// A provider key from the shared group; `.missing` when absent, empty, or unreadable.

@@ -6,7 +6,16 @@ import Foundation
 /// - `activeProfile.v1`: JSON object `{profileId, source, at}`; `at` is ISO 8601 UTC.
 /// Mirrors `ProfileSelection` in `mobile/lib/services/active_profile.dart`.
 enum ProfileGroup {
-  static let appGroup = "group.net.potafree.shinsoku"
+  /// The App Group of this build flavor, from Info.plist `ShinsokuAppGroup` (`group.$(SHINSOKU_BUNDLE_BASE)`,
+  /// see mobile/ios/Flavor.xcconfig). Empty when missing or unexpanded: `defaults` is then nil (fail closed).
+  static let appGroup = appGroup(Bundle.main.infoDictionary)
+
+  static func appGroup(_ info: [String: Any]?) -> String {
+    guard let group = info?["ShinsokuAppGroup"] as? String, group.hasPrefix("group."), group.count > 6,
+      !group.contains("$(")
+    else { return "" }
+    return group
+  }
   static let profilesKey = "profiles.v1"
   static let activeKey = "activeProfile.v1"
   static let fieldRulesKey = "fieldRules.v1"
@@ -24,7 +33,7 @@ enum ProfileGroup {
     let at: String
   }
 
-  static var defaults: UserDefaults? { UserDefaults(suiteName: appGroup) }
+  static var defaults: UserDefaults? { appGroup.isEmpty ? nil : UserDefaults(suiteName: appGroup) }
 
   // MARK: JSON shape
 

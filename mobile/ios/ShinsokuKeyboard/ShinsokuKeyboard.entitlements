@@ -4,11 +4,11 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.net.potafree.shinsoku</string>
+		<string>$(SHINSOKU_APP_GROUP)</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)net.potafree.shinsoku.shared</string>
+		<string>$(SHINSOKU_KEYCHAIN_GROUP)</string>
 	</array>
 </dict>
 </plist>

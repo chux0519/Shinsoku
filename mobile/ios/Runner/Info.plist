@@ -48,8 +48,10 @@
 			</array>
 		</dict>
 	</array>
+	<key>ShinsokuAppGroup</key>
+	<string>$(SHINSOKU_APP_GROUP)</string>
 	<key>ShinsokuKeychainGroup</key>
-	<string>$(AppIdentifierPrefix)net.potafree.shinsoku.shared</string>
+	<string>$(SHINSOKU_KEYCHAIN_GROUP)</string>
 	<key>ShinsokuKeychainLegacyGroup</key>
 	<string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>LSRequiresIPhoneOS</key>

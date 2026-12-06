@@ -12,13 +12,20 @@ func check(_ condition: Bool, _ name: String, line: Int = #line) {
     }
 }
 
-let good = "EXAMPLETEAM.net.potafree.shinsoku.shared"
-check(KeychainKeys.isValidGroup(good), "team-prefixed group")
-check(!KeychainKeys.isValidGroup("net.potafree.shinsoku.shared"), "unexpanded prefix rejected")
-check(!KeychainKeys.isValidGroup("$(AppIdentifierPrefix)net.potafree.shinsoku.shared"), "literal variable rejected")
-check(!KeychainKeys.isValidGroup("EXAMPLETEAM.net.example.other"), "other group rejected")
-check(!KeychainKeys.isValidGroup(""), "empty rejected")
-check(KeychainKeys.sharedGroup([KeychainKeys.groupInfoKey: good]) == good, "group from Info.plist")
+// Example ids only (R09: real group ids live in Flavor.xcconfig / Info.plist).
+let app = "group.example.app"
+let good = "EXAMPLE123.example.app.shared"
+check(KeychainKeys.isValidGroup(good, appGroup: app), "team-prefixed group of this flavor")
+check(!KeychainKeys.isValidGroup("example.app.shared", appGroup: app), "unexpanded prefix rejected")
+check(!KeychainKeys.isValidGroup("$(AppIdentifierPrefix)example.app.shared", appGroup: app), "literal variable rejected")
+check(!KeychainKeys.isValidGroup("EXAMPLE123.example.app.dev.shared", appGroup: app), "other flavor rejected")
+check(!KeychainKeys.isValidGroup("EXAMPLE123.example.app.shared", appGroup: "group.example.app.dev"), "dev app ≠ prod group")
+check(!KeychainKeys.isValidGroup("EXAMPLE123.example.other", appGroup: app), "other group rejected")
+check(!KeychainKeys.isValidGroup(good, appGroup: "$(SHINSOKU_APP_GROUP)"), "unexpanded app group rejected")
+check(!KeychainKeys.isValidGroup("", appGroup: app), "empty rejected")
+let info: [String: Any] = [KeychainKeys.groupInfoKey: good, KeychainKeys.appGroupInfoKey: app]
+check(KeychainKeys.sharedGroup(info) == good, "group from Info.plist")
+check(KeychainKeys.sharedGroup([KeychainKeys.groupInfoKey: good]) == nil, "no App Group entry → nil")
 check(KeychainKeys.sharedGroup([:]) == nil, "no Info.plist entry → nil")
 check(KeychainKeys.readString("provider_settings.sonioxApiKey", group: nil) == nil, "no group → no read")
 check(!KeychainKeys.key(.sonioxApiKey, group: nil).isPresent, "no group → key missing")

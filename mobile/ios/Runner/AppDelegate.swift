@@ -116,7 +116,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
   /// user's own pasting. The keyboard never reads the clipboard (iOS paste privacy redacts it there).
   /// Logs never contain the text, only its length.
   static func publishLatestText(_ text: String) {
-    guard let shared = UserDefaults(suiteName: appGroup) else {
+    guard let shared = ProfileGroup.defaults else {
       log.error("publish: UserDefaults(suiteName: \(appGroup, privacy: .public)) is nil")
       return
     }
@@ -154,7 +154,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       scene args: count=\(arguments.count) reset=\(reset ?? "nil", privacy: .public) \
       seedLength=\(seed?.count ?? -1)
       """)
-    if reset == "YES", let shared = UserDefaults(suiteName: appGroup) {
+    if reset == "YES", let shared = ProfileGroup.defaults {
       for key in ["latestText", "latestId", "latestAt", "lastInsertedId"] {
         shared.removeObject(forKey: key)
       }
@@ -447,8 +447,9 @@ enum ProfileGroupChannel {
 
 /// kb-inline-01 K2: the full keychain access-group names for Dart (`shared_keychain.dart`), from Info.plist
 /// (`$(AppIdentifierPrefix)` expanded at build time). `shared` is listed by the app and the keyboard; `legacy` is
-/// the app's own group, where items without a group were written before K2. Returns nil when a name was not
-/// expanded, so Dart leaves every item where it is.
+/// the app's own group, where items without a group were written before K2 (`<team>.<bundle id>`); per flavor,
+/// shared = legacy + `.shared` (mobile/ios/Flavor.xcconfig). Returns nil when a name was not expanded or the two
+/// disagree, so Dart leaves every item where it is.
 enum KeychainGroupChannel {
   static let channelName = "net.potafree.shinsoku/keychain"
 
@@ -456,11 +457,14 @@ enum KeychainGroupChannel {
     guard
       let shared = info?["ShinsokuKeychainGroup"] as? String,
       let legacy = info?["ShinsokuKeychainLegacyGroup"] as? String,
-      shared.hasSuffix(".net.potafree.shinsoku.shared"), !shared.hasPrefix("net.potafree."),
-      !legacy.isEmpty, !legacy.hasPrefix("net.potafree."), shared != legacy,
-      !shared.contains("$("), !legacy.contains("$(")
+      isTeamPrefixed(legacy), shared == legacy + ".shared"
     else { return nil }
     return ["shared": shared, "legacy": legacy]
+  }
+
+  /// `<10-character team id>.<bundle id>` with the team prefix expanded (both flavors: Flavor.xcconfig).
+  static func isTeamPrefixed(_ group: String) -> Bool {
+    group.range(of: #"^[A-Z0-9]{10}\.[A-Za-z0-9][A-Za-z0-9.-]*$"#, options: .regularExpression) != nil
   }
 
   static func register(messenger: FlutterBinaryMessenger) {
@@ -468,6 +472,14 @@ enum KeychainGroupChannel {
     channel.setMethodCallHandler { call, result in
       switch call.method {
       case "groups":
+        #if DEBUG
+          // K2 upgrade check on one dev install: launched with `-ShinsokuKeychainPreK2` the app behaves as before
+          // K2 (no groups → Dart reads and writes ungrouped); the next normal launch migrates.
+          if ProcessInfo.processInfo.arguments.contains("-ShinsokuKeychainPreK2") {
+            result(nil)
+            return
+          }
+        #endif
         result(groups())
       default:
         result(FlutterMethodNotImplemented)

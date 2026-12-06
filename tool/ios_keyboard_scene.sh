@@ -20,11 +20,12 @@
 # (net.potafree.shinsoku.app), last 5 min.
 # Signing: ad-hoc for the simulator by default (app, keyboard extension and test runner), so the extension
 # registers. Override with SCENE_SIGN_ARGS, e.g. SCENE_SIGN_ARGS='CODE_SIGNING_ALLOWED=NO'.
-# App Group: app and extension must carry group.net.potafree.shinsoku (ad-hoc signing keeps
-# CODE_SIGN_ENTITLEMENTS); checked on the built and the installed bundles.
+# App Group: app and extension must carry the build's App Group (Info.plist ShinsokuAppGroup; Debug builds are
+# the dev flavor, mobile/ios/Flavor.xcconfig; ad-hoc signing keeps CODE_SIGN_ENTITLEMENTS); checked on the built
+# and the installed bundles. Bundle ids are read from the built products, not hardcoded.
 # Install: xcodebuild test does not install the host app here, so the script installs the built Runner.app
 # (checked to contain PlugIns/ShinsokuKeyboard.appex) with simctl before the runs and prints the pluginkit
-# registration of net.potafree.shinsoku.keyboard.
+# registration of the keyboard extension.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -32,7 +33,6 @@ MOBILE="$ROOT/mobile"
 DD="$ROOT/build/ios-keyboard-scene/DerivedData"
 DEFAULT_SIGN_ARGS="CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER="
 read -r -a SIGN_ARGS <<<"${SCENE_SIGN_ARGS:-$DEFAULT_SIGN_ARGS}"
-KEYBOARD_ID=net.potafree.shinsoku.keyboard
 # Which scene: the keyboard scene by default; profile-01 P2: SCENE_TEST=KeyboardSceneTests/ProfileIntentSceneTests;
 # profile-01 P3 (keyboard profile switch): SCENE_TEST=KeyboardSceneTests/ProfileKeyboardSceneTests;
 # live-01 T3 (live transcript, edit, Insert; dropped connection): SCENE_TEST=KeyboardSceneTests/LiveSceneTests;
@@ -118,6 +118,11 @@ if [[ ! -d $APPEX ]]; then
   echo "missing $APPEX (Runner.app built without the keyboard extension)" >&2
   exit 1
 fi
+# Flavor ids of this build (Debug = the dev app).
+APP_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+KEYBOARD_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APPEX/Info.plist")
+APP_GROUP=$(/usr/libexec/PlistBuddy -c 'Print :ShinsokuAppGroup' "$APP/Info.plist")
+echo "== flavor: app $APP_ID, keyboard $KEYBOARD_ID, App Group $APP_GROUP"
 # App Groups of a bundle. Simulator builds carry entitlements in the binary's __TEXT,__entitlements
 # section (Entitlements-Simulated.plist), not in the code signature; read that, else the signature.
 app_groups() {
@@ -165,7 +170,7 @@ check_signing() {
     codesign -dv "$bundle" 2>&1 | grep -E "^Signature=|^Authority=" | head -1 || echo "unsigned"
     groups=$(app_groups "$bundle")
     echo "    application-groups: ${groups:-none}"
-    [[ $groups == *group.net.potafree.shinsoku* ]] || missing=1
+    [[ -n $APP_GROUP && $groups == *"$APP_GROUP"* ]] || missing=1
   done
   if [[ $missing -ne 0 ]]; then
     echo "App Group entitlement missing ($label); the keyboard cannot read the latest text" >&2
@@ -202,7 +207,7 @@ PY
 
 echo "== install Runner.app on $UDID"
 xcrun simctl install "$UDID" "$APP"
-check_signing "$(xcrun simctl get_app_container "$UDID" net.potafree.shinsoku app)" "installed"
+check_signing "$(xcrun simctl get_app_container "$UDID" "$APP_ID" app)" "installed"
 echo "== keyboard extension registration"
 xcrun simctl spawn "$UDID" pluginkit -m -v -i "$KEYBOARD_ID" 2>&1 || echo "  (pluginkit query failed)"
 xcrun simctl listapps "$UDID" 2>/dev/null | grep -E "CFBundleIdentifier = \"?net\.potafree\.shinsoku" | sort -u || true
