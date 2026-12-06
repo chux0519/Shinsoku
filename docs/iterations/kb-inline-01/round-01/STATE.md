@@ -18,3 +18,12 @@
 - 2026-12-06 13:2x: integration branch `kb-inline-01-int` created; merged into it: #77 (K6 text), #72 (K2 + dev flavor), #73 (K3). potafree.net#11 (privacy page) open, not deployed. K6 worker ended. Running: t2pg K2 follow-up (URL scheme per flavor), t2ps K4 rebase onto int, t2pt K8 spike, t2pz K5a (new keyboard UI part 1).
 - 2026-12-06 13:50: #71 (K4), #80 (K5a) merged into kb-inline-01-int; KB7 now also pins the text after the caret (K5a U17). K8 step 2 running (t2pt). K5b next.
 - 2026-12-06 14:1x: #70 (K8 on-device, app + keyboard) merged into kb-inline-01-int; K8 worker ended. Only K5b (t2q0) running. M16 (AssetInventory status per process) added by K8; tier B must confirm the keyboard uses a model the app downloaded.
+- 2026-12-06 14:3x: #83 (K5b) merged into kb-inline-01-int — all code units K1–K6, K8 are on the integration branch; no workers running.
+  - Next (coordinator): simulator scene run of the keyboard on `kb-inline-01-int` (iPhone 17 sim) once the
+    simulator booted by Shinphony ("Shinphony comparison iPhone") is shut down; never boot while it runs.
+  - Next (user, deferred): K7 tier B on a physical iPhone with the dev flavor (net.potafree.shinsoku.dev):
+    K2 upgrade check (K2-notes.md), record in Notes/Messages, airplane mode → on-device / saved-for-later,
+    keyboard killed mid-recording → Recovered card, mic denied → app path, kill switch off, keyboard memory
+    numbers (mem marks), keyboard uses a model the app downloaded (M16), Duo hinge layout.
+  - After K7: merge `kb-inline-01-int` into main (data migration → user OK), deploy potafree.net#11 (user OK),
+    store text upload with the next release (user OK). Native read of new translations before release.
