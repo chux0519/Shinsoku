@@ -20,6 +20,16 @@ final class KeyboardDictationController {
     var onChange: ((KeyboardDictationSession) -> Void)?
 
     private(set) var session = KeyboardDictationSession()
+    /// K5b: why the last dictation's provider ended early (connection, key rejected, quota, offline); nil when it
+    /// did not. Reset at each Record tap. The UI reads it when an interrupted dictation is delivered (#58).
+    private(set) var lastFailure: KeyboardProviderFailure?
+    /// K5b: the journal the last dictation left for the app (KB3); Retry re-sends it. Reset at each Record tap.
+    private(set) var keptJournalId: String?
+    /// The journal of the dictation being delivered (still open during the insert / nothing-heard callback, which
+    /// run before `closeJournal`), else the one kept last.
+    var deliveryJournalId: String? { journal?.id ?? keptJournalId }
+    /// The App Group journal store (Retry reads the kept recording from it).
+    var store: RecoveryJournal.Store? { journalStore }
     private let recorder = WebAudioRecorder()
     private let backend: KeyboardDictationBackend?
     private weak var host: UIView?
@@ -59,6 +69,8 @@ final class KeyboardDictationController {
                       profileId: String? = nil) {
         journalProvider = provider
         journalProfileId = profileId
+        lastFailure = nil
+        keptJournalId = nil
         KeyboardMemory.mark("tap_record")
         let reason = KeyboardRecordGate.fallbackReason(conditions)
         Self.log.notice("""
@@ -130,7 +142,8 @@ final class KeyboardDictationController {
             }
         case .insert(let text, let status):
             KeyboardMemory.mark("insert")
-            if status == .interrupted { journalPartial = "inserted" }
+            // K5b: an interrupted dictation is held in the pane, not inserted; it is the latest text until a pick.
+            if status == .interrupted { journalPartial = "latest" }
             insert?(text, status)
         case .keepAsLatest(let text, let status):
             KeyboardMemory.mark("keep_latest")
@@ -142,6 +155,7 @@ final class KeyboardDictationController {
             openJournal()
         case .closeJournal(let keep):
             // Runs after insert / keepAsLatest in the same effect list (KB3: delete only once delivered).
+            if keep { keptJournalId = journal?.id }
             journal?.release(delete: !keep, partial: keep ? journalPartial : nil)
             journal = nil
             journalPartial = nil
@@ -168,7 +182,12 @@ final class KeyboardDictationController {
         case .partial(let words): send(.partial(words))
         case .final(let words): send(.final(words))
         case .done: send(.recognitionDone)
-        case .dropped: send(.drop)
+        case .dropped:
+            if lastFailure == nil { lastFailure = .connection }
+            send(.drop)
+        case .rejected(let failure):
+            lastFailure = failure
+            send(.drop)
         }
     }
 
@@ -195,5 +214,150 @@ final class KeyboardDictationController {
             default: send(.micStopped) // our own stop: ends a flush; ignored otherwise
             }
         }
+    }
+}
+
+/// K5b, decision 8: offline with a cloud provider and no on-device recognition. Records into the journal only (KB3:
+/// the controller writes every chunk there first) and recognizes nothing; when the recording ends it reports
+/// `rejected(.offline)`, so the session ends it as interrupted and keeps the journal for Retry once online.
+final class KeyboardOfflineJournalBackend: KeyboardDictationBackend {
+    private var onEvent: ((KeyboardRecognitionEvent) -> Void)?
+
+    func startRecognition(onEvent: @escaping (KeyboardRecognitionEvent) -> Void) { self.onEvent = onEvent }
+    func sendAudio(_ pcm16k: Data) {}
+    func finishRecognition() {
+        let callback = onEvent
+        onEvent = nil
+        callback?(.rejected(.offline))
+    }
+    func cancelRecognition() { onEvent = nil }
+    func polish(_ text: String, completion: @escaping (Result<String, Error>) -> Void) {
+        completion(.failure(CancellationError()))
+    }
+}
+
+/// K5b (#58 Retry): re-sends a kept journal's recording to the provider — a new recognition of the same audio,
+/// nothing new recorded — then polishes when asked. Runs on the main actor; the audio is read segment by segment
+/// and sent in 85 ms chunks, 4× faster than real time (the realtime APIs take audio faster than it was spoken;
+/// tier B checks the pace). `cancel()` drops the result. One replay per instance.
+@MainActor
+final class KeyboardJournalReplay {
+    enum Outcome: Equatable {
+        /// `text` = what goes in (polished, or the words when polishing is off / failed); `spoken` = the words.
+        case done(text: String, spoken: String, status: KeyboardDictationSession.TextStatus)
+        case nothingHeard
+        case failed(KeyboardProviderFailure)
+    }
+
+    static let chunkBytes = 2720 // 85 ms of 16 kHz PCM16
+    static let pace: TimeInterval = 0.085 / 4
+
+    private let backend: KeyboardDictationBackend
+    private var segments: [URL] = []
+    private var file: FileHandle?
+    private var timer: Timer?
+    private var committed = ""
+    private var pending = ""
+    private var finished = false
+    private var completion: ((Outcome) -> Void)?
+    private var polish = false
+
+    init(backend: KeyboardDictationBackend) { self.backend = backend }
+
+    /// The journal's WAV segments, in order; nil when the journal or its audio is gone.
+    static func audio(_ store: RecoveryJournal.Store, id: String) -> [URL]? {
+        guard let entry = store.entry(id) else { return nil }
+        let urls = store.audioURLs(entry)
+        return urls.isEmpty ? nil : urls
+    }
+
+    /// Reads the segments lazily, one chunk per tick (a 30 min journal is ~57 MB: never all in the keyboard's memory).
+    func start(audio: [URL], polish: Bool, completion: @escaping (Outcome) -> Void) {
+        segments = audio.reversed()
+        self.polish = polish
+        self.completion = completion
+        KeyboardMemory.mark("retry_start")
+        backend.startRecognition { [weak self] event in
+            Task { @MainActor in self?.recognition(event) }
+        }
+        timer = Timer.scheduledTimer(withTimeInterval: Self.pace, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.tick() }
+        }
+    }
+
+    func cancel() {
+        timer?.invalidate()
+        timer = nil
+        try? file?.close()
+        file = nil
+        guard completion != nil else { return }
+        completion = nil
+        backend.cancelRecognition()
+    }
+
+    private func tick() {
+        guard let chunk = nextChunk() else {
+            timer?.invalidate()
+            timer = nil
+            backend.finishRecognition()
+            return
+        }
+        backend.sendAudio(chunk)
+    }
+
+    private func nextChunk() -> Data? {
+        while true {
+            if file == nil {
+                guard let url = segments.popLast(), let handle = try? FileHandle(forReadingFrom: url) else {
+                    if segments.isEmpty { return nil } else { continue }
+                }
+                handle.seek(toFileOffset: 44) // WAV header (RecoveryJournal.WavWriter)
+                file = handle
+            }
+            if let data = file?.readData(ofLength: Self.chunkBytes), !data.isEmpty { return data }
+            try? file?.close()
+            file = nil
+        }
+    }
+
+    private func recognition(_ event: KeyboardRecognitionEvent) {
+        guard completion != nil, !finished else { return }
+        switch event {
+        case .partial(let words): pending = words
+        case .final(let words):
+            committed += words
+            pending = ""
+        case .done:
+            finished = true
+            let text = (committed + pending).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty else { return end(.nothingHeard) }
+            guard polish else { return end(.done(text: text, spoken: text, status: .raw)) }
+            backend.polish(text) { [weak self] result in
+                Task { @MainActor in
+                    switch result {
+                    case .success(let polished) where !polished.isEmpty:
+                        self?.end(.done(text: polished, spoken: text, status: .polished))
+                    default:
+                        self?.end(.done(text: text, spoken: text, status: .polishFailed))
+                    }
+                }
+            }
+        case .dropped: stop(.connection)
+        case .rejected(let failure): stop(failure)
+        }
+    }
+
+    private func stop(_ failure: KeyboardProviderFailure) {
+        finished = true
+        timer?.invalidate()
+        timer = nil
+        end(.failed(failure))
+    }
+
+    private func end(_ outcome: Outcome) {
+        let callback = completion
+        completion = nil
+        KeyboardMemory.mark("retry_end")
+        callback?(outcome)
     }
 }

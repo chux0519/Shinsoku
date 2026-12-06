@@ -277,6 +277,16 @@ for fixtureName in streaming {
     check(k1.events.filter { $0 == .done || $0 == .dropped }.count == 1, "\(fixtureName) one end event")
 }
 
+// K5b: a refused key / quota reaches the keyboard as `rejected`; any other failure stays `dropped`.
+do {
+    let backend = ProviderDictationBackend(config: KeyboardProviderConfig(), profile: nil)
+    var got: [KeyboardRecognitionEvent] = []
+    backend.forward(.failed(.init(message: "Soniox error 401: Invalid API key")), to: { got.append($0) })
+    backend.forward(.failed(.init(message: "HTTP 429")), to: { got.append($0) })
+    backend.forward(.failed(.init(message: "example failure")), to: { got.append($0) })
+    check(got == [.rejected(.keyRejected), .rejected(.quota), .dropped], "K5b failure classes \(got)")
+}
+
 // MARK: Session edge cases
 
 do { // Bailian: audio before task-started is buffered, then flushed in order; finish waits for the start.

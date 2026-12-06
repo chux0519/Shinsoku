@@ -1,7 +1,7 @@
 import Foundation
 
 /// kb-inline-01 K5a: what the keyboard inserted (or holds for review) and the rules for taking it back — invariant
-/// KB7 (docs/design/state_invariants.md): Undo, the polished ↔ "What I said" swap and (K5b) Redo delete exactly the
+/// KB7 (docs/design/state_invariants.md): Undo, the polished ↔ "What I said" swap and Redo (K5b) delete exactly the
 /// text + suffix the keyboard inserted, and only while the host's context before the caret ends with exactly that
 /// text, nothing is selected and it is the same document. Pure (Foundation only) so `SessionChecks` drives it
 /// against a simulated host; `KeyboardViewController` turns the returned edits into `deleteBackward` /
@@ -120,6 +120,19 @@ enum KeyboardInsertRules {
         guard r.canSwap, canTakeBack(r, h) else { return nil }
         var next = r
         next.toggle()
+        next.placed(h)
+        return (next, [.deleteBackward(r.inserted.count), .insert(next.inserted)])
+    }
+
+    /// K5b Redo (#57): the same spoken words, polished again (another profile, or Retry after a failed polish),
+    /// replace exactly the inserted text. Checked against the host at the moment the new text arrives, not at the
+    /// tap (the person may have typed meanwhile). The suffix stays the one that was inserted. Nil = refused (KB7).
+    static func redo(_ r: KeyboardInsertion, polished: String, _ h: KeyboardHostSnapshot)
+        -> (KeyboardInsertion, [KeyboardHostEdit])?
+    {
+        guard canTakeBack(r, h), !polished.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        var next = KeyboardInsertion(polished: polished, spoken: r.spoken, suffix: r.suffix, documentId: h.documentId,
+                                     at: h.now, inField: false)
         next.placed(h)
         return (next, [.deleteBackward(r.inserted.count), .insert(next.inserted)])
     }

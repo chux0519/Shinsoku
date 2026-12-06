@@ -359,8 +359,10 @@ final class ProviderDictationBackend: KeyboardDictationBackend {
             }
         case .finished:
             onEvent(.done)
-        case .failed:
-            onEvent(.dropped)
+        case .failed(let error):
+            // K5b: a refused key / quota says so in the keyboard; anything else is a dropped connection.
+            let failure = KeyboardProviderFailure.classify(error.message)
+            onEvent(failure == .connection ? .dropped : .rejected(failure))
         }
     }
 }

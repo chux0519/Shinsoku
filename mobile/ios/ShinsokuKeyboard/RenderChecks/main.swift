@@ -4,16 +4,26 @@ import UIKit
 // Catalyst with SHINSOKU_HOST_RENDER, puts it into each K5a scene and writes PNGs (no simulator, no host app, no
 // recorder or provider). Not part of any Xcode target. Run: mobile/ios/ShinsokuKeyboard/RenderChecks/run.sh <out dir>
 
+/// SHINSOKU_RENDER_SCENES=a,b renders only those scenes.
+let only = Set((ProcessInfo.processInfo.environment["SHINSOKU_RENDER_SCENES"] ?? "").split(separator: ",").map(String.init))
 let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/k5a-render")
 try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 let scenes = ["idle", "listening", "listening-long", "polishing", "inserted", "as-said", "polish-failed", "undone",
-              "review"]
+              "review",
+              // K5b
+              "tray-pick", "tray-rule", "tray-many", "tray-redo", "redoing", "replaced", "path-no-key",
+              "path-kill-switch", "path-offline-ondevice", "path-offline-saves", "listening-ondevice",
+              "held-connection", "held-key", "held-offline", "retrying"]
+    .filter { only.isEmpty || only.contains($0) }
 // iPhone 17 portrait (402 pt, 226 keyboard), iPhone landscape (874 − 2 × 62 safe area, 176), iPhone Duo folded
 // outer (466 pt wide, 226).
 let canvases: [(name: String, size: CGSize)] = [
     ("iphone", CGSize(width: 402, height: 226)),
     ("iphone-landscape", CGSize(width: 750, height: 176)),
     ("duo-outer", CGSize(width: 466, height: 226)),
+    // K5b: iPhone Duo unfolded, portrait (669 pt) and landscape (951 pt, 176).
+    ("duo-inner", CGSize(width: 669, height: 226)),
+    ("duo-inner-landscape", CGSize(width: 951, height: 176)),
 ]
 var written = 0
 for style in [UIUserInterfaceStyle.dark, .light] {

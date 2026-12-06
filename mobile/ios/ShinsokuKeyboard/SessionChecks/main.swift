@@ -668,7 +668,7 @@ func kb7Run(seed: UInt64, steps: Int) -> String? {
     let userText = ["x", "y", "z!", "x y"]
     var trace: [String] = []
     for step in 0..<steps {
-        let ev = r.int(14)
+        let ev = r.int(16)
         trace.append("\(ev)")
         func fail(_ why: String) -> String { "seed \(seed) step \(step): \(why)\n  events: \(trace.suffix(16).joined(separator: " "))" }
         switch ev {
@@ -705,6 +705,18 @@ func kb7Run(seed: UInt64, steps: Int) -> String? {
                 if next.variant == rec.variant { return fail("swap did not toggle") }
                 record = next
             }
+        case 14, 15: // K5b Redo with another profile / polish Retry: the answer arrives now
+            guard let rec = record else { continue }
+            let answer = ["Chat: ab", "你好！", "OK.", rec.inserted, ""][r.int(5)]
+            let snap = h.snapshot()
+            if let (next, edits) = KeyboardInsertRules.redo(rec, polished: answer, snap) {
+                if !KeyboardInsertRules.canTakeBack(rec, snap) { return fail("KB7 redo without take-back") }
+                if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+                if next.spoken != rec.spoken { return fail("redo changed the spoken words") }
+                let before = String(h.chars[..<h.caret].map(\.c))
+                if !before.hasSuffix(next.inserted) { return fail("redo text not at the caret") }
+                record = next
+            }
         default: // Insert key after Undo
             guard let rec = record, let (next, edits) = KeyboardInsertRules.reinsert(rec, h.snapshot()) else { continue }
             if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
@@ -728,6 +740,140 @@ for seed in seeds {
         failures += 1
         print("FAIL KB7 model \(why)")
     }
+}
+
+// MARK: K5b — Redo (#57), continue = append, Record path (KB1 visible), tray, failures (#58)
+
+do {
+    var h = FakeHost()
+    h.type("Hi ", owner: 0)
+    var p = 0
+    let r0 = ins(nil, "um meet thursday")
+    let (r1, e1) = KeyboardInsertRules.insert(r0, h.snapshot())
+    _ = applyKeyboard(e1, &h, placement: &p)
+    guard let (r2, e2) = KeyboardInsertRules.redo(r1, polished: "Meet Thursday.", h.snapshot()) else {
+        fatalError("U20 redo refused")
+    }
+    check(e2 == [.deleteBackward(r1.inserted.count), .insert("Meet Thursday. ")]
+          && applyKeyboard(e2, &h, placement: &p) == nil && String(h.chars.map(\.c)) == "Hi Meet Thursday. ",
+          "U20 redo replaces exactly the inserted text (polish Retry after a failed polish)")
+    check(r2.canSwap && r2.spoken == r1.spoken && r2.inField, "U21 redo keeps the spoken words; What I said works")
+    var typed = h
+    typed.type("x", owner: 0)
+    check(KeyboardInsertRules.redo(r2, polished: "Other.", typed.snapshot()) == nil,
+          "U22 typed while the redo was polishing → not replaced")
+    var undone = r2
+    if let (u, eu) = KeyboardInsertRules.undo(r2, h.snapshot()) {
+        undone = u
+        _ = applyKeyboard(eu, &h, placement: &p)
+    }
+    check(KeyboardInsertRules.redo(undone, polished: "Other.", h.snapshot()) == nil, "U23 redo after Undo → refused")
+    var moved = h
+    moved.caret = 0
+    check(KeyboardInsertRules.redo(r2, polished: "Other.", moved.snapshot()) == nil, "U24 caret moved → no redo")
+    // Continue speaking = Record again: the second dictation is inserted after the first, which stays (append).
+    var a = FakeHost()
+    var pa = 0
+    let (f1, fe1) = KeyboardInsertRules.insert(ins("One.", "one"), a.snapshot())
+    _ = applyKeyboard(fe1, &a, placement: &pa)
+    let (_, fe2) = KeyboardInsertRules.insert(ins("Two.", "two"), a.snapshot())
+    check(fe2 == [.insert("Two. ")] && applyKeyboard(fe2, &a, placement: &pa) == nil
+          && String(a.chars.map(\.c)) == "One. Two. ", "U25 continue speaking appends, the first text stays")
+    check(!KeyboardInsertRules.canTakeBack(f1, a.snapshot()), "U25 the first dictation can no longer be taken back")
+}
+
+// Record path (KB1 visible): the key shows exactly the path the tap takes.
+do {
+    typealias P = KeyboardRecordPath
+    let none = KeyboardRecordConditions(killSwitchOn: true, fullAccess: true, keyPresent: false,
+                                        freeMemoryBytes: KeyboardMemory.startMinimum, micDenied: false)
+    check(P.decide(ok, streams: true, offline: false, route: .cloud) == .here(.normal), "P1 online with a key → here")
+    check(P.decide(none, streams: true, offline: false, route: nil) == .app(.gate(.noKey)), "P2 no key → Open Shinsoku · to add a key")
+    check(P.decide(cond { $0.fullAccess = false }, streams: true, offline: false, route: nil) == .app(.gate(.noFullAccess)),
+          "P3 no Full Access")
+    check(P.decide(cond { $0.killSwitchOn = false }, streams: true, offline: false, route: .cloud) == .app(.gate(.killSwitchOff)),
+          "P4 kill switch off → app, even with a backend")
+    check(P.decide(cond { $0.freeMemoryBytes = 0 }, streams: true, offline: false, route: .cloud) == .app(.gate(.lowMemory)),
+          "P5 low memory")
+    check(P.decide(cond { $0.micDenied = true }, streams: true, offline: false, route: .cloud) == .app(.gate(.micDenied)),
+          "P6 mic denied (kb.micDenied)")
+    check(P.decide(ok, streams: false, offline: false, route: nil) == .app(.recordsInApp), "P7 batch provider → app")
+    check(P.decide(ok, streams: true, offline: true, route: .onDeviceOffline) == .here(.onDeviceOffline),
+          "P8 offline + on-device → here, on this iPhone")
+    check(P.decide(ok, streams: true, offline: true, route: nil) == .here(.offlineSaves),
+          "P9 offline, no on-device → here, saved for later (decision 8)")
+    check(P.decide(none, streams: true, offline: true, route: nil) == .app(.gate(.noKey)),
+          "P10 offline without a key → app (nothing could transcribe it later)")
+    check(P.decide(none, streams: true, offline: false, route: .onDevice, onDeviceProvider: true) == .here(.normal),
+          "P11 on-device provider needs no key")
+    check(P.decide(none, streams: true, offline: false, route: nil, onDeviceProvider: true) == .app(.recordsInApp),
+          "P12 on-device provider unavailable here → app")
+    // The session's gate, given what the view controller hands it, takes the same path (seeded).
+    var r = Rng(state: 99)
+    for _ in 0..<5000 {
+        let c = KeyboardRecordConditions(killSwitchOn: r.chance(85), fullAccess: r.chance(85), keyPresent: r.chance(70),
+                                         freeMemoryBytes: r.chance(90) ? KeyboardMemory.startMinimum : 0,
+                                         micDenied: r.chance(10))
+        let route: P.Route? = [nil, .cloud, .onDevice, .onDeviceOffline][r.int(4)]
+        let offline = r.chance(30)
+        let onDeviceProvider = r.chance(15)
+        let path = P.decide(c, streams: r.chance(85), offline: offline, route: route, onDeviceProvider: onDeviceProvider)
+        let hasBackend = route != nil || path == .here(.offlineSaves)
+        var handed = P.gateConditions(c, route: route, onDeviceProvider: onDeviceProvider)
+        if path.recordsHere, hasBackend { handed.keyPresent = true } else {
+            handed = path.fallbackConditions(handed)
+            if !hasBackend, KeyboardRecordGate.canRecordHere(handed) { handed.keyPresent = false }
+        }
+        var s = S()
+        let fx = s.handle(.tapRecord(handed, polish: false))
+        if path.recordsHere != (s.phase == .starting) || path.recordsHere == opensApp(fx) {
+            check(false, "P13 key shows \(path), tap took \(s.phase) (KB1)")
+            break
+        }
+        // (`providerFailed` = a key and streaming but no backend: the factory never does that; the tap logs no_key.)
+        if case .app(.gate(let reason)) = path, reason != .providerFailed, fx != [.openApp(reason)] {
+            check(false, "P13 logged reason \(fx) ≠ shown \(reason)")
+            break
+        }
+    }
+}
+
+// Tray layout (#56 C).
+do {
+    typealias T = KeyboardTrayLayout
+    check(T.columns(width: 386) == 2 && T.columns(width: 450) == 2, "T1 phones and Duo outer: 2 columns")
+    check(T.columns(width: 653) == 3 && T.columns(width: 734) == 3, "T2 Duo unfolded / landscape: 3 columns")
+    check(T.rows(height: 168, note: false) == 3, "T3 portrait key rows: 3 rows")
+    check(T.rows(height: 118, note: false) == 2, "T4 landscape: 2 rows")
+    check(T.rows(height: 168, note: true) >= 2, "T5 the note keeps at least 2 rows")
+    check(T.cells(["a", "b", "c"], capacity: 6) == [.profile("a"), .profile("b"), .profile("c")], "T6 all fit")
+    check(T.cells(["a", "b", "c", "d", "e", "f", "g"], capacity: 6).last == .allProfiles
+          && T.cells(["a", "b", "c", "d", "e", "f", "g"], capacity: 6).count == 6, "T7 overflow → All profiles last")
+}
+
+// Failures (#58).
+do {
+    typealias PF = KeyboardProviderFailure
+    check(PF.classify("Soniox error 401: Invalid API key") == .keyRejected, "F1 401 → key not accepted")
+    check(PF.classify("HTTP 403") == .keyRejected, "F1 403")
+    check(PF.classify("Arrearage: account balance") == .quota && PF.classify("HTTP 429") == .quota, "F2 quota / rate limit")
+    check(PF.classify("Network error (NSURLErrorDomain -1009).") == .connection, "F3 anything else → connection")
+    typealias H = KeyboardHeldDictation
+    let lost = H(failure: .connection, text: "so um", journalId: "j").actions
+    check(lost.primary == .insert && lost.secondary == .retry && lost.chip == .dismiss, "F4 connection lost: Insert · Retry, Dismiss chip")
+    let key = H(failure: .keyRejected, text: "", journalId: "j").actions
+    check(key.primary == .openApp && key.secondary == .dismiss && key.chip == nil, "F5 key rejected: Open app · Dismiss")
+    let saved = H(failure: .offline, text: "", journalId: "j").actions
+    check(saved.primary == .retry && saved.secondary == .dismiss, "F6 offline saved: Retry · Dismiss")
+    check(H(failure: .offline, text: "", journalId: nil).actions.primary == .openApp, "F7 no journal → nothing to retry")
+    // The session side of an offline recording: the backend reports the end as a drop with no words, so nothing is
+    // inserted and the journal is kept for Retry / the app (KB3).
+    let (s, fx) = run([.tapRecord(ok, polish: true), .chunk, .chunk, .tapStop, .micStopped, .drop])
+    check(fx.suffix(2) == [.nothingHeard, .closeJournal(keep: true)] && s.phase == .idle,
+          "R37 offline (no recognizer): nothing inserted, journal kept")
+    let (_, fx2) = run([.tapRecord(ok, polish: true), .chunk, .final("so um "), .drop])
+    check(fx2.suffix(2) == [.insert("so um ", .interrupted), .closeJournal(keep: true)],
+          "R38 drop with words: delivered as interrupted (the keyboard holds it), journal kept")
 }
 
 // MARK: Resampler

@@ -13,12 +13,15 @@ final class KeyboardLivePane: UIView {
         case dimmed
         /// Review: the text to insert, text-primary.
         case review
+        /// K5b (#58): the dictation ended in a failure; the words stay, warning outline, a title says what happened.
+        case warning
     }
 
     private let label = UILabel()
     private var committed = ""
     private var pending = ""
     private var look = Look.listening
+    private var title: String?
     private static let insets = UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
 
     override init(frame: CGRect) {
@@ -46,15 +49,21 @@ final class KeyboardLivePane: UIView {
         fatalError("init(coder:) is not used")
     }
 
-    func show(committed: String, pending: String, look: Look) {
-        guard committed != self.committed || pending != self.pending || look != self.look else { return }
+    /// `title` (K5b): a first line in semibold warning colour (e.g. "Connection lost").
+    func show(committed: String, pending: String, look: Look, title: String? = nil) {
+        guard committed != self.committed || pending != self.pending || look != self.look || title != self.title
+        else { return }
         self.committed = committed
         self.pending = pending
         self.look = look
-        accessibilityValue = look == .listening ? committed : committed + pending
-        layer.borderWidth = look == .listening ? 1.5 : 0
+        self.title = title
+        let words = look == .listening ? committed : committed + pending
+        accessibilityValue = [title, words].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ". ")
+        layer.borderWidth = look == .listening || look == .warning ? 1.5 : 0
         render()
     }
+
+    private var outline: UIColor { look == .warning ? KeyboardTheme.warning : KeyboardTheme.danger }
 
     /// Landscape keyboards (176 pt) use 15 pt, 2 lines; portrait 17 pt (DESIGN §3, research #53).
     var compact = false {
@@ -68,14 +77,14 @@ final class KeyboardLivePane: UIView {
 
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
-        layer.borderColor = KeyboardTheme.danger.resolvedColor(with: traitCollection).cgColor
+        layer.borderColor = outline.resolvedColor(with: traitCollection).cgColor
         render()
     }
 
     private var lastRendered: (width: CGFloat, height: CGFloat, text: NSAttributedString)?
 
     private func render() {
-        layer.borderColor = KeyboardTheme.danger.resolvedColor(with: traitCollection).cgColor
+        layer.borderColor = outline.resolvedColor(with: traitCollection).cgColor
         let width = bounds.width - Self.insets.left - Self.insets.right
         let height = bounds.height - Self.insets.top - Self.insets.bottom
         guard width > 0, height > 0 else { return }
@@ -84,15 +93,29 @@ final class KeyboardLivePane: UIView {
         paragraph.lineHeightMultiple = 1.2
         paragraph.lineBreakMode = .byWordWrapping
         let primary: UIColor = look == .dimmed ? KeyboardTheme.textTertiary : KeyboardTheme.text
-        let full = NSMutableAttributedString(string: committed, attributes: [
+        let body = NSMutableAttributedString(string: committed, attributes: [
             .font: font, .foregroundColor: primary, .paragraphStyle: paragraph,
         ])
-        full.append(NSAttributedString(string: pending, attributes: [
+        body.append(NSAttributedString(string: pending, attributes: [
             .font: font, .foregroundColor: KeyboardTheme.textTertiary, .paragraphStyle: paragraph,
         ]))
         let lineHeight = font.lineHeight * paragraph.lineHeightMultiple
         let maxLines = max(1, Int((height + 0.5) / lineHeight))
-        let fitted = KeyboardTailLines.fit(full, width: width, maxLines: maxLines)
+        // The title line stays; the words get the remaining lines (last whole lines, decision 10).
+        let fitted: NSAttributedString
+        if let title, !title.isEmpty {
+            let titled = NSMutableAttributedString(string: title, attributes: [
+                .font: UIFont.systemFont(ofSize: compact ? 14 : 15, weight: .semibold),
+                .foregroundColor: KeyboardTheme.warning, .paragraphStyle: paragraph,
+            ])
+            if body.length > 0 {
+                titled.append(NSAttributedString(string: "\n", attributes: [.font: font, .paragraphStyle: paragraph]))
+                titled.append(KeyboardTailLines.fit(body, width: width, maxLines: max(1, maxLines - 1)))
+            }
+            fitted = titled
+        } else {
+            fitted = KeyboardTailLines.fit(body, width: width, maxLines: maxLines)
+        }
         if let last = lastRendered, last.width == width, last.height == height, last.text == fitted { return }
         lastRendered = (width, height, fitted)
         label.attributedText = fitted
