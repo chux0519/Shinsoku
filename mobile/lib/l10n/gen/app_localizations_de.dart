@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -899,4 +898,65 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Pro holen';
+
+  @override
+  String get recoveredTitle => 'Wiederhergestelltes Diktat';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere',
+      one: '1 weiteres',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'Die Tastatur wurde beendet, bevor dies transkribiert war. Die Aufnahme bleibt auf diesem iPhone, bis du sie einfügst oder verwirfst.';
+
+  @override
+  String get recoveredInsert => 'Einfügen';
+
+  @override
+  String get recoveredDiscard => 'Verwerfen';
+
+  @override
+  String get recoveredTranscribing => 'Wird transkribiert …';
+
+  @override
+  String get recoveredFailed => 'Transkription fehlgeschlagen.';
+
+  @override
+  String get recoveredTryAgain => 'Erneut versuchen';
+
+  @override
+  String get recoveredInserted =>
+      'Zu Entwürfen hinzugefügt. Füge es über die Tastatur ein.';
+
+  @override
+  String get recoveredCopied => 'Kopiert.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Verbindung unterbrochen · ein Teil wurde bereits eingefügt';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Verbindung unterbrochen · ein Teil ist bereits dein letztes Diktat';
+
+  @override
+  String get recoveredAbout => 'Über wiederhergestellte Diktate';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Wiederhergestelltes Diktat · $duration';
+  }
 }

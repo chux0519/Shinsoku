@@ -1639,6 +1639,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get Pro'**
   String get proUnlockShort;
+
+  /// Title of the Record screen card for a keyboard dictation that stopped before its text was delivered (kb-inline-01 K4).
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered dictation'**
+  String get recoveredTitle;
+
+  /// Recovered card metadata: when the dictation started and how long its audio is (m:ss).
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {duration}'**
+  String recoveredMeta(String time, String duration);
+
+  /// Recovered card metadata: more recovered dictations waiting behind this one.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more} other{{count} more}}'**
+  String recoveredMore(int count);
+
+  /// Recovered card body before it is transcribed.
+  ///
+  /// In en, this message translates to:
+  /// **'The keyboard stopped before this was transcribed. The audio stays on this iPhone until you insert or discard it.'**
+  String get recoveredBody;
+
+  /// Recovered card button: transcribe the audio and make it the latest dictation (keyboard Insert key, Drafts, clipboard).
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get recoveredInsert;
+
+  /// Recovered card button: delete the recovered audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get recoveredDiscard;
+
+  /// Recovered card while the audio is being transcribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribing…'**
+  String get recoveredTranscribing;
+
+  /// Recovered card: transcription failed; followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t transcribe.'**
+  String get recoveredFailed;
+
+  /// Recovered card button after a failed transcription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get recoveredTryAgain;
+
+  /// Snack bar after Insert on the Recovered card.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Drafts. Insert it from the keyboard.'**
+  String get recoveredInserted;
+
+  /// Snack bar after Copy on the Recovered card.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get recoveredCopied;
+
+  /// Recovered card: the network dropped and the words heard until then were already inserted; Try again transcribes the whole audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost · part of this was already inserted'**
+  String get recoveredPartialInserted;
+
+  /// Recovered card: the network dropped and the words heard until then were kept as the latest dictation.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost · part of this is already your latest dictation'**
+  String get recoveredPartialLatest;
+
+  /// Recovered card: tooltip / label of the info button that shows or hides the explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'About recovered dictations'**
+  String get recoveredAbout;
+
+  /// Recovered card in its one-row form (little space): tap opens the full card. duration is m:ss.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered dictation · {duration}'**
+  String recoveredRow(String duration);
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -897,4 +896,65 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Ottieni Pro';
+
+  @override
+  String get recoveredTitle => 'Dettatura recuperata';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'altre $count',
+      one: '1 altra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'La tastiera si è fermata prima della trascrizione. L’audio resta su questo iPhone finché non lo inserisci o lo elimini.';
+
+  @override
+  String get recoveredInsert => 'Inserisci';
+
+  @override
+  String get recoveredDiscard => 'Elimina';
+
+  @override
+  String get recoveredTranscribing => 'Trascrizione…';
+
+  @override
+  String get recoveredFailed => 'Trascrizione non riuscita.';
+
+  @override
+  String get recoveredTryAgain => 'Riprova';
+
+  @override
+  String get recoveredInserted =>
+      'Aggiunto alle bozze. Inseriscilo dalla tastiera.';
+
+  @override
+  String get recoveredCopied => 'Copiato.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Connessione persa · una parte è già stata inserita';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Connessione persa · una parte è già la tua ultima dettatura';
+
+  @override
+  String get recoveredAbout => 'Informazioni sulle dettature recuperate';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Dettatura recuperata · $duration';
+  }
 }

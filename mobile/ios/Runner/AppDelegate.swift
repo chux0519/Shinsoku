@@ -269,6 +269,8 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     }
 
     ProfileGroupChannel.register(messenger: messenger)
+    // kb-inline-01 K4: the keyboard's recovery journals (Record screen's "Recovered" card).
+    RecoveryJournalChannel.register(messenger: messenger)
     ProStore.shared.register(messenger: messenger)
     KeychainGroupChannel.register(messenger: messenger)
 

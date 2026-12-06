@@ -253,5 +253,20 @@
   "proLockedFieldRules": "As regras de campo precisam do Shinsoku Pro. As regras que você definir ficam salvas e voltam a valer quando o Pro for desbloqueado.",
   "proLockedUseInApps": "Para trocar de perfil pelo Atalhos, é preciso o Shinsoku Pro.",
   "proLockedDesktop": "Use este iPhone como microfone sem fio do Shinsoku no seu Mac ou PC: você fala aqui e o texto aparece no computador. Computador faz parte do Shinsoku Pro.",
-  "proUnlockShort": "Obter Pro"
+  "proUnlockShort": "Obter Pro",
+  "recoveredTitle": "Ditado recuperado",
+  "recoveredMeta": "{time} · {duration}",
+  "recoveredMore": "{count, plural, =1{mais 1} other{mais {count}}}",
+  "recoveredBody": "O teclado parou antes da transcrição. O áudio fica neste iPhone até você inserir ou descartar.",
+  "recoveredInsert": "Inserir",
+  "recoveredDiscard": "Descartar",
+  "recoveredTranscribing": "Transcrevendo…",
+  "recoveredFailed": "Não foi possível transcrever.",
+  "recoveredTryAgain": "Tentar de novo",
+  "recoveredInserted": "Adicionado aos rascunhos. Insira pelo teclado.",
+  "recoveredCopied": "Copiado.",
+  "recoveredPartialInserted": "Conexão perdida · parte disto já foi inserida",
+  "recoveredPartialLatest": "Conexão perdida · parte disto já é seu último ditado",
+  "recoveredAbout": "Sobre ditados recuperados",
+  "recoveredRow": "Ditado recuperado · {duration}"
 }

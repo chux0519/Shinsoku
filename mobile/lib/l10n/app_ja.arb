@@ -253,5 +253,20 @@
   "proLockedFieldRules": "入力欄ルールにはShinsoku Proが必要です。設定したルールは保持され、Proのロックを解除すると再び適用されます。",
   "proLockedUseInApps": "「ショートカット」からプロファイルを切り替えるにはShinsoku Proが必要です。",
   "proLockedDesktop": "このiPhoneを、MacやPCで使うShinsokuのワイヤレスマイクにできます。ここで話すと、テキストがコンピュータに入力されます。デスクトップはShinsoku Proの機能です。",
-  "proUnlockShort": "Proを入手"
+  "proUnlockShort": "Proを入手",
+  "recoveredTitle": "復元された音声入力",
+  "recoveredMeta": "{time} · {duration}",
+  "recoveredMore": "{count, plural, other{ほか{count}件}}",
+  "recoveredBody": "文字起こしの前にキーボードが終了しました。挿入または破棄するまで、音声はこのiPhoneに保存されます。",
+  "recoveredInsert": "挿入",
+  "recoveredDiscard": "破棄",
+  "recoveredTranscribing": "文字起こし中…",
+  "recoveredFailed": "文字起こしできませんでした。",
+  "recoveredTryAgain": "再試行",
+  "recoveredInserted": "下書きに追加しました。キーボードから挿入できます。",
+  "recoveredCopied": "コピーしました。",
+  "recoveredPartialInserted": "接続が切れました · 一部はすでに挿入済みです",
+  "recoveredPartialLatest": "接続が切れました · 一部はすでに最新の音声入力です",
+  "recoveredAbout": "復元された音声入力について",
+  "recoveredRow": "復元された音声入力 · {duration}"
 }

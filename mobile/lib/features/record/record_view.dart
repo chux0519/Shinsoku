@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
@@ -39,6 +40,7 @@ class RecordView extends StatefulWidget {
     this.onOpenMicrophoneSettings,
     this.onOpenSettings,
     this.profileReason,
+    this.recovered,
     super.key,
   });
 
@@ -79,6 +81,10 @@ class RecordView extends StatefulWidget {
   /// "Chat · set by you": which profile is active and why (profile-01).
   final String? profileReason;
 
+  /// kb-inline-01 K4: the "Recovered" card (`RecoveredCard`), shown above the
+  /// transcript while idle and not editing.
+  final Widget? recovered;
+
   @override
   State<RecordView> createState() => RecordViewState();
 }
@@ -86,6 +92,10 @@ class RecordView extends StatefulWidget {
 class RecordViewState extends State<RecordView> {
   final _controller = SkTranscriptController();
   final _focus = FocusNode(debugLabel: 'transcript');
+
+  /// Keeps the transcript field's element (and the IME link) when the
+  /// Recovered card comes or goes around it.
+  final _transcriptKey = GlobalKey(debugLabel: 'record-transcript');
 
   /// The phase the area last showed.
   LivePhase _phase = LivePhase.idle;
@@ -288,6 +298,34 @@ class RecordViewState extends State<RecordView> {
         // A short pane (iPhone Duo tabletop) drops the page title: the
         // status line already says where you are.
         final showHeader = !editing && constraints.maxHeight >= 560;
+        final showRecovered =
+            widget.recovered != null &&
+            !editing &&
+            widget.captureState == CaptureState.idle;
+        final transcript = KeyedSubtree(
+          key: _transcriptKey,
+          child: SkTranscriptArea(
+            key: const ValueKey('record-transcript'),
+            fieldKey: const ValueKey('record-transcript-field'),
+            semanticsIdentifier: 'transcript-area',
+            controller: _controller,
+            focusNode: _focus,
+            readOnly: _readOnly,
+            dimmed: _phase == LivePhase.processing,
+            followEnd: _readOnly,
+            minHeight: 72,
+            // With the Recovered card up the hint would
+            // only be squeezed (the card says what to do).
+            placeholder: showRecovered
+                ? null
+                : switch (_phase) {
+                    LivePhase.connecting || LivePhase.listening =>
+                      context.l10n.recordListeningPlaceholder,
+                    LivePhase.idle => context.l10n.recordPlaceholder,
+                    _ => null,
+                  },
+          ),
+        );
         return CustomScrollView(
           slivers: [
             SliverFillRemaining(
@@ -317,25 +355,31 @@ class RecordViewState extends State<RecordView> {
                     const SizedBox(height: SkSpace.l),
                     // Keyed: the header and selector come and go with focus;
                     // the field must keep its element (and the IME link).
+                    // K4: the Recovered card shares this slot with the
+                    // transcript and scrolls inside it, so it never pushes
+                    // the profile picker or the record button off screen.
+                    // K4: with the Recovered card up, it shares this slot
+                    // with the transcript and scrolls inside it, so it never
+                    // pushes the profile picker or the record button off
+                    // screen. Without it the slot is the transcript alone
+                    // (the global key carries the field across both).
                     Expanded(
                       key: const ValueKey('record-transcript-slot'),
-                      child: SkTranscriptArea(
-                        key: const ValueKey('record-transcript'),
-                        fieldKey: const ValueKey('record-transcript-field'),
-                        semanticsIdentifier: 'transcript-area',
-                        controller: _controller,
-                        focusNode: _focus,
-                        readOnly: _readOnly,
-                        dimmed: _phase == LivePhase.processing,
-                        followEnd: _readOnly,
-                        minHeight: 72,
-                        placeholder: switch (_phase) {
-                          LivePhase.connecting || LivePhase.listening =>
-                            context.l10n.recordListeningPlaceholder,
-                          LivePhase.idle => context.l10n.recordPlaceholder,
-                          _ => null,
-                        },
-                      ),
+                      child: showRecovered
+                          ? _SlotIntrinsicHeight(
+                              height: 72,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  // Up to nearly all of the slot (it scrolls,
+                                  // or shrinks to one row when that is not
+                                  // enough); the transcript keeps the rest.
+                                  Flexible(flex: 9, child: widget.recovered!),
+                                  Expanded(child: transcript),
+                                ],
+                              ),
+                            )
+                          : transcript,
                     ),
                     const SizedBox(height: SkSpace.m),
                     if (!editing) ...[
@@ -497,4 +541,42 @@ class _Optional extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Reports a fixed intrinsic height for the transcript slot, so the page
+/// (which sizes itself by its content) lays out as if only the transcript's
+/// minimum were there; the Recovered card takes what is left and scrolls.
+class _SlotIntrinsicHeight extends SingleChildRenderObjectWidget {
+  const _SlotIntrinsicHeight({required this.height, super.child});
+
+  final double height;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderSlotIntrinsicHeight(height);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderSlotIntrinsicHeight renderObject,
+  ) {
+    renderObject.height = height;
+  }
+}
+
+class _RenderSlotIntrinsicHeight extends RenderProxyBox {
+  _RenderSlotIntrinsicHeight(this._height);
+
+  double _height;
+  set height(double value) {
+    if (value == _height) return;
+    _height = value;
+    markNeedsLayout();
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) => _height;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) => _height;
 }

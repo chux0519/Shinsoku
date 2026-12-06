@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -885,6 +884,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Get Pro';
+
+  @override
+  String get recoveredTitle => 'Recovered dictation';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more',
+      one: '1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'The keyboard stopped before this was transcribed. The audio stays on this iPhone until you insert or discard it.';
+
+  @override
+  String get recoveredInsert => 'Insert';
+
+  @override
+  String get recoveredDiscard => 'Discard';
+
+  @override
+  String get recoveredTranscribing => 'Transcribing…';
+
+  @override
+  String get recoveredFailed => 'Couldn\'t transcribe.';
+
+  @override
+  String get recoveredTryAgain => 'Try again';
+
+  @override
+  String get recoveredInserted =>
+      'Added to Drafts. Insert it from the keyboard.';
+
+  @override
+  String get recoveredCopied => 'Copied.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Connection lost · part of this was already inserted';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Connection lost · part of this is already your latest dictation';
+
+  @override
+  String get recoveredAbout => 'About recovered dictations';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Recovered dictation · $duration';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -1798,4 +1858,65 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get proUnlockShort => '[Ĝéţ Prö lö]';
+
+  @override
+  String get recoveredTitle => '[Réçövéréđ đîçţàţîöñ lörém î]';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '[$time ·  lö$duration]';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count möré lö',
+      one: '1 möré lö',
+    );
+    return '[$_temp0]';
+  }
+
+  @override
+  String get recoveredBody =>
+      '[Ţhé kéýböàrđ šţöppéđ béföré ţhîš wàš ţràñšçrîbéđ. Ţhé àüđîö šţàýš öñ ţhîš îPhöñé üñţîl ýöü îñšérţ ör đîšçàrđ îţ. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpî]';
+
+  @override
+  String get recoveredInsert => '[Îñšérţ lö]';
+
+  @override
+  String get recoveredDiscard => '[Đîšçàrđ lö]';
+
+  @override
+  String get recoveredTranscribing => '[Ţràñšçrîbîñĝ… löré]';
+
+  @override
+  String get recoveredFailed => '[Çöülđñ\'ţ ţràñšçrîbé. lörém î]';
+
+  @override
+  String get recoveredTryAgain => '[Ţrý àĝàîñ lör]';
+
+  @override
+  String get recoveredInserted =>
+      '[Àđđéđ ţö Đràfţš. Îñšérţ îţ fröm ţhé kéýböàrđ. lörém îpšüm đölör]';
+
+  @override
+  String get recoveredCopied => '[Çöpîéđ. lö]';
+
+  @override
+  String get recoveredPartialInserted =>
+      '[Çöññéçţîöñ löšţ · pàrţ öf ţhîš wàš àlréàđý îñšérţéđ lörém îpšüm đölör š]';
+
+  @override
+  String get recoveredPartialLatest =>
+      '[Çöññéçţîöñ löšţ · pàrţ öf ţhîš îš àlréàđý ýöür làţéšţ đîçţàţîöñ lörém îpšüm đölör šîţ àm]';
+
+  @override
+  String get recoveredAbout => '[Àböüţ réçövéréđ đîçţàţîöñš lörém îpš]';
+
+  @override
+  String recoveredRow(String duration) {
+    return '[Réçövéréđ đîçţàţîöñ ·  lörém îp$duration]';
+  }
 }

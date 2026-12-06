@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -890,6 +889,67 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Obter Pro';
+
+  @override
+  String get recoveredTitle => 'Ditado recuperado';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mais $count',
+      one: 'mais 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'O teclado parou antes da transcrição. O áudio fica neste iPhone até você inserir ou descartar.';
+
+  @override
+  String get recoveredInsert => 'Inserir';
+
+  @override
+  String get recoveredDiscard => 'Descartar';
+
+  @override
+  String get recoveredTranscribing => 'Transcrevendo…';
+
+  @override
+  String get recoveredFailed => 'Não foi possível transcrever.';
+
+  @override
+  String get recoveredTryAgain => 'Tentar de novo';
+
+  @override
+  String get recoveredInserted =>
+      'Adicionado aos rascunhos. Insira pelo teclado.';
+
+  @override
+  String get recoveredCopied => 'Copiado.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Conexão perdida · parte disto já foi inserida';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Conexão perdida · parte disto já é seu último ditado';
+
+  @override
+  String get recoveredAbout => 'Sobre ditados recuperados';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Ditado recuperado · $duration';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1777,4 +1837,65 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get proUnlockShort => 'Obter Pro';
+
+  @override
+  String get recoveredTitle => 'Ditado recuperado';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mais $count',
+      one: 'mais 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'O teclado parou antes da transcrição. O áudio fica neste iPhone até você inserir ou descartar.';
+
+  @override
+  String get recoveredInsert => 'Inserir';
+
+  @override
+  String get recoveredDiscard => 'Descartar';
+
+  @override
+  String get recoveredTranscribing => 'Transcrevendo…';
+
+  @override
+  String get recoveredFailed => 'Não foi possível transcrever.';
+
+  @override
+  String get recoveredTryAgain => 'Tentar de novo';
+
+  @override
+  String get recoveredInserted =>
+      'Adicionado aos rascunhos. Insira pelo teclado.';
+
+  @override
+  String get recoveredCopied => 'Copiado.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Conexão perdida · parte disto já foi inserida';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Conexão perdida · parte disto já é seu último ditado';
+
+  @override
+  String get recoveredAbout => 'Sobre ditados recuperados';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Ditado recuperado · $duration';
+  }
 }

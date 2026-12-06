@@ -253,5 +253,20 @@
   "proLockedFieldRules": "欄位規則需要 Shinsoku Pro。你設定的規則會保留，解鎖 Pro 後會再次生效。",
   "proLockedUseInApps": "從「捷徑」切換模式需要 Shinsoku Pro。",
   "proLockedDesktop": "將這部 iPhone 當作 Mac 或 PC 上 Shinsoku 的無線麥克風：在這裡說話，文字就會出現在電腦上。電腦功能屬於 Shinsoku Pro。",
-  "proUnlockShort": "取得 Pro"
+  "proUnlockShort": "取得 Pro",
+  "recoveredTitle": "已復原的聽寫",
+  "recoveredMeta": "{time} · {duration}",
+  "recoveredMore": "{count, plural, other{另有 {count} 則}}",
+  "recoveredBody": "鍵盤在轉寫完成前停止了。音訊會保留在這部 iPhone 上，直到你插入或捨棄。",
+  "recoveredInsert": "插入",
+  "recoveredDiscard": "捨棄",
+  "recoveredTranscribing": "正在轉寫…",
+  "recoveredFailed": "無法轉寫。",
+  "recoveredTryAgain": "再試一次",
+  "recoveredInserted": "已加入草稿。可從鍵盤插入。",
+  "recoveredCopied": "已拷貝。",
+  "recoveredPartialInserted": "連線中斷 · 部分內容已插入",
+  "recoveredPartialLatest": "連線中斷 · 部分內容已是最近一次聽寫",
+  "recoveredAbout": "關於已復原的聽寫",
+  "recoveredRow": "已復原的聽寫 · {duration}"
 }

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -850,4 +849,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Proを入手';
+
+  @override
+  String get recoveredTitle => '復元された音声入力';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ほか$count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      '文字起こしの前にキーボードが終了しました。挿入または破棄するまで、音声はこのiPhoneに保存されます。';
+
+  @override
+  String get recoveredInsert => '挿入';
+
+  @override
+  String get recoveredDiscard => '破棄';
+
+  @override
+  String get recoveredTranscribing => '文字起こし中…';
+
+  @override
+  String get recoveredFailed => '文字起こしできませんでした。';
+
+  @override
+  String get recoveredTryAgain => '再試行';
+
+  @override
+  String get recoveredInserted => '下書きに追加しました。キーボードから挿入できます。';
+
+  @override
+  String get recoveredCopied => 'コピーしました。';
+
+  @override
+  String get recoveredPartialInserted => '接続が切れました · 一部はすでに挿入済みです';
+
+  @override
+  String get recoveredPartialLatest => '接続が切れました · 一部はすでに最新の音声入力です';
+
+  @override
+  String get recoveredAbout => '復元された音声入力について';
+
+  @override
+  String recoveredRow(String duration) {
+    return '復元された音声入力 · $duration';
+  }
 }

@@ -23,11 +23,23 @@ final class KeyboardDictationController {
     private let recorder = WebAudioRecorder()
     private let backend: KeyboardDictationBackend?
     private weak var host: UIView?
+    /// KB3: this dictation's recovery journal (App Group); nil when it could not be opened (the dictation goes on,
+    /// logged as `journal: unavailable`).
+    private var journal: RecoveryJournal.Recorder?
+    /// Written into the journal entry at the tap (names only, never a key; KB6).
+    private var journalProvider = ""
+    private var journalProfileId: String?
+    /// KB3: what an interrupted delivery did with its partial text, for the kept journal (`inserted` / `latest`).
+    private var journalPartial: String?
+    /// The App Group store; tests and builds without the group get nil (no journal, dictation unaffected).
+    private let journalStore: RecoveryJournal.Store?
     private static let log = Logger(subsystem: "net.potafree.shinsoku.keyboard", category: "dictation")
 
-    init(host: UIView, backend: KeyboardDictationBackend?) {
+    init(host: UIView, backend: KeyboardDictationBackend?,
+         journalStore: RecoveryJournal.Store? = RecoveryJournal.Store.standard()) {
         self.host = host
         self.backend = backend
+        self.journalStore = journalStore
         recorder.onEvent = { [weak self] in self?.recorderEvent($0) }
         recorder.onAudio = { [weak self] data in self?.audio(data) }
     }
@@ -42,7 +54,11 @@ final class KeyboardDictationController {
                                  micDenied: KeyboardRecordSettings.micDenied(appGroup))
     }
 
-    func recordTapped(_ conditions: KeyboardRecordConditions, polish: Bool) {
+    /// `provider` / `profileId` go into the recovery journal so the app can say what it was (KB3).
+    func recordTapped(_ conditions: KeyboardRecordConditions, polish: Bool, provider: String = "",
+                      profileId: String? = nil) {
+        journalProvider = provider
+        journalProfileId = profileId
         KeyboardMemory.mark("tap_record")
         let reason = KeyboardRecordGate.fallbackReason(conditions)
         Self.log.notice("""
@@ -110,12 +126,35 @@ final class KeyboardDictationController {
             }
         case .insert(let text, let status):
             KeyboardMemory.mark("insert")
+            if status == .interrupted { journalPartial = "inserted" }
             insert?(text, status)
         case .keepAsLatest(let text, let status):
             KeyboardMemory.mark("keep_latest")
+            if status == .interrupted { journalPartial = "latest" }
             keepAsLatest?(text, status)
         case .nothingHeard:
             nothingHeard?()
+        case .openJournal:
+            openJournal()
+        case .closeJournal(let keep):
+            // Runs after insert / keepAsLatest in the same effect list (KB3: delete only once delivered).
+            journal?.release(delete: !keep, partial: keep ? journalPartial : nil)
+            journal = nil
+            journalPartial = nil
+        }
+    }
+
+    private func openJournal() {
+        journal?.release(delete: true) // never two at once (the session closes before it opens)
+        journal = nil
+        journalPartial = nil
+        guard let store = journalStore else { return }
+        store.prune() // store cap: oldest finished journals first
+        do {
+            journal = try RecoveryJournal.Recorder(store: store, provider: journalProvider,
+                                                   profileId: journalProfileId)
+        } catch {
+            Self.log.error("journal: unavailable")
         }
     }
 
@@ -133,6 +172,7 @@ final class KeyboardDictationController {
         let live = session.phase == .starting || session.phase == .recording || session.flushing
         guard live else { return send(.chunk) } // a stray: the session stops the page again (KB2)
         if session.phase == .starting { KeyboardMemory.mark("capture_audio") }
+        journal?.append(pcm16: pcm16k) // KB3: on disk before the provider sees it
         send(.chunk)
         backend?.sendAudio(pcm16k)
         if session.phase == .recording, KeyboardMemory.available < KeyboardMemory.keepMinimum { send(.lowMemory) }

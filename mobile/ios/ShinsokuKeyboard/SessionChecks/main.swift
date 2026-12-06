@@ -79,12 +79,13 @@ do { // KB1: kill switch off → app path only.
 }
 do { // KB1: NotAllowedError while starting → stop + app.
     let (s, fx) = run([.tapRecord(ok, polish: true), .micDenied])
-    check(fx == [.startMic, .startRecognition, .stopMic("mic_denied"), .cancelRecognition, .openApp(.micDenied)]
-          && s.phase == .idle, "R2 mic denied while starting → app")
+    check(fx == [.openJournal, .startMic, .startRecognition, .stopMic("mic_denied"), .cancelRecognition,
+                 .openApp(.micDenied), .closeJournal(keep: false)]
+          && s.phase == .idle, "R2 mic denied while starting → app, empty journal deleted")
 }
 do { // KB1: no audio before the start timeout → app.
     let (_, fx) = run([.tapRecord(ok, polish: true), .startTimeout])
-    check(fx.last == .openApp(.startTimeout), "R3 start timeout → app")
+    check(fx.suffix(2) == [.openApp(.startTimeout), .closeJournal(keep: false)], "R3 start timeout → app")
 }
 do { // KB1: never both — a failure after audio never opens the app.
     let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .startTimeout, .micDenied, .lowMemory, .drop])
@@ -152,13 +153,13 @@ do { // Kill mid-recording: fresh state, mic off, nothing inserted later.
 }
 do { // Low memory while starting → app; while recording → finish with what was heard.
     let (_, a) = run([.tapRecord(ok, polish: true), .lowMemory])
-    check(a.last == .openApp(.lowMemory), "R18 low memory while starting → app")
+    check(a.contains(.openApp(.lowMemory)), "R18 low memory while starting → app")
     let (_, b) = run([.tapRecord(ok, polish: false), .chunk, .final("kept"), .lowMemory, .recognitionDone])
     check(deliveries(b) == [.insert("kept", .raw)], "R18 low memory while recording keeps words")
 }
 do { // Provider fails before any audio → app (nothing to keep).
     let (_, fx) = run([.tapRecord(ok, polish: true), .drop])
-    check(fx.last == .openApp(.providerFailed), "R19 provider fails while starting → app")
+    check(fx.contains(.openApp(.providerFailed)), "R19 provider fails while starting → app")
 }
 do { // A second dictation after a dismissed one inserts again (dismiss is per dictation).
     let (_, fx) = run([.tapRecord(ok, polish: false), .chunk, .final("a"), .dismiss, .recognitionDone,
@@ -195,6 +196,42 @@ do { // Failures and the kill switch path keep the hard stop.
 do { // A recorder that never reports the flush still ends: its 0.5 s cap posts micStopped; dead-man too.
     let (_, fx) = run([.tapRecord(ok, polish: false), .chunk, .tapStop, .noPing])
     check(fx.last == .finishRecognition, "R24 page stopped while flushing → finish")
+}
+
+// KB3 recovery journal (K4).
+do { // Opened before the mic, so the first chunk has somewhere to go.
+    let (s, fx) = run([.tapRecord(ok, polish: true)])
+    check(fx.first == .openJournal && s.journalOpen, "R25 journal opens before the mic")
+    let (_, off) = run([.tapRecord(cond { $0.killSwitchOn = false }, polish: true)])
+    check(!off.contains(.openJournal), "R25 app path opens no journal")
+}
+do { // Inserted → deleted, after the insert.
+    let (s, fx) = run([.tapRecord(ok, polish: false), .chunk, .final("hi"), .tapStop, .micStopped, .recognitionDone])
+    check(fx.suffix(2) == [.insert("hi", .raw), .closeJournal(keep: false)] && !s.journalOpen,
+          "R26 inserted → journal deleted after the insert")
+}
+do { // Kept as the latest (dismissed) → deleted after the keep.
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("a"), .dismiss, .recognitionDone, .polishOk("A.")])
+    check(fx.suffix(2) == [.keepAsLatest("A.", .polished), .closeJournal(keep: false)], "R27 kept as latest → deleted")
+}
+do { // Drop → the text goes in, the audio stays for the app; also when nothing was recognized yet.
+    let (_, a) = run([.tapRecord(ok, polish: true), .chunk, .final("one "), .drop])
+    check(a.suffix(2) == [.insert("one ", .interrupted), .closeJournal(keep: true)], "R28 drop keeps the journal")
+    let (_, b) = run([.tapRecord(ok, polish: true), .chunk, .chunk, .drop])
+    check(b.suffix(2) == [.nothingHeard, .closeJournal(keep: true)], "R28 drop before any words keeps the audio")
+    let (_, c) = run([.tapRecord(ok, polish: false), .chunk, .tapStop, .drop])
+    check(c.last == .closeJournal(keep: true), "R28 drop while finishing keeps the journal")
+}
+do { // Kill mid-recording: no close at all (the journal stays on disk for the app).
+    var s = S()
+    let fx = run([.tapRecord(ok, polish: true), .chunk, .final("x"), .kill, .relaunch], on: &s)
+    check(!fx.contains { if case .closeJournal = $0 { return true } else { return false } } && !s.journalOpen,
+          "R29 kill leaves the journal")
+}
+do { // Polishing fails → raw text inserted → deleted (the words are in the field).
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("raw"), .tapStop, .micStopped,
+                       .recognitionDone, .polishFail])
+    check(fx.suffix(2) == [.insert("raw", .polishFailed), .closeJournal(keep: false)], "R30 polish fail → deleted")
 }
 
 // MARK: Seeded model test
@@ -252,6 +289,7 @@ struct Model {
     var lastPending = ""
     var sentToPolish: String?
     var polishAnswered: String?
+    var journalOpen = false      // KB3: what the effects so far did to this dictation's journal
 }
 
 func modelRun(seed: UInt64, steps: Int) -> String? {
@@ -271,7 +309,10 @@ func modelRun(seed: UInt64, steps: Int) -> String? {
         // Bookkeeping that depends on the phase the event arrived in.
         let newDictation = before.phase == .idle && { if case .tapRecord = ev { return true } else { return false } }()
         if newDictation { m = Model() }
-        if ev == .kill || ev == .relaunch { m.micLive = false; m = Model() }
+        if ev == .kill || ev == .relaunch { m.micLive = false; m = Model() } // the journal stays on disk
+        // KB3: a chunk the controller forwards (live) has a journal to land in first.
+        let live = before.phase == .starting || before.phase == .recording || before.flushing
+        if ev == .chunk && live && !m.journalOpen { return fail("KB3 chunk forwarded without an open journal") }
         if ev == .noPing && (before.phase == .starting || before.phase == .recording) { m.micLive = false }
         if ev == .dismiss && before.phase != .idle { m.dismissed = true }
         if ev == .chunk && before.phase == .starting { m.heardAudio = true }
@@ -289,8 +330,45 @@ func modelRun(seed: UInt64, steps: Int) -> String? {
             case .openApp: m.openedApp = true
             case .polish(let t): m.sentToPolish = t
             case .insert, .keepAsLatest, .nothingHeard: m.deliveredCount += 1
+            case .openJournal:
+                if m.journalOpen { return fail("KB3 a second journal opened") }
+                if fx.firstIndex(of: .openJournal)! > (fx.firstIndex(of: .startMic) ?? fx.count) {
+                    return fail("KB3 journal opened after the mic")
+                }
+                m.journalOpen = true
+            case .closeJournal(let keep):
+                if !m.journalOpen { return fail("KB3 closed a journal that was not open") }
+                m.journalOpen = false
+                // Delete only once delivered (insert / keep as latest / nothing heard), or when no audio was taken.
+                let delivered = fx.contains {
+                    switch $0 {
+                    case .insert(_, let st), .keepAsLatest(_, let st): return st != .interrupted
+                    case .nothingHeard: return ev != .drop
+                    default: return false
+                    }
+                }
+                let interrupted = fx.contains {
+                    switch $0 {
+                    case .insert(_, .interrupted), .keepAsLatest(_, .interrupted): return true
+                    case .nothingHeard: return ev == .drop
+                    default: return false
+                    }
+                }
+                if !keep && !delivered && m.heardAudio { return fail("KB3 journal deleted before delivery") }
+                if keep && !interrupted { return fail("KB3 journal kept without a reason") }
+                if interrupted && !keep { return fail("KB3 interrupted dictation lost its audio") }
             default: break
             }
+        }
+        // KB3: delivery effects come before the close (the text is placed before the audio is deleted).
+        if let close = fx.firstIndex(where: { if case .closeJournal = $0 { return true } else { return false } }),
+           let deliveredAt = fx.firstIndex(where: {
+               switch $0 { case .insert, .keepAsLatest, .nothingHeard: return true; default: return false }
+           }), deliveredAt > close {
+            return fail("KB3 journal closed before the delivery")
+        }
+        if m.journalOpen != (s.phase != .idle) || s.journalOpen != m.journalOpen {
+            return fail("KB3 journal open=\(m.journalOpen)/\(s.journalOpen) in \(s.phase)")
         }
 
         // KB1: an accepted tap yields exactly one path; the app path exactly when the gate says so.

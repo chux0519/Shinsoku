@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -895,4 +894,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Obtenir Pro';
+
+  @override
+  String get recoveredTitle => 'Dictée récupérée';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres',
+      one: '1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'Le clavier s’est arrêté avant la transcription. L’audio reste sur cet iPhone jusqu’à ce que vous l’insériez ou le supprimiez.';
+
+  @override
+  String get recoveredInsert => 'Insérer';
+
+  @override
+  String get recoveredDiscard => 'Supprimer';
+
+  @override
+  String get recoveredTranscribing => 'Transcription…';
+
+  @override
+  String get recoveredFailed => 'Échec de la transcription.';
+
+  @override
+  String get recoveredTryAgain => 'Réessayer';
+
+  @override
+  String get recoveredInserted =>
+      'Ajouté aux brouillons. Insérez-le depuis le clavier.';
+
+  @override
+  String get recoveredCopied => 'Copié.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Connexion perdue · une partie a déjà été insérée';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Connexion perdue · une partie est déjà votre dernière dictée';
+
+  @override
+  String get recoveredAbout => 'À propos des dictées récupérées';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Dictée récupérée · $duration';
+  }
 }

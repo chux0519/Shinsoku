@@ -79,6 +79,12 @@ struct KeyboardDictationSession {
         /// The field is gone: keep it as the latest dictation (Insert key, app), insert nothing here.
         case keepAsLatest(String, TextStatus)
         case nothingHeard
+        /// KB3: open this dictation's recovery journal (before the mic: every chunk goes there first).
+        case openJournal
+        /// KB3: the dictation ended. `keep` false = delete it (its text was inserted / kept as the latest, or no
+        /// audio was ever accepted); true = leave it for the app's "Recovered" card (a drop: the provider may
+        /// not have heard everything). After `kill` no effect runs: the journal stays for the app.
+        case closeJournal(keep: Bool)
     }
 
     private(set) var phase: Phase = .idle
@@ -97,6 +103,8 @@ struct KeyboardDictationSession {
     private(set) var flushing = false
     /// The raw text sent to polishing (the fallback when polishing fails).
     private var rawText = ""
+    /// KB3: this dictation's journal is open (from the accepted tap until the dictation ends).
+    private(set) var journalOpen = false
 
     /// What the live preview shows.
     var preview: String { committed + pending }
@@ -134,7 +142,8 @@ struct KeyboardDictationSession {
             dismissed = false
             polishWanted = polish
             micOn = true
-            return [.startMic, .startRecognition]
+            journalOpen = true
+            return [.openJournal, .startMic, .startRecognition]
         case .chunk:
             return [.stopMic("stray_chunk")] // a page that outlived its session (KB2)
         default:
@@ -262,11 +271,14 @@ struct KeyboardDictationSession {
         end([.stopMic(reason.rawValue), .cancelRecognition, .openApp(reason)])
     }
 
-    private mutating func end(_ effects: [Effect]) -> [Effect] {
+    /// Back to idle; closes the journal after `effects` (so an insert / keep-as-latest runs before the delete).
+    private mutating func end(_ effects: [Effect], keepJournal: Bool = false) -> [Effect] {
         phase = .idle
         micOn = false
         flushing = false
-        return effects
+        guard journalOpen else { return effects }
+        journalOpen = false
+        return effects + [.closeJournal(keep: keepJournal)]
     }
 
     /// The one delivery of this dictation (KB4); back to idle.
@@ -279,6 +291,7 @@ struct KeyboardDictationSession {
         } else {
             effect = .insert(text, status)
         }
-        return end([effect])
+        // KB3: an interrupted dictation keeps its audio (the provider may have missed the tail).
+        return end([effect], keepJournal: status == .interrupted)
     }
 }
