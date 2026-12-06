@@ -498,6 +498,229 @@ for seed in seeds {
     }
 }
 
+// MARK: KB7 — Undo / swap only remove what the keyboard inserted (K5a)
+
+/// A host field as `UITextDocumentProxy` shows it: characters with their author (0 = the person, n > 0 = the
+/// keyboard's n-th insert), a caret, a selection, a document id, and how much context the host reports.
+struct FakeHost {
+    var chars: [(c: Character, owner: Int)] = []
+    var caret = 0
+    var selection = 0
+    var doc = "doc-1"
+    /// nil = full context; 0 = the host reports nothing (secure field); n = only the last n characters.
+    var contextLimit: Int?
+    var now = Date(timeIntervalSince1970: 1_000_000)
+    var nextOwner = 1
+
+    func snapshot() -> KeyboardHostSnapshot {
+        var before = String(chars[..<caret].map(\.c))
+        if let limit = contextLimit { before = String(before.suffix(limit)) }
+        let end = min(chars.count, caret + selection)
+        let selected = String(chars[caret..<end].map(\.c))
+        let after = String(chars[end...].map(\.c))
+        return KeyboardHostSnapshot(contextBefore: contextLimit == 0 ? nil : before,
+                                    contextAfter: contextLimit == 0 ? nil : after,
+                                    selectedText: selected.isEmpty ? nil : selected, documentId: doc, now: now)
+    }
+    mutating func type(_ text: String, owner: Int) {
+        chars.removeSubrange(caret..<min(chars.count, caret + selection))
+        selection = 0
+        for c in text { chars.insert((c, owner), at: caret); caret += 1 }
+    }
+    mutating func deleteBackward() {
+        if selection > 0 { chars.removeSubrange(caret..<caret + selection); selection = 0; return }
+        guard caret > 0 else { return }
+        chars.remove(at: caret - 1)
+        caret -= 1
+    }
+}
+
+/// Applies the keyboard's edits; returns why they broke KB7, or nil. `placement` = owner id of the record's text.
+func applyKeyboard(_ edits: [KeyboardHostEdit], _ h: inout FakeHost, placement: inout Int) -> String? {
+    for edit in edits {
+        switch edit {
+        case .deleteBackward(let n):
+            if h.selection > 0 { return "KB7 deleted with a selection" }
+            if n > h.caret { return "KB7 deleted past the start" }
+            let gone = h.chars[(h.caret - n)..<h.caret]
+            if gone.contains(where: { $0.owner != placement }) { return "KB7 deleted text the keyboard did not insert" }
+            if h.chars.filter({ $0.owner == placement }).count != n { return "KB7 deleted only part of the insert" }
+            for _ in 0..<n { h.deleteBackward() }
+        case .insert(let text):
+            placement = h.nextOwner
+            h.nextOwner += 1
+            h.type(text, owner: placement)
+        }
+    }
+    return nil
+}
+
+func ins(_ polished: String?, _ spoken: String, _ suffix: KeyboardCommitSuffix = .space, doc: String? = "doc-1",
+         at: Date = Date(timeIntervalSince1970: 1_000_000)) -> KeyboardInsertion {
+    KeyboardInsertion(polished: polished, spoken: spoken, suffix: suffix, documentId: doc, at: at, inField: false)
+}
+
+do { // Named regressions.
+    var h = FakeHost()
+    h.type("Hi ", owner: 0)
+    var p = 0
+    var (r, e) = KeyboardInsertRules.insert(ins("Hello.", "hello um"), h.snapshot())
+    check(e == [.insert("Hello. ")] && applyKeyboard(e, &h, placement: &p) == nil, "U1 insert polished + suffix")
+    guard let (r2, e2) = KeyboardInsertRules.swap(r, h.snapshot()) else { fatalError("U2 swap refused") }
+    check(e2 == [.deleteBackward(7), .insert("hello um ")] && applyKeyboard(e2, &h, placement: &p) == nil,
+          "U2 What I said replaces exactly the inserted text")
+    r = r2
+    guard let (r3, e3) = KeyboardInsertRules.undo(r, h.snapshot()) else { fatalError("U3 undo refused") }
+    check(applyKeyboard(e3, &h, placement: &p) == nil && String(h.chars.map(\.c)) == "Hi ", "U3 undo restores the field")
+    check(KeyboardInsertRules.undo(r3, h.snapshot()) == nil, "U3 no second undo")
+    guard let (r4, e4) = KeyboardInsertRules.reinsert(r3, h.snapshot()) else { fatalError("U4 reinsert refused") }
+    check(e4 == [.insert("hello um ")] && r4.inField, "U4 Insert after Undo puts the same variant back")
+    _ = applyKeyboard(e4, &h, placement: &p)
+    r = r4
+
+    var typed = h
+    typed.type("x", owner: 0)
+    check(!KeyboardInsertRules.canTakeBack(r, typed.snapshot()), "U5 typing after the insert → no undo")
+    var moved = h
+    moved.caret = 1
+    check(!KeyboardInsertRules.canTakeBack(r, moved.snapshot()), "U6 caret moved → no undo")
+    var selected = h
+    selected.caret -= 2
+    selected.selection = 2
+    check(!KeyboardInsertRules.canTakeBack(r, selected.snapshot()), "U7 selection → no undo")
+    var selSnap = h.snapshot()   // a host whose before/after context still match but reports a selection
+    selSnap.selectedText = "um"
+    check(!KeyboardInsertRules.canTakeBack(r, selSnap) && KeyboardInsertRules.canTakeBack(r, h.snapshot()),
+          "U7 selected text alone → no undo")
+    var short = h
+    short.contextLimit = 4
+    check(!KeyboardInsertRules.canTakeBack(r, short.snapshot()), "U8 host reports less context → no undo")
+    var secure = h
+    secure.contextLimit = 0
+    check(!KeyboardInsertRules.canTakeBack(r, secure.snapshot()), "U9 no context → no undo")
+    var other = h
+    other.doc = "doc-2"
+    check(!KeyboardInsertRules.canTakeBack(r, other.snapshot()), "U10 another field → no undo")
+    var later = h
+    later.now += KeyboardInsertRules.lifetime
+    check(!KeyboardInsertRules.canTakeBack(r, later.snapshot()), "U11 10 min later → no undo")
+    check(KeyboardInsertRules.canTakeBack(r, h.snapshot()), "U12 untouched field → undo offered")
+
+    // Found by the KB7 model (seeds 1, 7): the same dictation inserted twice, caret moved back behind the first
+    // copy: the context before still ends with the text, but it is not the copy this record placed.
+    var dup = FakeHost()
+    var dp = 0
+    let (d1, de1) = KeyboardInsertRules.insert(ins(nil, "ab"), dup.snapshot())
+    _ = applyKeyboard(de1, &dup, placement: &dp)
+    _ = d1
+    let (d2, de2) = KeyboardInsertRules.insert(ins(nil, "ab"), dup.snapshot())
+    _ = applyKeyboard(de2, &dup, placement: &dp)
+    dup.caret = 3
+    check(!KeyboardInsertRules.canTakeBack(d2, dup.snapshot()), "U17 earlier identical copy → no undo")
+
+    // Same text typed by the person earlier: only the trailing copy (ours) goes.
+    var twice = FakeHost()
+    twice.type("ok ", owner: 0)
+    var tp = 0
+    let (rt, et) = KeyboardInsertRules.insert(ins(nil, "ok"), twice.snapshot())
+    _ = applyKeyboard(et, &twice, placement: &tp)
+    if let (_, eu) = KeyboardInsertRules.undo(rt, twice.snapshot()) {
+        check(applyKeyboard(eu, &twice, placement: &tp) == nil && String(twice.chars.map(\.c)) == "ok ",
+              "U13 duplicate text: only ours removed")
+    } else { check(false, "U13 undo refused") }
+
+    // Emoji / CJK / combining marks: one deleteBackward per Character.
+    var wide = FakeHost()
+    var wp = 0
+    let (rw, ew) = KeyboardInsertRules.insert(ins("你好😀", "ni hao", .newline), wide.snapshot())
+    _ = applyKeyboard(ew, &wide, placement: &wp)
+    let undoWide = KeyboardInsertRules.undo(rw, wide.snapshot())
+    check(undoWide?.1 == [.deleteBackward(4)], "U14 grapheme count (你好😀 + newline = 4)")
+    let noSwap = ins(nil, "same")
+    check(!noSwap.canSwap && KeyboardInsertRules.swap(noSwap, FakeHost().snapshot()) == nil, "U15 not polished → no swap")
+    check(!ins("same", "same").canSwap, "U15 polish equal to spoken → no swap")
+    let profiles = #"[{"id":"dictation","intent":"x","commitSuffix":"space","autoCommit":true},"# +
+        #"{"id":"review","intent":"y","commitSuffix":"none","autoCommit":false},{"id":"old","intent":"z"}]"#
+    check(KeyboardPolishProfile.resolve(id: "review", json: profiles)?.autoCommit == false, "U18 review profile: no auto commit")
+    check(KeyboardPolishProfile.resolve(id: "dictation", json: profiles)?.autoCommit == true, "U18 auto commit on")
+    check(KeyboardPolishProfile.resolve(id: "old", json: profiles)?.autoCommit == true, "U18 absent → auto commit (Dart default)")
+    var review = ins("A.", "a")
+    review.toggleInReview()
+    check(review.text == "a" && !review.inField, "U16 review toggles the shown variant before insert")
+}
+
+func kb7Run(seed: UInt64, steps: Int) -> String? {
+    var r = Rng(state: seed)
+    var h = FakeHost()
+    var record: KeyboardInsertion?
+    var placement = 0
+    let spoken = ["ab ", "你好", "😀 ok", "cafe\u{301}", "ab"]
+    let polished: [String?] = [nil, "Ab.", "你好。", "😀 OK!", "ab"]
+    let userText = ["x", "y", "z!", "x y"]
+    var trace: [String] = []
+    for step in 0..<steps {
+        let ev = r.int(14)
+        trace.append("\(ev)")
+        func fail(_ why: String) -> String { "seed \(seed) step \(step): \(why)\n  events: \(trace.suffix(16).joined(separator: " "))" }
+        switch ev {
+        case 0: // a dictation finishes and is inserted
+            let i = r.int(spoken.count)
+            let suffix: KeyboardCommitSuffix = [.space, .newline, .none][r.int(3)]
+            let new = KeyboardInsertion(polished: polished[i], spoken: spoken[i], suffix: suffix, documentId: h.doc,
+                                        at: h.now, inField: false)
+            let (next, edits) = KeyboardInsertRules.insert(new, h.snapshot())
+            if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+            record = next
+        case 1: h.type(userText[r.int(userText.count)], owner: 0)
+        case 2: h.deleteBackward()
+        case 3: h.caret = r.int(h.chars.count + 1); h.selection = 0
+        case 4: h.selection = r.int(max(1, h.chars.count - h.caret + 1))
+        case 5: h.selection = 0
+        case 6: // focus another field, or back
+            h.doc = h.doc == "doc-1" ? "doc-2" : "doc-1"
+        case 7: h.contextLimit = [nil, nil, 0, 3, 8][r.int(5)]
+        case 8: h.now += Double(r.int(400))
+        case 9, 10: // Undo
+            guard let rec = record else { continue }
+            let snap = h.snapshot()
+            if let (next, edits) = KeyboardInsertRules.undo(rec, snap) {
+                if (snap.contextBefore?.count ?? -1) < rec.inserted.count { return fail("KB7 undo with short context") }
+                if snap.documentId != rec.documentId { return fail("KB7 undo in another field") }
+                if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+                record = next
+            }
+        case 11, 12: // What I said / Back to
+            guard let rec = record else { continue }
+            if let (next, edits) = KeyboardInsertRules.swap(rec, h.snapshot()) {
+                if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+                if next.variant == rec.variant { return fail("swap did not toggle") }
+                record = next
+            }
+        default: // Insert key after Undo
+            guard let rec = record, let (next, edits) = KeyboardInsertRules.reinsert(rec, h.snapshot()) else { continue }
+            if let why = applyKeyboard(edits, &h, placement: &placement) { return fail(why) }
+            record = next
+        }
+        // Undo is offered whenever the untouched insert sits at the caret (not only "never wrong", also useful).
+        if let rec = record, rec.inField, h.selection == 0, h.contextLimit == nil, h.doc == rec.documentId,
+           h.now.timeIntervalSince(rec.insertedAt) < KeyboardInsertRules.lifetime,
+           h.snapshot().contextAfter == rec.contextAfter,
+           h.caret >= rec.inserted.count,
+           h.chars[(h.caret - rec.inserted.count)..<h.caret].allSatisfy({ $0.owner == placement }),
+           h.chars.filter({ $0.owner == placement }).count == rec.inserted.count,
+           !KeyboardInsertRules.canTakeBack(rec, h.snapshot()) {
+            return fail("KB7 undo not offered for an untouched insert at the caret")
+        }
+    }
+    return nil
+}
+for seed in seeds {
+    if let why = kb7Run(seed: seed, steps: 20_000) {
+        failures += 1
+        print("FAIL KB7 model \(why)")
+    }
+}
+
 // MARK: Resampler
 
 do {

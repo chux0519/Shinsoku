@@ -83,6 +83,8 @@ struct KeyboardPolishProfile: Equatable {
     let id: String
     let intent: String
     let commitSuffix: KeyboardCommitSuffix
+    /// `VoiceProfile.autoCommit` (K5a, #55): on = insert on Stop + Undo; off = review, then insert. Absent → true.
+    var autoCommit: Bool = true
 
     static let storageKey = "voice_profiles.v1"
 
@@ -98,7 +100,8 @@ struct KeyboardPolishProfile: Equatable {
         let entry = entries.first { ($0["id"] as? String) == id && id != nil } ?? entries.first
         guard let entry, let intent = entry["intent"] as? String else { return nil }
         let suffix = (entry["commitSuffix"] as? String).flatMap(KeyboardCommitSuffix.init(rawValue:)) ?? .space
-        return KeyboardPolishProfile(id: entry["id"] as? String ?? "", intent: intent, commitSuffix: suffix)
+        return KeyboardPolishProfile(id: entry["id"] as? String ?? "", intent: intent, commitSuffix: suffix,
+                                     autoCommit: entry["autoCommit"] as? Bool ?? true)
     }
 
     static func loadShared(id: String?, group: String? = KeychainKeys.sharedGroup()) -> KeyboardPolishProfile? {

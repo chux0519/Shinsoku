@@ -1,0 +1,125 @@
+import Foundation
+
+/// kb-inline-01 K5a: what the keyboard inserted (or holds for review) and the rules for taking it back — invariant
+/// KB7 (docs/design/state_invariants.md): Undo, the polished ↔ "What I said" swap and (K5b) Redo delete exactly the
+/// text + suffix the keyboard inserted, and only while the host's context before the caret ends with exactly that
+/// text, nothing is selected and it is the same document. Pure (Foundation only) so `SessionChecks` drives it
+/// against a simulated host; `KeyboardViewController` turns the returned edits into `deleteBackward` /
+/// `insertText`. Kept in memory only: a dismissed or reloaded keyboard forgets it (no Undo rather than a guess).
+struct KeyboardInsertion: Equatable {
+    enum Variant: Equatable { case polished, spoken }
+
+    /// The polishing answer; nil when the text was not polished (no polish, polish failed, interrupted, as spoken).
+    let polished: String?
+    /// What the person said (committed + pending).
+    let spoken: String
+    let suffix: KeyboardCommitSuffix
+    /// Which text is (or will be) in the field.
+    private(set) var variant: Variant
+    /// True while the text is in the field; false in review (not inserted yet) and after Undo.
+    private(set) var inField: Bool
+    /// `UITextDocumentProxy.documentIdentifier` of the field it was inserted into.
+    private(set) var documentId: String?
+    private(set) var insertedAt: Date
+    /// The host's context after the caret when the text was placed. A caret moved back to an earlier, identical
+    /// copy has different text after it, so the check below refuses it (stricter than KB7's wording, never looser).
+    private(set) var contextAfter: String?
+
+    init(polished: String?, spoken: String, suffix: KeyboardCommitSuffix, documentId: String?, at: Date,
+         inField: Bool)
+    {
+        self.polished = polished.flatMap { $0 == spoken ? nil : $0 }
+        self.spoken = spoken
+        self.suffix = suffix
+        self.variant = self.polished == nil ? .spoken : .polished
+        self.inField = inField
+        self.documentId = documentId
+        self.insertedAt = at
+    }
+
+    /// The words of the current variant, without the suffix.
+    var text: String { variant == .polished ? (polished ?? spoken) : spoken }
+    /// Exactly what goes into the field: trimmed text + the profile's suffix (`withCommitSuffix`).
+    var inserted: String { suffix.apply(text) }
+    /// A swap exists only when polishing changed the words.
+    var canSwap: Bool { polished != nil }
+
+    // Transitions; only `KeyboardInsertRules` calls them, after the KB7 check.
+    fileprivate mutating func placed(_ h: KeyboardHostSnapshot) {
+        inField = true
+        documentId = h.documentId
+        insertedAt = h.now
+        contextAfter = h.contextAfter
+    }
+    fileprivate mutating func removed() { inField = false }
+    fileprivate mutating func toggle() { variant = variant == .polished ? .spoken : .polished }
+    /// Review: the shown variant changes before anything is inserted.
+    mutating func toggleInReview() {
+        guard !inField, canSwap else { return }
+        toggle()
+    }
+}
+
+/// What the host reports at the moment of a tap (or a redraw).
+struct KeyboardHostSnapshot: Equatable {
+    var contextBefore: String?
+    /// `documentContextAfterInput` (text after the caret / selection).
+    var contextAfter: String?
+    var selectedText: String?
+    var documentId: String?
+    var now: Date
+}
+
+/// One host operation, in order.
+enum KeyboardHostEdit: Equatable {
+    /// `deleteBackward()` this many times (one per Character).
+    case deleteBackward(Int)
+    case insert(String)
+}
+
+enum KeyboardInsertRules {
+    /// Undo / swap expire after 10 min (Hisoyaka's cap), on top of the context check.
+    static let lifetime: TimeInterval = 600
+
+    /// KB7: the inserted text + suffix is exactly what ends the context before the caret, nothing is selected,
+    /// same document, the text after the caret is what it was at the insert, within the lifetime. A host that reports less context than the text → false (never a blind
+    /// delete count).
+    static func canTakeBack(_ r: KeyboardInsertion, _ h: KeyboardHostSnapshot) -> Bool {
+        guard r.inField, r.documentId == h.documentId, h.now.timeIntervalSince(r.insertedAt) < lifetime,
+              h.now >= r.insertedAt, h.contextAfter == r.contextAfter else { return false }
+        guard (h.selectedText ?? "").isEmpty, let before = h.contextBefore else { return false }
+        let inserted = r.inserted
+        guard !inserted.isEmpty, before.count >= inserted.count else { return false }
+        return before.hasSuffix(inserted)
+    }
+
+    /// First insert of a finished dictation (auto commit) or the review's Insert.
+    static func insert(_ r: KeyboardInsertion, _ h: KeyboardHostSnapshot) -> (KeyboardInsertion, [KeyboardHostEdit]) {
+        var next = r
+        next.placed(h)
+        return (next, [.insert(r.inserted)])
+    }
+
+    /// Undo: delete exactly the inserted text; the dictation stays (Insert puts it back).
+    static func undo(_ r: KeyboardInsertion, _ h: KeyboardHostSnapshot) -> (KeyboardInsertion, [KeyboardHostEdit])? {
+        guard canTakeBack(r, h) else { return nil }
+        var next = r
+        next.removed()
+        return (next, [.deleteBackward(r.inserted.count)])
+    }
+
+    /// Polished ↔ "What I said": replace the inserted text with the other variant.
+    static func swap(_ r: KeyboardInsertion, _ h: KeyboardHostSnapshot) -> (KeyboardInsertion, [KeyboardHostEdit])? {
+        guard r.canSwap, canTakeBack(r, h) else { return nil }
+        var next = r
+        next.toggle()
+        next.placed(h)
+        return (next, [.deleteBackward(r.inserted.count), .insert(next.inserted)])
+    }
+
+    /// Insert after Undo: the same text again, Undo available again.
+    static func reinsert(_ r: KeyboardInsertion, _ h: KeyboardHostSnapshot) -> (KeyboardInsertion, [KeyboardHostEdit])? {
+        guard !r.inField else { return nil }
+        return insert(r, h)
+    }
+}
