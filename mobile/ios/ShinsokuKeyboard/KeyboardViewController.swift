@@ -565,11 +565,11 @@ enum LatestTextStore {
         let id: String
     }
 
-    static let appGroup = "group.net.potafree.shinsoku"
+    static let appGroup = ProfileGroup.appGroup
     private static let log = Logger(subsystem: "net.potafree.shinsoku.keyboard", category: "latest")
 
     private static var shared: UserDefaults? {
-        UserDefaults(suiteName: appGroup)
+        ProfileGroup.defaults
     }
 
     static func latest() -> Entry? {

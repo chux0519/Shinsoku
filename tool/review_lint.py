@@ -157,6 +157,24 @@ def store_metadata():
     return [line for line in out.stdout.splitlines() if line.startswith('FAIL')] or [out.stderr.strip()]
 
 
+# Built from parts so this file does not match itself.
+R09_GROUP = re.compile(r'group\.net\.potafree\.shinsoku|net\.potafree\.shinsoku(?:\.dev)?\.shared')
+R09_ALLOWED = {'mobile/ios/Flavor.xcconfig'}
+
+
+@rule('R09', 'No hardcoded App Group / keychain group id outside mobile/ios/Flavor.xcconfig (M15)')
+def no_hardcoded_groups():
+    problems = []
+    for f in tracked('mobile/**', 'tool/**'):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel in R09_ALLOWED or not f.is_file() or rel == 'tool/review_lint.py':
+            continue
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            if R09_GROUP.search(line):
+                problems.append(f'{rel}:{n}: {line.strip()}')
+    return problems
+
+
 def main(argv):
     selected = argv or sorted(RULES)
     failed = False

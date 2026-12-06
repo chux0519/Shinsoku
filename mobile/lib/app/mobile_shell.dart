@@ -30,6 +30,7 @@ import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults_store.dart';
+import 'package:shinsoku_mobile/services/shared_keychain.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
@@ -149,11 +150,15 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     } else if (SmokeTestConfig.mode == 'bailian') {
       unawaited(_runBailianSmokeTest());
     }
-    // i18n-01 I3: a fresh install gets its region defaults written before
+    // kb-inline-01 K2: move provider settings and profiles into the keychain
+    // group shared with the keyboard first (KB6; never throws, idempotent).
+    // i18n-01 I3: then a fresh install gets its region defaults written before
     // anything reads the settings (R1–R3); never throws.
-    final regionReady = const RegionDefaultsStore().applyOnce(
-      locales: WidgetsBinding.instance.platformDispatcher.locales,
-    );
+    final locales = WidgetsBinding.instance.platformDispatcher.locales;
+    final regionReady = SharedKeychain.instance
+        .migrate()
+        .then((report) => debugPrint('SHINSOKU_KEYCHAIN $report'))
+        .then((_) => const RegionDefaultsStore().applyOnce(locales: locales));
     unawaited(regionReady.then((_) => _loadProviderSettings()));
     _profilesLoaded = regionReady.then((_) => _loadVoiceProfiles());
     unawaited(_refreshMicrophonePermission());

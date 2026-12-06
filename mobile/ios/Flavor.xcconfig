@@ -1,0 +1,10 @@
+// Bundle-id base per build configuration (kb-inline-01 K2 review): the one place the app's bundle id, App Group
+// and shared keychain group are named. Release = the App Store app; Debug and Profile = the dev app
+// (net.potafree.shinsoku.dev), so a dev build on a device with the App Store build never reads, overwrites or
+// migrates its App Group or keychain items. Included by Flutter/Debug.xcconfig, Flutter/Release.xcconfig (Runner)
+// and ShinsokuKeyboard/Version.xcconfig. Swift and Dart read the groups from Info.plist (ShinsokuAppGroup,
+// ShinsokuKeychainGroup); tool/review_lint.py R09 rejects hardcoded group ids anywhere else.
+SHINSOKU_BUNDLE_BASE = net.potafree.shinsoku.dev
+SHINSOKU_BUNDLE_BASE[config=Release] = net.potafree.shinsoku
+SHINSOKU_APP_GROUP = group.$(SHINSOKU_BUNDLE_BASE)
+SHINSOKU_KEYCHAIN_GROUP = $(AppIdentifierPrefix)$(SHINSOKU_BUNDLE_BASE).shared

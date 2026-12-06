@@ -20,6 +20,10 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ShinsokuAppGroup</key>
+	<string>$(SHINSOKU_APP_GROUP)</string>
+	<key>ShinsokuKeychainGroup</key>
+	<string>$(SHINSOKU_KEYCHAIN_GROUP)</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>
