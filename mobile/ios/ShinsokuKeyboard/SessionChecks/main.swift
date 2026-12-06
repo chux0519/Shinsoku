@@ -234,6 +234,63 @@ do { // Polishing fails → raw text inserted → deleted (the words are in the 
     check(fx.suffix(2) == [.insert("raw", .polishFailed), .closeJournal(keep: false)], "R30 polish fail → deleted")
 }
 
+// MARK: K5a — Cancel and As spoken (coordinator, 2026-12-06)
+
+/// Effects without K4's journal effects; the journal close is asserted on its own.
+func noJournal(_ fx: [F]) -> [F] {
+    fx.filter {
+        switch $0 {
+        case .openJournal, .closeJournal: return false
+        default: return true
+        }
+    }
+}
+let deleted = F.closeJournal(keep: false)
+
+do { // Cancel while starting: hard stop, nothing kept, no app; the empty journal is deleted.
+    let (s, fx) = run([.tapRecord(ok, polish: true), .tapCancel])
+    check(noJournal(fx).suffix(2) == [.stopMic("cancelled"), .cancelRecognition] && s.phase == .idle && !s.micOn
+          && fx.last == deleted && !opensApp(fx), "R31 cancel while starting")
+}
+do { // Cancel while recording: hard stop (not a flush), words kept as latest, never inserted; journal deleted after.
+    let (s, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("hello "), .partial("wor"), .tapCancel])
+    check(Array(fx.suffix(4)) == [.stopMic("cancelled"), .cancelRecognition, .keepAsLatest("hello wor", .cancelled),
+                                  deleted] && s.phase == .idle && !s.micOn, "R32 cancel while recording keeps the words")
+    let (_, silent) = run([.tapRecord(ok, polish: true), .chunk, .tapCancel])
+    check(silent.suffix(2) == [.nothingHeard, deleted], "R32 cancel with no words → nothing heard, journal deleted")
+}
+do { // Cancel while finishing (flushing and after the flush): the page stops now; kept, not inserted.
+    let (_, a) = run([.tapRecord(ok, polish: false), .chunk, .final("a "), .tapStop, .tapCancel])
+    check(Array(a.suffix(4)) == [.stopMic("cancelled"), .cancelRecognition, .keepAsLatest("a ", .cancelled), deleted],
+          "R33 cancel while flushing")
+    var s = S()
+    let b = run([.tapRecord(ok, polish: false), .chunk, .final("a "), .tapStop, .micStopped, .tapCancel], on: &s)
+    check(Array(b.suffix(3)) == [.cancelRecognition, .keepAsLatest("a ", .cancelled), deleted],
+          "R33 cancel after the flush")
+    check(run([.final("late "), .recognitionDone], on: &s).isEmpty, "R33 late provider words after cancel ignored")
+}
+do { // Cancel while polishing: the spoken words are kept; a late polish answer does nothing.
+    var s = S()
+    let fx = run([.tapRecord(ok, polish: true), .chunk, .final("raw "), .tapStop, .micStopped, .recognitionDone,
+                  .tapCancel], on: &s)
+    check(fx.suffix(2) == [.keepAsLatest("raw ", .cancelled), deleted], "R34 cancel while polishing keeps the spoken words")
+    check(run([.polishOk("Late.")], on: &s).isEmpty, "R34 late polish after cancel ignored")
+}
+do { // As spoken: deliver the raw words now; the late polish answer is ignored (KB4 once).
+    var s = S()
+    let fx = run([.tapRecord(ok, polish: true), .chunk, .final("um so "), .tapStop, .micStopped, .recognitionDone,
+                  .tapAsSpoken], on: &s)
+    check(fx.suffix(2) == [.insert("um so ", .raw), deleted] && s.phase == .idle, "R35 as spoken inserts the spoken words")
+    check(run([.polishOk("So."), .polishFail], on: &s).isEmpty, "R35 late polish after as spoken ignored")
+    let (r, other) = run([.tapRecord(ok, polish: true), .chunk, .final("x "), .tapAsSpoken])
+    check(deliveries(other).isEmpty && r.phase == .recording, "R35 as spoken only while polishing")
+}
+do { // As spoken after a dismiss while polishing: kept, not inserted (KB4 wins).
+    let (_, fx) = run([.tapRecord(ok, polish: true), .chunk, .final("x "), .tapStop, .micStopped, .recognitionDone,
+                       .dismiss, .tapAsSpoken])
+    check(fx.suffix(2) == [.keepAsLatest("x ", .raw), deleted], "R36 as spoken after dismiss is kept")
+}
+
 // MARK: Seeded model test
 
 /// SplitMix64: same sequence on every machine.
@@ -252,7 +309,7 @@ struct Rng {
 
 let words = ["hello ", "world ", "你好", "テスト ", "a ", ""]
 func randomEvent(_ r: inout Rng) -> E {
-    switch r.int(23) {
+    switch r.int(25) {
     case 0, 1:
         let c = KeyboardRecordConditions(killSwitchOn: r.chance(85), fullAccess: r.chance(90), keyPresent: r.chance(85),
                                          freeMemoryBytes: r.chance(90) ? KeyboardMemory.startMinimum + 1 : 1 << 20,
@@ -274,6 +331,8 @@ func randomEvent(_ r: inout Rng) -> E {
     case 19: return .dismiss
     case 20: return r.chance(50) ? .kill : .relaunch
     case 21: return .micStopped
+    case 22: return .tapCancel
+    case 23: return .tapAsSpoken
     default: return .tapRecord(ok, polish: r.chance(50))
     }
 }
@@ -290,6 +349,7 @@ struct Model {
     var sentToPolish: String?
     var polishAnswered: String?
     var journalOpen = false      // KB3: what the effects so far did to this dictation's journal
+    var cancelled = false        // Cancel tapped while the dictation ran (K5a)
 }
 
 func modelRun(seed: UInt64, steps: Int) -> String? {
@@ -315,6 +375,7 @@ func modelRun(seed: UInt64, steps: Int) -> String? {
         if ev == .chunk && live && !m.journalOpen { return fail("KB3 chunk forwarded without an open journal") }
         if ev == .noPing && (before.phase == .starting || before.phase == .recording) { m.micLive = false }
         if ev == .dismiss && before.phase != .idle { m.dismissed = true }
+        if ev == .tapCancel && before.phase != .idle { m.cancelled = true }
         if ev == .chunk && before.phase == .starting { m.heardAudio = true }
         if before.phase == .recording || before.phase == .finishing {
             if case .final(let w) = ev { m.finals += w; m.lastPending = "" }
@@ -391,14 +452,23 @@ func modelRun(seed: UInt64, steps: Int) -> String? {
         for f in fx {
             switch f {
             case .insert(let text, let status), .keepAsLatest(let text, let status):
-                if case .insert = f, m.dismissed { return fail("KB4 inserted after dismiss") }
-                if case .keepAsLatest = f, !m.dismissed { return fail("KB4 kept although still in the field") }
+                if case .insert = f, m.dismissed || m.cancelled { return fail("KB4 inserted after dismiss/cancel") }
+                if case .keepAsLatest = f, !m.dismissed && !m.cancelled {
+                    return fail("KB4 kept although still in the field")
+                }
+                if (status == .cancelled) != m.cancelled { return fail("cancel status without a cancel (or vice versa)") }
                 let raw = m.finals + m.lastPending
                 switch status {
                 case .polished:
                     if text != m.polishAnswered { return fail("KB4 polished text differs") }
                 case .polishFailed:
                     if text != m.sentToPolish { return fail("KB4 raw fallback differs from what was polished") }
+                case .cancelled:
+                    // Cancel keeps exactly what was shown (or what went to polishing), never polished text.
+                    if text != (m.sentToPolish ?? (m.finals + m.lastPending)) { return fail("cancel kept other text") }
+                case .raw where m.sentToPolish != nil:
+                    // As spoken while polishing: exactly the words sent to polishing, not the polish answer.
+                    if text != m.sentToPolish { return fail("as spoken ≠ the spoken words") }
                 case .raw, .interrupted:
                     // L2/KB5: committed + pending, nothing lost, nothing doubled.
                     if text != raw { return fail("KB5 delivered \(text.debugDescription) ≠ \(raw.debugDescription)") }

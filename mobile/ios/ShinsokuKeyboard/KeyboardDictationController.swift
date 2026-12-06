@@ -73,6 +73,10 @@ final class KeyboardDictationController {
     }
 
     func stopTapped() { send(.tapStop) }
+    /// K5a: Cancel (starting … polishing): hard stop, nothing inserted, heard words kept as latest.
+    func cancelTapped() { send(.tapCancel) }
+    /// K5a: "As spoken" while polishing: insert the spoken words now.
+    func asSpokenTapped() { send(.tapAsSpoken) }
     /// Keyboard hidden or host switched (viewWillDisappear / textDidChange to another document).
     func dismissed() { send(.dismiss) }
     func memoryWarning() { send(.lowMemory) }
