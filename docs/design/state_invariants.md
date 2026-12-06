@@ -163,7 +163,7 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
 - **KB7 Undo only removes what the keyboard inserted.** Undo (and the polished ↔ raw swap, and Redo with
   another profile) deletes exactly
   the text + suffix the keyboard inserted, and only while the host's context before the caret ends with exactly
-  that text and nothing is selected; if the host reports less context than that text, Undo is not offered (never
+  that text, the text after the caret is unchanged since the insert, and nothing is selected; if the host reports less context than that text, Undo is not offered (never
   a blind delete count). Undo never deletes the dictation itself (Insert puts it back; the journal follows KB3).
   A different host or field never offers Undo for it.
 
