@@ -281,5 +281,6 @@
   "settingsOnDeviceUnavailable": "[Ñöţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšü]",
   "settingsOnDeviceUnsupported": "[{language} îšñ'ţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšüm]",
   "settingsOnDeviceNoPolish": "[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]",
-  "settingsOnDeviceDownloadHint": "[Đöwñlöàđéđ öñçé àñđ képţ bý îÖŠ; ţhé kéýböàrđ üšéš îţ ţöö lörém îpšüm đölör šîţ]"
+  "settingsOnDeviceDownloadHint": "[Đöwñlöàđéđ öñçé àñđ képţ bý îÖŠ; ţhé kéýböàrđ üšéš îţ ţöö lörém îpšüm đölör šîţ]",
+  "recordOfflineOnDevice": "[Öfflîñé · öñ ţhîš îPhöñé, ñö pölîšh lörém îpšüm đ]"
 }

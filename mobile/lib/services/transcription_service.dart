@@ -430,6 +430,11 @@ class RealTranscriptionService {
        _httpClient = httpClient ?? http.Client.new;
 
   final ProviderSettings settings;
+
+  /// K8 decision 2: a cloud provider is chosen but the phone is offline, so
+  /// this recording runs on the device (no key, never polished). Set by the
+  /// pipeline before [startLiveSession].
+  bool offlineOnDevice = false;
   final LiveSocketConnector _connect;
   final http.Client Function() _httpClient;
   final _live = ValueNotifier<LiveTranscript>(LiveTranscript.idle);
@@ -443,6 +448,7 @@ class RealTranscriptionService {
 
   /// Whether the selected provider shows words while the user speaks.
   bool get streamsLive =>
+      offlineOnDevice ||
       settings.speechProvider == speechProviderOnDevice ||
       settings.speechProvider == 'soniox' ||
       (settings.speechProvider == 'bailian' &&
@@ -487,7 +493,7 @@ class RealTranscriptionService {
   /// [finishLiveSession].
   Future<LiveAsrSession> startLiveSession() async {
     reset();
-    if (!settings.activeProviderConfigured) {
+    if (!offlineOnDevice && !settings.activeProviderConfigured) {
       final error = StateError(
         'Provider credentials are missing. Save them in Settings first.',
       );
@@ -495,7 +501,8 @@ class RealTranscriptionService {
       throw error;
     }
     try {
-      if (settings.speechProvider == speechProviderOnDevice) {
+      if (offlineOnDevice ||
+          settings.speechProvider == speechProviderOnDevice) {
         return await OnDeviceSpeech.instance.startLive(
           onDeviceLocaleId(settings, deviceLocaleIds()),
           onUpdate: _forward,
@@ -600,7 +607,8 @@ class RealTranscriptionService {
 
     var detail = raw.detail;
     var postProcessTimedOut = false;
-    if (settings.textTransformEnabled &&
+    if (!offlineOnDevice &&
+        settings.textTransformEnabled &&
         settings.bailianApiKey.trim().isNotEmpty) {
       _live.value = LiveTranscript(
         committed: text,

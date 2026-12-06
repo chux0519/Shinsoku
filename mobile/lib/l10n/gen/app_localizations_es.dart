@@ -1004,4 +1004,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       'Se descarga una vez y iOS lo conserva; el teclado también lo usa';
+
+  @override
+  String get recordOfflineOnDevice =>
+      'Sin conexión · en este iPhone, sin pulir';
 }

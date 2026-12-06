@@ -281,5 +281,6 @@
   "settingsOnDeviceUnavailable": "Indisponible sur cet iPhone",
   "settingsOnDeviceUnsupported": "{language} n’est pas disponible sur cet iPhone",
   "settingsOnDeviceNoPolish": "Pas de clé Bailian : le texte reste tel que dit, sans retouche",
-  "settingsOnDeviceDownloadHint": "Téléchargé une seule fois et conservé par iOS ; le clavier l’utilise aussi"
+  "settingsOnDeviceDownloadHint": "Téléchargé une seule fois et conservé par iOS ; le clavier l’utilise aussi",
+  "recordOfflineOnDevice": "Hors ligne · sur cet iPhone, sans retouche"
 }

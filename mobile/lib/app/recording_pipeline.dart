@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:record/record.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
@@ -50,8 +51,14 @@ class MicrophonePipeline implements RecordingPipeline {
   @override
   ValueListenable<LiveTranscript> get live => service.live;
 
+  /// K8: this recording runs on the device because the phone is offline.
+  bool get offlineOnDevice => service.offlineOnDevice;
+
   @override
   Future<void> start() async {
+    service.offlineOnDevice =
+        await OnDeviceSpeech.instance.routeFor(service.settings) ==
+        LiveRoute.onDeviceOffline;
     if (!service.streamsLive) {
       final tempDir = await getTemporaryDirectory();
       final path =

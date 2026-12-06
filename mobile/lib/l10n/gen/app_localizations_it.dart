@@ -1008,4 +1008,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       'Si scarica una volta e iOS lo conserva; anche la tastiera lo usa';
+
+  @override
+  String get recordOfflineOnDevice =>
+      'Offline · su questo iPhone, senza rifinitura';
 }

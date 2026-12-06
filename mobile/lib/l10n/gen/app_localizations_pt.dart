@@ -1001,6 +1001,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       'Baixado uma vez e mantido pelo iOS; o teclado também usa';
+
+  @override
+  String get recordOfflineOnDevice => 'Offline · neste iPhone, sem polimento';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -2000,4 +2003,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get settingsOnDeviceDownloadHint =>
       'Baixado uma vez e mantido pelo iOS; o teclado também usa';
+
+  @override
+  String get recordOfflineOnDevice => 'Offline · neste iPhone, sem polimento';
 }

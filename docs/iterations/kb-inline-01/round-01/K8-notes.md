@@ -54,13 +54,26 @@ head, listed in the report).
   keyboard with the cloud provider in Airplane Mode (offline route) and with "On this iPhone" chosen; read
   `mem route_* / ondevice_*` in Console (subsystem `net.potafree.shinsoku.keyboard`) for the 60 MB gate.
 
+## Review of #70 — fixes (round 2)
+1. Settings notes ("No Bailian key…", "Downloaded once…", download failed) are footnotes now: `SkType.secondary`,
+   regular weight, text-secondary; status colour only on the icon (`_Note` in `on_device_row.dart`). Re-rendered:
+   iphone / text 200 % / Duo landscape, dark + light, pseudo.
+2. App-side offline route (decision 2, same rule as the keyboard): `liveRoute` / `OnDeviceSpeech.routeFor` (cloud
+   provider + offline + language installed → on-device, never polished); `MicrophonePipeline.start` sets
+   `RealTranscriptionService.offlineOnDevice`; the Record status shows "Offline · on this iPhone, no polish" while
+   listening (new string in all languages). Offline = `NWPathMonitor` in `OnDeviceSpeechChannel` (`offline`; unknown
+   counts as online). Named tests: group "K8 offline route in the app (decision 2)" in
+   `test/services/on_device_speech_test.dart` (route table, platform-asked route, cloud provider offline → on-device
+   session with zero polish calls).
+3. Microphone usage string covers on-device in all languages ("…or recognizes it on this iPhone"):
+   `Runner/Info.plist`, `InfoPlist.xcstrings` via `tool/i18n/native.json` + `tool/i18n_native.py`.
+4. M16 kept. Done with `Runner.xcodeproj` (told the coordinator).
+
 ## Open questions
+0. App, offline route: the provider-key check (`_microphoneAndProviderReady`) still runs first, so a cloud provider
+   without a saved key never reaches the offline route (the keyboard switches regardless of the key). Fine as is?
 1. Tier B: can the keyboard extension use a model only the app reserved (M16 says the system list is enough on the
    Mac; the device sandbox may differ)? If not: the keyboard falls back (`.dropped` → app path) — no data loss.
-2. Offline in the **app** (not only the keyboard): the app does not switch to on-device automatically yet (the
-   decision was made for the keyboard path); say if you want it there too.
-3. The microphone usage string still says audio goes "to the speech provider you chose, or to your paired
-   computer"; with on-device it may stay on the phone. Change it (all languages, store-visible)?
-4. On-device chosen while the language isn't downloaded: the keyboard takes the app path (route nil); the app's
+2. On-device chosen while the language isn't downloaded: the keyboard takes the app path (route nil); the app's
    Record then fails with "On-device recognition failed (not_installed)" mapped by `describeFailure` (generic). A
    dedicated "Download <language> in Settings" status could follow.

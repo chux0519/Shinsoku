@@ -281,5 +281,6 @@
   "settingsOnDeviceUnavailable": "このiPhoneでは利用できません",
   "settingsOnDeviceUnsupported": "{language} はこのiPhoneでは利用できません",
   "settingsOnDeviceNoPolish": "Bailian キーがないため、整形せず話したとおりの文字になります",
-  "settingsOnDeviceDownloadHint": "一度だけダウンロードされ iOS が保持します。キーボードでも使えます"
+  "settingsOnDeviceDownloadHint": "一度だけダウンロードされ iOS が保持します。キーボードでも使えます",
+  "recordOfflineOnDevice": "オフライン · このiPhoneで認識、整形なし"
 }

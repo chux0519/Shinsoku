@@ -1,5 +1,6 @@
 import Flutter
 import Foundation
+import Network
 import OSLog
 
 /// kb-inline-01 K8: iOS on-device recognition for the app (`mobile/lib/services/on_device_speech.dart`), over the
@@ -7,6 +8,7 @@ import OSLog
 /// `net.potafree.shinsoku/ondevice`:
 /// - `status` `{locale}` → `{supported: Bool (iOS 26+), status: unavailable|unsupported_locale|not_installed|
 ///   downloading|installed}`; also refreshes the App Group list the keyboard reads (`OnDeviceSpeech.localesKey`).
+/// - `offline` → true when there is no network path (K8 decision 2: offline with a cloud provider → on-device).
 /// - `name` `{locale}` → the language's name in the app's language (nil if unknown).
 /// - `install` `{locale}` → the status after the download; progress arrives as `progress {locale, fraction}`.
 /// - `start` `{session, locale}`, `audio` `{session, pcm}` (16 kHz mono PCM16), `finish` `{session}`,
@@ -24,6 +26,10 @@ enum OnDeviceSpeechChannel {
     self.channel = channel
     channel.setMethodCallHandler { call, result in
       let args = call.arguments as? [String: Any] ?? [:]
+      if call.method == "offline" {
+        result(network.offline)
+        return
+      }
       guard #available(iOS 26, *) else {
         if call.method == "status" {
           result(["supported": false, "status": "unavailable"])
@@ -36,7 +42,33 @@ enum OnDeviceSpeechChannel {
       }
       handle(call.method, args, result)
     }
+    network.start()
     if #available(iOS 26, *) { Task { await refreshInstalled() } }
+  }
+
+  private static let network = NetworkState()
+
+  /// Reachability for the offline route. Unknown (before the first update) counts as online.
+  private final class NetworkState: @unchecked Sendable {
+    private let monitor = NWPathMonitor()
+    private let lock = NSLock()
+    private var satisfied: Bool?
+
+    func start() {
+      monitor.pathUpdateHandler = { [weak self] path in
+        guard let self else { return }
+        self.lock.lock()
+        self.satisfied = path.status == .satisfied
+        self.lock.unlock()
+      }
+      monitor.start(queue: DispatchQueue(label: "net.potafree.shinsoku.ondevice.network"))
+    }
+
+    var offline: Bool {
+      lock.lock()
+      defer { lock.unlock() }
+      return satisfied == false
+    }
   }
 
   @available(iOS 26, *)

@@ -140,12 +140,14 @@ class _OnDeviceRowState extends State<OnDeviceRow> {
         ),
         if (widget.selected && state == OnDeviceState.notInstalled)
           SkSectionBody(
-            child: SkStatusLine(
+            child: _Note(
               text: _failed
                   ? l.settingsOnDeviceDownloadFailed
                   : l.settingsOnDeviceDownloadHint,
+              icon: _failed
+                  ? Icons.error_outline_rounded
+                  : Icons.download_rounded,
               tone: _failed ? SkTone.warning : SkTone.neutral,
-              icon: Icons.download_rounded,
               actionLabel: l.settingsOnDeviceDownload,
               onAction: _download,
             ),
@@ -154,12 +156,77 @@ class _OnDeviceRowState extends State<OnDeviceRow> {
             state == OnDeviceState.installed &&
             !widget.polishKeyPresent)
           SkSectionBody(
-            child: SkStatusLine(
+            child: _Note(
               text: l.settingsOnDeviceNoPolish,
               icon: Icons.info_outline_rounded,
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A footnote under the row (review of #70: secondary type, regular weight,
+/// text-secondary; the status colour only on the icon), with an optional
+/// text action.
+class _Note extends StatelessWidget {
+  const _Note({
+    required this.text,
+    required this.icon,
+    this.tone = SkTone.neutral,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final String text;
+  final IconData icon;
+  final SkTone tone;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SkColors.of(context);
+    final iconSize = MediaQuery.textScalerOf(
+      context,
+    ).clamp(maxScaleFactor: 1.5).scale(16);
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Icon(
+              icon,
+              size: iconSize,
+              color: tone == SkTone.neutral ? c.textSecondary : c.tone(tone),
+            ),
+          ),
+          const SizedBox(width: SkSpace.s),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  text,
+                  style: SkType.secondary.copyWith(color: c.textSecondary),
+                ),
+                if (actionLabel != null && onAction != null)
+                  Transform.translate(
+                    offset: const Offset(-12, 0),
+                    child: SkButton.text(
+                      label: actionLabel!,
+                      onPressed: onAction,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

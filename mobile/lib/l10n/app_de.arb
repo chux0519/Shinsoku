@@ -281,5 +281,6 @@
   "settingsOnDeviceUnavailable": "Auf diesem iPhone nicht verfügbar",
   "settingsOnDeviceUnsupported": "{language} ist auf diesem iPhone nicht verfügbar",
   "settingsOnDeviceNoPolish": "Kein Bailian-Schlüssel: Text bleibt wie gesprochen, ohne Überarbeitung",
-  "settingsOnDeviceDownloadHint": "Wird einmal geladen und von iOS behalten; die Tastatur nutzt es auch"
+  "settingsOnDeviceDownloadHint": "Wird einmal geladen und von iOS behalten; die Tastatur nutzt es auch",
+  "recordOfflineOnDevice": "Offline · auf diesem iPhone, ohne Überarbeitung"
 }

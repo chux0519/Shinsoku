@@ -11,6 +11,7 @@ import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
+import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
 
 import '../support/l10n.dart' show en;
@@ -162,6 +163,94 @@ void main() {
     expect(
       await OnDeviceSpeech(channel: _channel).status('en-US'),
       OnDeviceState.notInstalled,
+    );
+  });
+
+  group('K8 offline route in the app (decision 2)', () {
+    test('liveRoute: chosen, offline + ready, otherwise cloud', () {
+      expect(
+        liveRoute(provider: 'ondevice', offline: false, onDeviceReady: false),
+        LiveRoute.onDevice,
+      );
+      expect(
+        liveRoute(provider: 'soniox', offline: true, onDeviceReady: true),
+        LiveRoute.onDeviceOffline,
+      );
+      expect(
+        liveRoute(provider: 'bailian', offline: true, onDeviceReady: false),
+        LiveRoute.cloud,
+      );
+      expect(
+        liveRoute(provider: 'soniox', offline: false, onDeviceReady: true),
+        LiveRoute.cloud,
+      );
+    });
+
+    test(
+      'routeFor asks the platform: offline + installed → on-device',
+      () async {
+        final platform = _Platform({
+          'offline': true,
+          'status': {'supported': true, 'status': 'installed'},
+        });
+        final speech = OnDeviceSpeech(channel: _channel);
+        expect(
+          await speech.routeFor(_settings('soniox', soniox: ['en'])),
+          LiveRoute.onDeviceOffline,
+        );
+        expect(platform.calls.last.arguments, {'locale': 'en'});
+        platform.answers['status'] = {
+          'supported': true,
+          'status': 'not_installed',
+        };
+        expect(await speech.routeFor(_settings('soniox')), LiveRoute.cloud);
+        platform.answers['offline'] = false;
+        platform.calls.clear();
+        expect(await speech.routeFor(_settings('bailian')), LiveRoute.cloud);
+        expect(platform.methods, ['offline']); // online: no status asked
+      },
+    );
+
+    test(
+      'cloud provider offline → on-device session, never polished',
+      () async {
+        final platform = _Platform({});
+        final speech = OnDeviceSpeech(channel: _channel);
+        OnDeviceSpeech.instance = speech;
+        var polishCalls = 0;
+        final service = RealTranscriptionService(
+          settings: _settings('soniox').copyWith(
+            sonioxApiKey: 'example-key',
+            bailianApiKey: 'example-key',
+            textTransformEnabled: true,
+          ),
+          httpClient: () {
+            polishCalls++;
+            throw StateError('no network');
+          },
+        )..offlineOnDevice = true;
+        expect(service.streamsLive, isTrue);
+        final session = await service.startLiveSession();
+        expect(session.provider, speechProviderOnDevice);
+        final result = service.finishLiveSession(
+          session: session,
+          profile: defaultVoiceProfiles.first,
+        );
+        await speech.receive(
+          const MethodCall('event', {
+            'session': 1,
+            'type': 'final',
+            'text': 'Offline words.',
+          }),
+        );
+        await speech.receive(
+          const MethodCall('event', {'session': 1, 'type': 'done'}),
+        );
+        final text = (await result).text;
+        expect(text.trim(), 'Offline words.');
+        expect(polishCalls, 0);
+        expect(platform.methods, ['start', 'finish']);
+      },
     );
   });
 

@@ -1010,4 +1010,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       'Wird einmal geladen und von iOS behalten; die Tastatur nutzt es auch';
+
+  @override
+  String get recordOfflineOnDevice =>
+      'Offline · auf diesem iPhone, ohne Überarbeitung';
 }

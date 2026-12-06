@@ -935,6 +935,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsOnDeviceDownloadHint => '只需下载一次，由 iOS 保存；键盘也能使用';
+
+  @override
+  String get recordOfflineOnDevice => '离线 · 在这台 iPhone 上识别，不润色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1868,6 +1871,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get settingsOnDeviceDownloadHint => '只需下载一次，由 iOS 保存；键盘也能使用';
+
+  @override
+  String get recordOfflineOnDevice => '离线 · 在这台 iPhone 上识别，不润色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2802,4 +2808,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsOnDeviceDownloadHint => '只需下載一次，由 iOS 保存；鍵盤也能使用';
+
+  @override
+  String get recordOfflineOnDevice => '離線 · 在這支 iPhone 上辨識，不潤飾';
 }

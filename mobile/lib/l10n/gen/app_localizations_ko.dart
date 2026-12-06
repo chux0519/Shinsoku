@@ -952,4 +952,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       '한 번만 다운로드하면 iOS가 보관하며 키보드에서도 사용됩니다';
+
+  @override
+  String get recordOfflineOnDevice => '오프라인 · 이 iPhone에서 인식, 다듬기 없음';
 }

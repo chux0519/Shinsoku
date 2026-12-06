@@ -281,5 +281,6 @@
   "settingsOnDeviceUnavailable": "Indisponível neste iPhone",
   "settingsOnDeviceUnsupported": "{language} não está disponível neste iPhone",
   "settingsOnDeviceNoPolish": "Sem chave do Bailian: o texto fica como falado, sem polimento",
-  "settingsOnDeviceDownloadHint": "Baixado uma vez e mantido pelo iOS; o teclado também usa"
+  "settingsOnDeviceDownloadHint": "Baixado uma vez e mantido pelo iOS; o teclado também usa",
+  "recordOfflineOnDevice": "Offline · neste iPhone, sem polimento"
 }

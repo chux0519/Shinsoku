@@ -281,5 +281,6 @@
   "settingsOnDeviceUnavailable": "이 iPhone에서는 사용할 수 없음",
   "settingsOnDeviceUnsupported": "이 iPhone에서는 {language}을(를) 사용할 수 없음",
   "settingsOnDeviceNoPolish": "Bailian 키 없음: 다듬지 않고 말한 그대로 입력됩니다",
-  "settingsOnDeviceDownloadHint": "한 번만 다운로드하면 iOS가 보관하며 키보드에서도 사용됩니다"
+  "settingsOnDeviceDownloadHint": "한 번만 다운로드하면 iOS가 보관하며 키보드에서도 사용됩니다",
+  "recordOfflineOnDevice": "오프라인 · 이 iPhone에서 인식, 다듬기 없음"
 }

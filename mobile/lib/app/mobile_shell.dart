@@ -551,7 +551,16 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       return;
     }
     if (mounted && !_simulatedCapture) {
-      setState(() => _microphoneAllowed = true);
+      setState(() {
+        _microphoneAllowed = true;
+        // K8: offline with a cloud provider → on this iPhone, no polish.
+        if (pipeline is MicrophonePipeline && pipeline.offlineOnDevice) {
+          _smokeTestStatus = SmokeTestStatus(
+            label: context.l10n.recordStatusListening,
+            detail: context.l10n.recordOfflineOnDevice,
+          );
+        }
+      });
     }
   }
 

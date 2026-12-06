@@ -1807,6 +1807,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Downloaded once and kept by iOS; the keyboard uses it too'**
   String get settingsOnDeviceDownloadHint;
+
+  /// Record screen status detail while listening: no network, so this recording uses iOS on-device recognition and is not polished (same wording as the keyboard).
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · on this iPhone, no polish'**
+  String get recordOfflineOnDevice;
 }
 
 class _AppLocalizationsDelegate

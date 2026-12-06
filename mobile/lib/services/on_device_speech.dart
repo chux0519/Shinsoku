@@ -81,6 +81,22 @@ String normalizeLocaleId(String id) {
   ].join('-');
 }
 
+/// Which recognizer a recording in the app uses (same rule as the keyboard's
+/// `KeyboardBackendFactory.route`, decision 2 of 2026-12-06): the person's
+/// choice, or on-device when a cloud provider is chosen but the phone is
+/// offline and the language is on the phone — then never polished.
+enum LiveRoute { cloud, onDevice, onDeviceOffline }
+
+LiveRoute liveRoute({
+  required String provider,
+  required bool offline,
+  required bool onDeviceReady,
+}) {
+  if (provider == speechProviderOnDevice) return LiveRoute.onDevice;
+  if (offline && onDeviceReady) return LiveRoute.onDeviceOffline;
+  return LiveRoute.cloud;
+}
+
 /// The platform channel. Replace [instance] in tests.
 class OnDeviceSpeech {
   OnDeviceSpeech({MethodChannel? channel})
@@ -113,6 +129,32 @@ class OnDeviceSpeech {
     } on PlatformException {
       return OnDeviceState.unavailable;
     }
+  }
+
+  /// No network path right now (NWPathMonitor in the app). Unknown → false.
+  Future<bool> isOffline() async {
+    try {
+      return await _channel.invokeMethod<bool>('offline') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  /// The route for a recording that starts now (asks the platform only when
+  /// a cloud provider is chosen).
+  Future<LiveRoute> routeFor(ProviderSettings settings) async {
+    if (settings.speechProvider == speechProviderOnDevice) {
+      return LiveRoute.onDevice;
+    }
+    if (!await isOffline()) return LiveRoute.cloud;
+    final locale = onDeviceLocaleId(settings, deviceLocaleIds());
+    return liveRoute(
+      provider: settings.speechProvider,
+      offline: true,
+      onDeviceReady: await status(locale) == OnDeviceState.installed,
+    );
   }
 
   /// The locale's name for people ("English (US)"); [locale] when unknown.

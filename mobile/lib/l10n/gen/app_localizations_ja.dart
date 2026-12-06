@@ -956,4 +956,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       '一度だけダウンロードされ iOS が保持します。キーボードでも使えます';
+
+  @override
+  String get recordOfflineOnDevice => 'オフライン · このiPhoneで認識、整形なし';
 }

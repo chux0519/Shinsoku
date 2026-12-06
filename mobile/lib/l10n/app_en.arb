@@ -1247,5 +1247,9 @@
   "settingsOnDeviceDownloadHint": "Downloaded once and kept by iOS; the keyboard uses it too",
   "@settingsOnDeviceDownloadHint": {
     "description": "On this iPhone: hint above the Download action. The model is downloaded once; the keyboard can then record on the device too."
+  },
+  "recordOfflineOnDevice": "Offline · on this iPhone, no polish",
+  "@recordOfflineOnDevice": {
+    "description": "Record screen status detail while listening: no network, so this recording uses iOS on-device recognition and is not polished (same wording as the keyboard)."
   }
 }

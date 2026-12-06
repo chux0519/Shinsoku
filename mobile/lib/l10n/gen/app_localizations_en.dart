@@ -996,6 +996,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       'Downloaded once and kept by iOS; the keyboard uses it too';
+
+  @override
+  String get recordOfflineOnDevice => 'Offline · on this iPhone, no polish';
 }
 
 /// The translations for English (`en_XA`).
@@ -2023,4 +2026,8 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get settingsOnDeviceDownloadHint =>
       '[Đöwñlöàđéđ öñçé àñđ képţ bý îÖŠ; ţhé kéýböàrđ üšéš îţ ţöö lörém îpšüm đölör šîţ]';
+
+  @override
+  String get recordOfflineOnDevice =>
+      '[Öfflîñé · öñ ţhîš îPhöñé, ñö pölîšh lörém îpšüm đ]';
 }

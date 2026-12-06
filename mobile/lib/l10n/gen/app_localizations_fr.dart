@@ -1006,4 +1006,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsOnDeviceDownloadHint =>
       'Téléchargé une seule fois et conservé par iOS ; le clavier l’utilise aussi';
+
+  @override
+  String get recordOfflineOnDevice =>
+      'Hors ligne · sur cet iPhone, sans retouche';
 }
