@@ -14,8 +14,8 @@ import Foundation
 ///
 /// An entry = `<id>.json` (`Entry`) + WAV segments `<id>-<n>.wav` (16-bit mono PCM, ≤ 5 min each).
 enum RecoveryJournal {
-    // TODO(K2 #72): use K2's App Group helper (id from Info.plist for the dev flavor) once #72 lands.
-    static let appGroup = "group.net.potafree.shinsoku"
+    /// This flavor's App Group (Info.plist `ShinsokuAppGroup`, mobile/ios/Flavor.xcconfig); empty = none.
+    static var appGroup: String { ProfileGroup.appGroup }
     /// Entries older than this are deleted by any listing (the user did not come back for them).
     static let maxAge: TimeInterval = 72 * 3600
     /// An entry its owner touched this recently belongs to a live keyboard (not offered).
@@ -110,9 +110,9 @@ enum RecoveryJournal {
 
         init(directory: URL) { self.directory = directory }
 
-        /// The App Group store (keyboard and app see the same files); nil without the App Group.
+        /// The App Group store (keyboard and app see the same files); nil without the App Group (fail closed).
         static func standard(group: String = RecoveryJournal.appGroup) -> Store? {
-            guard let c = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
+            guard !group.isEmpty, let c = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
                 return nil
             }
             return Store(directory: c.appendingPathComponent("Library/Application Support/Shinsoku/Recovery",

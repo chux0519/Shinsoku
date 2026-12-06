@@ -38,6 +38,9 @@
 		8A6D128601B1C0D000000001 /* PCMResampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D128701B1C0D000000001 /* PCMResampler.swift */; };
 		8A6D128801B1C0D000000001 /* WebAudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D128901B1C0D000000001 /* WebAudioRecorder.swift */; };
 		8A6D128A01B1C0D000000001 /* KeyboardDictationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D128B01B1C0D000000001 /* KeyboardDictationController.swift */; };
+		8A6D13A001B1C0D000000001 /* RecoveryJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */; };
+		8A6D13A201B1C0D000000001 /* RecoveryJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */; };
+		8A6D13A301B1C0D000000001 /* RecoveryJournalChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13A401B1C0D000000001 /* RecoveryJournalChannel.swift */; };
 		8A6D127001B1C0D000000001 /* KeychainKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D127101B1C0D000000001 /* KeychainKeys.swift */; };
 		8A6D124001B1C0D000000001 /* KeyboardProfileResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */; };
 		8A6D124201B1C0D000000001 /* KeyboardProfileButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D124301B1C0D000000001 /* KeyboardProfileButton.swift */; };
@@ -157,6 +160,8 @@
 		8A6D128701B1C0D000000001 /* PCMResampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PCMResampler.swift; sourceTree = "<group>"; };
 		8A6D128901B1C0D000000001 /* WebAudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebAudioRecorder.swift; sourceTree = "<group>"; };
 		8A6D128B01B1C0D000000001 /* KeyboardDictationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDictationController.swift; sourceTree = "<group>"; };
+		8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryJournal.swift; sourceTree = "<group>"; };
+		8A6D13A401B1C0D000000001 /* RecoveryJournalChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryJournalChannel.swift; sourceTree = "<group>"; };
 		8A6D127101B1C0D000000001 /* KeychainKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainKeys.swift; sourceTree = "<group>"; };
 		8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProfileResolver.swift; sourceTree = "<group>"; };
 		8A6D124301B1C0D000000001 /* KeyboardProfileButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProfileButton.swift; sourceTree = "<group>"; };
@@ -239,6 +244,7 @@
 				8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */,
 				8A6D127101B1C0D000000001 /* KeychainKeys.swift */,
 				8A6D128B01B1C0D000000001 /* KeyboardDictationController.swift */,
+				8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */,
 				8A6D128901B1C0D000000001 /* WebAudioRecorder.swift */,
 				8A6D128701B1C0D000000001 /* PCMResampler.swift */,
 				8A6D128501B1C0D000000001 /* KeyboardMemory.swift */,
@@ -326,6 +332,7 @@
 				8A6D123101B1C0D000000001 /* ProfileGroup.swift */,
 				8A6D123301B1C0D000000001 /* ProfileIntents.swift */,
 				8A6D125101B1C0D000000001 /* ProStore.swift */,
+				8A6D13A401B1C0D000000001 /* RecoveryJournalChannel.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				65392598F43DDF39185E4689 /* Localizable.xcstrings */,
 				32CF91D2671E0AE1BB54761C /* InfoPlist.xcstrings */,
@@ -649,6 +656,7 @@
 				8A6D124401B1C0D000000001 /* ProfileGroup.swift in Sources */,
 				8A6D127001B1C0D000000001 /* KeychainKeys.swift in Sources */,
 				8A6D128A01B1C0D000000001 /* KeyboardDictationController.swift in Sources */,
+				8A6D13A001B1C0D000000001 /* RecoveryJournal.swift in Sources */,
 				8A6D128801B1C0D000000001 /* WebAudioRecorder.swift in Sources */,
 				8A6D128601B1C0D000000001 /* PCMResampler.swift in Sources */,
 				8A6D128401B1C0D000000001 /* KeyboardMemory.swift in Sources */,
@@ -684,6 +692,8 @@
 				8A6D123001B1C0D000000001 /* ProfileGroup.swift in Sources */,
 				8A6D123201B1C0D000000001 /* ProfileIntents.swift in Sources */,
 				8A6D125001B1C0D000000001 /* ProStore.swift in Sources */,
+				8A6D13A201B1C0D000000001 /* RecoveryJournal.swift in Sources */,
+				8A6D13A301B1C0D000000001 /* RecoveryJournalChannel.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

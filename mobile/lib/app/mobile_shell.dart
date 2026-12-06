@@ -183,7 +183,15 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       makeLatest: _insertRecovered,
       copy: _copyRecovered,
     );
+    _recovered.addListener(_recoveredChanged);
     unawaited(_profilesLoaded.then((_) => _recovered.refresh()));
+  }
+
+  /// The card comes and goes with the first journal.
+  bool _hadRecovered = false;
+  void _recoveredChanged() {
+    final has = _recovered.current != null;
+    if (has != _hadRecovered && mounted) setState(() => _hadRecovered = has);
   }
 
   /// A recovered journal's profile when it still exists, else the active one.
@@ -249,6 +257,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     DeepLinkBridge.channel.setMethodCallHandler(null);
+    _recovered.removeListener(_recoveredChanged);
     _recovered.dispose();
     _pipeline?.live.removeListener(_onPipelineLive);
     unawaited(_pipeline?.dispose());
@@ -1166,10 +1175,14 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
           _activeProfile.name,
           resolveActive(_activeProfileStore.selection, _profiles).source,
         ),
-        recovered: RecoveredCard(
-          recovered: _recovered,
-          enabled: _captureState == CaptureState.idle,
-        ),
+        // Only while there is something to recover (the slot keeps its
+        // plain layout otherwise).
+        recovered: _recovered.current == null
+            ? null
+            : RecoveredCard(
+                recovered: _recovered,
+                enabled: _captureState == CaptureState.idle,
+              ),
       ),
       DraftsView(
         drafts: _drafts,

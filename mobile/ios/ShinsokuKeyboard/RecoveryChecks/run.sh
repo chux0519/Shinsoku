@@ -6,5 +6,5 @@ here=$(cd "$(dirname "$0")" && pwd)
 kb=$(cd "$here/.." && pwd)
 out=$(mktemp -d)
 trap 'rm -rf "${out:?}"' EXIT
-xcrun swiftc -O -o "$out/checks" "$here/main.swift" "$kb/RecoveryJournal.swift"
+xcrun swiftc -O -o "$out/checks" "$here/main.swift" "$kb/RecoveryJournal.swift" "$kb/../Runner/ProfileGroup.swift"
 "$out/checks"

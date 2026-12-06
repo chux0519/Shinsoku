@@ -93,6 +93,10 @@ class RecordViewState extends State<RecordView> {
   final _controller = SkTranscriptController();
   final _focus = FocusNode(debugLabel: 'transcript');
 
+  /// Keeps the transcript field's element (and the IME link) when the
+  /// Recovered card comes or goes around it.
+  final _transcriptKey = GlobalKey(debugLabel: 'record-transcript');
+
   /// The phase the area last showed.
   LivePhase _phase = LivePhase.idle;
 
@@ -298,6 +302,30 @@ class RecordViewState extends State<RecordView> {
             widget.recovered != null &&
             !editing &&
             widget.captureState == CaptureState.idle;
+        final transcript = KeyedSubtree(
+          key: _transcriptKey,
+          child: SkTranscriptArea(
+            key: const ValueKey('record-transcript'),
+            fieldKey: const ValueKey('record-transcript-field'),
+            semanticsIdentifier: 'transcript-area',
+            controller: _controller,
+            focusNode: _focus,
+            readOnly: _readOnly,
+            dimmed: _phase == LivePhase.processing,
+            followEnd: _readOnly,
+            minHeight: 72,
+            // With the Recovered card up the hint would
+            // only be squeezed (the card says what to do).
+            placeholder: showRecovered
+                ? null
+                : switch (_phase) {
+                    LivePhase.connecting || LivePhase.listening =>
+                      context.l10n.recordListeningPlaceholder,
+                    LivePhase.idle => context.l10n.recordPlaceholder,
+                    _ => null,
+                  },
+          ),
+        );
         return CustomScrollView(
           slivers: [
             SliverFillRemaining(
@@ -330,50 +358,28 @@ class RecordViewState extends State<RecordView> {
                     // K4: the Recovered card shares this slot with the
                     // transcript and scrolls inside it, so it never pushes
                     // the profile picker or the record button off screen.
+                    // K4: with the Recovered card up, it shares this slot
+                    // with the transcript and scrolls inside it, so it never
+                    // pushes the profile picker or the record button off
+                    // screen. Without it the slot is the transcript alone
+                    // (the global key carries the field across both).
                     Expanded(
                       key: const ValueKey('record-transcript-slot'),
-                      child: _SlotIntrinsicHeight(
-                        height: 72,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (showRecovered)
-                              // Up to nearly all of the slot (it scrolls,
-                              // or shrinks to one row when that is not
-                              // enough); the transcript keeps the rest.
-                              Flexible(flex: 9, child: widget.recovered!),
-                            Expanded(
-                              child: SkTranscriptArea(
-                                key: const ValueKey('record-transcript'),
-                                fieldKey: const ValueKey(
-                                  'record-transcript-field',
-                                ),
-                                semanticsIdentifier: 'transcript-area',
-                                controller: _controller,
-                                focusNode: _focus,
-                                readOnly: _readOnly,
-                                dimmed: _phase == LivePhase.processing,
-                                followEnd: _readOnly,
-                                minHeight: 72,
-                                // With the Recovered card up the hint would
-                                // only be squeezed (the card says what to do).
-                                placeholder: showRecovered
-                                    ? null
-                                    : switch (_phase) {
-                                        LivePhase.connecting ||
-                                        LivePhase.listening =>
-                                          context
-                                              .l10n
-                                              .recordListeningPlaceholder,
-                                        LivePhase.idle =>
-                                          context.l10n.recordPlaceholder,
-                                        _ => null,
-                                      },
+                      child: showRecovered
+                          ? _SlotIntrinsicHeight(
+                              height: 72,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  // Up to nearly all of the slot (it scrolls,
+                                  // or shrinks to one row when that is not
+                                  // enough); the transcript keeps the rest.
+                                  Flexible(flex: 9, child: widget.recovered!),
+                                  Expanded(child: transcript),
+                                ],
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
+                            )
+                          : transcript,
                     ),
                     const SizedBox(height: SkSpace.m),
                     if (!editing) ...[

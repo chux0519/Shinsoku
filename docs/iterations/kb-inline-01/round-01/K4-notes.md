@@ -6,7 +6,7 @@ Branch `kb-k4-journal`. Part of #60. Model: Opus. Tested source: see "Tested" be
 **Keyboard (Swift, `mobile/ios/ShinsokuKeyboard/`)**
 - `RecoveryJournal.swift` (new; adapted from Hisoyaka `packages/hisoyaka_engine/darwin/hisoyaka_engine/Sources/
   HisoyakaKeyboardIPC/RecoveryJournal.swift`). Store in the App Group container
-  (`group.net.potafree.shinsoku`, `Library/Application Support/Shinsoku/Recovery/`), excluded from backup,
+  (this flavor's group via `ProfileGroup.appGroup`, `Library/Application Support/Shinsoku/Recovery/`), excluded from backup,
   protection *until first unlock*. One journal per dictation id: `<id>.json` + `<id>-<n>.wav` segments (16 kHz mono
   PCM16). WAV header + entry flushed every 1 s by a timer; a killed keyboard leaves a readable file; `repair` fixes a
   torn tail. Entry metadata: id, startedAt, updatedAt, seconds, sampleRate, provider name, profile id, source, state,

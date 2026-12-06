@@ -164,4 +164,53 @@ void main() {
       }
     }
   }
+
+  testWidgets('K4: tapping the transcript hides the card, keeps the field', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(669, 475.5);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final focus = <bool>[];
+    Widget app(double keyboard) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: buildSkTheme(Brightness.dark),
+      home: MediaQuery(
+        data: MediaQueryData(
+          size: const Size(669, 475.5),
+          viewInsets: EdgeInsets.only(bottom: keyboard),
+        ),
+        child: Scaffold(
+          resizeToAvoidBottomInset: false,
+          body: RecordView(
+            profiles: defaultVoiceProfiles,
+            selectedProfileIndex: 0,
+            captureState: CaptureState.idle,
+            microphoneAllowed: true,
+            smokeTestStatus: null,
+            onProfileSelected: (_) {},
+            onCapturePressed: () {},
+            recovered: RecoveredCard(recovered: _card(RecoveredPhase.ready)),
+          ),
+        ),
+      ),
+    );
+    await t.pumpWidget(app(0));
+    await t.pumpAndSettle();
+    final field = find.byKey(const ValueKey('record-transcript-field'));
+    await t.tap(field);
+    await t.pump();
+    await t.pumpWidget(app(200));
+    await t.pumpAndSettle();
+    final editable = t.state<EditableTextState>(find.byType(EditableText));
+    focus.add(editable.widget.focusNode.hasFocus);
+    expect(find.byKey(const ValueKey('recovered-card')), findsNothing);
+    await t.enterText(field, 'kept');
+    await t.pumpWidget(app(0));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    expect(focus, [true]);
+    expect(find.text('kept'), findsOneWidget);
+  });
 }

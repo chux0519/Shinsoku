@@ -295,5 +295,9 @@ do { // No writable folder → the recorder throws (the controller logs `journal
     try? FileManager.default.removeItem(at: file)
 }
 
+// No App Group in this flavor (Info.plist key missing / unexpanded) → no store: fail closed, never a guessed id.
+check(J.appGroup.isEmpty && J.Store.standard() == nil && J.Store.standard(group: "") == nil,
+      "app group: a store without the flavor's App Group")
+
 print("recovery checks: \(killChecked) kill seeds, \(failures) failures")
 exit(failures == 0 ? 0 : 1)
