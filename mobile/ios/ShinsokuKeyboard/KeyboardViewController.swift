@@ -126,6 +126,7 @@ final class KeyboardViewController: UIInputViewController {
     private let sideColumn = UIStackView()
     private var primaryRatios: [ObjectIdentifier: (tall: NSLayoutConstraint, wide: NSLayoutConstraint)] = [:]
     private var swapChipWidth: NSLayoutConstraint?
+    private var renderedPhase = KeyboardDictationSession.Phase.idle
     private var listenStart: Date?
     private var listenTimer: Timer?
     private static let dictationLog = Logger(subsystem: "net.potafree.shinsoku.keyboard", category: "k5a")
@@ -836,6 +837,9 @@ final class KeyboardViewController: UIInputViewController {
     /// Shows the idle row or the pane + side column for the session phase / review.
     private func renderPanel(_ session: Panel) {
         let phase = session.phase
+        // VoiceOver hears state changes only (never partials, never the same state twice).
+        let entered = phase != renderedPhase
+        renderedPhase = phase
         let active = phase != .idle || reviewing
         idleRow.isHidden = active
         activeRow.isHidden = !active
@@ -872,11 +876,11 @@ final class KeyboardViewController: UIInputViewController {
         case .finishing:
             stopListening()
             livePane.show(committed: session.committed, pending: session.pending, look: .dimmed)
-            setStatus(.finishing, announce: false)
+            if entered { setStatus(.finishing, announce: false) }
         case .polishing:
             stopListening()
             livePane.show(committed: session.committed + session.pending, pending: "", look: .dimmed)
-            setStatus(.polishing)
+            if entered { setStatus(.polishing) }
         case .idle:
             stopListening()
             if reviewing, let record { livePane.show(committed: record.text, pending: "", look: .review) }
