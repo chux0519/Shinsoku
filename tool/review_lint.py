@@ -182,6 +182,54 @@ def no_hardcoded_groups():
     return problems
 
 
+# Scene-test hooks: Runner launch arguments (`-ShinsokuScene…`) and the keyboard's scene fake.
+R10_HOOK = re.compile(r'-ShinsokuScene|scene\.keyboardFake|KeyboardScene(?:Fake|Recorder)|SHINSOKU_SCENE_HOOKS')
+R10_GUARDS = {'DEBUG', 'SHINSOKU_SCENE_HOOKS'}
+R10_SETTING = re.compile(r'^SWIFT_ACTIVE_COMPILATION_CONDITIONS\[config=Debug\]\s*=\s*\$\(inherited\)'
+                         r'(\s+\w+)*\s+SHINSOKU_SCENE_HOOKS(\s+\w+)*\s*$')
+
+
+@rule('R10', 'Scene hooks (fake recorder/backend, -ShinsokuScene launch arguments) exist in Debug builds only: '
+             'inside #if DEBUG / #if SHINSOKU_SCENE_HOOKS, flag set only for [config=Debug] (M17)')
+def scene_hooks_debug_only():
+    problems = []
+    for f in tracked('mobile/ios/Runner/*.swift', 'mobile/ios/ShinsokuKeyboard/*.swift'):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(ROOT).as_posix()
+        stack = []  # (condition, in_else)
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            s = line.strip()
+            m = re.match(r'#if\s+(.+)', s)
+            if m:
+                stack.append((m.group(1).strip(), False))
+                continue
+            if s.startswith('#else') or s.startswith('#elseif'):
+                if stack:
+                    stack[-1] = (stack[-1][0], True)
+                continue
+            if s.startswith('#endif'):
+                if stack:
+                    stack.pop()
+                continue
+            if s.startswith('//') or not R10_HOOK.search(s):
+                continue
+            if not any(cond in R10_GUARDS and not in_else for cond, in_else in stack):
+                problems.append(f'{rel}:{n}: outside #if DEBUG / SHINSOKU_SCENE_HOOKS: {s}')
+    for f in tracked('mobile/ios/**/*.xcconfig', 'mobile/ios/**/*.pbxproj'):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(ROOT).as_posix()
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            s = line.strip()
+            if 'SHINSOKU_SCENE_HOOKS' not in s or s.startswith('//'):
+                continue
+            if not (rel.endswith('.xcconfig') and R10_SETTING.match(s)):
+                problems.append(f'{rel}:{n}: SHINSOKU_SCENE_HOOKS only as '
+                                f'SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug] in an xcconfig: {s}')
+    return problems
+
+
 @rule('R11', 'No direct .documentIdentifier read in iOS Swift: it can be nil and the UUID bridge traps; use '
              'KeyboardDocumentId.read (M18)')
 def no_direct_document_identifier():

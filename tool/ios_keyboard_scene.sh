@@ -37,6 +37,8 @@ read -r -a SIGN_ARGS <<<"${SCENE_SIGN_ARGS:-$DEFAULT_SIGN_ARGS}"
 # profile-01 P3 (keyboard profile switch): SCENE_TEST=KeyboardSceneTests/ProfileKeyboardSceneTests;
 # live-01 T3 (live transcript, edit, Insert; dropped connection): SCENE_TEST=KeyboardSceneTests/LiveSceneTests;
 # release-01 R3 (App Store keyboard frames in Messages, else Safari's start page; zh-Hans only): SCENE_TEST=KeyboardSceneTests/StoreSceneTests
+# kb-inline-01 K7s (Record inside the keyboard with the Debug scene fake; kill switch off → the app):
+# SCENE_TEST=KeyboardSceneTests/InlineDictationSceneTests
 # (TEST_RUNNER_STORE_LOCALES limits the locales).
 SCENE_TEST=${SCENE_TEST:-KeyboardSceneTests/KeyboardSceneTests}
 # SCENE_STATUS_BAR=clean: 9:41, full bars, charged battery for the run (simctl status_bar override, cleared on exit).
@@ -125,6 +127,9 @@ APP_GROUP=$(/usr/libexec/PlistBuddy -c 'Print :ShinsokuAppGroup' "$APP/Info.plis
 URL_SCHEME=$(/usr/libexec/PlistBuddy -c 'Print :ShinsokuURLScheme' "$APP/Info.plist")
 # xcodebuild passes TEST_RUNNER_* to the scene tests without the prefix (SceneSupport.appScheme).
 export TEST_RUNNER_SHINSOKU_URL_SCHEME=$URL_SCHEME
+# The scenes find the keyboard by bundle id (Settings rows carry it as identifier; both flavors are named "Shinsoku").
+export TEST_RUNNER_SHINSOKU_APP_ID=$APP_ID
+export TEST_RUNNER_SHINSOKU_KEYBOARD_ID=$KEYBOARD_ID
 echo "== flavor: app $APP_ID, keyboard $KEYBOARD_ID, App Group $APP_GROUP, URL scheme $URL_SCHEME"
 # App Groups of a bundle. Simulator builds carry entitlements in the binary's __TEXT,__entitlements
 # section (Entitlements-Simulated.plist), not in the code signature; read that, else the signature.
@@ -208,11 +213,37 @@ PY
   rm -rf "${tmp:?}"
 }
 
+# The other flavor (App Store id <-> .dev) has its own keyboard, also named "Shinsoku", and its own App Group; a scene
+# could drive the wrong one (kb-inline-01 K7s, run 1). Remove it (its keyboard goes with it) unless
+# SCENE_KEEP_OTHER_FLAVOR=1.
+if [[ $APP_ID == *.dev ]]; then OTHER_ID=${APP_ID%.dev}; else OTHER_ID=$APP_ID.dev; fi
+if xcrun simctl get_app_container "$UDID" "$OTHER_ID" app >/dev/null 2>&1; then
+  if [[ ${SCENE_KEEP_OTHER_FLAVOR:-0} == 1 ]]; then
+    echo "== other flavor $OTHER_ID installed; kept (SCENE_KEEP_OTHER_FLAVOR=1): two keyboards named Shinsoku" >&2
+  else
+    echo "== uninstall the other flavor $OTHER_ID (and its keyboard)"
+    xcrun simctl uninstall "$UDID" "$OTHER_ID"
+  fi
+fi
+
 echo "== install Runner.app on $UDID"
 xcrun simctl install "$UDID" "$APP"
 check_signing "$(xcrun simctl get_app_container "$UDID" "$APP_ID" app)" "installed"
 echo "== keyboard extension registration"
+# Settings lists the keyboard only once pluginkit has it; wait up to 30 s after the install.
+REGISTERED=0
+for _ in $(seq 1 30); do
+  if xcrun simctl spawn "$UDID" pluginkit -m -i "$KEYBOARD_ID" 2>/dev/null | grep -q "$KEYBOARD_ID"; then
+    REGISTERED=1
+    break
+  fi
+  sleep 1
+done
 xcrun simctl spawn "$UDID" pluginkit -m -v -i "$KEYBOARD_ID" 2>&1 || echo "  (pluginkit query failed)"
+if [[ $REGISTERED -ne 1 ]]; then
+  echo "keyboard extension $KEYBOARD_ID not registered with pluginkit after 30 s" >&2
+  exit 1
+fi
 xcrun simctl listapps "$UDID" 2>/dev/null | grep -E "CFBundleIdentifier = \"?net\.potafree\.shinsoku" | sort -u || true
 
 mkdir -p "$OUT"

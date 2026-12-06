@@ -6,3 +6,7 @@
 
 MARKETING_VERSION = $(FLUTTER_BUILD_NAME)
 CURRENT_PROJECT_VERSION = $(FLUTTER_BUILD_NUMBER)
+
+// K7s: tier-B scene hooks (KeyboardSceneFake in KeyboardDictationController.swift) exist in Debug builds only.
+// Never set for Release or Profile; tool/review_lint.py R10 checks this line.
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug] = $(inherited) SHINSOKU_SCENE_HOOKS

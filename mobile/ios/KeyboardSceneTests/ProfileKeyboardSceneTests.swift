@@ -9,8 +9,10 @@ import XCTest
 /// Checks PR1 (Record uses the shown profile), PR2 (strict precedence: manual > automation > field rule >
 /// default) and PR4 (read-only without Full Access) of `docs/design/state_invariants.md`.
 ///
-/// Profiles: the app's built-in list (`defaultVoiceProfiles`): Dictation (`dictation`, the default), Chat,
-/// Review, ZH -> EN. A simulator whose profiles were edited in the app fails at the first name check.
+/// Profiles: the app's built-in list (`defaultVoiceProfiles`): Dictation (`dictation`, the default), Chat, Review,
+/// and a translation profile whose name depends on the region defaults ("ZH -> EN", "Translate -> EN", …), so the
+/// scene only names the three it uses. A simulator whose profiles were edited in the app fails at the first name
+/// check.
 ///
 /// Seed (Runner Debug launch argument `-ShinsokuSceneResetSelection`, `AppDelegate.applySceneProfileArguments`):
 /// the selection is removed, so Dart's launch sync publishes the list and writes the default selection.
@@ -19,26 +21,30 @@ import XCTest
 /// rules and mirrors its own copy to `fieldRules.v1` on every launch, so a native seed would be overwritten.
 /// A teardown block sets it back to None, also after a failure.
 ///
-/// The keyboard's profile control is a button labelled "Profile" whose accessibility value is the profile name
-/// (`"<name>, read only"` without Full Access).
+/// The keyboard's profile control is a button labelled "Profile" (id `kb.profile`) whose accessibility value is the
+/// profile name (`"<name>, read only"` without Full Access). kb-inline-01 K5b: a tap or a long-press opens the profile
+/// tray over the key rows (tap-to-cycle and the menu are gone); its cells are buttons labelled with the profile name
+/// (ids `kb.tray.<profile id>`, the current one selected), ✕ is `kb.tray.close`.
+///
+/// Record (PR1) goes to the app: the seed turns "Record inside the keyboard" off (`-ShinsokuSceneRecordInKeyboard
+/// NO`), so the Record key says "Open Shinsoku" and opens `<scheme>://dictation?profile=…`; the teardown resets it.
 final class ProfileKeyboardSceneTests: SceneTestCase {
     private enum Profile {
-        static let names = ["Dictation", "Chat", "Review", "ZH -> EN"]
+        /// The built-ins the scene picks (the fourth one's name varies with the region defaults).
+        static let used = ["Dictation", "Chat", "Review"]
         static let defaultName = "Dictation"
         static let chat = "Chat"
         static let review = "Review"
     }
 
     /// pricing-01: field rules and Shortcuts switching are Shinsoku Pro; the Debug fixture makes the mirror owned.
-    private static let seedArguments = ["-ShinsokuSceneResetSelection", "YES", "-ShinsokuSceneProFixture", "owned"]
+    private static let seedArguments = ["-ShinsokuSceneResetSelection", "YES", "-ShinsokuSceneProFixture", "owned",
+                                        "-ShinsokuSceneRecordInKeyboard", "NO", "-ShinsokuSceneKeyboardFake", "off"]
     private static let searchKind = "Search"
     private static let fieldRulesURL = appURL("settings/field-rules")
     private static let noRule = "None"
     private static let lockedStatus = "Turn on Full Access to switch profiles"
     private static let cancel = ["Cancel", "取消"]
-
-    /// Non-fatal findings (the long-press menu may not draw inside the keyboard window); reported at the end.
-    private var softFailures: [String] = []
 
     func testProfileKeyboardScene() throws {
         // 0. Keyboard added, Full Access on (idempotent).
@@ -49,7 +55,8 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         // 1. Seed: profiles published, selection reset to default; field rule Search → Review set in the app.
         launchSeededRunner("seed", searchRule: Profile.review)
         addTeardownBlock { [unowned self] in
-            self.launchRunner(["-ShinsokuSceneProFixture", "owned"], shotName: "runner-rule-reset")
+            self.launchRunner(["-ShinsokuSceneProFixture", "owned", "-ShinsokuSceneRecordInKeyboard", "reset"],
+                              shotName: "runner-rule-reset")
             self.setSearchRule(Self.noRule, step: "field-rules-reset")
             self.runner.terminate()
         }
@@ -59,19 +66,35 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         expectProfile(Profile.defaultName, step: "textarea-default")
         shot("textarea-default")
 
-        // 3. Tap cycles in list order (manual pick); long-press lists all profiles; pick Chat.
-        tap(profileButton(), "profile-tap-1")
-        expectProfile(Profile.chat, step: "tap-next-chat")
-        shot("tap-chat")
-        tap(profileButton(), "profile-tap-2")
-        expectProfile(Profile.review, step: "tap-next-review")
-        shot("tap-review")
-        pickFromMenu(Profile.chat)
+        // 3. Tap opens the tray (all profiles, the shown one selected); a pick is a manual pick. Long-press opens the
+        //    same tray; ✕ closes it without a change. Ends on Chat.
+        tap(profileButton(), "profile-tap")
+        expectTray(selected: Profile.defaultName, step: "tray-open")
+        shot("tray-open")
+        tap(trayCell(Profile.chat), "tray-pick-chat")
+        expectTrayClosed(step: "tray-closed-after-pick")
+        expectProfile(Profile.chat, step: "tray-chat")
+        shot("tray-chat")
+        profileButton().press(forDuration: 1.0)
+        expectTray(selected: Profile.chat, step: "tray-long-press")
+        tap(trayCell(Profile.review), "tray-pick-review")
+        expectProfile(Profile.review, step: "tray-review")
+        shot("tray-review")
+        tap(profileButton(), "profile-tap-close")
+        expectTray(selected: Profile.review, step: "tray-open-again")
+        tap(kb("kb.tray.close"), "tray-close")
+        expectTrayClosed(step: "tray-closed")
+        expectProfile(Profile.review, step: "tray-close-keeps-review")
+        tap(profileButton(), "profile-tap-chat")
+        expectTray(selected: Profile.review, step: "tray-open-chat")
+        tap(trayCell(Profile.chat), "tray-pick-chat-2")
         expectProfile(Profile.chat, step: "picked-chat")
         shot("picked-chat")
 
-        // 4. Record → shinsoku://dictation?profile=chat → the app records with Chat (PR1).
-        tap(key("Record"), "keyboard-record")
+        // 4. Record (kill switch off: "Open Shinsoku") → <scheme>://dictation?profile=chat → the app records with
+        //    Chat (PR1).
+        expectRecordKey("Open Shinsoku", step: "record-key-opens-app")
+        tap(recordKey(), "keyboard-record")
         acceptOpenConfirmation(step: "keyboard-record")
         expectDictationStarted(runner, step: "keyboard-record")
         let chatSelected = runner.descendants(matching: .any).matching(NSPredicate(
@@ -104,19 +127,15 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         shot("read-only-chat")
         tap(profileButton(), "read-only-tap")
         require(statusText(Self.lockedStatus), "read-only-status", timeout: 5)
+        expectTrayClosed(step: "read-only-no-tray")
         shot("read-only-explained")
         profileButton().press(forDuration: 1.0)
-        if waitMenuItem(Profile.review, timeout: 2) != nil {
-            softFail("read-only-menu", "a profile menu opened without Full Access")
-        }
+        expectTrayClosed(step: "read-only-long-press-no-tray")
         setFullAccess(true)
         shot("full-access-restored")
 
         // 8. Leave the system keyboard selected for the next scene.
         restoreSystemKeyboard()
-
-        print("SCENE soft failures: \(softFailures.isEmpty ? "none" : softFailures.joined(separator: ", "))")
-        XCTAssertTrue(softFailures.isEmpty, "soft failures: \(softFailures.joined(separator: ", "))")
     }
 
     // MARK: Steps
@@ -234,32 +253,39 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         }
     }
 
-    /// Long-press opens the profile menu (all profiles); picks `name`. If the menu does not show (it may not draw
-    /// inside the keyboard window), records a soft failure and cycles with taps instead.
-    private func pickFromMenu(_ name: String) {
-        profileButton().press(forDuration: 1.0)
-        let missing = Profile.names.filter { waitMenuItem($0, timeout: 3) == nil }
-        if missing.isEmpty, let item = waitMenuItem(name, timeout: 1) {
-            shot("profile-menu")
-            item.tap()
-            return
-        }
-        softFail("profile-menu", "long-press menu missing \(missing)")
-        // Dismiss whatever opened, then reach `name` by tapping.
-        if !profileButton().isHittable { safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)).tap() }
-        for _ in 0..<Profile.names.count where !profileShows(name) {
-            tap(profileButton(), "profile-cycle-to-\(name)")
-        }
-    }
-
     // MARK: Elements
 
     private func profileButton() -> XCUIElement {
-        safari.buttons.matching(labelEquals: Self.variants("Profile")).firstMatch
+        safari.buttons.matching(NSPredicate(
+            format: "identifier == 'kb.profile' OR label IN %@", Self.variants("Profile")
+        )).firstMatch
     }
 
-    private func profileShows(_ value: String) -> Bool {
-        Self.variants(value).contains((profileButton().value as? String) ?? "")
+    /// A tray cell by profile name (ids are `kb.tray.<profile id>`; the name is the label).
+    private func trayCell(_ name: String) -> XCUIElement {
+        safari.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'kb.tray.' AND label == %@", name
+        )).firstMatch
+    }
+
+    /// The tray is open with the profiles the scene uses, every cell named, and exactly `selected` selected.
+    private func expectTray(selected: String, step: String) {
+        require(kb("kb.tray.close"), "\(step)-tray", timeout: 5)
+        let cells = safari.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'kb.tray.' AND NOT identifier IN {'kb.tray.close', 'kb.tray.all'}"
+        )).allElementsBoundByIndex
+        let names = cells.map(\.label)
+        let picked = cells.filter(\.isSelected).map(\.label)
+        print("SCENE \(step): tray \(names), selected \(picked)")
+        let missing = Profile.used.filter { !names.contains($0) }
+        check(missing.isEmpty, "\(step)-cells", "\(step): tray \(names) misses \(missing)")
+        check(!names.contains(""), "\(step)-names", "\(step): a tray cell has no name: \(names)")
+        check(picked == [selected], "\(step)-selected", "\(step): selected \(picked), expected [\(selected)]")
+    }
+
+    private func expectTrayClosed(step: String) {
+        let closed = waitUntil(timeout: 3) { !self.kb("kb.tray.close").exists }
+        check(closed, step, "\(step): the profile tray should be closed")
     }
 
     private func expectProfile(_ value: String, step: String) {
@@ -271,24 +297,5 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
             check(false, step, "\(step): keyboard should show '\(value)', shows '\(actual)'")
         }
         print("SCENE \(step): profile \(value)")
-    }
-
-    /// A menu item labelled exactly `name`, in Safari (the keyboard's window) or SpringBoard; polls both.
-    private func waitMenuItem(_ name: String, timeout: TimeInterval) -> XCUIElement? {
-        let deadline = Date().addingTimeInterval(timeout)
-        repeat {
-            for app in [safari, springboard] {
-                let item = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
-                if item.exists { return item }
-            }
-            Thread.sleep(forTimeInterval: 0.5)
-        } while Date() < deadline
-        return nil
-    }
-
-    private func softFail(_ step: String, _ message: String) {
-        attachFailure(step)
-        print("SCENE SOFT-FAIL \(step): \(message)")
-        softFailures.append(step)
     }
 }

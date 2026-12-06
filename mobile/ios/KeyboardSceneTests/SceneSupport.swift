@@ -21,6 +21,12 @@ class SceneTestCase: XCTestCase {
     static let englishArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     static let keyboardName = "Shinsoku"
     static let appName = "Shinsoku"
+    /// Bundle ids of the build under test (tool/ios_keyboard_scene.sh passes them as TEST_RUNNER_SHINSOKU_APP_ID /
+    /// _KEYBOARD_ID; scene builds are Debug = the dev flavor otherwise). Settings rows carry them as identifiers:
+    /// Add New Keyboard lists the app, Keyboards lists the extension; both flavors are named "Shinsoku".
+    static let appBundleId = ProcessInfo.processInfo.environment["SHINSOKU_APP_ID"] ?? "net.potafree.shinsoku.dev"
+    static let keyboardBundleId = ProcessInfo.processInfo.environment["SHINSOKU_KEYBOARD_ID"]
+        ?? "\(appBundleId).keyboard"
     static let setTitles = ["Set Profile", "Set Shinsoku Profile", "设置模式", "设置 Shinsoku 模式"]
     static let getTitles = ["Get Profile", "Get Shinsoku Profile", "获取模式", "获取 Shinsoku 模式"]
     /// Runner (Flutter) labels in English and zh-Hans: scenes launch the runner in English, but a runner the
@@ -45,49 +51,104 @@ class SceneTestCase: XCTestCase {
     /// match accepts the English text and its zh-Hans translation. Generated from `tool/i18n/native.json`
     /// (ShinsokuKeyboard catalog); keep in sync when a keyboard string changes.
     static let keyboardZhHans: [String: String] = [
+        "Add a recognition key in Shinsoku": "在 Shinsoku 中添加密钥",
+        "All profiles": "全部模式",
+        "Allow the microphone in Shinsoku": "请在 Shinsoku 中允许麦克风",
         "Already inserted": "已插入",
+        "As said": "按原话",
+        "As spoken": "按原话",
         "Call": "紧急呼叫",
+        "Cancel": "取消",
+        "Cancelled — Insert puts it back": "已取消 — 按“插入”可放回",
+        "Check, then insert": "确认后插入",
+        "Close": "关闭",
+        "Connection lost": "连接中断",
+        "Connection lost — inserted what was heard": "连接中断 — 已插入听到的内容",
         "Continue": "继续",
         "Delete": "删除",
+        "Discard": "丢弃",
+        "Dismiss": "关闭",
         "Done": "完成",
+        "Finishing…": "收尾中…",
+        "Full Access is off": "完全访问已关闭",
         "Go": "前往",
         "Insert": "插入",
         "Insert latest text": "插入最新的文本",
         "Inserted": "已插入",
         "Inserted again": "已再次插入",
+        "Inserts nothing. Insert puts the words back later.": "不插入任何内容。之后可按“插入”放回。",
+        "Inserts your exact words without polishing": "不润色，插入你说的原话",
         "Join": "加入",
+        "Key not accepted": "密钥未被接受",
         "Latest text ready": "最新的文本已就绪",
+        "Live text": "实时文字",
         "Needs Full Access": "需要完全访问",
         "New Shinsoku text": "新的 Shinsoku 文本",
         "Next": "下一步",
         "Next keyboard": "下一个键盘",
+        "No quota left": "额度已用完",
+        "Not enough memory here · Record opens Shinsoku": "内存不足 · 录音将打开 Shinsoku",
+        "Not inserted — Insert puts it in": "未插入 — 按“插入”可放入",
+        "Not polished · as said": "未润色 · 按原话",
+        "Not replaced — the text changed": "未替换 — 文字已变动",
+        "Nothing heard": "没有听到内容",
         "Nothing yet": "暂无内容",
         "Nothing yet — tap Record": "暂无内容 — 轻点“录音”",
+        "Offline · on this iPhone, no polish": "离线 · 本机识别，不润色",
+        "Offline · saved for later": "离线 · 稍后转写",
+        "Offline — recording saved": "离线 — 录音已保存",
+        "Open Shinsoku": "打开 Shinsoku",
         "Open Shinsoku from the Home Screen": "请从主屏幕打开 Shinsoku",
+        "Open app": "打开 App",
         "Opening Shinsoku…": "正在打开 Shinsoku…",
-        "Opens Shinsoku to record": "打开 Shinsoku 进行录音",
+        "Polishing…": "润色中…",
         "Profile": "模式",
         "Ready": "就绪",
         "Record": "录音",
+        "Records in Shinsoku": "在 Shinsoku 中录音",
+        "Redo with": "改用",
+        "Removed — Insert puts it back": "已移除 — 按“插入”可放回",
+        "Removes the text just inserted": "移除刚插入的文字",
+        "Replaces the inserted text": "替换已插入的文字",
+        "Retry": "重试",
+        "Retry transcribes it once you're online. It is also waiting in Shinsoku.": "联网后点重试即可转写。它也保存在 Shinsoku 中。",
         "Return": "换行",
         "Route": "路线",
         "Search": "搜索",
         "Send": "发送",
+        "Sending the recording again…": "正在重新发送录音…",
+        "Shows the profiles": "显示模式",
         "Space": "空格",
-        "Switches to the next profile. Long press for the list.": "切换到下一个模式。长按显示列表。",
+        "Starts dictation": "开始听写",
+        "Still offline — try again when connected": "仍然离线 — 联网后再试",
+        "Stop": "停止",
+        "Stopped": "已停止",
+        "Stops recording and inserts the text": "停止录音并插入文字",
+        "The recording is no longer here — open Shinsoku": "录音已不在这里 — 请打开 Shinsoku",
+        "The recording is saved. Check your provider account, then try it again in Shinsoku.": "录音已保存。请检查服务商账号，再到 Shinsoku 重试。",
+        "The recording is saved. Fix the key in Shinsoku and try it again there.": "录音已保存。请在 Shinsoku 中修正密钥，再到那里重试。",
+        "The recording is saved. Retry sends it again.": "录音已保存。点重试会重新发送。",
         "Turn on Full Access to insert": "开启完全访问才能插入",
         "Turn on Full Access to switch profiles": "开启完全访问才能切换模式",
+        "Undo": "撤销",
+        "What I said": "我说的原话",
         "call": "紧急呼叫",
         "continue": "继续",
         "done": "完成",
         "go": "前往",
         "join": "加入",
+        "low memory here": "内存不足",
         "next": "下一步",
+        "on this iPhone": "在这台 iPhone 上",
+        "records there": "在那里录音",
         "return": "换行",
         "route": "路线",
+        "saved for later": "稍后转写",
         "search": "搜索",
         "send": "发送",
         "space": "空格",
+        "to add a key": "添加密钥",
+        "to allow the mic": "允许麦克风",
     ]
 
     /// The labels a Shinsoku string can have on screen: English plus zh-Hans. Covers the keyboard strings,
@@ -99,6 +160,12 @@ class SceneTestCase: XCTestCase {
         }
         if english.hasPrefix("Shinsoku profile: ") {
             return [english, "Shinsoku 模式：" + english.dropFirst("Shinsoku profile: ".count)]
+        }
+        if english.hasPrefix("Back to ") {
+            return [english, "改回 " + english.dropFirst("Back to ".count)]
+        }
+        if english.hasPrefix("Field rule: ") {
+            return [english, "输入框规则：" + english.dropFirst("Field rule: ".count)]
         }
         return [english]
     }
@@ -154,25 +221,84 @@ class SceneTestCase: XCTestCase {
         navTap(L.keyboards, "settings-keyboards")
     }
 
+    /// This build's keyboard in Settings › Keyboards, by the extension's bundle id (the row's identifier). Never by
+    /// the name: the other flavor's keyboard and the Add New Keyboard sheet's app row are "Shinsoku" too (K7s run 2:
+    /// the still-open sheet's row passed the "added" check).
     func keyboardCell() -> XCUIElement {
-        settingsItem([Self.keyboardName], prefix: true)
+        settings.descendants(matching: .any).matching(identifier: Self.keyboardBundleId).firstMatch
     }
 
-    /// Adds the Shinsoku keyboard unless it is already in the list.
+    /// The app's row in the Add New Keyboard sheet (Third-Party Keyboards), by the app's bundle id.
+    func addListRow() -> XCUIElement {
+        settings.descendants(matching: .any).matching(identifier: Self.appBundleId).firstMatch
+    }
+
+    /// The Add New Keyboard sheet is up (its title is in a navigation bar).
+    func addKeyboardSheetOpen() -> Bool {
+        settings.navigationBars.matching(NSPredicate(format: "identifier IN %@", L.addNewKeyboard)).firstMatch.exists
+            || settings.navigationBars.staticTexts.matching(labelEquals: L.addNewKeyboard).firstMatch.exists
+    }
+
+    /// Adds this build's keyboard unless it is already in the list. The sheet's row is tapped only when it is clear
+    /// of iOS 27's floating search bar, and the tap counts only once the sheet has closed.
     func ensureKeyboardAdded() {
         openKeyboardsList()
-        if !keyboardCell().exists {
+        if !keyboardCell().waitForExistence(timeout: 2) {
             navTap(L.addNewKeyboard, "add-new-keyboard", prefix: true)
-            navTap([Self.keyboardName], "shinsoku-in-add-list", prefix: true)
+            for attempt in 1...3 {
+                let row = addListRow()
+                require(row, "shinsoku-in-add-list")
+                tapClearOfSearchBar(row, step: "shinsoku-in-add-list")
+                if waitUntil(timeout: 5, { !self.addKeyboardSheetOpen() }) { break }
+                print("SCENE add-keyboard: sheet still open after tap \(attempt)")
+                check(attempt < 3, "add-sheet-closed", "Add New Keyboard sheet did not close after 3 taps")
+            }
         }
         require(keyboardCell(), "shinsoku-in-keyboards-list")
+        print("SCENE keyboard in list: \(Self.keyboardBundleId)")
+    }
+
+    /// Scrolls Settings until `element` sits in the screen's middle band — below the sheet header, above the
+    /// floating search bar at the bottom — then taps its leading part.
+    func tapClearOfSearchBar(_ element: XCUIElement, step: String) {
+        let screen = settings.frame
+        let search = settings.searchFields.firstMatch
+        let searchTop = search.exists && search.frame.minY > screen.midY ? search.frame.minY : screen.maxY - 120
+        let bottomLimit = searchTop - 16
+        let topLimit = screen.minY + 160
+        let origin = settings.coordinate(withNormalizedOffset: .zero)
+        for _ in 0..<8 {
+            let frame = element.frame
+            if frame.minY >= topLimit, frame.maxY <= bottomLimit { break }
+            // Drag by about the distance to the band's middle, slowly and held, so the list stops there.
+            let middle = (topLimit + bottomLimit) / 2
+            let delta = max(min(middle - frame.midY, 300), -300)
+            let start = origin.withOffset(CGVector(dx: screen.midX, dy: middle))
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: delta)),
+                        withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        let frame = element.frame
+        print("SCENE \(step): row \(frame) band \(topLimit)…\(bottomLimit)")
+        check(frame.midY > topLimit - 20 && frame.maxY <= bottomLimit + 8, "\(step)-clear",
+              "\(step): row \(frame) not clear of the search bar (top \(searchTop))")
+        origin.withOffset(CGVector(dx: frame.minX + 60, dy: frame.midY)).tap()
+    }
+
+    /// Polls `condition` every 0.25 s.
+    func waitUntil(timeout: TimeInterval, _ condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !condition() {
+            if Date() >= deadline { return false }
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        return true
     }
 
     func setFullAccess(_ on: Bool) {
         settings.activate()
         if !fullAccessToggle().exists {
             openKeyboardsList()
-            navTap([Self.keyboardName], "shinsoku-in-keyboards-list", prefix: true)
+            tap(keyboardCell(), "shinsoku-in-keyboards-list")
         }
         require(settings.descendants(matching: .any).matching(labelBeginsWith: L.allowFullAccess).firstMatch,
                 "allow-full-access-switch")
@@ -279,7 +405,7 @@ class SceneTestCase: XCTestCase {
     /// Cycles input modes with the globe until the Shinsoku keyboard (its Record key) is up.
     func switchToShinsoku(retapping target: XCUIElement, step: String) {
         for _ in 0..<6 {
-            if key("Record").waitForExistence(timeout: 2) { return }
+            if recordKey().waitForExistence(timeout: 3) { return }
             let globe = globeButton()
             if globe.exists {
                 globe.tap()
@@ -287,7 +413,7 @@ class SceneTestCase: XCTestCase {
                 target.tap()
             }
         }
-        require(key("Record"), step, timeout: 2)
+        require(recordKey(), step, timeout: 3)
     }
 
     /// Safari's address bar before editing: the tab bar item, iOS 27's minimized capsule (`CapsuleNavigationBar?…`,
@@ -304,7 +430,7 @@ class SceneTestCase: XCTestCase {
     /// (needs the system keyboard, so switch away from Shinsoku first).
     func loadPageThroughAddressBar() {
         tap(safariAddressBar(), "safari-address-bar")
-        for _ in 0..<6 where key("Record").waitForExistence(timeout: 1) {
+        for _ in 0..<6 where recordKey().waitForExistence(timeout: 1) {
             globeButton().tap()
         }
         let input = safari.textFields.firstMatch
@@ -321,12 +447,12 @@ class SceneTestCase: XCTestCase {
             return
         }
         field().tap()
-        for _ in 0..<6 where key("Record").waitForExistence(timeout: 2) {
+        for _ in 0..<6 where recordKey().waitForExistence(timeout: 2) {
             let globe = globeButton()
             guard globe.exists else { break }
             globe.tap()
         }
-        print("SCENE system keyboard restored: \(!key("Record").exists)")
+        print("SCENE system keyboard restored: \(!recordKey().exists)")
     }
 
     func globeButton() -> XCUIElement {
@@ -345,6 +471,36 @@ class SceneTestCase: XCTestCase {
 
     func key(_ label: String) -> XCUIElement {
         safari.descendants(matching: .any).matching(labelEquals: Self.variants(label)).firstMatch
+    }
+
+    /// A Shinsoku keyboard element by its accessibility identifier (`kb.record`, `kb.insert`, `kb.status`,
+    /// `kb.pane`, `kb.chip`, `kb.stop`, `kb.cancel`, `kb.profile`, `kb.tray.<profile id>` …; KeyboardViewController).
+    func kb(_ id: String, in app: XCUIApplication? = nil) -> XCUIElement {
+        (app ?? safari).descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    /// The Record key in any state ("Record", "Open Shinsoku", in English or zh-Hans): by its id, else a keyboard
+    /// key with one of those labels (keys only, so the app's Record tab never matches).
+    func recordKey(in app: XCUIApplication? = nil) -> XCUIElement {
+        let labels = Self.variants("Record") + Self.variants("Open Shinsoku")
+        return (app ?? safari).descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == 'kb.record' OR (elementType == %lu AND label IN %@)",
+            XCUIElement.ElementType.key.rawValue, labels
+        )).firstMatch
+    }
+
+    /// The keyboard's status line text (`kb.status`), "" when not found.
+    func statusLine() -> String {
+        let status = kb("kb.status")
+        return status.exists ? status.label : ""
+    }
+
+    /// Waits for the Record key to say `label` ("Record" / "Open Shinsoku", any language).
+    func expectRecordKey(_ label: String, step: String, timeout: TimeInterval = 5) {
+        let key = recordKey()
+        let ok = waitUntil(timeout: timeout) { key.exists && Self.variants(label).contains(key.label) }
+        check(ok, step, "\(step): Record key should say '\(label)', says '\(key.exists ? key.label : "nothing")' "
+              + "(status '\(statusLine())')")
     }
 
     func statusText(_ text: String) -> XCUIElement {
@@ -425,8 +581,22 @@ class SceneTestCase: XCTestCase {
 
     /// Opens Shinsoku's App Shortcuts in the Shortcuts app and taps the tile's icon button (the tile container
     /// itself does not react); when `pick` is set, chooses that profile in the parameter picker.
+    ///
+    /// i18n-01 I4: the section also has a ready-made tile per profile ("Dictation", "Chat", …; Set Profile with that
+    /// profile filled in). With `pick`, that tile runs when it is there; otherwise the generic tile and the picker.
+    /// The picker path runs only when no such tile exists, so its wait cannot match a tile (K7s: it matched the
+    /// "Chat" tile and the picker never showed).
     func runAppShortcut(_ titles: [String], step: String, pick: String?) {
         openAppShortcuts(step: step)
+        if let pick {
+            let ready = shortcuts.descendants(matching: .any).matching(labelEquals: [pick]).firstMatch
+            if ready.waitForExistence(timeout: 2) {
+                print("SCENE \(step): per-profile tile '\(pick)'")
+                let button = ready.buttons.firstMatch
+                tap(button.exists ? button : ready, "\(step)-profile-tile")
+                return
+            }
+        }
         let tile = shortcuts.descendants(matching: .any).matching(labelEquals: titles).firstMatch
         require(tile, "\(step)-tile")
         let button = tile.buttons.firstMatch
@@ -496,7 +666,7 @@ class SceneTestCase: XCTestCase {
 
     /// If the Shinsoku keyboard is up (its Record key exists), taps the globe until it is gone.
     func ensureSystemKeyboard(in app: XCUIApplication, step: String) {
-        let record = app.keys.matching(labelEquals: Self.variants("Record")).firstMatch
+        let record = recordKey(in: app)
         let globe = app.buttons.matching(labelEquals: L.nextKeyboard).firstMatch
         for _ in 0..<6 where record.waitForExistence(timeout: 1) {
             guard globe.exists else { break }

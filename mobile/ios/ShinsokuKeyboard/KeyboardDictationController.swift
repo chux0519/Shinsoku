@@ -30,7 +30,7 @@ final class KeyboardDictationController {
     var deliveryJournalId: String? { journal?.id ?? keptJournalId }
     /// The App Group journal store (Retry reads the kept recording from it).
     var store: RecoveryJournal.Store? { journalStore }
-    private let recorder = WebAudioRecorder()
+    private let recorder: KeyboardAudioCapture
     private let backend: KeyboardDictationBackend?
     private weak var host: UIView?
     /// KB3: this dictation's recovery journal (App Group); nil when it could not be opened (the dictation goes on,
@@ -50,6 +50,11 @@ final class KeyboardDictationController {
         self.host = host
         self.backend = backend
         self.journalStore = journalStore
+        #if SHINSOKU_SCENE_HOOKS
+        recorder = KeyboardSceneRecorder()
+        #else
+        recorder = WebAudioRecorder()
+        #endif
         recorder.onEvent = { [weak self] in self?.recorderEvent($0) }
         recorder.onAudio = { [weak self] data in self?.audio(data) }
     }
@@ -198,7 +203,15 @@ final class KeyboardDictationController {
         journal?.append(pcm16: pcm16k) // KB3: on disk before the provider sees it
         send(.chunk)
         backend?.sendAudio(pcm16k)
-        if session.phase == .recording, KeyboardMemory.available < KeyboardMemory.keepMinimum { send(.lowMemory) }
+        if session.phase == .recording, Self.freeMemory < KeyboardMemory.keepMinimum { send(.lowMemory) }
+    }
+
+    /// Free memory while recording; a scene fake (Debug only) is not limited by the simulator's reading.
+    private static var freeMemory: UInt64 {
+        #if SHINSOKU_SCENE_HOOKS
+        if KeyboardSceneFake.active { return .max }
+        #endif
+        return KeyboardMemory.available
     }
 
     private func recorderEvent(_ event: WebAudioRecorder.Event) {
@@ -216,6 +229,18 @@ final class KeyboardDictationController {
         }
     }
 }
+
+/// The microphone side of a dictation: `WebAudioRecorder` (the hidden web page), or the scene fake in Debug builds.
+@MainActor
+protocol KeyboardAudioCapture: AnyObject {
+    var onEvent: ((WebAudioRecorder.Event) -> Void)? { get set }
+    var onAudio: ((Data) -> Void)? { get set }
+    func start(in host: UIView)
+    func stop(reason: String)
+    func stopNow(reason: String)
+}
+
+extension WebAudioRecorder: KeyboardAudioCapture {}
 
 /// K5b, decision 8: offline with a cloud provider and no on-device recognition. Records into the journal only (KB3:
 /// the controller writes every chunk there first) and recognizes nothing; when the recording ends it reports
@@ -363,3 +388,125 @@ final class KeyboardJournalReplay {
         callback?(outcome)
     }
 }
+
+#if SHINSOKU_SCENE_HOOKS
+// K7s: tier-B scene fake. Compiled only with SHINSOKU_SCENE_HOOKS, which ShinsokuKeyboard/Version.xcconfig sets for
+// the Debug configuration only (review_lint R10 keeps it out of Release). The Debug app turns it on with the launch
+// argument `-ShinsokuSceneKeyboardFake on` (App Group bool `scene.keyboardFake`). While on, a Record tap inside the
+// keyboard uses a fake microphone (silence, no web page, no permission) and a scripted backend (fixed words, fixed
+// polish), and the gate's key / memory inputs count as present: a simulator has neither a provider key nor a
+// meaningful extension memory reading. Kill switch, Full Access and mic-denied stay real.
+@MainActor
+enum KeyboardSceneFake {
+    static let defaultsKey = "scene.keyboardFake"
+    /// The words the fake "hears" (one partial, then final) and what its polish returns. Same strings in
+    /// KeyboardSceneTests/InlineDictationSceneTests.swift.
+    nonisolated static let partial = "Scene words"
+    nonisolated static let spoken = "Scene words from the keyboard"
+    nonisolated static let polished = "Scene text, polished."
+
+    /// Read at each keyboard appearance (`refresh`), so a relaunched app can switch it between scenes.
+    private(set) static var active = false
+
+    static func refresh(_ defaults: UserDefaults? = ProfileGroup.defaults) {
+        active = defaults?.bool(forKey: defaultsKey) ?? false
+    }
+}
+
+/// The real recorder, or silence on a timer while the scene fake is on (decided at each start).
+@MainActor
+final class KeyboardSceneRecorder: KeyboardAudioCapture {
+    var onEvent: ((WebAudioRecorder.Event) -> Void)?
+    var onAudio: ((Data) -> Void)?
+    private let real = WebAudioRecorder()
+    private var fakeTimer: Timer?
+    private var fakeRunning = false
+    private var fakeChunks = 0
+    private static let log = Logger(subsystem: "net.potafree.shinsoku.keyboard", category: "scene")
+
+    init() {
+        real.onEvent = { [weak self] in self?.onEvent?($0) }
+        real.onAudio = { [weak self] in self?.onAudio?($0) }
+    }
+
+    func start(in host: UIView) {
+        guard KeyboardSceneFake.active else { return real.start(in: host) }
+        guard !fakeRunning else { return }
+        Self.log.notice("scene fake recorder: start")
+        fakeRunning = true
+        fakeChunks = 0
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            guard let self, self.fakeRunning else { return }
+            self.onEvent?(.started(sampleRate: 16_000))
+            self.fakeTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+                Task { @MainActor in self?.fakeChunk() }
+            }
+        }
+    }
+
+    func stop(reason: String) {
+        guard fakeRunning else { return real.stop(reason: reason) }
+        // Like the page: the last chunk, then `.stopped` a moment later.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in self?.finishFake(reason) }
+    }
+
+    func stopNow(reason: String) {
+        guard fakeRunning else { return real.stopNow(reason: reason) }
+        finishFake(reason)
+    }
+
+    private func fakeChunk() {
+        guard fakeRunning else { return }
+        fakeChunks += 1
+        onAudio?(Data(count: 3_200)) // 100 ms of 16 kHz PCM16 silence
+    }
+
+    private func finishFake(_ reason: String) {
+        guard fakeRunning else { return }
+        fakeRunning = false
+        fakeTimer?.invalidate()
+        fakeTimer = nil
+        Self.log.notice("scene fake recorder: stopped reason=\(reason, privacy: .public)")
+        onEvent?(.stopped(reason: reason, seconds: Double(fakeChunks) / 10))
+    }
+}
+
+/// Scripted recognition + polish: a partial after 0.5 s, the final words after 1 s, `.done` once the audio ends;
+/// polish returns `KeyboardSceneFake.polished` after 0.3 s. No network, no key.
+final class KeyboardSceneFakeBackend: KeyboardDictationBackend {
+    private var onEvent: ((KeyboardRecognitionEvent) -> Void)?
+    private var finalSent = false
+
+    func startRecognition(onEvent: @escaping (KeyboardRecognitionEvent) -> Void) {
+        self.onEvent = onEvent
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            self?.onEvent?(.partial(KeyboardSceneFake.partial))
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in self?.sendFinal() }
+    }
+
+    func sendAudio(_ pcm16k: Data) {}
+
+    func finishRecognition() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            guard let self else { return }
+            self.sendFinal()
+            let callback = self.onEvent
+            self.onEvent = nil
+            callback?(.done)
+        }
+    }
+
+    func cancelRecognition() { onEvent = nil }
+
+    func polish(_ text: String, completion: @escaping (Result<String, Error>) -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { completion(.success(KeyboardSceneFake.polished)) }
+    }
+
+    private func sendFinal() {
+        guard !finalSent, let onEvent else { return }
+        finalSent = true
+        onEvent(.final(KeyboardSceneFake.spoken))
+    }
+}
+#endif

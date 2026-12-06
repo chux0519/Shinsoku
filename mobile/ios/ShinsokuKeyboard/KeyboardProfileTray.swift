@@ -44,6 +44,7 @@ final class KeyboardProfileTray: UIView {
         closeButton.tintColor = KeyboardTheme.textSecondary
         closeButton.accessibilityLabel = String(localized: "Close", comment: "VoiceOver label of the profile tray's close button")
         closeButton.addTarget(self, action: #selector(closeTapped), for: .touchUpInside)
+        closeButton.accessibilityIdentifier = "kb.tray.close"
         grid.axis = .vertical
         grid.spacing = KeyboardTrayLayout.rowSpacing
         grid.alignment = .fill
@@ -140,12 +141,14 @@ final class KeyboardProfileTray: UIView {
             guard let item = items.first(where: { $0.id == id }) else { return UIView() }
             button.show(title: item.name, symbol: item.selected ? "checkmark" : nil, selected: item.selected)
             button.accessibilityLabel = item.name
+            button.accessibilityIdentifier = "kb.tray.\(id)"
             button.accessibilityTraits = item.selected ? [.button, .selected] : .button
             button.addAction(UIAction { [weak self] _ in self?.onPick?(id) }, for: .touchUpInside)
         case .allProfiles:
             let title = String(localized: "All profiles", comment: "Last cell of the keyboard's profile tray when not all profiles fit: opens the app")
             button.show(title: title, symbol: "arrow.up.forward.app", selected: false)
             button.accessibilityLabel = title
+            button.accessibilityIdentifier = "kb.tray.all"
             button.addAction(UIAction { [weak self] _ in self?.onAllProfiles?() }, for: .touchUpInside)
         }
         return button
