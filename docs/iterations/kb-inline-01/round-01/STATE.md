@@ -16,3 +16,4 @@
   `kb-inline-01-int` (main + #72 + #73 + #71) and land on main together after the check.
 - K6 (privacy/store/review text, Sonnet) started: t2pv, kb-k6-privacy. Running: t2pg K2 dev flavor, t2ps K4 fix, t2pt K8 spike, t2pv K6.
 - 2026-12-06 13:2x: integration branch `kb-inline-01-int` created; merged into it: #77 (K6 text), #72 (K2 + dev flavor), #73 (K3). potafree.net#11 (privacy page) open, not deployed. K6 worker ended. Running: t2pg K2 follow-up (URL scheme per flavor), t2ps K4 rebase onto int, t2pt K8 spike, t2pz K5a (new keyboard UI part 1).
+- 2026-12-06 13:50: #71 (K4), #80 (K5a) merged into kb-inline-01-int; KB7 now also pins the text after the caret (K5a U17). K8 step 2 running (t2pt). K5b next.
