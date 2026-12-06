@@ -264,5 +264,9 @@
   "recoveredFailed": "No se pudo transcribir.",
   "recoveredTryAgain": "Reintentar",
   "recoveredInserted": "Añadido a Borradores. Insértalo desde el teclado.",
-  "recoveredCopied": "Copiado."
+  "recoveredCopied": "Copiado.",
+  "recoveredPartialInserted": "Conexión perdida · parte de esto ya se insertó",
+  "recoveredPartialLatest": "Conexión perdida · parte de esto ya es tu último dictado",
+  "recoveredAbout": "Acerca de los dictados recuperados",
+  "recoveredRow": "Dictado recuperado · {duration}"
 }

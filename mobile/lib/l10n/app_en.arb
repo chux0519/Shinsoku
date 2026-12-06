@@ -1146,5 +1146,26 @@
   "recoveredCopied": "Copied.",
   "@recoveredCopied": {
     "description": "Snack bar after Copy on the Recovered card."
+  },
+  "recoveredPartialInserted": "Connection lost · part of this was already inserted",
+  "@recoveredPartialInserted": {
+    "description": "Recovered card: the network dropped and the words heard until then were already inserted; Try again transcribes the whole audio."
+  },
+  "recoveredPartialLatest": "Connection lost · part of this is already your latest dictation",
+  "@recoveredPartialLatest": {
+    "description": "Recovered card: the network dropped and the words heard until then were kept as the latest dictation."
+  },
+  "recoveredAbout": "About recovered dictations",
+  "@recoveredAbout": {
+    "description": "Recovered card: tooltip / label of the info button that shows or hides the explanation."
+  },
+  "recoveredRow": "Recovered dictation · {duration}",
+  "@recoveredRow": {
+    "description": "Recovered card in its one-row form (little space): tap opens the full card. duration is m:ss.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -264,5 +264,9 @@
   "recoveredFailed": "[Çöülđñ'ţ ţràñšçrîbé. lörém î]",
   "recoveredTryAgain": "[Ţrý àĝàîñ lör]",
   "recoveredInserted": "[Àđđéđ ţö Đràfţš. Îñšérţ îţ fröm ţhé kéýböàrđ. lörém îpšüm đölör]",
-  "recoveredCopied": "[Çöpîéđ. lö]"
+  "recoveredCopied": "[Çöpîéđ. lö]",
+  "recoveredPartialInserted": "[Çöññéçţîöñ löšţ · pàrţ öf ţhîš wàš àlréàđý îñšérţéđ lörém îpšüm đölör š]",
+  "recoveredPartialLatest": "[Çöññéçţîöñ löšţ · pàrţ öf ţhîš îš àlréàđý ýöür làţéšţ đîçţàţîöñ lörém îpšüm đölör šîţ àm]",
+  "recoveredAbout": "[Àböüţ réçövéréđ đîçţàţîöñš lörém îpš]",
+  "recoveredRow": "[Réçövéréđ đîçţàţîöñ ·  lörém îp{duration}]"
 }

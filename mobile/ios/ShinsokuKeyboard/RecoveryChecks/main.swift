@@ -164,6 +164,19 @@ do { // Kept (drop): offered at once to any process, stopped, with its audio.
     check(store.recoverable().count == 1, "kept: released journals are offered to their own process too")
 } catch { check(false, "kept: \(error)") }
 
+do { // A drop whose partial text was inserted: kept, marked, offered (the app warns before a second insert).
+    let store = tempStore()
+    let rec = try J.Recorder(store: store, provider: "soniox", profileId: nil, autoFlush: false)
+    rec.append(pcm16: loud)
+    rec.release(delete: false, partial: "inserted")
+    check(store.recoverable(token: "app").first?.partial == "inserted", "partial: mark lost")
+    let killed = try J.Recorder(store: store, provider: "soniox", profileId: nil, autoFlush: false, now: { 1 })
+    killed.append(pcm16: loud)
+    killed.flush()
+    killed.abandon()
+    check(store.entry(killed.id)?.partial == nil, "partial: a killed journal is marked")
+} catch { check(false, "partial: \(error)") }
+
 do { // Silent and short → not offered, deleted on the way.
     let store = tempStore()
     let rec = try J.Recorder(store: store, provider: "soniox", profileId: nil, autoFlush: false)
@@ -253,7 +266,7 @@ do { // KB6: the entry holds names and times only — no text, no key.
     rec.flush()
     let json = try JSONSerialization.jsonObject(with: Data(contentsOf: store.url(rec.id + ".json"))) as! [String: Any]
     let allowed: Set<String> = ["id", "startedAt", "updatedAt", "seconds", "sampleRate", "provider", "profileId", "source", "state",
-                                "segments", "owner", "heardSpeech", "capped"]
+                                "segments", "owner", "heardSpeech", "capped", "partial"]
     check(Set(json.keys).isSubset(of: allowed), "metadata: unexpected keys \(Set(json.keys).subtracting(allowed))")
     check(json["text"] == nil, "metadata: text stored")
     rec.release(delete: true)

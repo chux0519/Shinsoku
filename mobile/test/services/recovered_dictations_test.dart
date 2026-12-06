@@ -169,6 +169,15 @@ void main() {
       });
       expect(d?.profileId, isNull);
       expect(d?.seconds, 1.5);
+      expect(d?.partial, isNull);
+      final p = RecoveredDictation.fromChannel({
+        'id': 'x',
+        'startedAt': 1000,
+        'seconds': 1.5,
+        'partial': 'latest',
+        'paths': ['/example/x-0.wav'],
+      });
+      expect(p?.partial, RecoveredPartial.latest);
       expect(RecoveredDictation.fromChannel({'id': 'x'}), isNull);
       expect(
         RecoveredDictation.fromChannel({
@@ -224,7 +233,10 @@ void main() {
 
     testWidgets('ready: Insert · Copy · Discard; Insert delivers', (t) async {
       final h = await pump(t, Harness([entry('a')]));
-      expect(find.text('Recovered dictation'), findsOneWidget);
+      expect(
+        find.textContaining('Recovered dictation', findRichText: true),
+        findsOneWidget,
+      );
       expect(find.byKey(const ValueKey('recovered-insert')), findsOneWidget);
       expect(find.byKey(const ValueKey('recovered-copy')), findsOneWidget);
       expect(find.byKey(const ValueKey('recovered-retry')), findsNothing);
@@ -242,6 +254,46 @@ void main() {
       expect(find.byKey(const ValueKey('recovered-insert')), findsNothing);
       expect(find.textContaining("Couldn't transcribe."), findsOneWidget);
       expect(h.source.removed, isEmpty);
+    });
+
+    testWidgets('partial: says so, Try again first, then Insert', (t) async {
+      final h = Harness(
+        [
+          RecoveredDictation(
+            id: 'p',
+            startedAt: DateTime(2026, 12, 5, 10, 42),
+            seconds: 35,
+            provider: 'soniox',
+            paths: const ['/example/p-0.wav'],
+            partial: RecoveredPartial.inserted,
+          ),
+        ],
+        answers: ['The whole thing.'],
+      );
+      await pump(t, h);
+      expect(find.byKey(const ValueKey('recovered-partial')), findsOneWidget);
+      expect(find.byKey(const ValueKey('recovered-insert')), findsNothing);
+      await t.tap(find.byKey(const ValueKey('recovered-retry')));
+      await t.pumpAndSettle();
+      expect(find.text('The whole thing.'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('recovered-insert')));
+      await t.pumpAndSettle();
+      expect(h.source.log, [
+        'transcribe p',
+        'latest The whole thing.',
+        'remove p',
+      ]);
+    });
+
+    testWidgets('the explanation is behind the info button', (t) async {
+      await pump(t, Harness([entry('a')]));
+      expect(find.byKey(const ValueKey('recovered-about-text')), findsNothing);
+      await t.tap(find.byKey(const ValueKey('recovered-about')));
+      await t.pump();
+      expect(
+        find.byKey(const ValueKey('recovered-about-text')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('disabled while recording: taps do nothing', (t) async {

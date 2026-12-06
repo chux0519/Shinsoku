@@ -264,5 +264,9 @@
   "recoveredFailed": "Não foi possível transcrever.",
   "recoveredTryAgain": "Tentar de novo",
   "recoveredInserted": "Adicionado aos rascunhos. Insira pelo teclado.",
-  "recoveredCopied": "Copiado."
+  "recoveredCopied": "Copiado.",
+  "recoveredPartialInserted": "Conexão perdida · parte disto já foi inserida",
+  "recoveredPartialLatest": "Conexão perdida · parte disto já é seu último ditado",
+  "recoveredAbout": "Sobre ditados recuperados",
+  "recoveredRow": "Ditado recuperado · {duration}"
 }

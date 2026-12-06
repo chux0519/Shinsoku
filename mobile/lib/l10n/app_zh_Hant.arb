@@ -264,5 +264,9 @@
   "recoveredFailed": "無法轉寫。",
   "recoveredTryAgain": "再試一次",
   "recoveredInserted": "已加入草稿。可從鍵盤插入。",
-  "recoveredCopied": "已拷貝。"
+  "recoveredCopied": "已拷貝。",
+  "recoveredPartialInserted": "連線中斷 · 部分內容已插入",
+  "recoveredPartialLatest": "連線中斷 · 部分內容已是最近一次聽寫",
+  "recoveredAbout": "關於已復原的聽寫",
+  "recoveredRow": "已復原的聽寫 · {duration}"
 }

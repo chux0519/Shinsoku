@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -893,4 +892,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get recoveredCopied => 'コピーしました。';
+
+  @override
+  String get recoveredPartialInserted => '接続が切れました · 一部はすでに挿入済みです';
+
+  @override
+  String get recoveredPartialLatest => '接続が切れました · 一部はすでに最新の音声入力です';
+
+  @override
+  String get recoveredAbout => '復元された音声入力について';
+
+  @override
+  String recoveredRow(String duration) {
+    return '復元された音声入力 · $duration';
+  }
 }

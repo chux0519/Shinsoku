@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -891,4 +890,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get recoveredCopied => '복사했습니다.';
+
+  @override
+  String get recoveredPartialInserted => '연결 끊김 · 일부는 이미 삽입됨';
+
+  @override
+  String get recoveredPartialLatest => '연결 끊김 · 일부는 이미 최근 받아쓰기임';
+
+  @override
+  String get recoveredAbout => '복구된 받아쓰기 정보';
+
+  @override
+  String recoveredRow(String duration) {
+    return '복구된 받아쓰기 · $duration';
+  }
 }

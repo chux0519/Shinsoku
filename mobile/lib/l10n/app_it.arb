@@ -264,5 +264,9 @@
   "recoveredFailed": "Trascrizione non riuscita.",
   "recoveredTryAgain": "Riprova",
   "recoveredInserted": "Aggiunto alle bozze. Inseriscilo dalla tastiera.",
-  "recoveredCopied": "Copiato."
+  "recoveredCopied": "Copiato.",
+  "recoveredPartialInserted": "Connessione persa · una parte è già stata inserita",
+  "recoveredPartialLatest": "Connessione persa · una parte è già la tua ultima dettatura",
+  "recoveredAbout": "Informazioni sulle dettature recuperate",
+  "recoveredRow": "Dettatura recuperata · {duration}"
 }

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -930,6 +929,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveredCopied => 'Copied.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Connection lost · part of this was already inserted';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Connection lost · part of this is already your latest dictation';
+
+  @override
+  String get recoveredAbout => 'About recovered dictations';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Recovered dictation · $duration';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -1888,4 +1903,20 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get recoveredCopied => '[Çöpîéđ. lö]';
+
+  @override
+  String get recoveredPartialInserted =>
+      '[Çöññéçţîöñ löšţ · pàrţ öf ţhîš wàš àlréàđý îñšérţéđ lörém îpšüm đölör š]';
+
+  @override
+  String get recoveredPartialLatest =>
+      '[Çöññéçţîöñ löšţ · pàrţ öf ţhîš îš àlréàđý ýöür làţéšţ đîçţàţîöñ lörém îpšüm đölör šîţ àm]';
+
+  @override
+  String get recoveredAbout => '[Àböüţ réçövéréđ đîçţàţîöñš lörém îpš]';
+
+  @override
+  String recoveredRow(String duration) {
+    return '[Réçövéréđ đîçţàţîöñ ·  lörém îp$duration]';
+  }
 }

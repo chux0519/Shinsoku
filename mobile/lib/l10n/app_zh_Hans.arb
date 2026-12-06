@@ -264,5 +264,9 @@
   "recoveredFailed": "转写失败。",
   "recoveredTryAgain": "重试",
   "recoveredInserted": "已加入草稿。可从键盘插入。",
-  "recoveredCopied": "已拷贝。"
+  "recoveredCopied": "已拷贝。",
+  "recoveredPartialInserted": "连接中断 · 部分内容已插入",
+  "recoveredPartialLatest": "连接中断 · 部分内容已是最近一次听写",
+  "recoveredAbout": "关于已恢复的听写",
+  "recoveredRow": "已恢复的听写 · {duration}"
 }

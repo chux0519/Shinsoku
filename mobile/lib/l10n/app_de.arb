@@ -264,5 +264,9 @@
   "recoveredFailed": "Transkription fehlgeschlagen.",
   "recoveredTryAgain": "Erneut versuchen",
   "recoveredInserted": "Zu Entwürfen hinzugefügt. Füge es über die Tastatur ein.",
-  "recoveredCopied": "Kopiert."
+  "recoveredCopied": "Kopiert.",
+  "recoveredPartialInserted": "Verbindung unterbrochen · ein Teil wurde bereits eingefügt",
+  "recoveredPartialLatest": "Verbindung unterbrochen · ein Teil ist bereits dein letztes Diktat",
+  "recoveredAbout": "Über wiederhergestellte Diktate",
+  "recoveredRow": "Wiederhergestelltes Diktat · {duration}"
 }

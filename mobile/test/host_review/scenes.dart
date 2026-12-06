@@ -155,6 +155,7 @@ RecoveredDictations _recovered(
   int count = 1,
   String? text,
   Object? error,
+  RecoveredPartial? partial,
 }) {
   final now = DateTime.now();
   return RecoveredDictations(
@@ -172,6 +173,7 @@ RecoveredDictations _recovered(
           provider: 'soniox',
           profileId: 'dictation',
           paths: const ['/example/a-0.wav'],
+          partial: partial,
         ),
     ],
     phase: phase,
@@ -402,6 +404,13 @@ final scenes = <String, SceneBuilder>{
   'record-recovered-copied': () => _record(
     recovered: _recovered(RecoveredPhase.transcribed, text: sampleTranscript),
   ),
+  // A drop: the first words were already inserted; Try again comes first.
+  'record-recovered-partial': () => _record(
+    recovered: _recovered(
+      RecoveredPhase.ready,
+      partial: RecoveredPartial.inserted,
+    ),
+  ),
   'record-recovered-failed': () => _record(
     recovered: _recovered(
       RecoveredPhase.failed,
@@ -425,7 +434,17 @@ const _nearbyProfiles = [
 ];
 
 /// Scenes also rendered at the Dynamic Type review size.
-const largeTextScenes = {'record-idle', 'settings', 'record-recovered'};
+const largeTextScenes = {'record-idle', 'settings', ..._recoveredScenes};
+
+/// kb-inline-01 K4: the Recovered card must leave the picker and the record
+/// button on screen in every posture and at 200 % text.
+const _recoveredScenes = {
+  'record-recovered',
+  'record-recovered-working',
+  'record-recovered-copied',
+  'record-recovered-partial',
+  'record-recovered-failed',
+};
 
 /// Scenes also rendered on the inner display with a fake fold.
 const foldScenes = {
@@ -434,7 +453,7 @@ const foldScenes = {
   'record-listening-live',
   'record-result',
   'record-editing',
-  'record-recovered',
+  ..._recoveredScenes,
   'drafts-list',
   'settings',
 };

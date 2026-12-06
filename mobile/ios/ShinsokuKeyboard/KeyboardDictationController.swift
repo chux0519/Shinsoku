@@ -29,6 +29,8 @@ final class KeyboardDictationController {
     /// Written into the journal entry at the tap (names only, never a key; KB6).
     private var journalProvider = ""
     private var journalProfileId: String?
+    /// KB3: what an interrupted delivery did with its partial text, for the kept journal (`inserted` / `latest`).
+    private var journalPartial: String?
     /// The App Group store; tests and builds without the group get nil (no journal, dictation unaffected).
     private let journalStore: RecoveryJournal.Store?
     private static let log = Logger(subsystem: "net.potafree.shinsoku.keyboard", category: "dictation")
@@ -124,9 +126,11 @@ final class KeyboardDictationController {
             }
         case .insert(let text, let status):
             KeyboardMemory.mark("insert")
+            if status == .interrupted { journalPartial = "inserted" }
             insert?(text, status)
         case .keepAsLatest(let text, let status):
             KeyboardMemory.mark("keep_latest")
+            if status == .interrupted { journalPartial = "latest" }
             keepAsLatest?(text, status)
         case .nothingHeard:
             nothingHeard?()
@@ -134,14 +138,16 @@ final class KeyboardDictationController {
             openJournal()
         case .closeJournal(let keep):
             // Runs after insert / keepAsLatest in the same effect list (KB3: delete only once delivered).
-            journal?.release(delete: !keep)
+            journal?.release(delete: !keep, partial: keep ? journalPartial : nil)
             journal = nil
+            journalPartial = nil
         }
     }
 
     private func openJournal() {
         journal?.release(delete: true) // never two at once (the session closes before it opens)
         journal = nil
+        journalPartial = nil
         guard let store = journalStore else { return }
         store.prune() // store cap: oldest finished journals first
         do {

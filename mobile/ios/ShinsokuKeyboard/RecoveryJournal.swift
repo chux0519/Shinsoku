@@ -14,6 +14,7 @@ import Foundation
 ///
 /// An entry = `<id>.json` (`Entry`) + WAV segments `<id>-<n>.wav` (16-bit mono PCM, ≤ 5 min each).
 enum RecoveryJournal {
+    // TODO(K2 #72): use K2's App Group helper (id from Info.plist for the dev flavor) once #72 lands.
     static let appGroup = "group.net.potafree.shinsoku"
     /// Entries older than this are deleted by any listing (the user did not come back for them).
     static let maxAge: TimeInterval = 72 * 3600
@@ -69,6 +70,9 @@ enum RecoveryJournal {
         var heardSpeech: Bool
         /// The per-journal cap was reached: later audio went to the provider only.
         var capped: Bool
+        /// KB3: a dropped dictation whose partial text was already delivered: `inserted` (into the field) or
+        /// `latest` (kept as the latest dictation). nil = nothing was delivered (killed, or nothing recognized).
+        var partial: String?
 
         init(id: String, startedAt: Double, provider: String, profileId: String?, sampleRate: Double = 16_000,
              source: String = "keyboard", owner: String = RecoveryJournal.processToken) {
@@ -85,6 +89,7 @@ enum RecoveryJournal {
             self.owner = owner
             heardSpeech = false
             capped = false
+            partial = nil
         }
 
         /// Speech-level audio, or at least some audio (the level check is a hint, not a filter for words).
@@ -369,8 +374,8 @@ enum RecoveryJournal {
         }
 
         /// The owner is done. [delete] true: the text was inserted / kept as the latest, or nothing was recorded;
-        /// false: leave it for the app ("Recovered"). Idempotent.
-        func release(delete: Bool) {
+        /// false: leave it for the app ("Recovered"), with [partial] when part of its text was delivered. Idempotent.
+        func release(delete: Bool, partial: String? = nil) {
             timer?.cancel()
             timer = nil
             let e: Entry? = lock.withLock {
@@ -379,6 +384,7 @@ enum RecoveryJournal {
                 writer = nil
                 if !delete {
                     entry.seconds = Double(totalFrames) / sampleRate
+                    entry.partial = partial
                     entry.state = "stopped"
                     entry.updatedAt = now()
                     store.save(entry)

@@ -1705,6 +1705,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied.'**
   String get recoveredCopied;
+
+  /// Recovered card: the network dropped and the words heard until then were already inserted; Try again transcribes the whole audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost · part of this was already inserted'**
+  String get recoveredPartialInserted;
+
+  /// Recovered card: the network dropped and the words heard until then were kept as the latest dictation.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost · part of this is already your latest dictation'**
+  String get recoveredPartialLatest;
+
+  /// Recovered card: tooltip / label of the info button that shows or hides the explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'About recovered dictations'**
+  String get recoveredAbout;
+
+  /// Recovered card in its one-row form (little space): tap opens the full card. duration is m:ss.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered dictation · {duration}'**
+  String recoveredRow(String duration);
 }
 
 class _AppLocalizationsDelegate

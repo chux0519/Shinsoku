@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -935,6 +934,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get recoveredCopied => 'Copiado.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Conexão perdida · parte disto já foi inserida';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Conexão perdida · parte disto já é seu último ditado';
+
+  @override
+  String get recoveredAbout => 'Sobre ditados recuperados';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Ditado recuperado · $duration';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1867,4 +1882,20 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get recoveredCopied => 'Copiado.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Conexão perdida · parte disto já foi inserida';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Conexão perdida · parte disto já é seu último ditado';
+
+  @override
+  String get recoveredAbout => 'Sobre ditados recuperados';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Ditado recuperado · $duration';
+  }
 }

@@ -264,5 +264,9 @@
   "recoveredFailed": "Échec de la transcription.",
   "recoveredTryAgain": "Réessayer",
   "recoveredInserted": "Ajouté aux brouillons. Insérez-le depuis le clavier.",
-  "recoveredCopied": "Copié."
+  "recoveredCopied": "Copié.",
+  "recoveredPartialInserted": "Connexion perdue · une partie a déjà été insérée",
+  "recoveredPartialLatest": "Connexion perdue · une partie est déjà votre dernière dictée",
+  "recoveredAbout": "À propos des dictées récupérées",
+  "recoveredRow": "Dictée récupérée · {duration}"
 }

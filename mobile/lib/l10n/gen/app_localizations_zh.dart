@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -875,6 +874,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recoveredCopied => '已拷贝。';
+
+  @override
+  String get recoveredPartialInserted => '连接中断 · 部分内容已插入';
+
+  @override
+  String get recoveredPartialLatest => '连接中断 · 部分内容已是最近一次听写';
+
+  @override
+  String get recoveredAbout => '关于已恢复的听写';
+
+  @override
+  String recoveredRow(String duration) {
+    return '已恢复的听写 · $duration';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1747,6 +1760,20 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get recoveredCopied => '已拷贝。';
+
+  @override
+  String get recoveredPartialInserted => '连接中断 · 部分内容已插入';
+
+  @override
+  String get recoveredPartialLatest => '连接中断 · 部分内容已是最近一次听写';
+
+  @override
+  String get recoveredAbout => '关于已恢复的听写';
+
+  @override
+  String recoveredRow(String duration) {
+    return '已恢复的听写 · $duration';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2620,4 +2647,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get recoveredCopied => '已拷貝。';
+
+  @override
+  String get recoveredPartialInserted => '連線中斷 · 部分內容已插入';
+
+  @override
+  String get recoveredPartialLatest => '連線中斷 · 部分內容已是最近一次聽寫';
+
+  @override
+  String get recoveredAbout => '關於已復原的聽寫';
+
+  @override
+  String recoveredRow(String duration) {
+    return '已復原的聽寫 · $duration';
+  }
 }

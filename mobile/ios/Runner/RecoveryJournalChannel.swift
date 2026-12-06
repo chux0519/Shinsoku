@@ -7,7 +7,7 @@ import OSLog
 /// header repair and cleanup, covered by `ShinsokuKeyboard/RecoveryChecks`). Dart can't reach the App Group
 /// container itself, so this channel hands it what it needs:
 /// - `list` → newest first, journals no live keyboard owns:
-///   `[{id, startedAt (epoch ms), seconds, provider, profileId?, paths: [absolute WAV paths]}]`.
+///   `[{id, startedAt (epoch ms), seconds, provider, profileId?, partial? (inserted|latest), paths: [WAV paths]}]`.
 /// - `remove` `{id}` → deletes that journal (after Insert, or Discard).
 /// Logs carry counts only, never paths' contents.
 enum RecoveryJournalChannel {
@@ -37,6 +37,7 @@ enum RecoveryJournalChannel {
               "paths": paths,
             ]
             if let profileId = e.profileId { item["profileId"] = profileId }
+            if let partial = e.partial { item["partial"] = partial }
             return item
           }
           log.notice("list: \(out.count) recovered")

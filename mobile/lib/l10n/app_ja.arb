@@ -264,5 +264,9 @@
   "recoveredFailed": "文字起こしできませんでした。",
   "recoveredTryAgain": "再試行",
   "recoveredInserted": "下書きに追加しました。キーボードから挿入できます。",
-  "recoveredCopied": "コピーしました。"
+  "recoveredCopied": "コピーしました。",
+  "recoveredPartialInserted": "接続が切れました · 一部はすでに挿入済みです",
+  "recoveredPartialLatest": "接続が切れました · 一部はすでに最新の音声入力です",
+  "recoveredAbout": "復元された音声入力について",
+  "recoveredRow": "復元された音声入力 · {duration}"
 }

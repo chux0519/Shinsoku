@@ -17,6 +17,7 @@ class RecoveredDictation {
     required this.provider,
     required this.paths,
     this.profileId,
+    this.partial,
   });
 
   /// One entry of the native `list` call; null when malformed.
@@ -30,12 +31,18 @@ class RecoveredDictation {
     if (paths is! List || paths.isEmpty) return null;
     final profileId = raw['profileId'];
     final provider = raw['provider'];
+    final partial = raw['partial'];
     return RecoveredDictation(
       id: id,
       startedAt: DateTime.fromMillisecondsSinceEpoch(startedAt),
       seconds: seconds.toDouble(),
       provider: provider is String ? provider : '',
       profileId: profileId is String ? profileId : null,
+      partial: switch (partial) {
+        'inserted' => RecoveredPartial.inserted,
+        'latest' => RecoveredPartial.latest,
+        _ => null,
+      },
       paths: [for (final p in paths) p as String],
     );
   }
@@ -52,6 +59,19 @@ class RecoveredDictation {
 
   /// WAV segments in order (16 kHz mono PCM16).
   final List<String> paths;
+
+  /// The connection dropped after part of the text was delivered (KB3): the
+  /// card says so and offers Try again (the whole audio) before Insert.
+  final RecoveredPartial? partial;
+}
+
+/// Where a dropped dictation's partial text already went.
+enum RecoveredPartial {
+  /// Into the field it was dictated for.
+  inserted,
+
+  /// Kept as the latest dictation (the keyboard was dismissed).
+  latest,
 }
 
 /// The App Group journals, through `RecoveryJournalChannel` (Runner). A build
