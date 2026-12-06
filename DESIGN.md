@@ -89,6 +89,9 @@ Own component layer (`mobile/lib/ui/`), new UI uses it, not raw Material widgets
   text-tertiary), dimmed raw text while processing, editable in place when done. Bottom row: Copy (left),
   Record/Stop (centre), Done (right, while editing). Clear lives in the text area's context menu. Errors: inline
   status line with the fix; a failed stream keeps what was heard ("Record again").
+  Recovered dictations (2026-12-06, kb-inline-01 K4): a compact `SkCard` above the text area — title, time ·
+  length · "n more", one line of reason, actions Insert (secondary) · Copy · Discard; never pushes the profile
+  picker or Record off screen in any posture or text size. An interrupted dictation says part of it was inserted.
 - **Drafts / history:** date-grouped list, row = first two lines (dictations are usually one paragraph) + time +
   source; tap opens the same borderless editor (top bar: back, Copy, Save; back saves); swipe to delete with
   undo.
