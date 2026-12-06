@@ -157,6 +157,14 @@ class OnDeviceSpeech {
     );
   }
 
+  /// Whether a recording may start with [settings]: the saved key matters
+  /// only on the cloud route; offline with the language on the phone the
+  /// recording runs on the device without one (coordinator, 2026-12-06: the
+  /// app matches the keyboard).
+  Future<bool> canStart(ProviderSettings settings) async =>
+      settings.activeProviderConfigured ||
+      await routeFor(settings) == LiveRoute.onDeviceOffline;
+
   /// The locale's name for people ("English (US)"); [locale] when unknown.
   Future<String> displayName(String locale) async {
     try {

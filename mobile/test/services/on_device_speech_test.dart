@@ -211,6 +211,43 @@ void main() {
       },
     );
 
+    test('no saved key: blocked online, allowed offline with the language '
+        '(the key matters only on the cloud route)', () async {
+      final platform = _Platform({
+        'offline': false,
+        'status': {'supported': true, 'status': 'installed'},
+      });
+      final speech = OnDeviceSpeech(channel: _channel);
+      final noKey = _settings('soniox');
+      expect(noKey.activeProviderConfigured, isFalse);
+      expect(await speech.canStart(noKey), isFalse);
+      platform.answers['offline'] = true;
+      expect(await speech.canStart(noKey), isTrue);
+      platform.answers['status'] = {
+        'supported': true,
+        'status': 'not_installed',
+      };
+      expect(await speech.canStart(noKey), isFalse);
+      // A saved key never asks the platform.
+      platform.calls.clear();
+      expect(
+        await speech.canStart(noKey.copyWith(sonioxApiKey: 'example-key')),
+        isTrue,
+      );
+      expect(platform.calls, isEmpty);
+    });
+
+    test('offline route without a saved key starts on the device', () async {
+      final platform = _Platform({});
+      OnDeviceSpeech.instance = OnDeviceSpeech(channel: _channel);
+      final service = RealTranscriptionService(settings: _settings('bailian'))
+        ..offlineOnDevice = true;
+      final session = await service.startLiveSession();
+      expect(session.provider, speechProviderOnDevice);
+      expect(platform.methods, ['start']);
+      await session.close();
+    });
+
     test(
       'cloud provider offline → on-device session, never polished',
       () async {

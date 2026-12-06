@@ -67,11 +67,13 @@ head, listed in the report).
    session with zero polish calls).
 3. Microphone usage string covers on-device in all languages ("…or recognizes it on this iPhone"):
    `Runner/Info.plist`, `InfoPlist.xcstrings` via `tool/i18n/native.json` + `tool/i18n_native.py`.
+5. Decided (coordinator): the app matches the keyboard — the saved key matters only on the cloud route.
+   `OnDeviceSpeech.canStart(settings)` (used by the shell's start check): key saved, or offline + language ready →
+   start on the device. Tests in the same named group ("no saved key: blocked online, allowed offline…",
+   "offline route without a saved key starts on the device").
 4. M16 kept. Done with `Runner.xcodeproj` (told the coordinator).
 
 ## Open questions
-0. App, offline route: the provider-key check (`_microphoneAndProviderReady`) still runs first, so a cloud provider
-   without a saved key never reaches the offline route (the keyboard switches regardless of the key). Fine as is?
 1. Tier B: can the keyboard extension use a model only the app reserved (M16 says the system list is enough on the
    Mac; the device sandbox may differ)? If not: the keyboard falls back (`.dropped` → app path) — no data loss.
 2. On-device chosen while the language isn't downloaded: the keyboard takes the app path (route nil); the app's
