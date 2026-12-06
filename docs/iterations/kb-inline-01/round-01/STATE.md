@@ -27,3 +27,5 @@
     numbers (mem marks), keyboard uses a model the app downloaded (M16), Duo hinge layout.
   - After K7: merge `kb-inline-01-int` into main (data migration → user OK), deploy potafree.net#11 (user OK),
     store text upload with the next release (user OK). Native read of new translations before release.
+- 2026-12-06 19:3x: simulator scene run on int: run 1 drove the stale release-id keyboard (two 'Shinsoku' keyboards); after uninstalling it, all three scenes fail to find the dev keyboard. Sim shut down and handed back to Shinphony (t255). K7s worker (t2q2) updates the scene tests (flavor-safe install, new UI, fake recorder for the sim).
+- 2026-12-06 21:xx: sim scenes on #86: Keyboard/InlineDictation/Live/ProfileIntent pass; ProfileKeyboard found a real crash (documentIdentifier nil → UUID bridge trap) fixed in #87 (merged into int); KB4/KB7 unknown-document wording added.
