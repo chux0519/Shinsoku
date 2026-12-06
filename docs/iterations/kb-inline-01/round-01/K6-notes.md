@@ -18,3 +18,14 @@ Tested on Shinsoku commit 30b90b1 (code unchanged since; this notes file is adde
 - Statements to re-check against the build: iOS on-device recognition is also the automatic offline path (K8); journal caps 30 min / 200 MB / 72 h (K4).
 - Translations are mine (Sonnet) following the existing glossary; worth a native read before release.
 - Store text goes live only with the release that ships K1–K5; do not upload before.
+
+## Round 2 (coordinator review)
+- Recovered card actions are now Insert / Copy / Discard (review notes). Without Full Access: tapping Record opens the app to record (review notes, site FAQ in 10 languages).
+
+## K8-dependent sentences (drop these if K8 is no-go)
+On-device iOS recognition and the "automatic offline path" appear only in these places:
+1. `tool/asc_submit.py` NOTES: the "Alternatively, iOS on-device recognition (no network) ... automatic offline path." sentence under "THE KEYBOARD (Full Access)", point 2.
+2. `docs/store/metadata/*.yaml` (10 locales), description, "Private by design": the clause "or recognition runs on the iPhone with no network" in the Full Access bullet (ja/ko: the parenthesis about recognition on the iPhone).
+3. `mobile/lib/l10n/app_*.arb` (12 files), `keyboardFullAccessWhy`: "or recognition runs on this iPhone with no network" (ja/ko/zh: the parenthesis).
+4. potafree.net#11, `src/data/shinsoku/*.ts` privacy section 4, item 2: the sentence starting "If you choose iOS on-device recognition (also used automatically when you are offline) ...", and in section 6 the clause "or recognized on your iPhone" (10 languages).
+After removal, regenerate with `python3 tool/store_metadata.py review-zh`, `python3 tool/pseudo_arb.py`, `flutter gen-l10n`.
