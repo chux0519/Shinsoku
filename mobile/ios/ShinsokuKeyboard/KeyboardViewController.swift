@@ -104,11 +104,11 @@ final class KeyboardViewController: UIInputViewController {
                 return String(localized: "Listening · \(time)", comment: "Keyboard status while recording inside the keyboard; %@ is the elapsed time like 0:07")
             case .finishing: return String(localized: "Finishing…", comment: "Keyboard status: recording stopped, waiting for the last words")
             case .polishing: return String(localized: "Polishing…", comment: "Keyboard status: the dictated text is being polished")
-            case .review: return String(localized: "Check the text, then insert", comment: "Keyboard status: review step before inserting (profile without auto insert)")
-            case .insertedPolishFailed: return String(localized: "Polishing failed — inserted as spoken", comment: "Keyboard status: polishing failed, the spoken words were inserted")
+            case .review: return String(localized: "Check, then insert", comment: "Keyboard status: review step before inserting (profile without auto insert)")
+            case .insertedPolishFailed: return String(localized: "Not polished · as said", comment: "Keyboard status: polishing failed, the spoken words were inserted")
             case .insertedInterrupted: return String(localized: "Connection lost — inserted what was heard", comment: "Keyboard status: recognition dropped, the words heard so far were inserted")
             case .undone: return String(localized: "Removed — Insert puts it back", comment: "Keyboard status after Undo")
-            case .swappedToSpoken: return String(localized: "Replaced with what you said", comment: "Keyboard status after the What I said swap")
+            case .swappedToSpoken: return String(localized: "As said", comment: "Keyboard status after the What I said swap")
             case .swappedToPolished(let profile): return String(localized: "Back to \(profile)", comment: "Keyboard status after swapping back to the polished text; %@ is the profile name")
             case .cancelledKept: return String(localized: "Cancelled — Insert puts it back", comment: "Keyboard status: dictation cancelled, the words heard are kept for the Insert key")
             case .keptForInsert: return String(localized: "Not inserted — Insert puts it in", comment: "Keyboard status: the review was discarded, the text is kept for the Insert key")
@@ -117,7 +117,7 @@ final class KeyboardViewController: UIInputViewController {
             case .micDenied: return String(localized: "Allow the microphone in Shinsoku", comment: "Keyboard status: the app has no microphone permission, so Record opens the app")
             case .lowMemoryHere: return String(localized: "Not enough memory here · Record opens Shinsoku", comment: "Keyboard status: too little memory to record inside the keyboard")
             case .offlineOnDevice: return String(localized: "Offline · on this iPhone, no polish", comment: "Keyboard status: offline, recognition runs on the device and the text is not polished")
-            case .offlineSaves: return String(localized: "Offline · the recording is saved for later", comment: "Keyboard status: offline without on-device recognition; Record saves the audio to transcribe when online")
+            case .offlineSaves: return String(localized: "Offline · saved for later", comment: "Keyboard status: offline without on-device recognition; Record saves the audio to transcribe when online")
             case .listeningNote(let seconds, let note):
                 let time = String(format: "%d:%02d", seconds / 60, seconds % 60)
                 return String(localized: "Listening · \(time) · \(note)", comment: "Keyboard status while recording; first %@ is the elapsed time like 0:07, second a short note like 'on this iPhone'")
@@ -260,6 +260,21 @@ final class KeyboardViewController: UIInputViewController {
         heightConstraint?.constant = Self.preferredHeight(for: view.bounds.size, traits: traitCollection)
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        fitStatusText()
+    }
+
+    /// K5b: with a chip in the status row (What I said / Back to / Retry / Dismiss) a long status (other languages)
+    /// would truncate to a few letters; then the text yields to the chip — the icon stays, the text was announced and
+    /// the chip says what the state is. Alpha, not isHidden, so the row's layout does not depend on the outcome.
+    private func fitStatusText() {
+        let text = statusLabel.text ?? ""
+        let needed = (text as NSString).size(withAttributes: [.font: statusLabel.font as Any]).width
+            * statusLabel.minimumScaleFactor
+        statusLabel.alpha = !swapChip.isHidden && needed > statusLabel.bounds.width + 1 ? 0 : 1
+    }
+
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
         updateReturnKey()
@@ -322,6 +337,9 @@ final class KeyboardViewController: UIInputViewController {
         statusLabel.font = KeyboardTheme.statusFont
         statusLabel.textColor = KeyboardTheme.textSecondary
         statusLabel.lineBreakMode = .byTruncatingTail
+        // K5b: long statuses (other languages) shrink a little before they truncate.
+        statusLabel.adjustsFontSizeToFitWidth = true
+        statusLabel.minimumScaleFactor = 0.85
         statusLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         let statusSpacer = UIView()
         statusSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
@@ -712,7 +730,7 @@ final class KeyboardViewController: UIInputViewController {
         let items = profiles.map { KeyboardProfileTray.Item(id: $0.id, name: $0.name, selected: $0.id == current) }
         var note: String?
         if mode == .pick, shownSource == "fieldRule", let name = shownProfile?.name {
-            note = String(localized: "Field rule here: \(name). A pick here wins over the rule.",
+            note = String(localized: "Field rule: \(name)",
                           comment: "Note in the keyboard's profile tray when a field rule chose the profile; %@ is the profile name")
         }
         tray.show(mode: mode, items: items, note: note)
@@ -853,6 +871,7 @@ final class KeyboardViewController: UIInputViewController {
         statusIcon.image = UIImage(systemName: newStatus.symbol)
         statusIcon.tintColor = newStatus.tint
         statusLabel.text = newStatus.text
+        view.setNeedsLayout()
         if announce {
             UIAccessibility.post(notification: .announcement, argument: newStatus.text)
         }
@@ -1285,7 +1304,7 @@ final class KeyboardViewController: UIInputViewController {
             chipAction = .retryPolish
             title = String(localized: "Retry", comment: "Key / chip title: try again (polishing, or sending the saved recording)")
         } else {
-            swapChip.isHidden = true
+            swapChip.isHidden = true; view.setNeedsLayout()
             return
         }
         swapChip.setTitle(title)
@@ -1296,6 +1315,7 @@ final class KeyboardViewController: UIInputViewController {
         swapChip.accessibilityHint = chipAction == .swap
             ? String(localized: "Replaces the inserted text", comment: "VoiceOver hint of the What I said / Back to chip") : nil
         swapChip.isHidden = false
+        view.setNeedsLayout()
     }
 
     /// What the pane and side column show; from the session, or from a host-render scene.
@@ -1335,7 +1355,7 @@ final class KeyboardViewController: UIInputViewController {
             reviewInsertKey.setSymbol(compact ? nil : symbol)
             reviewInsertKey.setTitle(title)
             reviewInsertKey.accessibilityLabel = title
-            cancelKey.setSymbol(Self.heldKey(secondary).symbol, pointSize: 15)
+            cancelKey.setSymbol(compact ? nil : Self.heldKey(secondary).symbol, pointSize: 15)
         } else {
             reviewInsertKey.setSymbol(compact ? nil : "text.insert")
             reviewInsertKey.setTitle(String(localized: "Insert", comment: "Key title: inserts the latest dictated text"))

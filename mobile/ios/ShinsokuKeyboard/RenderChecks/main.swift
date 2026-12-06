@@ -4,6 +4,39 @@ import UIKit
 // Catalyst with SHINSOKU_HOST_RENDER, puts it into each K5a scene and writes PNGs (no simulator, no host app, no
 // recorder or provider). Not part of any Xcode target. Run: mobile/ios/ShinsokuKeyboard/RenderChecks/run.sh <out dir>
 
+// K5b: SHINSOKU_RENDER_LANG=<lang> renders with that language's strings (run.sh writes <lang>.lproj next to the
+// binary from Localizable.xcstrings). Must be set before the first localized lookup.
+let renderLang = ProcessInfo.processInfo.environment["SHINSOKU_RENDER_LANG"] ?? "en"
+UserDefaults.standard.set([renderLang], forKey: "AppleLanguages")
+
+/// K5b: one-line labels whose text does not fit (UILabel would draw "…"), after any font shrinking they allow.
+func truncatedLabels(_ root: UIView) -> [String] {
+    var found: [String] = []
+    func visible(_ v: UIView) -> Bool {
+        var view: UIView? = v
+        while let current = view {
+            if current.isHidden || current.alpha < 0.01 { return false }
+            view = current.superview
+        }
+        return true
+    }
+    func walk(_ v: UIView) {
+        if let label = v as? UILabel, label.numberOfLines == 1, let text = label.text, !text.isEmpty, visible(label),
+           label.bounds.width > 0 {
+            let font = label.font ?? UIFont.systemFont(ofSize: 15)
+            var needed = (text as NSString).size(withAttributes: [.font: font]).width
+            if label.adjustsFontSizeToFitWidth { needed *= label.minimumScaleFactor }
+            if needed > label.bounds.width + 1 {
+                found.append("\"\(text)\" needs \(Int(needed)) pt, has \(Int(label.bounds.width))")
+            }
+        }
+        v.subviews.forEach(walk)
+    }
+    walk(root)
+    return found
+}
+var truncations: [String] = []
+
 /// SHINSOKU_RENDER_SCENES=a,b renders only those scenes.
 let only = Set((ProcessInfo.processInfo.environment["SHINSOKU_RENDER_SCENES"] ?? "").split(separator: ",").map(String.init))
 let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/k5a-render")
@@ -58,6 +91,9 @@ for style in [UIUserInterfaceStyle.dark, .light] {
                 let image = UIGraphicsImageRenderer(bounds: vc.view.bounds, format: format).image { ctx in
                     vc.view.layer.render(in: ctx.cgContext)
                 }
+                for t in truncatedLabels(vc.view) {
+                    truncations.append("\(renderLang) \(canvas.name) \(scene) \(style == .dark ? "dark" : "light"): \(t)")
+                }
                 let file = out.appendingPathComponent("\(canvas.name)-\(scene)-\(style == .dark ? "dark" : "light").png")
                 try! image.pngData()!.write(to: file)
                 written += 1
@@ -65,4 +101,5 @@ for style in [UIUserInterfaceStyle.dark, .light] {
         }
     }
 }
-print("RenderChecks: wrote \(written) images to \(out.path)")
+print("RenderChecks [\(renderLang)]: wrote \(written) images to \(out.path); \(truncations.count) truncated label(s)")
+truncations.forEach { print("  TRUNCATED \($0)") }

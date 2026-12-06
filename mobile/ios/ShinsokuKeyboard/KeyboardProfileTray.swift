@@ -143,7 +143,7 @@ final class KeyboardProfileTray: UIView {
             button.accessibilityTraits = item.selected ? [.button, .selected] : .button
             button.addAction(UIAction { [weak self] _ in self?.onPick?(id) }, for: .touchUpInside)
         case .allProfiles:
-            let title = String(localized: "All profiles in Shinsoku", comment: "Last cell of the keyboard's profile tray when not all profiles fit: opens the app")
+            let title = String(localized: "All profiles", comment: "Last cell of the keyboard's profile tray when not all profiles fit: opens the app")
             button.show(title: title, symbol: "arrow.up.forward.app", selected: false)
             button.accessibilityLabel = title
             button.addAction(UIAction { [weak self] _ in self?.onAllProfiles?() }, for: .touchUpInside)
@@ -171,6 +171,8 @@ final class KeyboardTrayCell: UIControl {
         layer.cornerCurve = .continuous
         title.font = KeyboardTheme.keyFont
         title.lineBreakMode = .byTruncatingTail
+        title.adjustsFontSizeToFitWidth = true
+        title.minimumScaleFactor = 0.85
         icon.contentMode = .scaleAspectFit
         icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)
         icon.setContentHuggingPriority(.required, for: .horizontal)

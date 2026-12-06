@@ -73,7 +73,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erkennungsschlüssel in Shinsoku hinzufügen"
+            "value" : "Schlüssel in Shinsoku hinzufügen"
           }
         },
         "en" : {
@@ -85,115 +85,115 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade una clave de reconocimiento en Shinsoku"
+            "value" : "Añade una clave en Shinsoku"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez une clé de reconnaissance dans Shinsoku"
+            "value" : "Ajoutez une clé dans Shinsoku"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiungi una chiave di riconoscimento in Shinsoku"
+            "value" : "Aggiungi una chiave in Shinsoku"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsokuで認識用のキーを追加"
+            "value" : "Shinsokuでキーを追加"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku에서 인식 키를 추가하세요"
+            "value" : "Shinsoku에서 키 추가"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione uma chave de reconhecimento no Shinsoku"
+            "value" : "Adicione uma chave no Shinsoku"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在 Shinsoku 中添加识别密钥"
+            "value" : "在 Shinsoku 中添加密钥"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請在 Shinsoku 中加入辨識金鑰"
+            "value" : "在 Shinsoku 中加入金鑰"
           }
         }
       }
     },
-    "All profiles in Shinsoku" : {
+    "All profiles" : {
       "comment" : "Last cell of the keyboard's profile tray when not all profiles fit: opens the app",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle in Shinsoku"
+            "value" : "Alle Profile"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All profiles in Shinsoku"
+            "value" : "All profiles"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos en Shinsoku"
+            "value" : "Todos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tous dans Shinsoku"
+            "value" : "Tous les profils"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tutti in Shinsoku"
+            "value" : "Tutti i profili"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsokuですべて表示"
+            "value" : "すべて"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku에서 전체 보기"
+            "value" : "전체 프로필"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos no Shinsoku"
+            "value" : "Todos os perfis"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Shinsoku 中查看全部"
+            "value" : "全部模式"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Shinsoku 中查看全部"
+            "value" : "全部模式"
           }
         }
       }
@@ -325,6 +325,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已插入"
+          }
+        }
+      }
+    },
+    "As said" : {
+      "comment" : "Keyboard status after the What I said swap: the field now has the exact spoken words",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie gesagt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As said"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tal cual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tel quel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come detto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "話したまま"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말한 그대로"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como falado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按原话"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按原話"
           }
         }
       }
@@ -658,68 +724,68 @@
         }
       }
     },
-    "Check the text, then insert" : {
+    "Check, then insert" : {
       "comment" : "Keyboard status: review step before inserting (profile without auto insert)",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text prüfen, dann einfügen"
+            "value" : "Prüfen, dann einfügen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check the text, then insert"
+            "value" : "Check, then insert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revisa el texto y luego insértalo"
+            "value" : "Revisa e inserta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérifiez le texte, puis insérez-le"
+            "value" : "Vérifiez, puis insérez"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlla il testo, poi inseriscilo"
+            "value" : "Controlla e inserisci"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "テキストを確認して挿入"
+            "value" : "確認して挿入"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "텍스트를 확인한 후 삽입"
+            "value" : "확인 후 삽입"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confira o texto e depois insira"
+            "value" : "Confira e insira"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "确认文字后再插入"
+            "value" : "确认后插入"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "確認文字後再插入"
+            "value" : "確認後插入"
           }
         }
       }
@@ -1315,68 +1381,68 @@
         }
       }
     },
-    "Field rule here: %@. A pick here wins over the rule." : {
-      "comment" : "Note in the keyboard's profile tray when a field rule chose the profile; %@ is the profile name",
+    "Field rule: %@" : {
+      "comment" : "Note in the keyboard's profile tray when a field rule (per kind of field) chose the profile; %@ is the profile name",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feldregel hier: %@. Eine Auswahl hier hat Vorrang."
+            "value" : "Feldregel: %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Field rule here: %@. A pick here wins over the rule."
+            "value" : "Field rule: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regla de este campo: %@. Lo que elijas aquí tiene prioridad."
+            "value" : "Regla del campo: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Règle de ce champ : %@. Un choix ici l’emporte sur la règle."
+            "value" : "Règle du champ : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regola di questo campo: %@. Una scelta qui ha la precedenza."
+            "value" : "Regola del campo: %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この欄のルール: %@。ここで選ぶとルールより優先されます。"
+            "value" : "入力欄ルール: %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 입력란 규칙: %@. 여기서 고르면 규칙보다 우선합니다."
+            "value" : "입력란 규칙: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regra deste campo: %@. Uma escolha aqui vale mais que a regra."
+            "value" : "Regra do campo: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此输入框的规则：%@。在这里选择会优先于规则。"
+            "value" : "输入框规则：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此欄位的規則：%@。在這裡選擇會優先於規則。"
+            "value" : "欄位規則：%@"
           }
         }
       }
@@ -2822,6 +2888,72 @@
         }
       }
     },
+    "Not polished · as said" : {
+      "comment" : "Keyboard status: polishing failed, the spoken words were inserted",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht überarbeitet · wie gesagt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not polished · as said"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin pulir · tal cual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non retouché · tel quel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non rifinito · come detto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整えなし · 話したまま"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다듬지 못함 · 말한 그대로"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem polir · como falado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未润色 · 按原话"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未潤飾 · 按原話"
+          }
+        }
+      }
+    },
     "Not replaced — the text changed" : {
       "comment" : "Keyboard status: Redo finished but the field changed meanwhile, so nothing was replaced",
       "extractionState" : "manual",
@@ -3091,7 +3223,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline · auf diesem iPhone, ohne Überarbeitung"
+            "value" : "Offline · lokal, ohne Überarbeitung"
           }
         },
         "en" : {
@@ -3103,115 +3235,115 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin conexión · en este iPhone, sin pulir"
+            "value" : "Sin conexión · en el iPhone, sin pulir"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hors ligne · sur cet iPhone, sans retouche"
+            "value" : "Hors ligne · sur l’iPhone, sans retouche"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline · su questo iPhone, senza rifinitura"
+            "value" : "Offline · sull’iPhone, senza rifinitura"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オフライン · このiPhoneで認識、整えなし"
+            "value" : "オフライン · iPhoneで認識、整えなし"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오프라인 · 이 iPhone에서 인식, 다듬기 없음"
+            "value" : "오프라인 · 기기에서 인식, 다듬기 없음"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline · neste iPhone, sem polir"
+            "value" : "Offline · no iPhone, sem polir"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "离线 · 在这台 iPhone 上识别，不润色"
+            "value" : "离线 · 本机识别，不润色"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "離線 · 在這部 iPhone 上辨識，不潤飾"
+            "value" : "離線 · 本機辨識，不潤飾"
           }
         }
       }
     },
-    "Offline · the recording is saved for later" : {
+    "Offline · saved for later" : {
       "comment" : "Keyboard status: offline without on-device recognition; Record saves the audio to transcribe when online",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline · Aufnahme wird für später gespeichert"
+            "value" : "Offline · für später gespeichert"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline · the recording is saved for later"
+            "value" : "Offline · saved for later"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin conexión · la grabación se guarda para después"
+            "value" : "Sin conexión · para después"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hors ligne · l’enregistrement est gardé pour plus tard"
+            "value" : "Hors ligne · pour plus tard"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline · la registrazione viene salvata per dopo"
+            "value" : "Offline · salvato per dopo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オフライン · 録音は後で文字にします"
+            "value" : "オフライン · 後で文字に"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오프라인 · 녹음을 저장해 나중에 변환"
+            "value" : "오프라인 · 나중에 변환"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline · a gravação fica salva para depois"
+            "value" : "Offline · salvo para depois"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "离线 · 录音会保存，稍后转写"
+            "value" : "离线 · 稍后转写"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "離線 · 錄音會保存，稍後轉寫"
+            "value" : "離線 · 稍後轉寫"
           }
         }
       }
@@ -3540,72 +3672,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在打開 Shinsoku…"
-          }
-        }
-      }
-    },
-    "Polishing failed — inserted as spoken" : {
-      "comment" : "Keyboard status: polishing failed, the spoken words were inserted",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Überarbeitung fehlgeschlagen — wie gesagt eingefügt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Polishing failed — inserted as spoken"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo pulir — insertado tal cual"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec de la retouche — inséré tel quel"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rifinitura non riuscita — inserito come detto"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "整えられませんでした — 話したまま挿入"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다듬기 실패 — 말한 그대로 삽입함"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falha ao polir — inserido como falado"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "润色失败 — 已按原话插入"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "潤飾失敗 — 已按原話插入"
           }
         }
       }
@@ -4332,72 +4398,6 @@
         }
       }
     },
-    "Replaced with what you said" : {
-      "comment" : "Keyboard status after the What I said swap",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durch deine Worte ersetzt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replaced with what you said"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reemplazado por lo que dijiste"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remplacé par vos mots"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sostituito con ciò che hai detto"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "話した内容に置き換えました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "말한 내용으로 바꿈"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Substituído pelo que você disse"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已换成你说的原话"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已換成你說的原話"
-          }
-        }
-      }
-    },
     "Replaces the inserted text" : {
       "comment" : "VoiceOver hint of the What I said / Back to chip",
       "extractionState" : "manual",
@@ -4513,7 +4513,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tentar de novo"
+            "value" : "Repetir"
           }
         },
         "zh-Hans" : {
@@ -4579,7 +4579,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tentar de novo a transcreve quando você estiver online. Ela também está no Shinsoku."
+            "value" : "Repetir a transcreve quando você estiver online. Ela também está no Shinsoku."
           }
         },
         "zh-Hans" : {
@@ -5630,7 +5630,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A gravação está salva. Tentar de novo a envia outra vez."
+            "value" : "A gravação está salva. Repetir a envia outra vez."
           }
         },
         "zh-Hans" : {
