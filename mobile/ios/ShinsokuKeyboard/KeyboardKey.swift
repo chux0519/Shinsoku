@@ -6,6 +6,8 @@ final class KeyboardKey: UIControl {
     enum Style {
         case raised
         case accent
+        /// K5a: Stop while the mic is live (DESIGN §2 danger; text on it like on accent).
+        case danger
     }
 
     let style: Style
@@ -23,7 +25,7 @@ final class KeyboardKey: UIControl {
         iconView.contentMode = .scaleAspectFit
         iconView.setContentHuggingPriority(.required, for: .horizontal)
         iconView.setContentCompressionResistancePriority(.required, for: .horizontal)
-        titleLabel.font = style == .accent ? KeyboardTheme.keyTitleFont : KeyboardTheme.keyFont
+        titleLabel.font = style == .raised ? KeyboardTheme.keyFont : KeyboardTheme.keyTitleFont
         titleLabel.adjustsFontSizeToFitWidth = true
         titleLabel.minimumScaleFactor = 0.8
         titleLabel.textAlignment = .center
@@ -109,6 +111,10 @@ final class KeyboardKey: UIControl {
             secondary = isDimmed ? KeyboardTheme.textTertiary : KeyboardTheme.textSecondary
         case .accent:
             backgroundColor = isHighlighted ? KeyboardTheme.accentPressed : KeyboardTheme.accent
+            foreground = KeyboardTheme.onAccent
+            secondary = KeyboardTheme.onAccent
+        case .danger:
+            backgroundColor = isHighlighted ? KeyboardTheme.dangerPressed : KeyboardTheme.danger
             foreground = KeyboardTheme.onAccent
             secondary = KeyboardTheme.onAccent
         }
