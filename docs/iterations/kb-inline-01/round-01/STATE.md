@@ -34,3 +34,4 @@
   ProfileIntentSceneTests — all light + dark, no keyboard crash reports. Evidence: build/ui-review/kb-inline-01/round-01/sim-final/.
   #86 merged into int. No workers, no extra worktrees, no simulator booted.
 - Remaining: K7 on a physical iPhone (user, deferred; list above), then merge int → main with the user's OK.
+- 2026-12-06 21:54: TestFlight 1.1.0 (24) uploaded from kb-tf-24 (= kb-inline-01-int + main, 0952a2e), M06 clean, delivery 2425aecd-0994-4b59-a527-af171fd7b3f3. Installing it over the App Store 1.0.0 runs the K2 key migration on the user's phone (= K2 upgrade check).
