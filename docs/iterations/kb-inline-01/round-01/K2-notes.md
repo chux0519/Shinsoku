@@ -101,7 +101,7 @@ App Group `group.net.potafree.shinsoku.dev` on both bundles.
   `description` / `debugDescription`.
 
 ## Exact source tested
-`41ef8bf` (K2 commit): `flutter analyze` no issues; `tool/test_diff.sh` no new failures (0 known);
+`41ef8bf` (K2 commit) and `b63c8be` (flavors; analyze, test_diff, review_lint incl. R09, all host checks, signed Release build, Debug scene build-for-testing re-run on it): `flutter analyze` no issues; `tool/test_diff.sh` no new failures (0 known);
 `shared_keychain_test.dart` 17/17; `KeychainChecks/run.sh` all passed; `python3 tool/review_lint.py` all ok;
 `flutter build ios --debug` ✓ — signed Runner entitlement `keychain-access-groups` =
 [`DKSW9646HG.net.potafree.shinsoku`, `DKSW9646HG.net.potafree.shinsoku.shared`], Info.plist groups expanded;
