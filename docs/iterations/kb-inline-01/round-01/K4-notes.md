@@ -59,7 +59,32 @@ Branch `kb-k4-journal`. Part of #60. Model: Opus. Tested source: see "Tested" be
   - One card (newest); "· N more" when others wait. Actions disabled while recording.
 - Strings: `recovered*` keys in every ARB (+ pseudo regenerated, gen-l10n run). `check_arb.py` clean.
 
-## Files that must join Xcode targets (I did not edit Runner.xcodeproj — K2 owns it)
+## Round 2 (coordinator review of #71; rebased onto `kb-inline-01-int` at 1a84356, #72 #73 #79)
+- **(a) Card never pushes the picker / record button.** The card now lives in the transcript slot (the slot reports
+  the transcript's 72 pt intrinsic height, so the page lays out as without the card); it scrolls inside the slot and,
+  when even the compact card doesn't fit (Duo folded portrait: Record is half a screen), shrinks to one row
+  "Recovered dictation · 0:35 ›" that opens the full card in a sheet. Compact card: title + time/duration on one
+  line, explanation behind an info button, text / errors ≤ 2 lines. The transcript hint is hidden while the card is
+  up. The slot layout is only used while a journal exists (the shell passes the card only then); a GlobalKey keeps
+  the transcript field across both layouts (an always-on column broke D3; caught by test_diff, fixed).
+  Guard: `mobile/test/features/record_recovered_layout_test.dart` — record button + picker on screen and actions
+  unclipped (or the sheet has them) on the folded pane, outer display and iPhone, 1× and 2× text, 4 card states
+  (24 cases; the old layout fails 12, removing the one-row fallback fails 4) + tap-the-field regression.
+- **(1) Interrupted = keep, said on the card.** The controller marks the kept journal `partial: inserted|latest`
+  when the drop delivered words; the card shows "Connection lost · part of this was already inserted" (or "…is
+  already your latest dictation") and offers **Try again** (transcribes the whole audio) before Insert.
+  K5a's `tapCancel` → `keepAsLatest`: the journal is deleted right after the keep, as for any keepAsLatest; if
+  K5a ends it with `.interrupted` status the journal is kept and marked `latest`.
+- **(b) App Group** = `ProfileGroup.appGroup` (Info.plist `ShinsokuAppGroup`, Flavor.xcconfig); none → no store
+  (fail closed; RecoveryChecks case). R09 passes.
+- **(c) Targets:** Runner.xcodeproj now has `ShinsokuKeyboard/RecoveryJournal.swift` in ShinsokuKeyboard + Runner and
+  `Runner/RecoveryJournalChannel.swift` in Runner. `flutter build ios --simulator --debug` builds Runner + keyboard
+  (the build's own edits to AppFrameworkInfo.plist / Podfile.lock / Runner.xcscheme were reverted, not committed).
+- Checks on the rebased head: SessionChecks OK, RecoveryChecks 200 seeds 0 failures, flutter analyze clean,
+  review_lint ok (R09 incl.), check_arb ok, test_diff no new failures. Renders:
+  `build/ui-review/kb-inline-01/round-02/k4/` (96, all devices incl. folds and 200 %) + `…/k4-pseudo/`.
+
+## Files that must join Xcode targets (done in round 2, see above)
 | File | Targets |
 |---|---|
 | `mobile/ios/ShinsokuKeyboard/RecoveryJournal.swift` | **ShinsokuKeyboard and Runner** |
