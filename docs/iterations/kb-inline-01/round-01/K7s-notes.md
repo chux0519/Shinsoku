@@ -89,5 +89,20 @@ Each run rebuilds (the script always does build-for-testing); to save time you m
 build — the others rebuild incrementally. Send me: the console logs `/tmp/kb-scene-k7s-*.log` (they include the
 SCENE lines) and the `FAIL-*` files of any failed look.
 
-## Checks — exact source state
-See the "Checks" section below (filled in before the report).
+## Checks — exact source state `11a7406` (code; this notes commit follows)
+- `tool/ios_keyboard_scene.sh --build-only` under Xcode 27.2: `** TEST BUILD SUCCEEDED **`, 0 errors, no warnings
+  in ShinsokuKeyboard / KeyboardSceneTests; App Group entitlements present on app and appex.
+- Debug appex contains the fake (`strings` finds `scene.keyboardFake` / the fake text); `xcodebuild -target
+  ShinsokuKeyboard -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED, **0** hits.
+- `swiftc -typecheck` keyboard sources, iOS 15, Swift 5 and 6, with and without `SHINSOKU_SCENE_HOOKS`, and the
+  RenderChecks configuration (`SHINSOKU_HOST_RENDER`, Catalyst): no diagnostics in K7s code (only the existing
+  KeyRepeater Swift 6 warnings).
+- `SessionChecks` (seeds 1/7/42), `ClientChecks`, `OnDeviceChecks`: pass.
+- `python3 tool/review_lint.py`: all ok (R10 new; mutation-checked as above).
+- `tool/test_diff.sh`: no new failures (0 known). No Dart changed, so `flutter analyze` was not needed.
+- Not run here: the scenes themselves (simulator = coordinator).
+
+## Open questions
+1. The script now uninstalls the other flavor on the shared simulator by default. OK, or opt-in only?
+2. `KeyboardSceneTests` 7b only logs the no-fake state (the simulator may or may not have a dev key). Should it
+   assert "Add a recognition key in Shinsoku" + "Open Shinsoku · to add a key" instead?
