@@ -1175,5 +1175,73 @@
         "type": "String"
       }
     }
+  },
+  "settingsOnDeviceTitle": "On this iPhone",
+  "@settingsOnDeviceTitle": {
+    "description": "Settings row (Recognition): use iOS on-device speech recognition instead of a cloud provider. No key needed."
+  },
+  "settingsOnDeviceReady": "No key needed · {language} is on this iPhone",
+  "@settingsOnDeviceReady": {
+    "description": "Subtitle of the On this iPhone row when the language model is installed. {language} is a locale code like en-US.",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "en-US"
+      }
+    }
+  },
+  "settingsOnDeviceNeedsDownload": "{language} needs a one-time download",
+  "@settingsOnDeviceNeedsDownload": {
+    "description": "On this iPhone: the language model is not on the phone yet. {language} is a locale code like en-US.",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "en-US"
+      }
+    }
+  },
+  "settingsOnDeviceDownload": "Download",
+  "@settingsOnDeviceDownload": {
+    "description": "Action that downloads the on-device language model."
+  },
+  "settingsOnDeviceDownloading": "Downloading {language}… {percent}%",
+  "@settingsOnDeviceDownloading": {
+    "description": "On this iPhone: download in progress. {language} is a locale code, {percent} 0–100.",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "en-US"
+      },
+      "percent": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "settingsOnDeviceDownloadFailed": "Download failed — check the connection and try again",
+  "@settingsOnDeviceDownloadFailed": {
+    "description": "On this iPhone: the language model download failed."
+  },
+  "settingsOnDeviceNeedsIos26": "Needs iOS 26",
+  "@settingsOnDeviceNeedsIos26": {
+    "description": "Subtitle of the disabled On this iPhone row on iOS versions before 26."
+  },
+  "settingsOnDeviceUnavailable": "Not available on this iPhone",
+  "@settingsOnDeviceUnavailable": {
+    "description": "Subtitle of the disabled On this iPhone row: the hardware has no on-device recognizer."
+  },
+  "settingsOnDeviceUnsupported": "{language} isn't available on this iPhone",
+  "@settingsOnDeviceUnsupported": {
+    "description": "On this iPhone: the selected language has no on-device model. {language} is a locale code like en-US.",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "en-US"
+      }
+    }
+  },
+  "settingsOnDeviceNoPolish": "No Bailian key: text stays as spoken, without polishing",
+  "@settingsOnDeviceNoPolish": {
+    "description": "On this iPhone is on but no Bailian key is saved, so polishing is skipped."
   }
 }

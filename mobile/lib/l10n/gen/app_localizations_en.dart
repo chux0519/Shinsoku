@@ -952,6 +952,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String recoveredRow(String duration) {
     return 'Recovered dictation · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => 'On this iPhone';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'No key needed · $language is on this iPhone';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language needs a one-time download';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'Download';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return 'Downloading $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'Download failed — check the connection and try again';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'Needs iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'Not available on this iPhone';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language isn\'t available on this iPhone';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      'No Bailian key: text stays as spoken, without polishing';
 }
 
 /// The translations for English (`en_XA`).
@@ -1934,4 +1974,45 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String recoveredRow(String duration) {
     return '[Réçövéréđ đîçţàţîöñ ·  lörém îp$duration]';
   }
+
+  @override
+  String get settingsOnDeviceTitle => '[Öñ ţhîš îPhöñé lörém]';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '[Ñö kéý ñééđéđ ·  lörém$language îš öñ ţhîš îPhöñé lörém]';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '[$language ñééđš à öñé-ţîmé đöwñlöàđ lörém îpš]';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '[Đöwñlöàđ lö]';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '[Đöwñlöàđîñĝ  löré$language…  lö$percent% lö]';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      '[Đöwñlöàđ fàîléđ — çhéçk ţhé çöññéçţîöñ àñđ ţrý àĝàîñ lörém îpšüm đölör šî]';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '[Ñééđš îÖŠ 26 löré]';
+
+  @override
+  String get settingsOnDeviceUnavailable =>
+      '[Ñöţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšü]';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '[$language îšñ\'ţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšüm]';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      '[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]';
 }

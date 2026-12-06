@@ -966,4 +966,44 @@ class AppLocalizationsDe extends AppLocalizations {
   String recoveredRow(String duration) {
     return 'Wiederhergestelltes Diktat · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => 'Auf diesem iPhone';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'Kein Schlüssel nötig · $language ist auf diesem iPhone';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language muss einmalig geladen werden';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'Laden';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '$language wird geladen … $percent %';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'Laden fehlgeschlagen – Verbindung prüfen und erneut versuchen';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'Erfordert iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'Auf diesem iPhone nicht verfügbar';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language ist auf diesem iPhone nicht verfügbar';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      'Kein Bailian-Schlüssel: Text bleibt wie gesprochen, ohne Überarbeitung';
 }

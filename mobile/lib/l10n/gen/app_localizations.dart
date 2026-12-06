@@ -1741,6 +1741,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recovered dictation · {duration}'**
   String recoveredRow(String duration);
+
+  /// Settings row (Recognition): use iOS on-device speech recognition instead of a cloud provider. No key needed.
+  ///
+  /// In en, this message translates to:
+  /// **'On this iPhone'**
+  String get settingsOnDeviceTitle;
+
+  /// Subtitle of the On this iPhone row when the language model is installed. {language} is a locale code like en-US.
+  ///
+  /// In en, this message translates to:
+  /// **'No key needed · {language} is on this iPhone'**
+  String settingsOnDeviceReady(String language);
+
+  /// On this iPhone: the language model is not on the phone yet. {language} is a locale code like en-US.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} needs a one-time download'**
+  String settingsOnDeviceNeedsDownload(String language);
+
+  /// Action that downloads the on-device language model.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get settingsOnDeviceDownload;
+
+  /// On this iPhone: download in progress. {language} is a locale code, {percent} 0–100.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {language}… {percent}%'**
+  String settingsOnDeviceDownloading(String language, int percent);
+
+  /// On this iPhone: the language model download failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed — check the connection and try again'**
+  String get settingsOnDeviceDownloadFailed;
+
+  /// Subtitle of the disabled On this iPhone row on iOS versions before 26.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs iOS 26'**
+  String get settingsOnDeviceNeedsIos26;
+
+  /// Subtitle of the disabled On this iPhone row: the hardware has no on-device recognizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this iPhone'**
+  String get settingsOnDeviceUnavailable;
+
+  /// On this iPhone: the selected language has no on-device model. {language} is a locale code like en-US.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} isn\'t available on this iPhone'**
+  String settingsOnDeviceUnsupported(String language);
+
+  /// On this iPhone is on but no Bailian key is saved, so polishing is skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'No Bailian key: text stays as spoken, without polishing'**
+  String get settingsOnDeviceNoPolish;
 }
 
 class _AppLocalizationsDelegate

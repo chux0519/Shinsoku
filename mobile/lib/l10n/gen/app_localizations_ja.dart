@@ -913,4 +913,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String recoveredRow(String duration) {
     return '復元された音声入力 · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => 'このiPhoneで';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'キー不要 · $language はこのiPhoneにあります';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language は初回のみダウンロードが必要です';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'ダウンロード';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '$language をダウンロード中… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'ダウンロードに失敗しました — 接続を確認してもう一度お試しください';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'iOS 26 以降が必要です';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'このiPhoneでは利用できません';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language はこのiPhoneでは利用できません';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => 'Bailian キーがないため、整形せず話したとおりの文字になります';
 }

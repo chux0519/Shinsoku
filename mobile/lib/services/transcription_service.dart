@@ -6,6 +6,8 @@ import 'package:http/http.dart' as http;
 
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
+import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/wav.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
@@ -441,6 +443,7 @@ class RealTranscriptionService {
 
   /// Whether the selected provider shows words while the user speaks.
   bool get streamsLive =>
+      settings.speechProvider == speechProviderOnDevice ||
       settings.speechProvider == 'soniox' ||
       (settings.speechProvider == 'bailian' &&
           settings.bailianAsrMode == bailianAsrModeRealtime);
@@ -492,6 +495,12 @@ class RealTranscriptionService {
       throw error;
     }
     try {
+      if (settings.speechProvider == speechProviderOnDevice) {
+        return await OnDeviceSpeech.instance.startLive(
+          onDeviceLocaleId(settings, deviceLocaleIds()),
+          onUpdate: _forward,
+        );
+      }
       return settings.speechProvider == 'soniox'
           ? await SonioxLiveSession.start(
               settings,
@@ -555,6 +564,7 @@ class RealTranscriptionService {
       }
       final rawWatch = Stopwatch()..start();
       final raw = switch (settings.speechProvider) {
+        speechProviderOnDevice => await _transcribeOnDevice(wavBytes),
         'soniox' => await _transcribeWithSoniox(wavBytes),
         _ =>
           settings.bailianAsrMode == bailianAsrModeQwen
@@ -613,6 +623,30 @@ class RealTranscriptionService {
       detail: '$detail $timing',
       postProcessTimedOut: postProcessTimedOut,
     );
+  }
+
+  /// Recovered recordings (K4) with the on-device provider: the WAV's PCM through a live session.
+  Future<RealTranscriptionResult> _transcribeOnDevice(
+    Uint8List wavBytes,
+  ) async {
+    final wav = parseWavPcm16(wavBytes);
+    if (wav.sampleRate != bailianRealtimeSampleRate) {
+      throw StateError('On-device recognition needs 16 kHz audio.');
+    }
+    final session = await OnDeviceSpeech.instance.startLive(
+      onDeviceLocaleId(settings, deviceLocaleIds()),
+      onUpdate: _forward,
+    );
+    try {
+      const chunkSize = 8192;
+      for (var offset = 0; offset < wav.pcm.length; offset += chunkSize) {
+        final end = (offset + chunkSize).clamp(0, wav.pcm.length);
+        session.addPcm(wav.pcm.sublist(offset, end));
+      }
+      return await session.finish();
+    } finally {
+      await session.close();
+    }
   }
 
   Future<RealTranscriptionResult> _transcribeWithSoniox(Uint8List audio) async {

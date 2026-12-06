@@ -270,5 +270,15 @@
   "recoveredPartialInserted": "Verbindung unterbrochen · ein Teil wurde bereits eingefügt",
   "recoveredPartialLatest": "Verbindung unterbrochen · ein Teil ist bereits dein letztes Diktat",
   "recoveredAbout": "Über wiederhergestellte Diktate",
-  "recoveredRow": "Wiederhergestelltes Diktat · {duration}"
+  "recoveredRow": "Wiederhergestelltes Diktat · {duration}",
+  "settingsOnDeviceTitle": "Auf diesem iPhone",
+  "settingsOnDeviceReady": "Kein Schlüssel nötig · {language} ist auf diesem iPhone",
+  "settingsOnDeviceNeedsDownload": "{language} muss einmalig geladen werden",
+  "settingsOnDeviceDownload": "Laden",
+  "settingsOnDeviceDownloading": "{language} wird geladen … {percent} %",
+  "settingsOnDeviceDownloadFailed": "Laden fehlgeschlagen – Verbindung prüfen und erneut versuchen",
+  "settingsOnDeviceNeedsIos26": "Erfordert iOS 26",
+  "settingsOnDeviceUnavailable": "Auf diesem iPhone nicht verfügbar",
+  "settingsOnDeviceUnsupported": "{language} ist auf diesem iPhone nicht verfügbar",
+  "settingsOnDeviceNoPolish": "Kein Bailian-Schlüssel: Text bleibt wie gesprochen, ohne Überarbeitung"
 }

@@ -894,6 +894,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String recoveredRow(String duration) {
     return '已恢复的听写 · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => '在这台 iPhone 上';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '无需 key · $language 已在这台 iPhone 上';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language 需要下载一次';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '下载';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '正在下载 $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '下载失败 — 请检查网络后重试';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '需要 iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => '这台 iPhone 不支持';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '这台 iPhone 不支持 $language';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => '没有百炼 key：保持原话，不做润色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1786,6 +1824,44 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String recoveredRow(String duration) {
     return '已恢复的听写 · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => '在这台 iPhone 上';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '无需 key · $language 已在这台 iPhone 上';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language 需要下载一次';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '下载';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '正在下载 $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '下载失败 — 请检查网络后重试';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '需要 iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => '这台 iPhone 不支持';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '这台 iPhone 不支持 $language';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => '没有百炼 key：保持原话，不做润色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2679,4 +2755,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String recoveredRow(String duration) {
     return '已復原的聽寫 · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => '在這支 iPhone 上';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '不需要 key · $language 已在這支 iPhone 上';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language 需要下載一次';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '下載';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '正在下載 $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '下載失敗 — 請檢查網路後再試一次';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '需要 iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => '這支 iPhone 不支援';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '這支 iPhone 不支援 $language';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => '沒有百煉 key：保持原話，不做潤飾';
 }

@@ -270,5 +270,15 @@
   "recoveredPartialInserted": "[Çöññéçţîöñ löšţ · pàrţ öf ţhîš wàš àlréàđý îñšérţéđ lörém îpšüm đölör š]",
   "recoveredPartialLatest": "[Çöññéçţîöñ löšţ · pàrţ öf ţhîš îš àlréàđý ýöür làţéšţ đîçţàţîöñ lörém îpšüm đölör šîţ àm]",
   "recoveredAbout": "[Àböüţ réçövéréđ đîçţàţîöñš lörém îpš]",
-  "recoveredRow": "[Réçövéréđ đîçţàţîöñ ·  lörém îp{duration}]"
+  "recoveredRow": "[Réçövéréđ đîçţàţîöñ ·  lörém îp{duration}]",
+  "settingsOnDeviceTitle": "[Öñ ţhîš îPhöñé lörém]",
+  "settingsOnDeviceReady": "[Ñö kéý ñééđéđ ·  lörém{language} îš öñ ţhîš îPhöñé lörém]",
+  "settingsOnDeviceNeedsDownload": "[{language} ñééđš à öñé-ţîmé đöwñlöàđ lörém îpš]",
+  "settingsOnDeviceDownload": "[Đöwñlöàđ lö]",
+  "settingsOnDeviceDownloading": "[Đöwñlöàđîñĝ  löré{language}…  lö{percent}% lö]",
+  "settingsOnDeviceDownloadFailed": "[Đöwñlöàđ fàîléđ — çhéçk ţhé çöññéçţîöñ àñđ ţrý àĝàîñ lörém îpšüm đölör šî]",
+  "settingsOnDeviceNeedsIos26": "[Ñééđš îÖŠ 26 löré]",
+  "settingsOnDeviceUnavailable": "[Ñöţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšü]",
+  "settingsOnDeviceUnsupported": "[{language} îšñ'ţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšüm]",
+  "settingsOnDeviceNoPolish": "[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]"
 }

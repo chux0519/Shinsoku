@@ -270,5 +270,15 @@
   "recoveredPartialInserted": "연결 끊김 · 일부는 이미 삽입됨",
   "recoveredPartialLatest": "연결 끊김 · 일부는 이미 최근 받아쓰기임",
   "recoveredAbout": "복구된 받아쓰기 정보",
-  "recoveredRow": "복구된 받아쓰기 · {duration}"
+  "recoveredRow": "복구된 받아쓰기 · {duration}",
+  "settingsOnDeviceTitle": "이 iPhone에서",
+  "settingsOnDeviceReady": "키 필요 없음 · {language}이(가) 이 iPhone에 있음",
+  "settingsOnDeviceNeedsDownload": "{language}은(는) 한 번 다운로드해야 합니다",
+  "settingsOnDeviceDownload": "다운로드",
+  "settingsOnDeviceDownloading": "{language} 다운로드 중… {percent}%",
+  "settingsOnDeviceDownloadFailed": "다운로드 실패 — 연결을 확인하고 다시 시도하세요",
+  "settingsOnDeviceNeedsIos26": "iOS 26 필요",
+  "settingsOnDeviceUnavailable": "이 iPhone에서는 사용할 수 없음",
+  "settingsOnDeviceUnsupported": "이 iPhone에서는 {language}을(를) 사용할 수 없음",
+  "settingsOnDeviceNoPolish": "Bailian 키 없음: 다듬지 않고 말한 그대로 입력됩니다"
 }
