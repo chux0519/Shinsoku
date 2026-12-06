@@ -151,6 +151,8 @@ if args.count >= 4 {
                 box.events.append("done")
             case .dropped:
                 box.events.append("dropped")
+            case .rejected:
+                box.events.append("rejected")
             }
         }
         // Real time: 85 ms chunks like WebAudioRecorder (2720 bytes at 16 kHz PCM16).

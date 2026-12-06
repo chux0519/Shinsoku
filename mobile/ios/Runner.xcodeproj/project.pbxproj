@@ -41,6 +41,8 @@
 		8A6D13A001B1C0D000000001 /* RecoveryJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */; };
 		8A6D13A201B1C0D000000001 /* RecoveryJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */; };
 		8A6D13B001B1C0D000000001 /* KeyboardInsertFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13B101B1C0D000000001 /* KeyboardInsertFlow.swift */; };
+		8A6D13E001B1C0D000000001 /* KeyboardDictationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13E101B1C0D000000001 /* KeyboardDictationPlan.swift */; };
+		8A6D13E201B1C0D000000001 /* KeyboardProfileTray.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13E301B1C0D000000001 /* KeyboardProfileTray.swift */; };
 		8A6D13B201B1C0D000000001 /* KeyboardLivePane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13B301B1C0D000000001 /* KeyboardLivePane.swift */; };
 		8A6D13C001B1C0D000000001 /* OnDeviceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */; };
 		8A6D13C201B1C0D000000001 /* OnDeviceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */; };
@@ -169,6 +171,8 @@
 		8A6D128B01B1C0D000000001 /* KeyboardDictationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDictationController.swift; sourceTree = "<group>"; };
 		8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryJournal.swift; sourceTree = "<group>"; };
 		8A6D13B101B1C0D000000001 /* KeyboardInsertFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardInsertFlow.swift; sourceTree = "<group>"; };
+		8A6D13E101B1C0D000000001 /* KeyboardDictationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDictationPlan.swift; sourceTree = "<group>"; };
+		8A6D13E301B1C0D000000001 /* KeyboardProfileTray.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProfileTray.swift; sourceTree = "<group>"; };
 		8A6D13B301B1C0D000000001 /* KeyboardLivePane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardLivePane.swift; sourceTree = "<group>"; };
 		8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceRecognizer.swift; sourceTree = "<group>"; };
 		8A6D13C401B1C0D000000001 /* KeyboardBackendFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardBackendFactory.swift; sourceTree = "<group>"; };
@@ -259,6 +263,8 @@
 				8A6D128B01B1C0D000000001 /* KeyboardDictationController.swift */,
 				8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */,
 				8A6D13B101B1C0D000000001 /* KeyboardInsertFlow.swift */,
+				8A6D13E101B1C0D000000001 /* KeyboardDictationPlan.swift */,
+				8A6D13E301B1C0D000000001 /* KeyboardProfileTray.swift */,
 				8A6D13B301B1C0D000000001 /* KeyboardLivePane.swift */,
 				8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */,
 				8A6D13C401B1C0D000000001 /* KeyboardBackendFactory.swift */,
@@ -677,6 +683,8 @@
 				8A6D128A01B1C0D000000001 /* KeyboardDictationController.swift in Sources */,
 				8A6D13A001B1C0D000000001 /* RecoveryJournal.swift in Sources */,
 				8A6D13B001B1C0D000000001 /* KeyboardInsertFlow.swift in Sources */,
+				8A6D13E001B1C0D000000001 /* KeyboardDictationPlan.swift in Sources */,
+				8A6D13E201B1C0D000000001 /* KeyboardProfileTray.swift in Sources */,
 				8A6D13B201B1C0D000000001 /* KeyboardLivePane.swift in Sources */,
 				8A6D13C001B1C0D000000001 /* OnDeviceRecognizer.swift in Sources */,
 				8A6D13C301B1C0D000000001 /* KeyboardBackendFactory.swift in Sources */,
