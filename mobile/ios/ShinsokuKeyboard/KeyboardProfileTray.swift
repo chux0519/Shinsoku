@@ -233,9 +233,11 @@ extension UIFont {
 /// K5b: offline detection for the keyboard (coordinator contract: K5b owns it). Drives the Record key's path label
 /// and `offline` for `KeyboardBackendFactory.make`. Unknown (before the first path update) counts as online, so a
 /// keyboard that just appeared never claims to be offline without evidence.
+@MainActor
 final class KeyboardNetworkMonitor {
     var onChange: ((Bool) -> Void)?
     private(set) var offline = false
+    /// Cancelled in `stop()` and when the monitor is released (NWPathMonitor cancels itself on deinit).
     private var monitor: NWPathMonitor?
 
     func start() {
@@ -243,7 +245,7 @@ final class KeyboardNetworkMonitor {
         let monitor = NWPathMonitor()
         monitor.pathUpdateHandler = { [weak self] path in
             let offline = path.status != .satisfied
-            DispatchQueue.main.async {
+            Task { @MainActor [weak self] in
                 guard let self, self.offline != offline else { return }
                 self.offline = offline
                 self.onChange?(offline)
@@ -258,7 +260,6 @@ final class KeyboardNetworkMonitor {
         monitor = nil
     }
 
-    deinit { monitor?.cancel() }
 
     #if SHINSOKU_HOST_RENDER
     func force(offline: Bool) { self.offline = offline }

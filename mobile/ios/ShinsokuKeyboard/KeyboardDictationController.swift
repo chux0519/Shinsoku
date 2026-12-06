@@ -351,6 +351,8 @@ final class KeyboardJournalReplay {
         finished = true
         timer?.invalidate()
         timer = nil
+        try? file?.close()
+        file = nil
         end(.failed(failure))
     }
 
