@@ -1,8 +1,8 @@
 # K5b notes — new keyboard UI part 2 (tray, Redo, Record path, errors / offline, kb.micDenied)
 
 Unit K5b of kb-inline-01 (issue #60; #56, #57, #58). Branch `kb-k5b-ui`, PR into `kb-inline-01-int`. Implementer:
-Opus. Built on K8's contract files (cherry-picked 13e6435: `KeyboardBackendFactory.swift`,
-`OnDeviceDictationBackend.swift`, `OnDeviceRecognizer.swift`); rebase after #70 merges.
+Opus. Based on `kb-inline-01-int` 8dae915 (K8 #70 merged); uses K8's `KeyboardBackendFactory` /
+`AppGroupOnDeviceAvailability` as agreed (no stub).
 
 ## What was done
 **1. Profile tray (#56 C).** `KeyboardProfileTray` covers the key rows (status row stays): header "Profile", ✕,
@@ -56,7 +56,7 @@ asked → key removed; written at launch and on every `didBecomeActive` (a permi
 ends that way). iOS has no separate "restricted" record permission; it reports `denied`.
 
 ## Files
-- New (keyboard target — **not yet in `Runner.xcodeproj`**, added after rebasing on #70):
+- New (added to the ShinsokuKeyboard target in `Runner.xcodeproj`, 8 lines):
   `ShinsokuKeyboard/KeyboardDictationPlan.swift` (pure: Record path, tray layout, held dictation),
   `ShinsokuKeyboard/KeyboardProfileTray.swift` (tray, cell, network monitor).
 - Changed: `KeyboardViewController.swift`, `KeyboardDictationController.swift` (lastFailure, journal ids, offline
@@ -64,7 +64,7 @@ ends that way). iOS has no separate "restricted" record permission; it reports `
   `ProviderClients.swift` (forward classifies), `KeyboardInsertFlow.swift` (`redo`), `KeyboardLivePane.swift`
   (warning look, title line), `KeyboardProfileResolver.swift` (`appURL`), `Runner/AppDelegate.swift`,
   `Localizable.xcstrings` + `tool/i18n/native.json` (39 strings × 10 languages, 2 stale keys removed),
-  SessionChecks / ClientChecks / RenderChecks.
+  SessionChecks / ClientChecks / RenderChecks, OnDeviceChecks (handles the new `rejected` event).
 
 ## Tests (tier A)
 - `SessionChecks/run.sh` (seeds 1/7/42 and 3/5/99/1234): all K1–K5a checks + U20–U25 (Redo replaces exactly the
@@ -73,11 +73,15 @@ ends that way). iOS has no separate "restricted" record permission; it reports `
   journal / drop with words), **Redo added to the seeded KB7 host model** (every redo deletes only the keyboard's
   own characters, the new text sits at the caret). Mutation checked by hand: `redo` without its `canTakeBack` guard →
   6 failures (U22–U24 and all three model seeds).
-- `ClientChecks` (+ failure classes through `forward`), `RecoveryChecks` (200 kill seeds), `ResolverChecks`: pass.
+- `ClientChecks` (+ failure classes through `forward`), `RecoveryChecks` (200 kill seeds), `ResolverChecks`,
+  `KeychainChecks`, K8's `OnDeviceChecks` (incl. real en-US / zh-CN clips): pass.
+- `xcodebuild -target ShinsokuKeyboard -sdk iphoneos -configuration Release`: BUILD SUCCEEDED. `flutter build ios
+  --simulator --debug` (Runner + keyboard, compiles AppDelegate's `MicPermissionMirror`): built (its own
+  Podfile.lock / scheme / AppFrameworkInfo edits reverted).
 - `swiftc -typecheck` iOS 15, Swift 5 and 6: no diagnostics in K5b code (pre-existing ones in
   ProviderClients / KeyRepeater / KeyboardProfileButton only).
-- `review_lint.py`: all ok (R06/R07 strings). No Dart changed → `flutter analyze` / `test_diff` not needed for Dart;
-  run anyway at the final commit (see below).
+- `review_lint.py`: all ok (R06/R07 strings). `flutter analyze`: no issues. No Dart changed in K5b, so
+  `tool/test_diff.sh` was not run.
 - Renders: `RenderChecks/run.sh` → `build/ui-review/kb-inline-01/round-01/k5b-host/`: 24 scenes (9 K5a + 15 K5b:
   tray-pick, tray-rule, tray-many, tray-redo, redoing, replaced, path-no-key, path-kill-switch,
   path-offline-ondevice, path-offline-saves, listening-ondevice, held-connection, held-key, held-offline, retrying)
@@ -110,4 +114,4 @@ ends that way). iOS has no separate "restricted" record permission; it reports `
 6. Retry pace (4× real time) and resending the whole journal (not only the part after the drop): research #58 Q3.
 
 ## Exact source tested
-Code commit: see the PR head at report time (notes list the checks run on it).
+`77eab07` (code; this notes commit follows). All checks and the 240 renders above ran on it.
