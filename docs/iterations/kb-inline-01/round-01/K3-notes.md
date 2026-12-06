@@ -54,7 +54,7 @@ Added to ShinsokuKeyboard Sources: `KeyboardDictationBackend.swift`, `KeyboardPr
 `KeyboardDictationController.swift`; #63 merged). `KeychainKeys.swift` came with K2. Not the `*Checks/` folders.
 
 ## Exact source tested
-`e1d3604` (code); tier A below ran on it: analyze no issues, test_diff no new failures (0 known), review_lint all ok.
+`eb14504` (code, rebased on K2 + flavors `04a4a30`); tier A below re-ran on it (incl. Debug dev-flavor scene build-for-testing): analyze no issues, test_diff no new failures (0 known), review_lint all ok.
 - `ClientChecks`, `SessionChecks` (seeds 1/7/42), `KeychainChecks`, `ResolverChecks`: all passed.
 - `xcodebuild -target ShinsokuKeyboard -sdk iphoneos -configuration Release`: BUILD SUCCEEDED, no warnings in
   the new files.
