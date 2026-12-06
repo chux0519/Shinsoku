@@ -477,6 +477,14 @@ final class KeyboardViewController: UIInputViewController {
         globeKey.accessibilityLabel = String(localized: "Next keyboard", comment: "VoiceOver label of the globe key")
         recordKey.setSymbol("mic.fill", pointSize: 22)
         deleteKey.setSymbol("delete.left", pointSize: 20)
+        // K7s: stable ids for the tier-B scenes (labels change with the state and the language; ids never do).
+        let ids: [(UIView, String)] = [
+            (insertKey, "kb.insert"), (recordKey, "kb.record"), (deleteKey, "kb.delete"), (spaceKey, "kb.space"),
+            (returnKey, "kb.return"), (globeKey, "kb.globe"), (stopKey, "kb.stop"), (asSpokenKey, "kb.asSpoken"),
+            (reviewInsertKey, "kb.reviewInsert"), (cancelKey, "kb.cancel"), (swapChip, "kb.chip"),
+            (profileButton, "kb.profile"), (statusLabel, "kb.status"), (livePane, "kb.pane"), (tray, "kb.tray"),
+        ]
+        for (view, id) in ids { view.accessibilityIdentifier = id }
     }
 
     private func wireActions() {
@@ -511,6 +519,9 @@ final class KeyboardViewController: UIInputViewController {
     // MARK: State
 
     private func refreshState(reason: String) {
+        #if SHINSOKU_SCENE_HOOKS
+        KeyboardSceneFake.refresh()
+        #endif
         updateReturnKey()
         refreshProfile(reason: reason)
         latest = hasFullAccess ? LatestTextStore.state(reason: reason) : .none
@@ -537,6 +548,11 @@ final class KeyboardViewController: UIInputViewController {
         let conditions = KeyboardDictationController.conditions(
             fullAccess: fullAccess, provider: config.speechProvider, keys: SharedKeychainKeyPresence(),
             appGroup: ProfileGroup.defaults)
+        #if SHINSOKU_SCENE_HOOKS
+        if fullAccess, KeyboardSceneFake.active {
+            return sceneFakePlan(conditions, config: config, makeBackend: makeBackend)
+        }
+        #endif
         let offline = network.offline
         let onDeviceProvider = config.speechProvider == OnDeviceSpeech.providerId
         var route: BackendRoute?
@@ -568,6 +584,27 @@ final class KeyboardViewController: UIInputViewController {
         let judged = KeyboardRecordPath.gateConditions(conditions, route: kind, onDeviceProvider: onDeviceProvider)
         return (RecordPlan(conditions: judged, config: config, profile: profile, route: route, path: path), backend)
     }
+
+    #if SHINSOKU_SCENE_HOOKS
+    /// K7s scene fake (Debug only): the cloud route with the scripted backend; key and memory count as present (a
+    /// simulator has neither), the kill switch, Full Access and mic-denied stay as read. A profile is always there,
+    /// so the fake polishes (What I said, Undo).
+    private func sceneFakePlan(_ read: KeyboardRecordConditions, config: KeyboardProviderConfig,
+                               makeBackend: Bool) -> (RecordPlan, KeyboardDictationBackend?) {
+        var conditions = read
+        conditions.keyPresent = true
+        conditions.freeMemoryBytes = max(conditions.freeMemoryBytes, KeyboardMemory.startMinimum)
+        var profile: KeyboardPolishProfile?
+        if makeBackend {
+            profile = KeyboardPolishProfile.loadShared(id: shownProfile?.id)
+                ?? KeyboardPolishProfile(id: shownProfile?.id ?? "dictation", intent: "scene", commitSuffix: .space)
+        }
+        let path = KeyboardRecordPath.decide(conditions, streams: true, offline: false, route: .cloud)
+        Self.dictationLog.notice("scene fake: path=\(String(describing: path), privacy: .public)")
+        let plan = RecordPlan(conditions: conditions, config: config, profile: profile, route: .cloud, path: path)
+        return (plan, makeBackend ? KeyboardSceneFakeBackend() : nil)
+    }
+    #endif
 
     private func refreshRecordPath(updateStatus: Bool = false) {
         let before = recordPath
@@ -1002,7 +1039,10 @@ final class KeyboardViewController: UIInputViewController {
         record = nil
         recordLatestId = nil
         recordPolishFailed = false
-        let polish = (plan.route?.polishes(plan.config) ?? false) && plan.profile != nil
+        var polish = (plan.route?.polishes(plan.config) ?? false) && plan.profile != nil
+        #if SHINSOKU_SCENE_HOOKS
+        if KeyboardSceneFake.active { polish = plan.profile != nil }
+        #endif
         let provider = plan.route?.providerName(plan.config) ?? plan.config.speechProvider
         dictation.recordTapped(conditions, polish: polish, provider: provider, profileId: shownProfile?.id)
         if dictation.session.phase == .starting {

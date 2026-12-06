@@ -170,6 +170,37 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     if value(after: "-ShinsokuSceneResetProfiles") == "YES" {
       resetStoredProfiles()
     }
+    applySceneKeyboardArguments(
+      fake: value(after: "-ShinsokuSceneKeyboardFake"),
+      recordInKeyboard: value(after: "-ShinsokuSceneRecordInKeyboard")
+    )
+  }
+
+  /// kb-inline-01 K7s scene hooks: `-ShinsokuSceneKeyboardFake on|off` sets / removes the App Group bool
+  /// `scene.keyboardFake`; the Debug keyboard then records with a fake microphone and a scripted backend
+  /// (`KeyboardSceneFake`, compiled only with SHINSOKU_SCENE_HOOKS). `-ShinsokuSceneRecordInKeyboard YES|NO|reset`
+  /// writes the kill switch `kb.recordInKeyboard` (reset = removed = on), as Settings › Keyboard would.
+  private static func applySceneKeyboardArguments(fake: String?, recordInKeyboard: String?) {
+    guard fake != nil || recordInKeyboard != nil else { return }
+    guard let shared = ProfileGroup.defaults else {
+      log.error("scene keyboard args: App Group unavailable")
+      return
+    }
+    switch fake {
+    case "on": shared.set(true, forKey: "scene.keyboardFake")
+    case "off": shared.removeObject(forKey: "scene.keyboardFake")
+    default: break
+    }
+    switch recordInKeyboard {
+    case "YES": shared.set(true, forKey: recordInKeyboardKey)
+    case "NO": shared.set(false, forKey: recordInKeyboardKey)
+    case "reset": shared.removeObject(forKey: recordInKeyboardKey)
+    default: break
+    }
+    let synced = shared.synchronize()
+    log.notice(
+      "scene keyboard: fake=\(fake ?? "-", privacy: .public) recordInKeyboard=\(recordInKeyboard ?? "-", privacy: .public) synchronize=\(synced)"
+    )
   }
 
   /// release-01 R3 scene hook: `-ShinsokuSceneResetProfiles YES` deletes Dart's stored profile list
