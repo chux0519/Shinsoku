@@ -658,7 +658,8 @@ final class KeyboardViewController: UIInputViewController {
         dictationDocument = currentDocument
         record = nil
         recordLatestId = nil
-        dictation.recordTapped(conditions, polish: config.polishes && profile != nil)
+        dictation.recordTapped(conditions, polish: config.polishes && profile != nil,
+                               provider: config.speechProvider, profileId: shownProfile?.id)
         if dictation.session.phase == .starting {
             UIAccessibility.post(notification: .layoutChanged, argument: stopKey)
         }
