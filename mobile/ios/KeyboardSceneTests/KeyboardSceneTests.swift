@@ -79,15 +79,16 @@ final class KeyboardSceneTests: SceneTestCase {
         require(statusText("Inserted again"), "status-inserted-again", timeout: 5)
         shot("inserted-again")
 
-        // 7b. Without the fake, the simulator's real state: no provider key → Record opens the app. Logged, not
-        //     checked (a simulator with a dev key would record here).
+        // 7b. Without the fake, the simulator's real state: no provider key → the status asks for one and Record opens
+        //     the app ("Open Shinsoku · to add a key", K5b #58). A simulator with a dev key saved fails here.
         launchRunner(["-ShinsokuSceneKeyboardFake", "off"])
         focusFieldWithShinsoku()
-        _ = recordKey().waitForExistence(timeout: 3)
-        Thread.sleep(forTimeInterval: 1)
-        print("SCENE no fake: record key '\(recordKey().label)' value '\((recordKey().value as? String) ?? "")' "
-              + "status '\(statusLine())'")
-        shot("no-fake-idle")
+        expectRecordKey("Open Shinsoku", step: "record-key-no-key")
+        let caption = (recordKey().value as? String) ?? ""
+        check(Self.variants("to add a key").contains(caption), "record-key-no-key-caption",
+              "caption should be 'to add a key': '\(caption)' (status '\(statusLine())')")
+        require(statusText("Add a recognition key in Shinsoku"), "status-needs-key", timeout: 5)
+        shot("no-key")
 
         // 8. Deep link shinsoku://dictation, cold (Runner not running) and warm (Runner in the background).
         runner.terminate()

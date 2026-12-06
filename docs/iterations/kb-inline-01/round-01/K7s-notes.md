@@ -57,8 +57,9 @@ Build-only here (no simulator); the coordinator runs the scenes and sends result
 ## Scenes
 - `KeyboardSceneTests` (updated): Full Access off → Record key "Open Shinsoku", status "Turn on Full Access to
   insert"; edit keys by id; Full Access on + fake on + latest reset → Record, "Ready"; Insert → "Nothing yet — tap
-  Record"; seeded latest → "Latest text ready" → Inserted → Inserted again; then fake off: logs the simulator's real
-  Record key / status (not checked) and shoots `no-fake-idle`; deep links cold/warm unchanged.
+  Record"; seeded latest → "Latest text ready" → Inserted → Inserted again; then fake off: the simulator has no
+  provider key → Record key "Open Shinsoku" with caption "to add a key", status "Add a recognition key in Shinsoku"
+  (asserted, coordinator 2026-12-06; a simulator with a dev key saved fails here); deep links cold/warm unchanged.
 - `InlineDictationSceneTests` (new class, in `KeyboardSceneTests.swift` so the test target needs no pbxproj entry):
   Record → pane with the words, Stop + Cancel, status "Listening…" → Stop → "Scene text, polished. " in the field,
   "Inserted", Insert key = Undo, chip "What I said" → spoken words replace it, "As said" → Undo removes it, "Removed —
@@ -102,7 +103,7 @@ SCENE lines) and the `FAIL-*` files of any failed look.
 - `tool/test_diff.sh`: no new failures (0 known). No Dart changed, so `flutter analyze` was not needed.
 - Not run here: the scenes themselves (simulator = coordinator).
 
-## Open questions
-1. The script now uninstalls the other flavor on the shared simulator by default. OK, or opt-in only?
-2. `KeyboardSceneTests` 7b only logs the no-fake state (the simulator may or may not have a dev key). Should it
-   assert "Add a recognition key in Shinsoku" + "Open Shinsoku · to add a key" instead?
+## Decisions (coordinator, 2026-12-06)
+1. The script uninstalls the other flavor by default (the simulators are dedicated); `SCENE_KEEP_OTHER_FLAVOR=1`
+   keeps it.
+2. `KeyboardSceneTests` 7b asserts the no-key state (it no longer only logs it).
