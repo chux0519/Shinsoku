@@ -278,6 +278,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsKeyboardSetupSubtitle => '添加 Shinsoku 并允许完全访问';
 
   @override
+  String get settingsRecordInKeyboard => '在键盘内录音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '关闭后，键盘会打开 Shinsoku 来录音。';
+
+  @override
   String get settingsApiKey => 'API 密钥';
 
   @override
@@ -1164,6 +1170,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsKeyboardSetupSubtitle => '添加 Shinsoku 并允许完全访问';
 
   @override
+  String get settingsRecordInKeyboard => '在键盘内录音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '关闭后，键盘会打开 Shinsoku 来录音。';
+
+  @override
   String get settingsApiKey => 'API 密钥';
 
   @override
@@ -2048,6 +2060,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsKeyboardSetupSubtitle => '加入 Shinsoku 並允許完整取用';
+
+  @override
+  String get settingsRecordInKeyboard => '在鍵盤內錄音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '關閉後，鍵盤會打開 Shinsoku 來錄音。';
 
   @override
   String get settingsApiKey => 'API 金鑰';

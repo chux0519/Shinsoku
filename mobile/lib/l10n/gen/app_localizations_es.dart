@@ -291,6 +291,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Añade Shinsoku y permite el acceso completo';
 
   @override
+  String get settingsRecordInKeyboard => 'Grabar en el teclado';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'Si está desactivado, el teclado abre Shinsoku para grabar.';
+
+  @override
   String get settingsApiKey => 'Clave API';
 
   @override

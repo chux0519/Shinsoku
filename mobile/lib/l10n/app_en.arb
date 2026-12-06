@@ -374,6 +374,14 @@
   "@settingsKeyboardSetupSubtitle": {
     "description": "Subtitle of the keyboard setup row."
   },
+  "settingsRecordInKeyboard": "Record inside the keyboard",
+  "@settingsRecordInKeyboard": {
+    "description": "Switch row in Settings › Keyboard (kb-inline-01 kill switch). Exact name: the keyboard setup text and the App Review notes refer to it."
+  },
+  "settingsRecordInKeyboardSubtitle": "When off, the keyboard opens Shinsoku to record.",
+  "@settingsRecordInKeyboardSubtitle": {
+    "description": "Subtitle of the Record inside the keyboard switch: what happens when it is off."
+  },
   "settingsApiKey": "API key",
   "@settingsApiKey": {
     "description": "Field label for the provider API key."

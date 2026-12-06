@@ -87,6 +87,8 @@
   "settingsSectionKeyboard": "鍵盤",
   "settingsKeyboardSetup": "鍵盤設定",
   "settingsKeyboardSetupSubtitle": "加入 Shinsoku 並允許完整取用",
+  "settingsRecordInKeyboard": "在鍵盤內錄音",
+  "settingsRecordInKeyboardSubtitle": "關閉後，鍵盤會打開 Shinsoku 來錄音。",
   "settingsApiKey": "API 金鑰",
   "settingsShowKey": "顯示金鑰",
   "settingsHideKey": "隱藏金鑰",

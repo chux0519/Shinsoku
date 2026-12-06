@@ -638,6 +638,18 @@ abstract class AppLocalizations {
   /// **'Add Shinsoku and allow Full Access'**
   String get settingsKeyboardSetupSubtitle;
 
+  /// Switch row in Settings › Keyboard (kb-inline-01 kill switch). Exact name: the keyboard setup text and the App Review notes refer to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Record inside the keyboard'**
+  String get settingsRecordInKeyboard;
+
+  /// Subtitle of the Record inside the keyboard switch: what happens when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, the keyboard opens Shinsoku to record.'**
+  String get settingsRecordInKeyboardSubtitle;
+
   /// Field label for the provider API key.
   ///
   /// In en, this message translates to:

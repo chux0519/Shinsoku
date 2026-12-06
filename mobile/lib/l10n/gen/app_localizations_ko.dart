@@ -280,6 +280,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsKeyboardSetupSubtitle => 'Shinsoku 추가 및 전체 접근 허용';
 
   @override
+  String get settingsRecordInKeyboard => '키보드에서 녹음';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '끄면 키보드가 Shinsoku를 열어 녹음합니다.';
+
+  @override
   String get settingsApiKey => 'API 키';
 
   @override

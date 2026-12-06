@@ -291,6 +291,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Adicione o Shinsoku e permita o Acesso Total';
 
   @override
+  String get settingsRecordInKeyboard => 'Gravar no teclado';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'Desativado, o teclado abre o Shinsoku para gravar.';
+
+  @override
   String get settingsApiKey => 'Chave de API';
 
   @override
@@ -1237,6 +1244,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get settingsKeyboardSetupSubtitle =>
       'Adicione o Shinsoku e permita o Acesso Total';
+
+  @override
+  String get settingsRecordInKeyboard => 'Gravar no teclado';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'Desativado, o teclado abre o Shinsoku para gravar.';
 
   @override
   String get settingsApiKey => 'Chave de API';

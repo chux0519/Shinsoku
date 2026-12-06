@@ -289,6 +289,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add Shinsoku and allow Full Access';
 
   @override
+  String get settingsRecordInKeyboard => 'Record inside the keyboard';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'When off, the keyboard opens Shinsoku to record.';
+
+  @override
   String get settingsApiKey => 'API key';
 
   @override
@@ -1239,6 +1246,14 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get settingsKeyboardSetupSubtitle =>
       '[Àđđ Šhîñšökü àñđ àllöw Füll Àççéšš lörém îpšüm đ]';
+
+  @override
+  String get settingsRecordInKeyboard =>
+      '[Réçörđ îñšîđé ţhé kéýböàrđ lörém îpš]';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      '[Whéñ öff, ţhé kéýböàrđ öpéñš Šhîñšökü ţö réçörđ. lörém îpšüm đölör]';
 
   @override
   String get settingsApiKey => '[ÀPÎ kéý lö]';

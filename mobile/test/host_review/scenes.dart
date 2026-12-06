@@ -396,6 +396,9 @@ final scenes = <String, SceneBuilder>{
   'use-in-apps-locked': () =>
       _pro(UseInAppsView(onOpenShortcuts: () async => true), owned: false),
   'nearby-locked': () => _pro(_tab(2), owned: false),
+  // kb-inline-01 K5a: Settings › Keyboard with the kill switch on / off.
+  'settings-keyboard': () => _keyboardSection(true),
+  'settings-keyboard-off': () => _keyboardSection(false),
   // kb-inline-01 K4: the keyboard stopped before a dictation was delivered.
   'record-recovered': () =>
       _record(recovered: _recovered(RecoveredPhase.ready, count: 2)),
@@ -418,6 +421,16 @@ final scenes = <String, SceneBuilder>{
     ),
   ),
 };
+
+/// The Keyboard section as Settings shows it (the real widget), on a page.
+Widget _keyboardSection(bool on) => Scaffold(
+  body: SafeArea(
+    child: ListView(
+      padding: const EdgeInsets.all(SkSpace.l),
+      children: [SettingsKeyboardSection(recordInKeyboardPreview: on)],
+    ),
+  ),
+);
 
 Widget _fieldRules() => FieldRulesView(
   profiles: defaultVoiceProfiles,
