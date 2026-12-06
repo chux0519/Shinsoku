@@ -27,10 +27,12 @@ final class KeyboardKey: UIControl {
         iconView.setContentCompressionResistancePriority(.required, for: .horizontal)
         titleLabel.font = style == .raised ? KeyboardTheme.keyFont : KeyboardTheme.keyTitleFont
         titleLabel.adjustsFontSizeToFitWidth = true
-        titleLabel.minimumScaleFactor = 0.8
+        titleLabel.minimumScaleFactor = 0.7
         titleLabel.textAlignment = .center
         detailLabel.font = KeyboardTheme.captionFont
         detailLabel.lineBreakMode = .byTruncatingTail
+        detailLabel.adjustsFontSizeToFitWidth = true
+        detailLabel.minimumScaleFactor = 0.8
         detailLabel.textAlignment = .center
         detailLabel.isHidden = true
 

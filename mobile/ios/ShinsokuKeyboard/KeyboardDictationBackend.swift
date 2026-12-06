@@ -25,4 +25,30 @@ enum KeyboardRecognitionEvent: Equatable {
     case done
     /// Network / provider error (never carries a key or the request).
     case dropped
+    /// K5b: the provider refused (key rejected, quota). Ends the stream like `dropped`; the keyboard says why.
+    case rejected(KeyboardProviderFailure)
 }
+
+/// What went wrong with the provider, from its (English, never shown) message. Mirrors the relevant branches of
+/// Dart's `describeFailure` (`mobile/lib/l10n/failure_text.dart`): key rejected, quota, otherwise the connection.
+enum KeyboardProviderFailure: String, Equatable {
+    case connection
+    case keyRejected = "key_rejected"
+    case quota
+    /// Recorded offline without a recognizer (decision 8): the audio is in the journal.
+    case offline
+
+    static func classify(_ message: String) -> KeyboardProviderFailure {
+        let t = message.lowercased()
+        let key = ["401", "403", "unauthor", "invalid api", "invalid_api", "incorrect api", "authentication",
+                   "forbidden"]
+        if key.contains(where: t.contains) { return .keyRejected }
+        let quota = ["429", "quota", "insufficient", "arrearage", "rate limit", "balance"]
+        if quota.contains(where: t.contains) { return .quota }
+        return .connection
+    }
+
+    /// Sending the recording again can help (the key and the account are fine).
+    var retryable: Bool { self == .connection || self == .offline }
+}
+

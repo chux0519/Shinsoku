@@ -10,6 +10,10 @@ import UIKit
 /// failure opens the app as before). While recording / polishing / reviewing, the live-text pane replaces Insert +
 /// Record and Stop · Cancel (As spoken · Cancel, Insert · Discard) take Delete's slot; the edit row stays. After an
 /// insert the Insert key becomes Undo and the status row offers "What I said" while KB7 allows it.
+///
+/// K5b: the profile control opens the profile tray (#56; "Redo with" right after an insert, #57); the Record key shows
+/// its path before the tap (KB1, #58); a dictation that fails after the start is held in the pane with the words
+/// (Insert · Retry, or Open app · Dismiss); offline with a cloud provider records on device (K8) or into the journal.
 final class KeyboardViewController: UIInputViewController {
     private enum Status {
         case ready
@@ -34,6 +38,23 @@ final class KeyboardViewController: UIInputViewController {
         case cancelledKept
         case keptForInsert
         case nothingHeard
+        // K5b
+        case needsKey
+        case micDenied
+        case lowMemoryHere
+        case offlineOnDevice
+        case offlineSaves
+        case listeningNote(seconds: Int, note: String)
+        case redoing(profile: String)
+        case replaced(profile: String)
+        case redoFailed(profile: String)
+        case redoNotReplaced
+        case held(KeyboardProviderFailure)
+        case retrying
+        case stillOffline
+        case recordingGone
+        /// The status row under a held dictation; the pane's title says what happened.
+        case stopped
 
         var symbol: String {
             switch self {
@@ -48,6 +69,22 @@ final class KeyboardViewController: UIInputViewController {
             case .review, .keptForInsert, .cancelledKept, .undone: return "text.insert"
             case .insertedPolishFailed, .insertedInterrupted: return "exclamationmark.triangle"
             case .nothingHeard: return "mic.slash"
+            case .needsKey: return "key"
+            case .micDenied: return "mic.slash"
+            case .lowMemoryHere: return "memorychip"
+            case .offlineOnDevice, .offlineSaves, .stillOffline: return "icloud.slash"
+            case .listeningNote: return "record.circle"
+            case .redoing, .retrying: return "ellipsis"
+            case .replaced: return "checkmark.circle"
+            case .redoFailed, .redoNotReplaced, .recordingGone: return "exclamationmark.triangle"
+            case .stopped: return "mic"
+            case .held(let failure):
+                switch failure {
+                case .connection: return "wifi.exclamationmark"
+                case .keyRejected: return "key"
+                case .quota: return "exclamationmark.triangle"
+                case .offline: return "icloud.slash"
+                }
             }
         }
 
@@ -67,24 +104,49 @@ final class KeyboardViewController: UIInputViewController {
                 return String(localized: "Listening · \(time)", comment: "Keyboard status while recording inside the keyboard; %@ is the elapsed time like 0:07")
             case .finishing: return String(localized: "Finishing…", comment: "Keyboard status: recording stopped, waiting for the last words")
             case .polishing: return String(localized: "Polishing…", comment: "Keyboard status: the dictated text is being polished")
-            case .review: return String(localized: "Check the text, then insert", comment: "Keyboard status: review step before inserting (profile without auto insert)")
-            case .insertedPolishFailed: return String(localized: "Polishing failed — inserted as spoken", comment: "Keyboard status: polishing failed, the spoken words were inserted")
+            case .review: return String(localized: "Check, then insert", comment: "Keyboard status: review step before inserting (profile without auto insert)")
+            case .insertedPolishFailed: return String(localized: "Not polished · as said", comment: "Keyboard status: polishing failed, the spoken words were inserted")
             case .insertedInterrupted: return String(localized: "Connection lost — inserted what was heard", comment: "Keyboard status: recognition dropped, the words heard so far were inserted")
             case .undone: return String(localized: "Removed — Insert puts it back", comment: "Keyboard status after Undo")
-            case .swappedToSpoken: return String(localized: "Replaced with what you said", comment: "Keyboard status after the What I said swap")
+            case .swappedToSpoken: return String(localized: "As said", comment: "Keyboard status after the What I said swap")
             case .swappedToPolished(let profile): return String(localized: "Back to \(profile)", comment: "Keyboard status after swapping back to the polished text; %@ is the profile name")
             case .cancelledKept: return String(localized: "Cancelled — Insert puts it back", comment: "Keyboard status: dictation cancelled, the words heard are kept for the Insert key")
             case .keptForInsert: return String(localized: "Not inserted — Insert puts it in", comment: "Keyboard status: the review was discarded, the text is kept for the Insert key")
             case .nothingHeard: return String(localized: "Nothing heard", comment: "Keyboard status: the dictation ended without words")
+            case .needsKey: return String(localized: "Add a recognition key in Shinsoku", comment: "Keyboard status: no provider key, so Record opens the app")
+            case .micDenied: return String(localized: "Allow the microphone in Shinsoku", comment: "Keyboard status: the app has no microphone permission, so Record opens the app")
+            case .lowMemoryHere: return String(localized: "Not enough memory here · Record opens Shinsoku", comment: "Keyboard status: too little memory to record inside the keyboard")
+            case .offlineOnDevice: return String(localized: "Offline · on this iPhone, no polish", comment: "Keyboard status: offline, recognition runs on the device and the text is not polished")
+            case .offlineSaves: return String(localized: "Offline · saved for later", comment: "Keyboard status: offline without on-device recognition; Record saves the audio to transcribe when online")
+            case .listeningNote(let seconds, let note):
+                let time = String(format: "%d:%02d", seconds / 60, seconds % 60)
+                return String(localized: "Listening · \(time) · \(note)", comment: "Keyboard status while recording; first %@ is the elapsed time like 0:07, second a short note like 'on this iPhone'")
+            case .redoing(let profile): return String(localized: "Polishing with \(profile)…", comment: "Keyboard status: re-polishing the inserted words with another profile; %@ is the profile name")
+            case .replaced(let profile): return String(localized: "Replaced with \(profile)", comment: "Keyboard status after Redo: the inserted text was replaced; %@ is the profile name")
+            case .redoFailed(let profile): return String(localized: "Couldn't polish with \(profile) — text unchanged", comment: "Keyboard status: Redo failed, the inserted text was left as it was; %@ is the profile name")
+            case .redoNotReplaced: return String(localized: "Not replaced — the text changed", comment: "Keyboard status: Redo finished but the field changed meanwhile, so nothing was replaced")
+            case .held(let failure):
+                switch failure {
+                case .connection: return String(localized: "Connection lost", comment: "Keyboard: the recognition connection dropped; the words heard are kept")
+                case .keyRejected: return String(localized: "Key not accepted", comment: "Keyboard: the recognition provider rejected the key; the recording is saved")
+                case .quota: return String(localized: "No quota left", comment: "Keyboard: the recognition provider's quota or rate limit was hit; the recording is saved")
+                case .offline: return String(localized: "Offline — recording saved", comment: "Keyboard: recorded while offline; Retry transcribes it once online")
+                }
+            case .retrying: return String(localized: "Sending the recording again…", comment: "Keyboard status: Retry re-sends the saved recording to the provider")
+            case .stillOffline: return String(localized: "Still offline — try again when connected", comment: "Keyboard status: Retry tapped without a connection")
+            case .recordingGone: return String(localized: "The recording is no longer here — open Shinsoku", comment: "Keyboard status: Retry found no saved recording")
+            case .stopped: return String(localized: "Stopped", comment: "Keyboard status under a dictation that ended with a problem (the pane says which)")
             }
         }
 
         var tint: UIColor {
             switch self {
-            case .needsFullAccess, .openFailed, .profileLocked, .insertedPolishFailed, .insertedInterrupted:
+            case .needsFullAccess, .openFailed, .profileLocked, .insertedPolishFailed, .insertedInterrupted,
+                 .needsKey, .micDenied, .lowMemoryHere, .offlineOnDevice, .offlineSaves, .redoFailed, .redoNotReplaced,
+                 .held, .stillOffline, .recordingGone:
                 return KeyboardTheme.warning
-            case .inserted, .insertedAgain, .swappedToSpoken, .swappedToPolished: return KeyboardTheme.success
-            case .listening: return KeyboardTheme.danger
+            case .inserted, .insertedAgain, .swappedToSpoken, .swappedToPolished, .replaced: return KeyboardTheme.success
+            case .listening, .listeningNote: return KeyboardTheme.danger
             default: return KeyboardTheme.textSecondary
             }
         }
@@ -124,12 +186,36 @@ final class KeyboardViewController: UIInputViewController {
     private var recordLatestId: String?
     private var reviewing = false
     private let sideColumn = UIStackView()
+    /// Views the tray covers (hidden from VoiceOver while it is open).
+    private var trayCovered: [UIView] = []
     private var primaryRatios: [ObjectIdentifier: (tall: NSLayoutConstraint, wide: NSLayoutConstraint)] = [:]
     private var swapChipWidth: NSLayoutConstraint?
     private var renderedPhase = KeyboardDictationSession.Phase.idle
     private var listenStart: Date?
     private var listenTimer: Timer?
     private static let dictationLog = Logger(subsystem: "net.potafree.shinsoku.keyboard", category: "k5a")
+
+    // K5b
+    private let tray = KeyboardProfileTray()
+    /// nil = closed.
+    private var trayMode: KeyboardProfileTray.Mode?
+    private let network = KeyboardNetworkMonitor()
+    /// Where the next Record tap goes; the Record key and the idle status show it (KB1).
+    private var recordPath = KeyboardRecordPath.here(.normal)
+    /// How the running / last dictation recognizes (K8): nil = no backend (app path or offline journal).
+    private var dictationRoute: BackendRoute?
+    /// K8 seam: on-device availability in the keyboard (App Group locales, iOS 26, memory).
+    private let onDevice: KeyboardOnDeviceAvailability = AppGroupOnDeviceAvailability(defaults: ProfileGroup.defaults)
+    /// A dictation that failed after the start, held in the pane (#58).
+    private var held: KeyboardHeldDictation?
+    private var replay: KeyboardJournalReplay?
+    /// A Redo / polish Retry in flight (#57): its token; any change of `record` drops its answer.
+    private var redoToken: UUID?
+    private var redoBackend: KeyboardDictationBackend?
+    /// The last insert was the spoken words because polishing failed: the chip offers Retry (#58, `58c`).
+    private var recordPolishFailed = false
+    private enum ChipAction { case swap, retryPolish, dismissHeld }
+    private var chipAction = ChipAction.swap
 
     // Active profile (profile-01 P3). `shownProfile` is what the status row shows and what Record sends (PR1).
     private var profiles: [ProfileGroup.Profile] = []
@@ -153,6 +239,8 @@ final class KeyboardViewController: UIInputViewController {
         )
         buildLayout()
         wireActions()
+        network.onChange = { [weak self] _ in self?.refreshRecordPath() }
+        network.start()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -172,6 +260,21 @@ final class KeyboardViewController: UIInputViewController {
         heightConstraint?.constant = Self.preferredHeight(for: view.bounds.size, traits: traitCollection)
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        fitStatusText()
+    }
+
+    /// K5b: with a chip in the status row (What I said / Back to / Retry / Dismiss) a long status (other languages)
+    /// would truncate to a few letters; then the text yields to the chip — the icon stays, the text was announced and
+    /// the chip says what the state is. Alpha, not isHidden, so the row's layout does not depend on the outcome.
+    private func fitStatusText() {
+        let text = statusLabel.text ?? ""
+        let needed = (text as NSString).size(withAttributes: [.font: statusLabel.font as Any]).width
+            * statusLabel.minimumScaleFactor
+        statusLabel.alpha = !swapChip.isHidden && needed > statusLabel.bounds.width + 1 ? 0 : 1
+    }
+
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
         updateReturnKey()
@@ -183,6 +286,7 @@ final class KeyboardViewController: UIInputViewController {
         if currentDocument != dictationDocument {
             if dictation.session.phase != .idle { dictation.dismissed() }
             if reviewing { endReview(status: nil) }
+            if held != nil { endHeld(status: nil) }
         }
         updateTakeBack()
     }
@@ -200,6 +304,10 @@ final class KeyboardViewController: UIInputViewController {
         reviewing = false
         record = nil
         recordLatestId = nil
+        // K5b: a held dictation stays the latest text and its journal stays for the app; a retry or redo is dropped.
+        endHeld(status: nil)
+        cancelRedo()
+        closeTray()
         updateDictationUI()
     }
 
@@ -229,6 +337,9 @@ final class KeyboardViewController: UIInputViewController {
         statusLabel.font = KeyboardTheme.statusFont
         statusLabel.textColor = KeyboardTheme.textSecondary
         statusLabel.lineBreakMode = .byTruncatingTail
+        // K5b: long statuses (other languages) shrink a little before they truncate.
+        statusLabel.adjustsFontSizeToFitWidth = true
+        statusLabel.minimumScaleFactor = 0.85
         statusLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         let statusSpacer = UIView()
         statusSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
@@ -299,6 +410,18 @@ final class KeyboardViewController: UIInputViewController {
         column.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(column)
 
+        // K5b: the tray covers the key rows (main + edit); the status row with the profile control stays.
+        tray.translatesAutoresizingMaskIntoConstraints = false
+        tray.isHidden = true
+        view.addSubview(tray)
+        NSLayoutConstraint.activate([
+            tray.leadingAnchor.constraint(equalTo: column.leadingAnchor),
+            tray.trailingAnchor.constraint(equalTo: column.trailingAnchor),
+            tray.topAnchor.constraint(equalTo: mainSlot.topAnchor, constant: -2),
+            tray.bottomAnchor.constraint(equalTo: column.bottomAnchor),
+        ])
+        trayCovered = [mainSlot, editRow]
+
         let margin = KeyboardTheme.margin
         let height = view.heightAnchor.constraint(equalToConstant: 216)
         height.priority = .defaultHigh + 1
@@ -368,7 +491,15 @@ final class KeyboardViewController: UIInputViewController {
         spaceKey.addTarget(self, action: #selector(insertSpace), for: .touchUpInside)
         returnKey.addTarget(self, action: #selector(insertReturn), for: .touchUpInside)
         globeKey.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents)
-        profileButton.addTarget(self, action: #selector(cycleProfile), for: .touchUpInside)
+        // K5b (#56): tap opens the tray (tap-to-cycle is gone); long-press does the same, so no habit breaks.
+        profileButton.addTarget(self, action: #selector(profileTapped), for: .touchUpInside)
+        profileButton.addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(profileLongPressed(_:))))
+        tray.onPick = { [weak self] id in self?.trayPicked(id) }
+        tray.onClose = { [weak self] in self?.closeTray() }
+        tray.onAllProfiles = { [weak self] in
+            self?.closeTray()
+            self?.openApp(KeyboardProfileResolver.appURL())
+        }
 
         deleteKey.addTarget(self, action: #selector(deleteTouchDown), for: .touchDown)
         deleteKey.addTarget(self, action: #selector(deleteTouchUp), for: [.touchUpInside, .touchUpOutside, .touchCancel])
@@ -382,16 +513,121 @@ final class KeyboardViewController: UIInputViewController {
     private func refreshState(reason: String) {
         updateReturnKey()
         refreshProfile(reason: reason)
-        guard hasFullAccess else {
-            latest = .none
-            updateInsertKey()
-            setStatus(.needsFullAccess, announce: false)
-            return
-        }
-        latest = LatestTextStore.state(reason: reason)
+        latest = hasFullAccess ? LatestTextStore.state(reason: reason) : .none
         updateInsertKey()
-        setStatus(latest == .new ? .latestReady : .ready, announce: false)
+        refreshRecordPath(updateStatus: !dictationActive && redoToken == nil)
     }
+
+    // MARK: K5b — Record path (KB1, shown before the tap)
+
+    private struct RecordPlan {
+        /// As the gate judges them (`KeyboardRecordPath.gateConditions`: on-device needs no key).
+        var conditions: KeyboardRecordConditions
+        var config: KeyboardProviderConfig
+        var profile: KeyboardPolishProfile?
+        var route: BackendRoute?
+        var path: KeyboardRecordPath
+    }
+
+    /// Gate inputs, provider settings and the K8 route, read now (no key values leave the keychain reader; KB6).
+    /// `makeBackend` (the tap): build the backend with the shown profile; otherwise only the route (the label).
+    private func recordPlan(makeBackend: Bool) -> (RecordPlan, KeyboardDictationBackend?) {
+        let fullAccess = hasFullAccess
+        let config = fullAccess ? KeyboardProviderConfig.loadShared() : KeyboardProviderConfig()
+        let conditions = KeyboardDictationController.conditions(
+            fullAccess: fullAccess, provider: config.speechProvider, keys: SharedKeychainKeyPresence(),
+            appGroup: ProfileGroup.defaults)
+        let offline = network.offline
+        let onDeviceProvider = config.speechProvider == OnDeviceSpeech.providerId
+        var route: BackendRoute?
+        var backend: KeyboardDictationBackend?
+        var profile: KeyboardPolishProfile?
+        if fullAccess {
+            if makeBackend {
+                profile = KeyboardPolishProfile.loadShared(id: shownProfile?.id)
+                if let made = KeyboardBackendFactory.make(config: config, offline: offline, onDevice: onDevice,
+                                                          profile: profile) {
+                    backend = made.backend
+                    route = made.route
+                }
+            } else {
+                let status = offline || onDeviceProvider
+                    ? onDevice.onDeviceStatus(locale: KeyboardBackendFactory.onDeviceLocale(config)) : .needsIOS26
+                route = KeyboardBackendFactory.route(config: config, offline: offline, onDeviceStatus: status)
+            }
+        }
+        let kind: KeyboardRecordPath.Route? = route.map {
+            switch $0 {
+            case .cloud: return .cloud
+            case .onDevice: return .onDevice
+            case .onDeviceOffline: return .onDeviceOffline
+            }
+        }
+        let path = KeyboardRecordPath.decide(conditions, streams: config.streamsInKeyboard, offline: offline,
+                                             route: kind, onDeviceProvider: onDeviceProvider)
+        let judged = KeyboardRecordPath.gateConditions(conditions, route: kind, onDeviceProvider: onDeviceProvider)
+        return (RecordPlan(conditions: judged, config: config, profile: profile, route: route, path: path), backend)
+    }
+
+    private func refreshRecordPath(updateStatus: Bool = false) {
+        let before = recordPath
+        recordPath = recordPlan(makeBackend: false).0.path
+        updateRecordKey()
+        if updateStatus || (before != recordPath && !dictationActive && redoToken == nil) {
+            setStatus(idleStatus, announce: false)
+        }
+    }
+
+    /// The status row when nothing is going on: what the next Record tap needs, else the latest text's state.
+    private var idleStatus: Status {
+        switch recordPath {
+        case .app(.gate(.noFullAccess)): return .needsFullAccess
+        case .app(.gate(.noKey)): return .needsKey
+        case .app(.gate(.micDenied)): return .micDenied
+        case .app(.gate(.lowMemory)): return .lowMemoryHere
+        case .here(.onDeviceOffline): return .offlineOnDevice
+        case .here(.offlineSaves): return .offlineSaves
+        default: return latest == .new ? .latestReady : .ready
+        }
+    }
+
+    /// The Record key says where the tap goes (KB1 visible): "Record" (+ a note when offline) or "Open Shinsoku" +
+    /// why. VoiceOver: label = the action, value = the note.
+    private func updateRecordKey() {
+        let detail: String?
+        switch recordPath {
+        case .here(let note):
+            recordKey.setSymbol("mic.fill", pointSize: 22)
+            recordKey.setTitle(String(localized: "Record", comment: "Key title: opens the app to record"))
+            recordKey.accessibilityLabel = String(localized: "Record", comment: "VoiceOver label of the Record key")
+            recordKey.accessibilityHint = String(localized: "Starts dictation", comment: "VoiceOver hint of the Record key")
+            switch note {
+            case .normal: detail = nil
+            case .onDeviceOffline: detail = Self.onThisIPhone
+            case .offlineSaves: detail = Self.savedForLater
+            }
+        case .app(let reason):
+            recordKey.setSymbol("arrow.up.forward.app", pointSize: 20)
+            let title = String(localized: "Open Shinsoku", comment: "Record key title when the tap opens the app to record")
+            recordKey.setTitle(title)
+            recordKey.accessibilityLabel = title
+            recordKey.accessibilityHint = String(localized: "Records in Shinsoku", comment: "VoiceOver hint of the Record key when it opens the app")
+            switch reason {
+            case .gate(.noKey): detail = String(localized: "to add a key", comment: "Caption under 'Open Shinsoku' on the Record key: no provider key")
+            case .gate(.noFullAccess): detail = String(localized: "Full Access is off", comment: "Caption under 'Open Shinsoku' on the Record key")
+            case .gate(.killSwitchOff): detail = String(localized: "records there", comment: "Caption under 'Open Shinsoku' on the Record key: recording inside the keyboard is turned off")
+            case .gate(.lowMemory): detail = String(localized: "low memory here", comment: "Caption under 'Open Shinsoku' on the Record key")
+            case .gate(.micDenied): detail = String(localized: "to allow the mic", comment: "Caption under 'Open Shinsoku' on the Record key: the app has no microphone permission")
+            case .recordsInApp: detail = String(localized: "records there", comment: "Caption under 'Open Shinsoku' on the Record key: recording inside the keyboard is turned off")
+            case .gate: detail = nil
+            }
+        }
+        recordKey.setDetail(detail)
+        recordKey.accessibilityValue = detail
+    }
+
+    private static let onThisIPhone = String(localized: "on this iPhone", comment: "Short note: recognition runs on the device (offline)")
+    private static let savedForLater = String(localized: "saved for later", comment: "Short note: offline recording is saved to transcribe later")
 
     // MARK: Profile
 
@@ -446,18 +682,13 @@ final class KeyboardViewController: UIInputViewController {
             : profile.name
         guard !readOnly, profiles.count > 1 else {
             profileButton.menu = nil
-            profileButton.accessibilityHint = readOnly ? Status.profileLocked.text : nil
+            profileButton.accessibilityHint = readOnly ? Status.profileLocked.text
+                : String(localized: "Shows the profiles", comment: "VoiceOver hint of the profile button (opens the tray)")
             profileButton.accessibilityCustomActions = nil
             return
         }
-        profileButton.accessibilityHint = String(
-            localized: "Switches to the next profile. Long press for the list.",
-            comment: "VoiceOver hint of the profile button")
-        profileButton.menu = UIMenu(title: String(localized: "Profile", comment: "Title of the profile list menu"), children: profiles.map { candidate in
-            UIAction(title: candidate.name, state: candidate.id == profile.id ? .on : .off) { [weak self] _ in
-                self?.pickProfile(candidate)
-            }
-        })
+        profileButton.menu = nil // K5b: the tray replaces the menu (#56)
+        profileButton.accessibilityHint = String(localized: "Shows the profiles", comment: "VoiceOver hint of the profile button (opens the tray)")
         profileButton.accessibilityCustomActions = profiles.filter { $0.id != profile.id }.map { candidate in
             UIAccessibilityCustomAction(name: String(
                 localized: "Use \(candidate.name)",
@@ -468,17 +699,119 @@ final class KeyboardViewController: UIInputViewController {
         }
     }
 
-    @objc private func cycleProfile() {
-        guard !dictationActive else { return } // decision 9: locked while listening
+    // MARK: K5b — profile tray (#56) and Redo (#57)
+
+    @objc private func profileTapped() { openTray() }
+
+    @objc private func profileLongPressed(_ gesture: UILongPressGestureRecognizer) {
+        if gesture.state == .began { openTray() }
+    }
+
+    /// Redo is offered right after an insert, while KB7 allows replacing it and polishing is set up.
+    private var redoAvailable: Bool {
+        guard redoToken == nil, let record, record.inField, !reviewing,
+              KeyboardInsertRules.canTakeBack(record, hostSnapshot()) else { return false }
+        #if SHINSOKU_HOST_RENDER
+        return true
+        #else
+        return KeyboardProviderConfig.loadShared().polishes
+        #endif
+    }
+
+    private func openTray() {
+        guard !dictationActive else { return } // decision 9: locked while listening / polishing / held
         guard hasFullAccess else {
             setStatus(.profileLocked)
             return
         }
-        guard
-            let next = KeyboardProfileResolver.next(after: shownProfile?.id, in: profiles),
-            next.id != shownProfile?.id
-        else { return }
-        pickProfile(next)
+        guard !profiles.isEmpty else { return }
+        let mode: KeyboardProfileTray.Mode = redoAvailable ? .redo : .pick
+        let current = mode == .redo ? (dictationProfile?.id ?? shownProfile?.id) : shownProfile?.id
+        let items = profiles.map { KeyboardProfileTray.Item(id: $0.id, name: $0.name, selected: $0.id == current) }
+        var note: String?
+        if mode == .pick, shownSource == "fieldRule", let name = shownProfile?.name {
+            note = String(localized: "Field rule: \(name)",
+                          comment: "Note in the keyboard's profile tray when a field rule chose the profile; %@ is the profile name")
+        }
+        tray.show(mode: mode, items: items, note: note)
+        trayMode = mode
+        tray.isHidden = false
+        trayCovered.forEach { $0.accessibilityElementsHidden = true }
+        UIAccessibility.post(notification: .screenChanged, argument: tray)
+    }
+
+    private func closeTray() {
+        guard trayMode != nil else { return }
+        trayMode = nil
+        tray.isHidden = true
+        trayCovered.forEach { $0.accessibilityElementsHidden = false }
+        UIAccessibility.post(notification: .screenChanged, argument: profileButton)
+    }
+
+    private func trayPicked(_ id: String) {
+        let mode = trayMode
+        closeTray()
+        guard let profile = profiles.first(where: { $0.id == id }) else { return }
+        if mode == .redo {
+            startRedo(profile)
+        } else {
+            pickProfile(profile)
+        }
+    }
+
+    /// #57 Redo / #58 polish Retry: polish the same spoken words with `profile` and replace the inserted text under
+    /// KB7 (checked when the answer arrives). No new recording; the profile selection is not changed.
+    private func startRedo(_ profile: ProfileGroup.Profile) {
+        guard let captured = record, captured.inField else { return }
+        let config = KeyboardProviderConfig.loadShared()
+        guard config.polishes, let polishProfile = KeyboardPolishProfile.loadShared(id: profile.id) else {
+            setStatus(.redoFailed(profile: profile.name))
+            return
+        }
+        let token = UUID()
+        let backend = ProviderDictationBackend(config: config, profile: polishProfile)
+        redoToken = token
+        redoBackend = backend
+        setStatus(.redoing(profile: profile.name))
+        updateTakeBack()
+        KeyboardMemory.mark("redo_start")
+        backend.polish(captured.spoken) { [weak self] result in
+            Task { @MainActor in self?.redoFinished(token, captured, profile, polishProfile, result) }
+        }
+    }
+
+    private func redoFinished(_ token: UUID, _ captured: KeyboardInsertion, _ profile: ProfileGroup.Profile,
+                              _ polishProfile: KeyboardPolishProfile, _ result: Result<String, Error>) {
+        guard redoToken == token else { return } // cancelled (new dictation, hidden keyboard)
+        redoToken = nil
+        redoBackend = nil
+        KeyboardMemory.mark("redo_end")
+        guard case .success(let text) = result, !text.isEmpty else {
+            setStatus(.redoFailed(profile: profile.name))
+            updateTakeBack()
+            return
+        }
+        // The record moved on (Undo, swap) or the field changed: never replace a guess (KB7).
+        guard record == captured, let (next, edits) = KeyboardInsertRules.redo(captured, polished: text, hostSnapshot())
+        else {
+            setStatus(.redoNotReplaced)
+            updateTakeBack()
+            return
+        }
+        apply(edits)
+        record = next
+        dictationProfile = polishProfile
+        dictationProfileName = profile.name
+        recordPolishFailed = false
+        if let id = recordLatestId { LatestTextStore.publish(next.inserted, id: id); LatestTextStore.markInserted(id) }
+        insertFeedback.notificationOccurred(.success)
+        setStatus(.replaced(profile: profile.name))
+        updateTakeBack()
+    }
+
+    private func cancelRedo() {
+        redoToken = nil
+        redoBackend = nil
     }
 
     /// A pick writes `{profileId, source: manual, at: now}`: the newest explicit event, which a field rule
@@ -538,6 +871,7 @@ final class KeyboardViewController: UIInputViewController {
         statusIcon.image = UIImage(systemName: newStatus.symbol)
         statusIcon.tintColor = newStatus.tint
         statusLabel.text = newStatus.text
+        view.setNeedsLayout()
         if announce {
             UIAccessibility.post(notification: .announcement, argument: newStatus.text)
         }
@@ -626,7 +960,7 @@ final class KeyboardViewController: UIInputViewController {
 
     private var currentDocument: String? { textDocumentProxy.documentIdentifier.uuidString }
 
-    private var dictationActive: Bool { dictation.session.phase != .idle || reviewing }
+    private var dictationActive: Bool { dictation.session.phase != .idle || reviewing || held != nil || replay != nil }
 
     private func makeDictation() -> KeyboardDictationController {
         let controller = KeyboardDictationController(host: view, backend: dictationBackend)
@@ -637,30 +971,40 @@ final class KeyboardViewController: UIInputViewController {
         }
         controller.insert = { [weak self] text, status in self?.finished(text, status) }
         controller.keepAsLatest = { [weak self] text, status in self?.kept(text, status) }
-        controller.nothingHeard = { [weak self] in self?.setStatus(.nothingHeard) }
+        controller.nothingHeard = { [weak self] in self?.nothingHeard() }
         return controller
     }
 
     @objc private func recordTapped() {
-        guard dictation.session.phase == .idle, !reviewing else { return }
-        let fullAccess = hasFullAccess
-        // Gate inputs and settings are read at the tap (no key values leave the keychain reader; KB6).
-        let config = fullAccess ? KeyboardProviderConfig.loadShared() : KeyboardProviderConfig()
-        let profile = fullAccess ? KeyboardPolishProfile.loadShared(id: shownProfile?.id) : nil
-        let backend = fullAccess && config.activeKeyPresent && config.streamsInKeyboard
-            ? ProviderDictationBackend(config: config, profile: profile) : nil
-        dictationBackend.current = backend
-        var conditions = KeyboardDictationController.conditions(
-            fullAccess: fullAccess, provider: config.speechProvider, keys: SharedKeychainKeyPresence(),
-            appGroup: ProfileGroup.defaults)
-        if backend == nil { conditions.keyPresent = false }
-        dictationProfile = profile
+        guard dictation.session.phase == .idle, !reviewing, held == nil, replay == nil else { return }
+        cancelRedo()
+        closeTray()
+        let (plan, backend) = recordPlan(makeBackend: true)
+        recordPath = plan.path
+        updateRecordKey()
+        // Offline, cloud provider, no on-device: record into the journal only (decision 8).
+        var current = backend
+        if current == nil, plan.path == .here(.offlineSaves) { current = KeyboardOfflineJournalBackend() }
+        dictationBackend.current = current
+        // The session's gate takes exactly the shown path (KB1): `.here` passed the gate (on-device needs no key);
+        // an app path hands it conditions that fall back with the logged reason.
+        var conditions = plan.conditions
+        if plan.path.recordsHere, current != nil {
+            conditions.keyPresent = true
+        } else {
+            conditions = plan.path.fallbackConditions(conditions)
+            if current == nil, KeyboardRecordGate.canRecordHere(conditions) { conditions.keyPresent = false }
+        }
+        dictationRoute = plan.route
+        dictationProfile = plan.profile
         dictationProfileName = shownProfile?.name ?? ""
         dictationDocument = currentDocument
         record = nil
         recordLatestId = nil
-        dictation.recordTapped(conditions, polish: config.polishes && profile != nil,
-                               provider: config.speechProvider, profileId: shownProfile?.id)
+        recordPolishFailed = false
+        let polish = (plan.route?.polishes(plan.config) ?? false) && plan.profile != nil
+        let provider = plan.route?.providerName(plan.config) ?? plan.config.speechProvider
+        dictation.recordTapped(conditions, polish: polish, provider: provider, profileId: shownProfile?.id)
         if dictation.session.phase == .starting {
             UIAccessibility.post(notification: .layoutChanged, argument: stopKey)
         }
@@ -678,17 +1022,32 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     @objc private func cancelTapped() {
-        if reviewing {
+        if let replay {
+            // Cancel a Retry: back to the held words (the recording stays).
+            replay.cancel()
+            self.replay = nil
+            updateDictationUI()
+            if held != nil { setStatus(.stopped) }
+        } else if let held {
+            heldAction(held.actions.secondary)
+        } else if reviewing {
             endReview(status: .keptForInsert)
         } else if dictation.session.phase != .idle {
             dictation.cancelTapped()
         }
     }
 
-    /// A finished dictation for this field (KB4 insert): auto commit inserts now, otherwise review first.
+    /// A finished dictation for this field (KB4 insert): auto commit inserts now, otherwise review first. K5b: an
+    /// interrupted one (connection lost, key rejected, quota, offline) is held in the pane instead (#58).
     private func finished(_ text: String, _ status: KeyboardDictationSession.TextStatus) {
+        if status == .interrupted { return hold(text) }
         let polished = status == .polished ? text : nil
         let spoken = status == .polished ? dictation.session.rawText : text
+        deliver(polished: polished, spoken: spoken, status: status)
+    }
+
+    private func deliver(polished: String?, spoken: String, status: KeyboardDictationSession.TextStatus,
+                         latestId: String? = nil) {
         let autoCommit = dictationProfile?.autoCommit ?? true
         let profileSuffix = dictationProfile?.commitSuffix ?? .space
         let suffix = autoCommit
@@ -696,7 +1055,8 @@ final class KeyboardViewController: UIInputViewController {
             : profileSuffix
         let new = KeyboardInsertion(polished: polished, spoken: spoken, suffix: suffix,
                                     documentId: currentDocument, at: Date(), inField: false)
-        recordLatestId = LatestTextStore.publish(new.inserted)
+        recordLatestId = latestId.flatMap { LatestTextStore.publish(new.inserted, id: $0) }
+            ?? LatestTextStore.publish(new.inserted)
         latest = .new
         guard autoCommit else {
             record = new
@@ -709,15 +1069,118 @@ final class KeyboardViewController: UIInputViewController {
         let (placed, edits) = KeyboardInsertRules.insert(new, hostSnapshot())
         apply(edits)
         record = placed
+        recordPolishFailed = status == .polishFailed
         if let id = recordLatestId { LatestTextStore.markInserted(id) }
         latest = .inserted
         insertFeedback.notificationOccurred(.success)
         switch status {
         case .polishFailed: setStatus(.insertedPolishFailed)
         case .interrupted: setStatus(.insertedInterrupted)
-        default: setStatus(.inserted)
+        default: setStatus(dictationRoute == .onDeviceOffline ? .offlineOnDevice : .inserted)
         }
         updateDictationUI()
+    }
+
+    // MARK: K5b — held dictation (#58 option B)
+
+    private func nothingHeard() {
+        // A failure without words but with a saved recording still gets the pane (Retry or Open app).
+        if let failure = dictation.lastFailure, failure != .connection || dictation.deliveryJournalId != nil {
+            return hold("")
+        }
+        setStatus(.nothingHeard)
+    }
+
+    /// The words stay in the pane with a warning outline; they are the latest text already (Insert key, app) and the
+    /// journal stays for the app (KB3), so nothing is lost whatever the person picks.
+    private func hold(_ text: String) {
+        let failure = dictation.lastFailure ?? .connection
+        held = KeyboardHeldDictation(failure: failure, text: text, journalId: dictation.deliveryJournalId)
+        if !text.isEmpty {
+            let new = KeyboardInsertion(polished: nil, spoken: text, suffix: dictationProfile?.commitSuffix ?? .space,
+                                        documentId: dictationDocument, at: Date(), inField: false)
+            recordLatestId = LatestTextStore.publish(new.inserted)
+            record = new
+            latest = .new
+        }
+        updateDictationUI()
+        setStatus(.stopped, announce: false)
+        UIAccessibility.post(notification: .announcement, argument: Status.held(failure).text)
+        UIAccessibility.post(notification: .layoutChanged, argument: livePane)
+    }
+
+    private func endHeld(status: Status?) {
+        replay?.cancel()
+        replay = nil
+        guard held != nil else { return }
+        held = nil
+        updateDictationUI()
+        if let status { setStatus(status) }
+    }
+
+    private func heldAction(_ action: KeyboardHeldDictation.Action) {
+        guard let current = held, replay == nil else { return }
+        switch action {
+        case .insert:
+            guard let record else { return }
+            let (placed, edits) = KeyboardInsertRules.insert(record, hostSnapshot())
+            apply(edits)
+            self.record = placed
+            if let id = recordLatestId { LatestTextStore.markInserted(id) }
+            latest = .inserted
+            insertFeedback.notificationOccurred(.success)
+            endHeld(status: .insertedInterrupted)
+        case .retry:
+            retryHeld(current)
+        case .openApp:
+            endHeld(status: nil)
+            openApp(KeyboardProfileResolver.appURL())
+        case .dismiss:
+            endHeld(status: current.text.isEmpty ? idleStatus : .keptForInsert)
+        }
+    }
+
+    /// Re-sends the kept recording (no new recording, KB3), then polishes and inserts like a finished dictation.
+    private func retryHeld(_ current: KeyboardHeldDictation) {
+        guard !network.offline else { return setStatus(.stillOffline) }
+        guard let id = current.journalId, let store = dictation.store,
+              let audio = KeyboardJournalReplay.audio(store, id: id) else { return setStatus(.recordingGone) }
+        let config = KeyboardProviderConfig.loadShared()
+        guard let made = KeyboardBackendFactory.make(config: config, offline: false, onDevice: onDevice,
+                                                     profile: dictationProfile) else { return setStatus(.recordingGone) }
+        let replay = KeyboardJournalReplay(backend: made.backend)
+        self.replay = replay
+        dictationRoute = made.route
+        updateDictationUI()
+        setStatus(.retrying)
+        let polish = made.route.polishes(config) && dictationProfile != nil
+        replay.start(audio: audio, polish: polish) { [weak self] outcome in
+            self?.retryFinished(outcome, journalId: id)
+        }
+    }
+
+    private func retryFinished(_ outcome: KeyboardJournalReplay.Outcome, journalId: String) {
+        guard let current = held else { return }
+        replay = nil
+        switch outcome {
+        case .done(let text, let spoken, let status):
+            held = nil
+            dictation.store?.remove(id: journalId) // delivered: the app no longer needs it (KB3)
+            let polished = status == .polished ? text : nil
+            if currentDocument == dictationDocument {
+                deliver(polished: polished, spoken: spoken, status: status, latestId: recordLatestId)
+            } else {
+                kept(text, status) // KB4: never into another field
+            }
+            updateDictationUI()
+        case .nothingHeard:
+            endHeld(status: .nothingHeard)
+        case .failed(let failure):
+            held = KeyboardHeldDictation(failure: failure, text: current.text, journalId: current.journalId)
+            updateDictationUI()
+            setStatus(.stopped, announce: false)
+            UIAccessibility.post(notification: .announcement, argument: Status.held(failure).text)
+        }
     }
 
     /// Not inserted here (dismissed / host changed / cancelled): the latest dictation for the Insert key and app.
@@ -732,6 +1195,10 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     @objc private func reviewInsertTapped() {
+        if let held {
+            guard replay == nil else { return }
+            return heldAction(held.actions.primary)
+        }
         guard reviewing, let record else { return }
         let (placed, edits) = KeyboardInsertRules.insert(record, hostSnapshot())
         apply(edits)
@@ -762,6 +1229,16 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     @objc private func swapTapped() {
+        switch chipAction {
+        case .dismissHeld:
+            return heldAction(.dismiss)
+        case .retryPolish:
+            guard let id = dictationProfile?.id ?? shownProfile?.id,
+                  let profile = profiles.first(where: { $0.id == id }) ?? shownProfile else { return }
+            return startRedo(profile)
+        case .swap:
+            break
+        }
         guard let record else { return }
         if reviewing {
             var shown = record
@@ -811,19 +1288,34 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func updateSwapChip() {
-        guard let record, record.canSwap, reviewing || KeyboardInsertRules.canTakeBack(record, hostSnapshot()) else {
-            swapChip.isHidden = true
+        let title: String
+        if let held, replay == nil, held.actions.chip == .dismiss {
+            chipAction = .dismissHeld
+            title = String(localized: "Dismiss", comment: "Key / chip title: close the failed dictation without inserting (it stays for the Insert key and the app)")
+        } else if held == nil, redoToken == nil, let record, record.canSwap,
+                  reviewing || KeyboardInsertRules.canTakeBack(record, hostSnapshot()) {
+            chipAction = .swap
+            title = record.variant == .polished
+                ? String(localized: "What I said", comment: "Status chip: replace the polished text with the exact spoken words")
+                : String(localized: "Back to \(dictationProfileName)", comment: "Status chip: back to the polished text; %@ is the profile name")
+        } else if held == nil, redoToken == nil, recordPolishFailed, let record, !reviewing,
+                  KeyboardInsertRules.canTakeBack(record, hostSnapshot()) {
+            // #58 `58c`: polishing failed, the words went in; Retry polishes them again and replaces them (KB7).
+            chipAction = .retryPolish
+            title = String(localized: "Retry", comment: "Key / chip title: try again (polishing, or sending the saved recording)")
+        } else {
+            swapChip.isHidden = true; view.setNeedsLayout()
             return
         }
-        let title = record.variant == .polished
-            ? String(localized: "What I said", comment: "Status chip: replace the polished text with the exact spoken words")
-            : String(localized: "Back to \(dictationProfileName)", comment: "Status chip: back to the polished text; %@ is the profile name")
         swapChip.setTitle(title)
         // KeyboardKey has no intrinsic width: size the pill to its title (the status text truncates first).
         let titleWidth = (title as NSString).size(withAttributes: [.font: KeyboardTheme.keyFont]).width
         swapChipWidth?.constant = ceil(titleWidth) + 24
         swapChip.accessibilityLabel = title
+        swapChip.accessibilityHint = chipAction == .swap
+            ? String(localized: "Replaces the inserted text", comment: "VoiceOver hint of the What I said / Back to chip") : nil
         swapChip.isHidden = false
+        view.setNeedsLayout()
     }
 
     /// What the pane and side column show; from the session, or from a host-render scene.
@@ -844,7 +1336,7 @@ final class KeyboardViewController: UIInputViewController {
         // VoiceOver hears state changes only (never partials, never the same state twice).
         let entered = phase != renderedPhase
         renderedPhase = phase
-        let active = phase != .idle || reviewing
+        let active = phase != .idle || reviewing || held != nil || replay != nil
         idleRow.isHidden = active
         activeRow.isHidden = !active
         let compact = isCompactHeight
@@ -853,18 +1345,34 @@ final class KeyboardViewController: UIInputViewController {
         // Landscape side-by-side keys are 72 pt tall: title only (the symbols don't fit above the title).
         stopKey.setSymbol(compact ? nil : "stop.fill", pointSize: 20)
         asSpokenKey.setSymbol(compact ? nil : "quote.bubble")
-        reviewInsertKey.setSymbol(compact ? nil : "text.insert")
         stopKey.isHidden = !(phase == .starting || phase == .recording || phase == .finishing)
         stopKey.isDimmed = phase == .finishing
         asSpokenKey.isHidden = phase != .polishing
-        reviewInsertKey.isHidden = !reviewing
+        reviewInsertKey.isHidden = !(reviewing || (held != nil && replay == nil))
+        if let held, replay == nil {
+            let (primary, secondary, _) = held.actions
+            let (symbol, title) = Self.heldKey(primary)
+            reviewInsertKey.setSymbol(compact ? nil : symbol)
+            reviewInsertKey.setTitle(title)
+            reviewInsertKey.accessibilityLabel = title
+            cancelKey.setSymbol(compact ? nil : Self.heldKey(secondary).symbol, pointSize: 15)
+        } else {
+            reviewInsertKey.setSymbol(compact ? nil : "text.insert")
+            reviewInsertKey.setTitle(String(localized: "Insert", comment: "Key title: inserts the latest dictated text"))
+            reviewInsertKey.accessibilityLabel = nil
+            cancelKey.setSymbol(nil)
+        }
         for key in [stopKey, asSpokenKey, reviewInsertKey] {
             primaryRatios[ObjectIdentifier(key)]?.tall.isActive = !key.isHidden && !compact
             primaryRatios[ObjectIdentifier(key)]?.wide.isActive = !key.isHidden && compact
         }
-        cancelKey.setTitle(reviewing
-            ? String(localized: "Discard", comment: "Key title in review: do not insert (the text stays for the Insert key)")
-            : String(localized: "Cancel", comment: "Key title: cancels the dictation inside the keyboard"))
+        if let held, replay == nil {
+            cancelKey.setTitle(Self.heldKey(held.actions.secondary).title)
+        } else {
+            cancelKey.setTitle(reviewing
+                ? String(localized: "Discard", comment: "Key title in review: do not insert (the text stays for the Insert key)")
+                : String(localized: "Cancel", comment: "Key title: cancels the dictation inside the keyboard"))
+        }
         profileButton.isEnabled = !active
         profileButton.alpha = active ? 0.5 : 1
 
@@ -873,7 +1381,7 @@ final class KeyboardViewController: UIInputViewController {
             livePane.show(committed: session.committed, pending: session.pending, look: .listening)
             if listenStart == nil {
                 listenStart = Date()
-                setStatus(.listening(seconds: 0))
+                setStatus(listeningStatus(0))
                 listenTimer = Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(listenTick),
                                                    userInfo: nil, repeats: true)
             }
@@ -887,14 +1395,48 @@ final class KeyboardViewController: UIInputViewController {
             if entered { setStatus(.polishing) }
         case .idle:
             stopListening()
-            if reviewing, let record { livePane.show(committed: record.text, pending: "", look: .review) }
+            if let held {
+                let title = replay != nil ? nil : Status.held(held.failure).text // retrying: the status row says it
+                // No words: say where the recording is and what helps (tertiary, under the title).
+                let note = held.text.isEmpty ? Self.heldNote(held.failure) : ""
+                livePane.show(committed: held.text, pending: note, look: replay != nil ? .dimmed : .warning, title: title)
+            } else if reviewing, let record {
+                livePane.show(committed: record.text, pending: "", look: .review)
+            }
         }
         updateTakeBack()
     }
 
     @objc private func listenTick() {
         guard let start = listenStart else { return }
-        setStatus(.listening(seconds: Int(Date().timeIntervalSince(start))), announce: false)
+        setStatus(listeningStatus(Int(Date().timeIntervalSince(start))), announce: false)
+    }
+
+    /// Offline recording says how it is recognized (K8 on device) or that it is only saved (decision 8).
+    private func listeningStatus(_ seconds: Int) -> Status {
+        if dictationRoute == .onDeviceOffline { return .listeningNote(seconds: seconds, note: Self.onThisIPhone) }
+        if dictationRoute == nil, recordPath == .here(.offlineSaves) {
+            return .listeningNote(seconds: seconds, note: Self.savedForLater)
+        }
+        return .listening(seconds: seconds)
+    }
+
+    private static func heldNote(_ failure: KeyboardProviderFailure) -> String {
+        switch failure {
+        case .keyRejected: return String(localized: "The recording is saved. Fix the key in Shinsoku and try it again there.", comment: "Keyboard pane under 'Key not accepted'")
+        case .quota: return String(localized: "The recording is saved. Check your provider account, then try it again in Shinsoku.", comment: "Keyboard pane under 'No quota left'")
+        case .offline: return String(localized: "Retry transcribes it once you're online. It is also waiting in Shinsoku.", comment: "Keyboard pane under 'Offline — recording saved'")
+        case .connection: return String(localized: "The recording is saved. Retry sends it again.", comment: "Keyboard pane under 'Connection lost' when no words came through")
+        }
+    }
+
+    private static func heldKey(_ action: KeyboardHeldDictation.Action) -> (symbol: String?, title: String) {
+        switch action {
+        case .insert: return ("text.insert", String(localized: "Insert", comment: "Key title: inserts the latest dictated text"))
+        case .retry: return ("arrow.clockwise", String(localized: "Retry", comment: "Key / chip title: try again (polishing, or sending the saved recording)"))
+        case .openApp: return ("arrow.up.forward.app", String(localized: "Open app", comment: "Key title: opens Shinsoku, where the failed dictation's recording waits"))
+        case .dismiss: return (nil, String(localized: "Dismiss", comment: "Key / chip title: close the failed dictation without inserting (it stays for the Insert key and the app)"))
+        }
     }
 
     private var isCompactHeight: Bool {
@@ -941,7 +1483,19 @@ final class KeyboardViewController: UIInputViewController {
         profiles = [ProfileGroup.Profile(id: "dictation", name: "Dictation"),
                     ProfileGroup.Profile(id: "chat", name: "Chat"),
                     ProfileGroup.Profile(id: "review", name: "Review")]
-        shownProfile = name == "review" ? profiles[2] : profiles[0]
+        if name.hasPrefix("tray") {
+            profiles += [ProfileGroup.Profile(id: "zh-en", name: "ZH → EN"),
+                         ProfileGroup.Profile(id: "email", name: "Email")]
+        }
+        if name == "tray-many" {
+            profiles += ["Notes", "Translate JA", "Meeting"].map { ProfileGroup.Profile(id: $0, name: $0) }
+        }
+        shownProfile = name == "review" ? profiles[2] : (name == "tray-rule" ? profiles[1] : profiles[0])
+        shownSource = name == "tray-rule" ? "fieldRule" : "manual"
+        held = nil
+        replay = nil
+        recordPath = .here(.normal)
+        updateRecordKey()
         if name == "review" { dictationProfileName = "Review" }
         updateProfileButton()
         let long = "So I was thinking we could meet on Thursday instead, because the venue is booked on Wednesday "
@@ -970,8 +1524,75 @@ final class KeyboardViewController: UIInputViewController {
             setStatus(.swappedToSpoken, announce: false)
         case "polish-failed":
             inserted(nil, "um let's meet on Thursday")
+            recordPolishFailed = true
             renderPanel(Panel(phase: .idle, committed: "", pending: ""))
             setStatus(.insertedPolishFailed, announce: false)
+        // K5b scenes
+        case "tray-pick", "tray-rule", "tray-many":
+            setStatus(.ready, announce: false)
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            trayMode = nil
+            openTray()
+        case "tray-redo":
+            inserted("Let's meet on Thursday instead of Wednesday.", "um let's meet on Thursday instead of Wednesday")
+            dictationProfile = KeyboardPolishProfile(id: "dictation", intent: "", commitSuffix: .space)
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(.inserted, announce: false)
+            trayMode = nil
+            openTray()
+        case "redoing":
+            inserted("Let's meet on Thursday instead of Wednesday.", "um let's meet on Thursday instead of Wednesday")
+            redoToken = UUID()
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(.redoing(profile: "Chat"), announce: false)
+        case "replaced":
+            inserted("meet thursday instead of wed?", "um let's meet on Thursday instead of Wednesday")
+            dictationProfileName = "Chat"
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(.replaced(profile: "Chat"), announce: false)
+        case "path-no-key":
+            recordPath = .app(.gate(.noKey))
+            updateRecordKey()
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(idleStatus, announce: false)
+        case "path-kill-switch":
+            recordPath = .app(.gate(.killSwitchOff))
+            updateRecordKey()
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(idleStatus, announce: false)
+        case "path-offline-ondevice":
+            recordPath = .here(.onDeviceOffline)
+            updateRecordKey()
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(idleStatus, announce: false)
+        case "path-offline-saves":
+            recordPath = .here(.offlineSaves)
+            updateRecordKey()
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(idleStatus, announce: false)
+        case "listening-ondevice":
+            dictationRoute = .onDeviceOffline
+            renderPanel(Panel(phase: .recording, committed: "Let's meet on Thursday ", pending: "instead of"))
+            setStatus(listeningStatus(7), announce: false)
+        case "held-connection":
+            held = KeyboardHeldDictation(failure: .connection, text: "so um let us meet at three tomorrow at the usual",
+                                         journalId: "example")
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(.stopped, announce: false)
+        case "held-key":
+            held = KeyboardHeldDictation(failure: .keyRejected, text: "", journalId: "example")
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(.stopped, announce: false)
+        case "held-offline":
+            held = KeyboardHeldDictation(failure: .offline, text: "", journalId: "example")
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(.stopped, announce: false)
+        case "retrying":
+            held = KeyboardHeldDictation(failure: .connection, text: "so um let us meet at three tomorrow at the usual",
+                                         journalId: "example")
+            replay = KeyboardJournalReplay(backend: KeyboardOfflineJournalBackend())
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            setStatus(.retrying, announce: false)
         case "undone":
             inserted("Let's meet on Thursday.", "um let's meet on Thursday")
             record = record.flatMap { KeyboardInsertRules.undo($0, sceneSnapshot!)?.0 }
@@ -999,9 +1620,12 @@ final class KeyboardViewController: UIInputViewController {
 
     @objc private func openDictationApp() {
         // PR1: record with exactly the profile the status row shows.
-        guard let url = KeyboardProfileResolver.dictationURL(profileId: shownProfile?.id) else {
-            return
-        }
+        openApp(KeyboardProfileResolver.dictationURL(profileId: shownProfile?.id))
+    }
+
+    /// K5b: opens Shinsoku itself (held failure → the recovered recording and settings; "All profiles").
+    private func openApp(_ link: URL?) {
+        guard let url = link else { return }
         setStatus(.opening)
         // Same path as before the redesign: SwiftUI's openURL first, the extension context as fallback.
         EnvironmentValues().openURL(url) { [weak self] accepted in
