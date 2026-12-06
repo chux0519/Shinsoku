@@ -18,6 +18,7 @@ class OnDeviceRow extends StatefulWidget {
     required this.localeId,
     required this.polishKeyPresent,
     this.preview,
+    this.previewName,
     this.speech,
     super.key,
   });
@@ -34,6 +35,9 @@ class OnDeviceRow extends StatefulWidget {
   /// Host renders / tests: show this state instead of asking the platform.
   final OnDeviceState? preview;
 
+  /// Host renders / tests: the language name iOS would give.
+  final String? previewName;
+
   /// Defaults to [OnDeviceSpeech.instance].
   final OnDeviceSpeech? speech;
 
@@ -43,6 +47,7 @@ class OnDeviceRow extends StatefulWidget {
 
 class _OnDeviceRowState extends State<OnDeviceRow> {
   OnDeviceState? _state;
+  String? _name;
   double? _progress;
   var _failed = false;
 
@@ -65,7 +70,13 @@ class _OnDeviceRowState extends State<OnDeviceRow> {
 
   Future<void> _refresh() async {
     final state = await _speech.status(widget.localeId);
-    if (mounted) setState(() => _state = state);
+    final name = await _speech.displayName(widget.localeId);
+    if (mounted) {
+      setState(() {
+        _state = state;
+        _name = name;
+      });
+    }
   }
 
   Future<void> _download() async {
@@ -90,7 +101,7 @@ class _OnDeviceRowState extends State<OnDeviceRow> {
   }
 
   String _subtitle(AppLocalizations l) {
-    final language = widget.localeId;
+    final language = _name ?? widget.previewName ?? widget.localeId;
     return switch (_state) {
       null => l.settingsLoading,
       OnDeviceState.needsIos26 => l.settingsOnDeviceNeedsIos26,
@@ -123,7 +134,6 @@ class _OnDeviceRowState extends State<OnDeviceRow> {
           leading: Icons.phone_iphone_rounded,
           title: l.settingsOnDeviceTitle,
           subtitle: _subtitle(l),
-          subtitleMaxLines: 3,
           value: widget.selected,
           // Always possible to turn it off; on only where it can work.
           onChanged: widget.selected || usable ? widget.onChanged : null,
@@ -133,7 +143,7 @@ class _OnDeviceRowState extends State<OnDeviceRow> {
             child: SkStatusLine(
               text: _failed
                   ? l.settingsOnDeviceDownloadFailed
-                  : l.settingsOnDeviceNeedsDownload(widget.localeId),
+                  : l.settingsOnDeviceDownloadHint,
               tone: _failed ? SkTone.warning : SkTone.neutral,
               icon: Icons.download_rounded,
               actionLabel: l.settingsOnDeviceDownload,

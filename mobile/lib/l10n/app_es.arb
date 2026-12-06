@@ -280,5 +280,6 @@
   "settingsOnDeviceNeedsIos26": "Requiere iOS 26",
   "settingsOnDeviceUnavailable": "No disponible en este iPhone",
   "settingsOnDeviceUnsupported": "{language} no está disponible en este iPhone",
-  "settingsOnDeviceNoPolish": "Sin clave de Bailian: el texto queda tal como se dijo, sin pulir"
+  "settingsOnDeviceNoPolish": "Sin clave de Bailian: el texto queda tal como se dijo, sin pulir",
+  "settingsOnDeviceDownloadHint": "Se descarga una vez y iOS lo conserva; el teclado también lo usa"
 }

@@ -952,4 +952,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsOnDeviceNoPolish => 'Bailian キーがないため、整形せず話したとおりの文字になります';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      '一度だけダウンロードされ iOS が保持します。キーボードでも使えます';
 }

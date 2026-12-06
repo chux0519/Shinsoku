@@ -280,5 +280,6 @@
   "settingsOnDeviceNeedsIos26": "需要 iOS 26",
   "settingsOnDeviceUnavailable": "这台 iPhone 不支持",
   "settingsOnDeviceUnsupported": "这台 iPhone 不支持 {language}",
-  "settingsOnDeviceNoPolish": "没有百炼 key：保持原话，不做润色"
+  "settingsOnDeviceNoPolish": "没有百炼 key：保持原话，不做润色",
+  "settingsOnDeviceDownloadHint": "只需下载一次，由 iOS 保存；键盘也能使用"
 }

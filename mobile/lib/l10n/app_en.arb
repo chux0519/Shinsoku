@@ -1182,21 +1182,21 @@
   },
   "settingsOnDeviceReady": "No key needed · {language} is on this iPhone",
   "@settingsOnDeviceReady": {
-    "description": "Subtitle of the On this iPhone row when the language model is installed. {language} is a locale code like en-US.",
+    "description": "Subtitle of the On this iPhone row when the language model is installed. {language} is a language name like English (US).",
     "placeholders": {
       "language": {
         "type": "String",
-        "example": "en-US"
+        "example": "English (US)"
       }
     }
   },
   "settingsOnDeviceNeedsDownload": "{language} needs a one-time download",
   "@settingsOnDeviceNeedsDownload": {
-    "description": "On this iPhone: the language model is not on the phone yet. {language} is a locale code like en-US.",
+    "description": "On this iPhone: the language model is not on the phone yet. {language} is a language name like English (US).",
     "placeholders": {
       "language": {
         "type": "String",
-        "example": "en-US"
+        "example": "English (US)"
       }
     }
   },
@@ -1206,11 +1206,11 @@
   },
   "settingsOnDeviceDownloading": "Downloading {language}… {percent}%",
   "@settingsOnDeviceDownloading": {
-    "description": "On this iPhone: download in progress. {language} is a locale code, {percent} 0–100.",
+    "description": "On this iPhone: download in progress. {language} is a language name, {percent} 0–100.",
     "placeholders": {
       "language": {
         "type": "String",
-        "example": "en-US"
+        "example": "English (US)"
       },
       "percent": {
         "type": "int",
@@ -1232,16 +1232,20 @@
   },
   "settingsOnDeviceUnsupported": "{language} isn't available on this iPhone",
   "@settingsOnDeviceUnsupported": {
-    "description": "On this iPhone: the selected language has no on-device model. {language} is a locale code like en-US.",
+    "description": "On this iPhone: the selected language has no on-device model. {language} is a language name like English (US).",
     "placeholders": {
       "language": {
         "type": "String",
-        "example": "en-US"
+        "example": "English (US)"
       }
     }
   },
   "settingsOnDeviceNoPolish": "No Bailian key: text stays as spoken, without polishing",
   "@settingsOnDeviceNoPolish": {
     "description": "On this iPhone is on but no Bailian key is saved, so polishing is skipped."
+  },
+  "settingsOnDeviceDownloadHint": "Downloaded once and kept by iOS; the keyboard uses it too",
+  "@settingsOnDeviceDownloadHint": {
+    "description": "On this iPhone: hint above the Download action. The model is downloaded once; the keyboard can then record on the device too."
   }
 }

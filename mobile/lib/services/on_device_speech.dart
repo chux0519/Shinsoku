@@ -115,6 +115,20 @@ class OnDeviceSpeech {
     }
   }
 
+  /// The locale's name for people ("English (US)"); [locale] when unknown.
+  Future<String> displayName(String locale) async {
+    try {
+      final name = await _channel.invokeMethod<String>('name', {
+        'locale': locale,
+      });
+      return name == null || name.isEmpty ? locale : name;
+    } on MissingPluginException {
+      return locale;
+    } on PlatformException {
+      return locale;
+    }
+  }
+
   /// Downloads the locale's model (once; shared with other apps). Throws on
   /// failure.
   Future<OnDeviceState> install(

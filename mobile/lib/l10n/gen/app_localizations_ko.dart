@@ -948,4 +948,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsOnDeviceNoPolish => 'Bailian 키 없음: 다듬지 않고 말한 그대로 입력됩니다';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      '한 번만 다운로드하면 iOS가 보관하며 키보드에서도 사용됩니다';
 }

@@ -1006,4 +1006,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsOnDeviceNoPolish =>
       'Kein Bailian-Schlüssel: Text bleibt wie gesprochen, ohne Überarbeitung';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Wird einmal geladen und von iOS behalten; die Tastatur nutzt es auch';
 }

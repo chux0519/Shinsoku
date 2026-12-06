@@ -150,3 +150,21 @@ Polishing stays optional and needs a key (unchanged).
 [rauth]: https://developer.apple.com/documentation/speech/sfspeechrecognizer/requestauthorization(_:)
 [req]: https://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/requiresondevicerecognition
 [sodr]: https://developer.apple.com/documentation/speech/sfspeechrecognizer/supportsondevicerecognition
+
+## Addendum — step 2 findings (2026-12-06, host Mac, macOS 27.2)
+- **Asset status is per process.** `SpeechTranscriber.installedLocales` listed en-US, zh-CN, zh-TW, ja-JP, ko-KR
+  and more, but `AssetInventory.status(forModules:)` for en-US returned `.supported` in a process that never
+  reserved it — and recognition **worked anyway**. So the keyboard (another bundle, no reservations) must not gate
+  on `status` alone; `OnDeviceRecognizer.ready` also accepts the system-wide installed list (rule M16). On a device,
+  whether an extension may use a model only the app reserved is still **(tier B)**.
+- **End-to-end through the keyboard's own path** (`OnDeviceDictationBackend`, 16 kHz PCM16 in 85 ms chunks at real
+  time, like `WebAudioRecorder`; `OnDeviceChecks/run.sh`, TTS clips):
+
+  | Locale | Text | Partials | First partial | Final after Stop |
+  |---|---|---|---|---|
+  | en-US | "Please send a quarterly report to the design team before Friday afternoon." (said: "the quarterly") | 15 | ≈ 1.1 s | 100–215 ms |
+  | zh-CN | "我们明天下午 3:00在会议室讨论新的设计方案" (said: 三点) | 22 | ≈ 1.15 s | ≈ 110 ms |
+- Decisions applied (coordinator, 2026-12-06): below iOS 26 the option is disabled ("Needs iOS 26", no
+  SFSpeechRecognizer path); offline with a cloud provider → on-device automatically when the locale is installed,
+  never polished; 60 MB start gate (provisional); locale = first language hint of the active provider, else the
+  device language.

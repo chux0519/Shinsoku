@@ -932,6 +932,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsOnDeviceNoPolish => '没有百炼 key：保持原话，不做润色';
+
+  @override
+  String get settingsOnDeviceDownloadHint => '只需下载一次，由 iOS 保存；键盘也能使用';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1862,6 +1865,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get settingsOnDeviceNoPolish => '没有百炼 key：保持原话，不做润色';
+
+  @override
+  String get settingsOnDeviceDownloadHint => '只需下载一次，由 iOS 保存；键盘也能使用';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2793,4 +2799,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsOnDeviceNoPolish => '沒有百煉 key：保持原話，不做潤飾';
+
+  @override
+  String get settingsOnDeviceDownloadHint => '只需下載一次，由 iOS 保存；鍵盤也能使用';
 }

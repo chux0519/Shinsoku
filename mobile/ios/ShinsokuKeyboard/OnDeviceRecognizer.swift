@@ -239,6 +239,7 @@ final class OnDeviceRecognizer: @unchecked Sendable {
                 : await DictationTranscriber.supportedLocales
             return any.isEmpty ? .unavailable : .unsupportedLocale
         }
+        if await ready(module, localeId: localeId) { return .installed }
         switch await AssetInventory.status(forModules: [module]) {
         case .installed: return .installed
         case .downloading: return .downloading
@@ -265,6 +266,14 @@ final class OnDeviceRecognizer: @unchecked Sendable {
         return await status(localeId: localeId)
     }
 
+    /// The model is on the device. `AssetInventory.status` is per process: a process that never reserved the locale
+    /// (the keyboard extension, a host check) sees `.supported` although the system has the model (seen on the Mac,
+    /// 2026-12-06: en-US in `installedLocales`, status `.supported`). So the system-wide installed list counts too.
+    static func ready(_ module: any SpeechModule, localeId: String) async -> Bool {
+        if await AssetInventory.status(forModules: [module]) == .installed { return true }
+        return OnDeviceSpeech.match(localeId, installed: await installedLocaleIds()) != nil
+    }
+
     /// Installed locales (BCP 47) for the App Group list.
     static func installedLocaleIds() async -> [String] {
         let locales = usesSpeechTranscriber ? await SpeechTranscriber.installedLocales
@@ -280,7 +289,7 @@ final class OnDeviceRecognizer: @unchecked Sendable {
                 : await DictationTranscriber.supportedLocales
             return emit(.failed(any.isEmpty ? .unavailable : .unsupportedLocale))
         }
-        guard await AssetInventory.status(forModules: [module]) == .installed else { return emit(.failed(.notInstalled)) }
+        guard await Self.ready(module, localeId: localeId) else { return emit(.failed(.notInstalled)) }
         guard let target = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [module]),
               let source = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: OnDeviceSpeech.sampleRate,
                                          channels: 1, interleaved: true),

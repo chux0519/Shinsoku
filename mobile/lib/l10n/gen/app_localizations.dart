@@ -1748,13 +1748,13 @@ abstract class AppLocalizations {
   /// **'On this iPhone'**
   String get settingsOnDeviceTitle;
 
-  /// Subtitle of the On this iPhone row when the language model is installed. {language} is a locale code like en-US.
+  /// Subtitle of the On this iPhone row when the language model is installed. {language} is a language name like English (US).
   ///
   /// In en, this message translates to:
   /// **'No key needed · {language} is on this iPhone'**
   String settingsOnDeviceReady(String language);
 
-  /// On this iPhone: the language model is not on the phone yet. {language} is a locale code like en-US.
+  /// On this iPhone: the language model is not on the phone yet. {language} is a language name like English (US).
   ///
   /// In en, this message translates to:
   /// **'{language} needs a one-time download'**
@@ -1766,7 +1766,7 @@ abstract class AppLocalizations {
   /// **'Download'**
   String get settingsOnDeviceDownload;
 
-  /// On this iPhone: download in progress. {language} is a locale code, {percent} 0–100.
+  /// On this iPhone: download in progress. {language} is a language name, {percent} 0–100.
   ///
   /// In en, this message translates to:
   /// **'Downloading {language}… {percent}%'**
@@ -1790,7 +1790,7 @@ abstract class AppLocalizations {
   /// **'Not available on this iPhone'**
   String get settingsOnDeviceUnavailable;
 
-  /// On this iPhone: the selected language has no on-device model. {language} is a locale code like en-US.
+  /// On this iPhone: the selected language has no on-device model. {language} is a language name like English (US).
   ///
   /// In en, this message translates to:
   /// **'{language} isn\'t available on this iPhone'**
@@ -1801,6 +1801,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Bailian key: text stays as spoken, without polishing'**
   String get settingsOnDeviceNoPolish;
+
+  /// On this iPhone: hint above the Download action. The model is downloaded once; the keyboard can then record on the device too.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded once and kept by iOS; the keyboard uses it too'**
+  String get settingsOnDeviceDownloadHint;
 }
 
 class _AppLocalizationsDelegate

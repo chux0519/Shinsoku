@@ -280,5 +280,6 @@
   "settingsOnDeviceNeedsIos26": "[Ñééđš îÖŠ 26 löré]",
   "settingsOnDeviceUnavailable": "[Ñöţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšü]",
   "settingsOnDeviceUnsupported": "[{language} îšñ'ţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšüm]",
-  "settingsOnDeviceNoPolish": "[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]"
+  "settingsOnDeviceNoPolish": "[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]",
+  "settingsOnDeviceDownloadHint": "[Đöwñlöàđéđ öñçé àñđ képţ bý îÖŠ; ţhé kéýböàrđ üšéš îţ ţöö lörém îpšüm đölör šîţ]"
 }

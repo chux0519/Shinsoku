@@ -997,6 +997,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsOnDeviceNoPolish =>
       'Sem chave do Bailian: o texto fica como falado, sem polimento';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Baixado uma vez e mantido pelo iOS; o teclado também usa';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1992,4 +1996,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get settingsOnDeviceNoPolish =>
       'Sem chave do Bailian: o texto fica como falado, sem polimento';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Baixado uma vez e mantido pelo iOS; o teclado também usa';
 }

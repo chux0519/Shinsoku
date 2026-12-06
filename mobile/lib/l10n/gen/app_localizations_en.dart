@@ -992,6 +992,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsOnDeviceNoPolish =>
       'No Bailian key: text stays as spoken, without polishing';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Downloaded once and kept by iOS; the keyboard uses it too';
 }
 
 /// The translations for English (`en_XA`).
@@ -2015,4 +2019,8 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get settingsOnDeviceNoPolish =>
       '[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      '[Đöwñlöàđéđ öñçé àñđ képţ bý îÖŠ; ţhé kéýböàrđ üšéš îţ ţöö lörém îpšüm đölör šîţ]';
 }

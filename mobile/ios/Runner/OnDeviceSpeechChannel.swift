@@ -7,6 +7,7 @@ import OSLog
 /// `net.potafree.shinsoku/ondevice`:
 /// - `status` `{locale}` → `{supported: Bool (iOS 26+), status: unavailable|unsupported_locale|not_installed|
 ///   downloading|installed}`; also refreshes the App Group list the keyboard reads (`OnDeviceSpeech.localesKey`).
+/// - `name` `{locale}` → the language's name in the app's language (nil if unknown).
 /// - `install` `{locale}` → the status after the download; progress arrives as `progress {locale, fraction}`.
 /// - `start` `{session, locale}`, `audio` `{session, pcm}` (16 kHz mono PCM16), `finish` `{session}`,
 ///   `cancel` `{session}`; results arrive as `event {session, type: partial|final|done|failed, text?, failure?}`.
@@ -26,6 +27,8 @@ enum OnDeviceSpeechChannel {
       guard #available(iOS 26, *) else {
         if call.method == "status" {
           result(["supported": false, "status": "unavailable"])
+        } else if call.method == "name" {
+          result(Locale.current.localizedString(forIdentifier: args["locale"] as? String ?? ""))
         } else {
           result(FlutterError(code: "needs-ios-26", message: "On-device recognition needs iOS 26.", details: nil))
         }
@@ -41,6 +44,9 @@ enum OnDeviceSpeechChannel {
     let locale = args["locale"] as? String ?? ""
     let session = args["session"] as? Int ?? 0
     switch method {
+    case "name":
+      // The language as the person reads it ("English (US)", "中文（中国大陆）").
+      result(Locale.current.localizedString(forIdentifier: locale))
     case "status":
       Task {
         let status = await OnDeviceRecognizer.status(localeId: locale)

@@ -1002,4 +1002,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsOnDeviceNoPolish =>
       'Pas de clé Bailian : le texte reste tel que dit, sans retouche';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Téléchargé une seule fois et conservé par iOS ; le clavier l’utilise aussi';
 }

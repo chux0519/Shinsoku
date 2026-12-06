@@ -198,6 +198,7 @@ void main() {
       final platform = _Platform({
         'status': {'supported': true, 'status': 'not_installed'},
         'install': 'installed',
+        'name': 'English (US)',
       });
       await pump(
         tester,
@@ -211,13 +212,17 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        find.text(en.settingsOnDeviceNeedsDownload('en-US')),
-        findsWidgets,
+        find.text(en.settingsOnDeviceNeedsDownload('English (US)')),
+        findsOneWidget,
       );
+      expect(find.text(en.settingsOnDeviceDownloadHint), findsOneWidget);
       await tester.tap(find.text(en.settingsOnDeviceDownload));
       await tester.pumpAndSettle();
-      expect(platform.methods, ['status', 'install']);
-      expect(find.text(en.settingsOnDeviceReady('en-US')), findsOneWidget);
+      expect(platform.methods, ['status', 'name', 'install']);
+      expect(
+        find.text(en.settingsOnDeviceReady('English (US)')),
+        findsOneWidget,
+      );
       expect(find.text(en.settingsOnDeviceDownload), findsNothing);
     });
 

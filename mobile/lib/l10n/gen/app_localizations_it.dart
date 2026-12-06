@@ -1004,4 +1004,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingsOnDeviceNoPolish =>
       'Nessuna chiave Bailian: il testo resta com’è stato detto, senza rifinitura';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Si scarica una volta e iOS lo conserva; anche la tastiera lo usa';
 }

@@ -14,6 +14,7 @@ import 'package:shinsoku_mobile/features/record/recovered_card.dart';
 import 'package:shinsoku_mobile/services/recovered_dictations.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
+import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
@@ -23,6 +24,7 @@ import 'package:shinsoku_mobile/nearby/nearby_models.dart';
 import 'package:shinsoku_mobile/nearby/nearby_tab.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
@@ -218,6 +220,7 @@ Widget _settingsView() => SettingsView(
   profiles: defaultVoiceProfiles,
   onProfileAdded: () {},
   onProfileOpened: (_) {},
+  onDevicePreview: OnDeviceState.installed,
 );
 
 Widget _settings() => _tab(3);
@@ -399,6 +402,9 @@ final scenes = <String, SceneBuilder>{
   // kb-inline-01 K5a: Settings › Keyboard with the kill switch on / off.
   'settings-keyboard': () => _keyboardSection(true),
   'settings-keyboard-off': () => _keyboardSection(false),
+  // kb-inline-01 K8: "On this iPhone" — chosen without a Bailian key, chosen
+  // before the download, and disabled below iOS 26.
+  'settings-ondevice': _onDeviceRows,
   // kb-inline-01 K4: the keyboard stopped before a dictation was delivered.
   'record-recovered': () =>
       _record(recovered: _recovered(RecoveredPhase.ready, count: 2)),
@@ -421,6 +427,48 @@ final scenes = <String, SceneBuilder>{
     ),
   ),
 };
+
+Widget _onDeviceRows() {
+  Widget row(
+    OnDeviceState state, {
+    required bool selected,
+    String locale = 'en-US',
+  }) => OnDeviceRow(
+    selected: selected,
+    onChanged: (_) {},
+    localeId: locale,
+    polishKeyPresent: false,
+    preview: state,
+    previewName: locale == 'zh-CN'
+        ? 'Chinese (China mainland)'
+        : 'English (US)',
+  );
+  return Scaffold(
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(SkSpace.l),
+        children: [
+          SkSection(
+            label: 'Ready, no key',
+            children: [row(OnDeviceState.installed, selected: true)],
+          ),
+          const SizedBox(height: SkSpace.xl),
+          SkSection(
+            label: 'Needs the download',
+            children: [
+              row(OnDeviceState.notInstalled, selected: true, locale: 'zh-CN'),
+            ],
+          ),
+          const SizedBox(height: SkSpace.xl),
+          SkSection(
+            label: 'Older iOS',
+            children: [row(OnDeviceState.needsIos26, selected: false)],
+          ),
+        ],
+      ),
+    ),
+  );
+}
 
 /// The Keyboard section as Settings shows it (the real widget), on a page.
 Widget _keyboardSection(bool on) => Scaffold(
@@ -447,7 +495,12 @@ const _nearbyProfiles = [
 ];
 
 /// Scenes also rendered at the Dynamic Type review size.
-const largeTextScenes = {'record-idle', 'settings', ..._recoveredScenes};
+const largeTextScenes = {
+  'record-idle',
+  'settings',
+  'settings-ondevice',
+  ..._recoveredScenes,
+};
 
 /// kb-inline-01 K4: the Recovered card must leave the picker and the record
 /// button on screen in every posture and at 200 % text.
