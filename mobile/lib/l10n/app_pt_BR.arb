@@ -270,5 +270,17 @@
   "recoveredPartialInserted": "Conexão perdida · parte disto já foi inserida",
   "recoveredPartialLatest": "Conexão perdida · parte disto já é seu último ditado",
   "recoveredAbout": "Sobre ditados recuperados",
-  "recoveredRow": "Ditado recuperado · {duration}"
+  "recoveredRow": "Ditado recuperado · {duration}",
+  "settingsOnDeviceTitle": "Neste iPhone",
+  "settingsOnDeviceReady": "Sem chave · {language} está neste iPhone",
+  "settingsOnDeviceNeedsDownload": "{language} precisa de um download único",
+  "settingsOnDeviceDownload": "Baixar",
+  "settingsOnDeviceDownloading": "Baixando {language}… {percent}%",
+  "settingsOnDeviceDownloadFailed": "Falha no download — verifique a conexão e tente de novo",
+  "settingsOnDeviceNeedsIos26": "Requer iOS 26",
+  "settingsOnDeviceUnavailable": "Indisponível neste iPhone",
+  "settingsOnDeviceUnsupported": "{language} não está disponível neste iPhone",
+  "settingsOnDeviceNoPolish": "Sem chave do Bailian: o texto fica como falado, sem polimento",
+  "settingsOnDeviceDownloadHint": "Baixado uma vez e mantido pelo iOS; o teclado também usa",
+  "recordOfflineOnDevice": "Offline · neste iPhone, sem polimento"
 }

@@ -42,7 +42,12 @@
 		8A6D13A201B1C0D000000001 /* RecoveryJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */; };
 		8A6D13B001B1C0D000000001 /* KeyboardInsertFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13B101B1C0D000000001 /* KeyboardInsertFlow.swift */; };
 		8A6D13B201B1C0D000000001 /* KeyboardLivePane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13B301B1C0D000000001 /* KeyboardLivePane.swift */; };
+		8A6D13C001B1C0D000000001 /* OnDeviceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */; };
+		8A6D13C201B1C0D000000001 /* OnDeviceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */; };
+		8A6D13C301B1C0D000000001 /* KeyboardBackendFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13C401B1C0D000000001 /* KeyboardBackendFactory.swift */; };
+		8A6D13C501B1C0D000000001 /* OnDeviceDictationBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13C601B1C0D000000001 /* OnDeviceDictationBackend.swift */; };
 		8A6D13A301B1C0D000000001 /* RecoveryJournalChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13A401B1C0D000000001 /* RecoveryJournalChannel.swift */; };
+		8A6D13C701B1C0D000000001 /* OnDeviceSpeechChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D13C801B1C0D000000001 /* OnDeviceSpeechChannel.swift */; };
 		8A6D127001B1C0D000000001 /* KeychainKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D127101B1C0D000000001 /* KeychainKeys.swift */; };
 		8A6D124001B1C0D000000001 /* KeyboardProfileResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */; };
 		8A6D124201B1C0D000000001 /* KeyboardProfileButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D124301B1C0D000000001 /* KeyboardProfileButton.swift */; };
@@ -165,7 +170,11 @@
 		8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryJournal.swift; sourceTree = "<group>"; };
 		8A6D13B101B1C0D000000001 /* KeyboardInsertFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardInsertFlow.swift; sourceTree = "<group>"; };
 		8A6D13B301B1C0D000000001 /* KeyboardLivePane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardLivePane.swift; sourceTree = "<group>"; };
+		8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceRecognizer.swift; sourceTree = "<group>"; };
+		8A6D13C401B1C0D000000001 /* KeyboardBackendFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardBackendFactory.swift; sourceTree = "<group>"; };
+		8A6D13C601B1C0D000000001 /* OnDeviceDictationBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceDictationBackend.swift; sourceTree = "<group>"; };
 		8A6D13A401B1C0D000000001 /* RecoveryJournalChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryJournalChannel.swift; sourceTree = "<group>"; };
+		8A6D13C801B1C0D000000001 /* OnDeviceSpeechChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceSpeechChannel.swift; sourceTree = "<group>"; };
 		8A6D127101B1C0D000000001 /* KeychainKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainKeys.swift; sourceTree = "<group>"; };
 		8A6D124101B1C0D000000001 /* KeyboardProfileResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProfileResolver.swift; sourceTree = "<group>"; };
 		8A6D124301B1C0D000000001 /* KeyboardProfileButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProfileButton.swift; sourceTree = "<group>"; };
@@ -251,6 +260,9 @@
 				8A6D13A101B1C0D000000001 /* RecoveryJournal.swift */,
 				8A6D13B101B1C0D000000001 /* KeyboardInsertFlow.swift */,
 				8A6D13B301B1C0D000000001 /* KeyboardLivePane.swift */,
+				8A6D13C101B1C0D000000001 /* OnDeviceRecognizer.swift */,
+				8A6D13C401B1C0D000000001 /* KeyboardBackendFactory.swift */,
+				8A6D13C601B1C0D000000001 /* OnDeviceDictationBackend.swift */,
 				8A6D128901B1C0D000000001 /* WebAudioRecorder.swift */,
 				8A6D128701B1C0D000000001 /* PCMResampler.swift */,
 				8A6D128501B1C0D000000001 /* KeyboardMemory.swift */,
@@ -339,6 +351,7 @@
 				8A6D123301B1C0D000000001 /* ProfileIntents.swift */,
 				8A6D125101B1C0D000000001 /* ProStore.swift */,
 				8A6D13A401B1C0D000000001 /* RecoveryJournalChannel.swift */,
+				8A6D13C801B1C0D000000001 /* OnDeviceSpeechChannel.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				65392598F43DDF39185E4689 /* Localizable.xcstrings */,
 				32CF91D2671E0AE1BB54761C /* InfoPlist.xcstrings */,
@@ -665,6 +678,9 @@
 				8A6D13A001B1C0D000000001 /* RecoveryJournal.swift in Sources */,
 				8A6D13B001B1C0D000000001 /* KeyboardInsertFlow.swift in Sources */,
 				8A6D13B201B1C0D000000001 /* KeyboardLivePane.swift in Sources */,
+				8A6D13C001B1C0D000000001 /* OnDeviceRecognizer.swift in Sources */,
+				8A6D13C301B1C0D000000001 /* KeyboardBackendFactory.swift in Sources */,
+				8A6D13C501B1C0D000000001 /* OnDeviceDictationBackend.swift in Sources */,
 				8A6D128801B1C0D000000001 /* WebAudioRecorder.swift in Sources */,
 				8A6D128601B1C0D000000001 /* PCMResampler.swift in Sources */,
 				8A6D128401B1C0D000000001 /* KeyboardMemory.swift in Sources */,
@@ -702,6 +718,8 @@
 				8A6D125001B1C0D000000001 /* ProStore.swift in Sources */,
 				8A6D13A201B1C0D000000001 /* RecoveryJournal.swift in Sources */,
 				8A6D13A301B1C0D000000001 /* RecoveryJournalChannel.swift in Sources */,
+				8A6D13C701B1C0D000000001 /* OnDeviceSpeechChannel.swift in Sources */,
+				8A6D13C201B1C0D000000001 /* OnDeviceRecognizer.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

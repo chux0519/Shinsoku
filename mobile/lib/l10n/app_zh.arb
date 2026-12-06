@@ -270,5 +270,17 @@
   "recoveredPartialInserted": "连接中断 · 部分内容已插入",
   "recoveredPartialLatest": "连接中断 · 部分内容已是最近一次听写",
   "recoveredAbout": "关于已恢复的听写",
-  "recoveredRow": "已恢复的听写 · {duration}"
+  "recoveredRow": "已恢复的听写 · {duration}",
+  "settingsOnDeviceTitle": "在这台 iPhone 上",
+  "settingsOnDeviceReady": "无需 key · {language} 已在这台 iPhone 上",
+  "settingsOnDeviceNeedsDownload": "{language} 需要下载一次",
+  "settingsOnDeviceDownload": "下载",
+  "settingsOnDeviceDownloading": "正在下载 {language}… {percent}%",
+  "settingsOnDeviceDownloadFailed": "下载失败 — 请检查网络后重试",
+  "settingsOnDeviceNeedsIos26": "需要 iOS 26",
+  "settingsOnDeviceUnavailable": "这台 iPhone 不支持",
+  "settingsOnDeviceUnsupported": "这台 iPhone 不支持 {language}",
+  "settingsOnDeviceNoPolish": "没有百炼 key：保持原话，不做润色",
+  "settingsOnDeviceDownloadHint": "只需下载一次，由 iOS 保存；键盘也能使用",
+  "recordOfflineOnDevice": "离线 · 在这台 iPhone 上识别，不润色"
 }

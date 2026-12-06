@@ -486,7 +486,8 @@ class RecordViewState extends State<RecordView> {
         icon: Icons.fiber_manual_record_rounded,
         tone: SkTone.danger,
         text: context.l10n.recordStatusListening,
-        detail: context.l10n.recordStatusListeningDetail,
+        // K8: "Offline · on this iPhone, no polish" when the shell says so.
+        detail: status?.detail ?? context.l10n.recordStatusListeningDetail,
       ),
       // The record button carries the one indeterminate indicator (DESIGN §4).
       CaptureState.processing => SkStatusLine(

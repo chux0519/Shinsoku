@@ -270,5 +270,17 @@
   "recoveredPartialInserted": "Connessione persa · una parte è già stata inserita",
   "recoveredPartialLatest": "Connessione persa · una parte è già la tua ultima dettatura",
   "recoveredAbout": "Informazioni sulle dettature recuperate",
-  "recoveredRow": "Dettatura recuperata · {duration}"
+  "recoveredRow": "Dettatura recuperata · {duration}",
+  "settingsOnDeviceTitle": "Su questo iPhone",
+  "settingsOnDeviceReady": "Nessuna chiave · {language} è su questo iPhone",
+  "settingsOnDeviceNeedsDownload": "{language} richiede un download una tantum",
+  "settingsOnDeviceDownload": "Scarica",
+  "settingsOnDeviceDownloading": "Download di {language}… {percent}%",
+  "settingsOnDeviceDownloadFailed": "Download non riuscito: controlla la connessione e riprova",
+  "settingsOnDeviceNeedsIos26": "Richiede iOS 26",
+  "settingsOnDeviceUnavailable": "Non disponibile su questo iPhone",
+  "settingsOnDeviceUnsupported": "{language} non è disponibile su questo iPhone",
+  "settingsOnDeviceNoPolish": "Nessuna chiave Bailian: il testo resta com’è stato detto, senza rifinitura",
+  "settingsOnDeviceDownloadHint": "Si scarica una volta e iOS lo conserva; anche la tastiera lo usa",
+  "recordOfflineOnDevice": "Offline · su questo iPhone, senza rifinitura"
 }

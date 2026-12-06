@@ -910,4 +910,49 @@ class AppLocalizationsKo extends AppLocalizations {
   String recoveredRow(String duration) {
     return '복구된 받아쓰기 · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => '이 iPhone에서';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '키 필요 없음 · $language이(가) 이 iPhone에 있음';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language은(는) 한 번 다운로드해야 합니다';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '다운로드';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '$language 다운로드 중… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '다운로드 실패 — 연결을 확인하고 다시 시도하세요';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'iOS 26 필요';
+
+  @override
+  String get settingsOnDeviceUnavailable => '이 iPhone에서는 사용할 수 없음';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '이 iPhone에서는 $language을(를) 사용할 수 없음';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => 'Bailian 키 없음: 다듬지 않고 말한 그대로 입력됩니다';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      '한 번만 다운로드하면 iOS가 보관하며 키보드에서도 사용됩니다';
+
+  @override
+  String get recordOfflineOnDevice => '오프라인 · 이 iPhone에서 인식, 다듬기 없음';
 }

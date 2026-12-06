@@ -957,6 +957,53 @@ class AppLocalizationsPt extends AppLocalizations {
   String recoveredRow(String duration) {
     return 'Ditado recuperado · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => 'Neste iPhone';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'Sem chave · $language está neste iPhone';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language precisa de um download único';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'Baixar';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return 'Baixando $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'Falha no download — verifique a conexão e tente de novo';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'Requer iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'Indisponível neste iPhone';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language não está disponível neste iPhone';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      'Sem chave do Bailian: o texto fica como falado, sem polimento';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Baixado uma vez e mantido pelo iOS; o teclado também usa';
+
+  @override
+  String get recordOfflineOnDevice => 'Offline · neste iPhone, sem polimento';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1912,4 +1959,51 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String recoveredRow(String duration) {
     return 'Ditado recuperado · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => 'Neste iPhone';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'Sem chave · $language está neste iPhone';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language precisa de um download único';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'Baixar';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return 'Baixando $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'Falha no download — verifique a conexão e tente de novo';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'Requer iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'Indisponível neste iPhone';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language não está disponível neste iPhone';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      'Sem chave do Bailian: o texto fica como falado, sem polimento';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Baixado uma vez e mantido pelo iOS; o teclado também usa';
+
+  @override
+  String get recordOfflineOnDevice => 'Offline · neste iPhone, sem polimento';
 }

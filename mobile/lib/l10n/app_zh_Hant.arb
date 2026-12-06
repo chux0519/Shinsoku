@@ -270,5 +270,17 @@
   "recoveredPartialInserted": "連線中斷 · 部分內容已插入",
   "recoveredPartialLatest": "連線中斷 · 部分內容已是最近一次聽寫",
   "recoveredAbout": "關於已復原的聽寫",
-  "recoveredRow": "已復原的聽寫 · {duration}"
+  "recoveredRow": "已復原的聽寫 · {duration}",
+  "settingsOnDeviceTitle": "在這支 iPhone 上",
+  "settingsOnDeviceReady": "不需要 key · {language} 已在這支 iPhone 上",
+  "settingsOnDeviceNeedsDownload": "{language} 需要下載一次",
+  "settingsOnDeviceDownload": "下載",
+  "settingsOnDeviceDownloading": "正在下載 {language}… {percent}%",
+  "settingsOnDeviceDownloadFailed": "下載失敗 — 請檢查網路後再試一次",
+  "settingsOnDeviceNeedsIos26": "需要 iOS 26",
+  "settingsOnDeviceUnavailable": "這支 iPhone 不支援",
+  "settingsOnDeviceUnsupported": "這支 iPhone 不支援 {language}",
+  "settingsOnDeviceNoPolish": "沒有百煉 key：保持原話，不做潤飾",
+  "settingsOnDeviceDownloadHint": "只需下載一次，由 iOS 保存；鍵盤也能使用",
+  "recordOfflineOnDevice": "離線 · 在這支 iPhone 上辨識，不潤飾"
 }

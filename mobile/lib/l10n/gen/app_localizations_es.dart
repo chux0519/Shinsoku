@@ -960,4 +960,52 @@ class AppLocalizationsEs extends AppLocalizations {
   String recoveredRow(String duration) {
     return 'Dictado recuperado · $duration';
   }
+
+  @override
+  String get settingsOnDeviceTitle => 'En este iPhone';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'Sin clave · $language está en este iPhone';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language necesita una descarga única';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'Descargar';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return 'Descargando $language… $percent %';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'Error en la descarga: revisa la conexión e inténtalo de nuevo';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'Requiere iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'No disponible en este iPhone';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language no está disponible en este iPhone';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      'Sin clave de Bailian: el texto queda tal como se dijo, sin pulir';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Se descarga una vez y iOS lo conserva; el teclado también lo usa';
+
+  @override
+  String get recordOfflineOnDevice =>
+      'Sin conexión · en este iPhone, sin pulir';
 }

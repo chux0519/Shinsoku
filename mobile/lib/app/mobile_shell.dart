@@ -24,6 +24,7 @@ import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/active_profile.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/services/profile_reason.dart';
 import 'package:shinsoku_mobile/services/recovered_dictations.dart';
@@ -551,7 +552,16 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       return;
     }
     if (mounted && !_simulatedCapture) {
-      setState(() => _microphoneAllowed = true);
+      setState(() {
+        _microphoneAllowed = true;
+        // K8: offline with a cloud provider → on this iPhone, no polish.
+        if (pipeline is MicrophonePipeline && pipeline.offlineOnDevice) {
+          _smokeTestStatus = SmokeTestStatus(
+            label: context.l10n.recordStatusListening,
+            detail: context.l10n.recordOfflineOnDevice,
+          );
+        }
+      });
     }
   }
 
@@ -588,7 +598,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       return false;
     }
 
-    if (!_providerSettings.activeProviderConfigured) {
+    if (!await OnDeviceSpeech.instance.canStart(_providerSettings)) {
       if (!mounted) return false;
       setState(() {
         _microphoneAllowed = true;

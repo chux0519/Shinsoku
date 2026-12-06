@@ -270,5 +270,17 @@
   "recoveredPartialInserted": "接続が切れました · 一部はすでに挿入済みです",
   "recoveredPartialLatest": "接続が切れました · 一部はすでに最新の音声入力です",
   "recoveredAbout": "復元された音声入力について",
-  "recoveredRow": "復元された音声入力 · {duration}"
+  "recoveredRow": "復元された音声入力 · {duration}",
+  "settingsOnDeviceTitle": "このiPhoneで",
+  "settingsOnDeviceReady": "キー不要 · {language} はこのiPhoneにあります",
+  "settingsOnDeviceNeedsDownload": "{language} は初回のみダウンロードが必要です",
+  "settingsOnDeviceDownload": "ダウンロード",
+  "settingsOnDeviceDownloading": "{language} をダウンロード中… {percent}%",
+  "settingsOnDeviceDownloadFailed": "ダウンロードに失敗しました — 接続を確認してもう一度お試しください",
+  "settingsOnDeviceNeedsIos26": "iOS 26 以降が必要です",
+  "settingsOnDeviceUnavailable": "このiPhoneでは利用できません",
+  "settingsOnDeviceUnsupported": "{language} はこのiPhoneでは利用できません",
+  "settingsOnDeviceNoPolish": "Bailian キーがないため、整形せず話したとおりの文字になります",
+  "settingsOnDeviceDownloadHint": "一度だけダウンロードされ iOS が保持します。キーボードでも使えます",
+  "recordOfflineOnDevice": "オフライン · このiPhoneで認識、整形なし"
 }

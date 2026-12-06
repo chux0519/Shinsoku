@@ -1175,5 +1175,81 @@
         "type": "String"
       }
     }
+  },
+  "settingsOnDeviceTitle": "On this iPhone",
+  "@settingsOnDeviceTitle": {
+    "description": "Settings row (Recognition): use iOS on-device speech recognition instead of a cloud provider. No key needed."
+  },
+  "settingsOnDeviceReady": "No key needed · {language} is on this iPhone",
+  "@settingsOnDeviceReady": {
+    "description": "Subtitle of the On this iPhone row when the language model is installed. {language} is a language name like English (US).",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      }
+    }
+  },
+  "settingsOnDeviceNeedsDownload": "{language} needs a one-time download",
+  "@settingsOnDeviceNeedsDownload": {
+    "description": "On this iPhone: the language model is not on the phone yet. {language} is a language name like English (US).",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      }
+    }
+  },
+  "settingsOnDeviceDownload": "Download",
+  "@settingsOnDeviceDownload": {
+    "description": "Action that downloads the on-device language model."
+  },
+  "settingsOnDeviceDownloading": "Downloading {language}… {percent}%",
+  "@settingsOnDeviceDownloading": {
+    "description": "On this iPhone: download in progress. {language} is a language name, {percent} 0–100.",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      },
+      "percent": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "settingsOnDeviceDownloadFailed": "Download failed — check the connection and try again",
+  "@settingsOnDeviceDownloadFailed": {
+    "description": "On this iPhone: the language model download failed."
+  },
+  "settingsOnDeviceNeedsIos26": "Needs iOS 26",
+  "@settingsOnDeviceNeedsIos26": {
+    "description": "Subtitle of the disabled On this iPhone row on iOS versions before 26."
+  },
+  "settingsOnDeviceUnavailable": "Not available on this iPhone",
+  "@settingsOnDeviceUnavailable": {
+    "description": "Subtitle of the disabled On this iPhone row: the hardware has no on-device recognizer."
+  },
+  "settingsOnDeviceUnsupported": "{language} isn't available on this iPhone",
+  "@settingsOnDeviceUnsupported": {
+    "description": "On this iPhone: the selected language has no on-device model. {language} is a language name like English (US).",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      }
+    }
+  },
+  "settingsOnDeviceNoPolish": "No Bailian key: text stays as spoken, without polishing",
+  "@settingsOnDeviceNoPolish": {
+    "description": "On this iPhone is on but no Bailian key is saved, so polishing is skipped."
+  },
+  "settingsOnDeviceDownloadHint": "Downloaded once and kept by iOS; the keyboard uses it too",
+  "@settingsOnDeviceDownloadHint": {
+    "description": "On this iPhone: hint above the Download action. The model is downloaded once; the keyboard can then record on the device too."
+  },
+  "recordOfflineOnDevice": "Offline · on this iPhone, no polish",
+  "@recordOfflineOnDevice": {
+    "description": "Record screen status detail while listening: no network, so this recording uses iOS on-device recognition and is not polished (same wording as the keyboard)."
   }
 }

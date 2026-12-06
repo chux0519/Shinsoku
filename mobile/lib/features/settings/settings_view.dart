@@ -3,13 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
+import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
 import 'package:shinsoku_mobile/features/settings/record_in_keyboard_row.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/pro_entitlement.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
+import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
@@ -33,6 +36,7 @@ class SettingsView extends StatefulWidget {
     this.onFieldRulesChanged,
     this.onOpenShortcuts,
     this.recordInKeyboardPreview,
+    this.onDevicePreview,
     super.key,
   });
 
@@ -62,12 +66,19 @@ class SettingsView extends StatefulWidget {
   /// instead of loading it from the App Group.
   final bool? recordInKeyboardPreview;
 
+  /// Host renders / tests: the "On this iPhone" state instead of asking iOS.
+  final OnDeviceState? onDevicePreview;
+
   @override
   State<SettingsView> createState() => _SettingsViewState();
 }
 
 class _SettingsViewState extends State<SettingsView> {
   late String _speechProvider;
+
+  /// The cloud provider the segmented control shows (K8: kept while
+  /// "On this iPhone" is on, restored when it is turned off).
+  late String _cloudProvider;
   late String _bailianAsrMode;
   late bool _textTransformEnabled;
   bool _showBailianKey = false;
@@ -129,6 +140,11 @@ class _SettingsViewState extends State<SettingsView> {
 
   void _applySettings(ProviderSettings settings) {
     _speechProvider = settings.speechProvider;
+    _cloudProvider = settings.speechProvider == speechProviderOnDevice
+        ? (settings.sonioxApiKey.trim().isNotEmpty
+              ? speechProviderSoniox
+              : speechProviderBailian)
+        : settings.speechProvider;
     _bailianAsrMode =
         {
           bailianAsrModeRealtime,
@@ -227,9 +243,28 @@ class _SettingsViewState extends State<SettingsView> {
                   SkSegment(value: 'bailian', label: 'Bailian'),
                   SkSegment(value: 'soniox', label: 'Soniox'),
                 ],
-                selected: _speechProvider,
-                onChanged: (value) => setState(() => _speechProvider = value),
+                selected: _cloudProvider,
+                onChanged: (value) => setState(() {
+                  _cloudProvider = value;
+                  _speechProvider = value;
+                }),
               ),
+            ),
+            OnDeviceRow(
+              selected: _speechProvider == speechProviderOnDevice,
+              onChanged: (on) => setState(
+                () => _speechProvider = on
+                    ? speechProviderOnDevice
+                    : _cloudProvider,
+              ),
+              localeId: onDeviceLocaleId(
+                widget.providerSettings.copyWith(
+                  speechProvider: _speechProvider,
+                ),
+                deviceLocaleIds(),
+              ),
+              polishKeyPresent: _bailianKeyController.text.trim().isNotEmpty,
+              preview: widget.onDevicePreview,
             ),
             SkListRow.toggle(
               leading: Icons.translate_rounded,

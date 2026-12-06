@@ -72,61 +72,61 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku nimmt deine Stimme beim Diktieren auf und sendet sie an den gewählten Spracherkennungsdienst oder an deinen gekoppelten Computer."
+            "value" : "Shinsoku nimmt deine Stimme beim Diktieren auf und sendet sie an den gewählten Spracherkennungsdienst oder an deinen gekoppelten Computer oder erkennt sie auf diesem iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku records your voice while you dictate and sends it to the speech provider you chose, or to your paired computer."
+            "value" : "Shinsoku records your voice while you dictate and sends it to the speech provider you chose or to your paired computer, or recognizes it on this iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku graba tu voz mientras dictas y la envía al proveedor de voz que elegiste o a tu ordenador vinculado."
+            "value" : "Shinsoku graba tu voz mientras dictas y la envía al proveedor de voz que elegiste o a tu ordenador vinculado, o la reconoce en este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku enregistre votre voix pendant la dictée et l’envoie au service de reconnaissance vocale choisi ou à votre ordinateur jumelé."
+            "value" : "Shinsoku enregistre votre voix pendant la dictée et l’envoie au service de reconnaissance vocale choisi ou à votre ordinateur jumelé, ou la reconnaît sur cet iPhone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku registra la tua voce mentre detti e la invia al servizio vocale scelto o al tuo computer abbinato."
+            "value" : "Shinsoku registra la tua voce mentre detti e la invia al servizio vocale scelto o al tuo computer abbinato, oppure la riconosce su questo iPhone."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "音声入力の間、Shinsokuはマイクで録音し、選んだ音声認識サービスまたはペアリングしたデスクトップに送ります。"
+            "value" : "音声入力の間、Shinsokuはマイクで録音し、選んだ音声認識サービスまたはペアリングしたデスクトップに送るか、このiPhone上で認識します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku는 받아쓰는 동안 음성을 녹음해 선택한 음성 인식 서비스나 페어링한 데스크톱으로 보내요."
+            "value" : "Shinsoku는 받아쓰는 동안 음성을 녹음해 선택한 음성 인식 서비스나 페어링한 데스크톱으로 보내거나, 이 iPhone에서 인식해요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Shinsoku grava sua voz enquanto você dita e a envia ao provedor de voz escolhido ou ao seu computador pareado."
+            "value" : "O Shinsoku grava sua voz enquanto você dita e a envia ao provedor de voz escolhido ou ao seu computador pareado, ou a reconhece neste iPhone."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 在你听写时录音，并发送到你选择的语音识别服务或已配对的电脑。"
+            "value" : "Shinsoku 在你听写时录音，并发送到你选择的语音识别服务或已配对的电脑，或直接在这台 iPhone 上识别。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 會在你聽寫時錄音，並傳送到你選擇的語音辨識服務或已配對的電腦。"
+            "value" : "Shinsoku 會在你聽寫時錄音，並傳送到你選擇的語音辨識服務或已配對的電腦，或直接在這支 iPhone 上辨識。"
           }
         }
       }

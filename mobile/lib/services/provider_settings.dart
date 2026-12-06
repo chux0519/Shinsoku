@@ -115,6 +115,8 @@ class ProviderSettings {
   bool get activeProviderConfigured {
     return switch (speechProvider) {
       'soniox' => sonioxApiKey.trim().isNotEmpty,
+      // K8: no key needed (availability is checked when recording starts).
+      'ondevice' => true,
       _ => bailianApiKey.trim().isNotEmpty,
     };
   }
