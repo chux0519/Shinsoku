@@ -113,5 +113,22 @@ ends that way). iOS has no separate "restricted" record permission; it reports `
    "partly inserted". Suggest adding both.
 6. Retry pace (4× real time) and resending the whole journal (not only the part after the drop): research #58 Q3.
 
+## Round 1 review follow-up (coordinator, 2026-12-06)
+- **Truncation:** `RenderChecks/run.sh` now renders any catalog language (`SHINSOKU_RENDER_LANGS="en ja zh-Hant ko de
+  es zh-Hans fr pt-BR it"`, strings written from `Localizable.xcstrings` next to the binary) and lists every one-line
+  label that would draw "…" after its allowed shrinking. Before the fixes: 16 (en) … 34 (de) per language, also in
+  K5a strings; after: **0 in all 2400 renders** (10 languages × 24 scenes × 5 canvases × 2 themes). Outputs:
+  `build/ui-review/kb-inline-01/round-01/k5b-host[-<lang>]/`.
+- Fixes: "All profiles" (+ ↗ icon), "Offline · saved for later", "As said" (was "Replaced with what you said"),
+  "Not polished · as said", "Check, then insert"; shorter de / pt-BR ("Repetir") / it / es / fr / ko / ja / zh
+  where needed. Status text shrinks to 85 % before anything else; with a chip in the row (What I said / Back to /
+  Retry / Dismiss) a status that still does not fit hides its text (alpha; icon stays, the text was announced, the
+  chip names the state) — e.g. de "Zurück zu Dictation". Key titles shrink to 70 %, Record-key captions to 80 %;
+  landscape held keys show titles only.
+- **Text 200 %:** the keyboard uses fixed point sizes (KeyboardTheme; no Dynamic Type API, like the system keyboard),
+  so larger text settings do not change these renders; nothing to re-render.
+- Decisions applied: tray note "Field rule: <profile>"; no Pro lock; Redo stays one-off (selection unchanged);
+  KB4 wording for held dictations and the Duo hinge are with the coordinator / tier B.
+
 ## Exact source tested
-`77eab07` (code; this notes commit follows). All checks and the 240 renders above ran on it.
+`48de020` (code; this notes commit follows). All checks, the Release keyboard build and the 2400 renders ran on it.
