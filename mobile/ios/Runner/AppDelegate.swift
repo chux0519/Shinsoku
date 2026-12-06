@@ -1,3 +1,4 @@
+import AVFoundation
 import Flutter
 import OSLog
 import Security
@@ -209,6 +210,12 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     // pricing-01: Shinsoku Pro. The transaction listener starts at launch so no update is missed, and the
     // App Group mirror `pro.v1` is reconciled for the keyboard and the intents (E1–E4).
     ProStore.shared.start()
+    // kb-inline-01 K5b: the keyboard's KB1 gate reads whether the app may use the mic (`kb.micDenied`). Written at
+    // launch and whenever the app becomes active (a permission prompt or a change in Settings ends that way).
+    MicPermissionMirror.write()
+    NotificationCenter.default.addObserver(
+      forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+    ) { _ in MicPermissionMirror.write() }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -506,5 +513,51 @@ enum KeychainGroupChannel {
         result(FlutterMethodNotImplemented)
       }
     }
+  }
+}
+
+/// kb-inline-01 K5b: mirrors the app's microphone permission into the App Group for the keyboard's KB1 gate
+/// (`KeyboardRecordSettings.micDeniedKey`): denied → true (the Record key shows "Open Shinsoku · to allow the mic"),
+/// granted → false, not asked yet → removed (unknown counts as allowed; the page then reports `NotAllowedError`).
+enum MicPermissionMirror {
+  static let key = "kb.micDenied"
+  private static let log = Logger(subsystem: "net.potafree.shinsoku.app", category: "keyboard")
+
+  enum Permission { case granted, denied, undetermined }
+
+  /// The App Group value for a permission; nil = remove the key.
+  static func value(_ permission: Permission) -> Bool? {
+    switch permission {
+    case .granted: return false
+    case .denied: return true
+    case .undetermined: return nil
+    }
+  }
+
+  static var current: Permission {
+    if #available(iOS 17.0, *) {
+      switch AVAudioApplication.shared.recordPermission {
+      case .granted: return .granted
+      case .denied: return .denied
+      default: return .undetermined
+      }
+    }
+    switch AVAudioSession.sharedInstance().recordPermission {
+    case .granted: return .granted
+    case .denied: return .denied
+    default: return .undetermined
+    }
+  }
+
+  static func write(_ permission: Permission = current, to shared: UserDefaults? = ProfileGroup.defaults) {
+    guard let shared else { return }
+    if let denied = value(permission) {
+      guard shared.object(forKey: key) as? Bool != denied else { return }
+      shared.set(denied, forKey: key)
+    } else {
+      guard shared.object(forKey: key) != nil else { return }
+      shared.removeObject(forKey: key)
+    }
+    log.notice("micDenied=\(value(permission).map(String.init) ?? "unknown", privacy: .public)")
   }
 }

@@ -106,7 +106,8 @@ final class KeyboardLivePane: UIView {
         if let title, !title.isEmpty {
             let titled = NSMutableAttributedString(string: title, attributes: [
                 .font: UIFont.systemFont(ofSize: compact ? 14 : 15, weight: .semibold),
-                .foregroundColor: KeyboardTheme.warning, .paragraphStyle: paragraph,
+                .foregroundColor: look == .warning ? KeyboardTheme.warning : KeyboardTheme.textSecondary,
+                .paragraphStyle: paragraph,
             ])
             if body.length > 0 {
                 titled.append(NSAttributedString(string: "\n", attributes: [.font: font, .paragraphStyle: paragraph]))
