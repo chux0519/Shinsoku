@@ -127,3 +127,9 @@ tile**, tapped its label (the container does not react), and no intent ran, so n
 Fix (`SceneSupport.runAppShortcut`, also used by ProfileIntentSceneTests): with a `pick`, the per-profile tile's
 button runs when the tile exists (the same Set Profile intent, profile filled in, still an automation source);
 otherwise Set Profile + the picker as before.
+
+## Round 4 — merged kb-inline-01-int (175a899, with #87 crash fix)
+Conflicts only in `docs/review_rules.md` and `tool/review_lint.py` (both sides appended): kept both, R10/M17 (K7s)
+then R11/M18 (#87). The merge also split R10's final `return problems`, which made the rule return None; I restored
+it. Lint: all 11 rules ok. SessionChecks OK (incl. D1–D5). Build-only TEST BUILD SUCCEEDED; the Debug appex still
+carries the scene fake.
