@@ -140,7 +140,8 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
 - **KB1 One path per tap.** A Record tap either starts recording inside the keyboard or opens the app (today's
   `openDictationApp`), never both and never neither. The app path is taken when the kill switch is off, Full
   Access is missing, the provider's key is missing, memory is below the start minimum, the mic is denied, or the
-  recorder has not delivered audio before the start timeout.
+  recorder has not delivered audio before the start timeout. Before the tap, the Record key shows which of the two
+  the next tap takes (record here / open the app, with the reason).
 - **KB2 The mic never outlives the session.** After `tap_stop`, any failure, `dismiss`, or `kill`, the page has
   stopped its tracks within 3 s (dead-man: no native ping for 3 s → page stops; no audio for 3 s → native stops).
   No state shows "recording" while no track is live, and none is live while the state is not recording.
@@ -157,7 +158,8 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
   group; no key value is written to the App Group, UserDefaults, logs, or the journal. The one-time migration
   into the shared group keeps every existing key (an upgraded install records with the same keys, no re-entry).
 
-- **KB7 Undo only removes what the keyboard inserted.** Undo (and the polished ↔ raw swap) deletes exactly
+- **KB7 Undo only removes what the keyboard inserted.** Undo (and the polished ↔ raw swap, and Redo with
+  another profile) deletes exactly
   the text + suffix the keyboard inserted, and only while the host's context before the caret ends with exactly
   that text and nothing is selected; if the host reports less context than that text, Undo is not offered (never
   a blind delete count). Undo never deletes the dictation itself (Insert puts it back; the journal follows KB3).

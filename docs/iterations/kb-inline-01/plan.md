@@ -31,12 +31,13 @@ redo, errors); the redesign itself is a later scope decision.
 | K2 | Shared keychain access group + migration of existing keys (app side), read-only access from the keyboard | Opus | A + B | |
 | K3 | Swift Soniox / Bailian realtime client + polish client in the keyboard; fixture parity with Dart | Opus | A | |
 | K4 | Recovery journal (App Group WAV segments; app shows "Recovered … Copy · Insert · Try again") | Opus | A + B | |
-| K5 | Wire K1–K4 into today's keyboard UI (minimal: Record → recording → polishing → inserted) | Opus | B | |
+| K5a | New keyboard UI, part 1: live-text pane while recording/polishing (#53), insert per the profile's Auto commit with Undo on the Insert key (#55, KB7), polished ↔ "What I said" chip (#54), wiring K1–K4 | Opus | A + B | |
+| K5b | New keyboard UI, part 2: profile tray (#56), Redo with another profile + continue speaking = append (#57), error/offline/no-key states and Record key showing its path (#58), app writes `kb.micDenied` | Opus | A + B | |
 | K6 | Privacy policy / store text / review notes: keyboard sends audio to the user's recognition provider and text to the polishing provider, only while dictating | Sonnet | A | |
 | K8 | iOS on-device recognition (Speech) as a provider: app Settings + keyboard; spike in the keyboard first (memory, authorization from the app) | Opus | A + B | |
 | K7 | Tier B on a physical iPhone: Notes + Messages, airplane mode, keyboard killed mid-recording, mic denied, low memory, kill switch off | coordinator | B | |
 
-Order: K0 → K1 ∥ K2 ∥ K3 → K4 ∥ K8 → K5 → K6 → K7.
+Order: K0 → K1 ∥ K2 ∥ K3 → K4 ∥ K8 → K5a → K5b → K6 → K7.
 
 ## Research sub-issues (label `research`, no implementation until the user picks)
 Each ends in `docs/research/kb-inline-01/<topic>.md` + host-rendered mockups (tier A) for the user.
@@ -73,3 +74,15 @@ Each ends in `docs/research/kb-inline-01/<topic>.md` + host-rendered mockups (ti
 5. Up to 4 workers, adjusted to CPU load (check `uptime` / load before each spawn; fewer when the load is high).
 6. Shared core: this iteration is a **Swift port** + shared JSON fixtures. A shared C++ protocol/workflow core
    (transport stays native) is evaluated as its own iteration later (issue linked from #60).
+
+## Decisions on the research (user, 2026-12-06) — scope change confirmed
+7. The keyboard redesign is built in this iteration (K5a + K5b replace the minimal K5).
+8. Offline with a cloud provider: switch to on-device recognition automatically (no polish, status says so);
+   if on-device is unavailable, record into the journal and offer Retry when online.
+9. Profile switching: tray inside the keyboard (2/3 columns), no tap-to-cycle, locked while listening; Redo
+   with another profile is picked from the same tray.
+10. Long live text: last whole lines only, older text behind a leading "…", no scrolling.
+Defaults from the research, adopted unless the user objects: insert follows the profile's Auto commit (on =
+insert on Stop + Undo, off = review then insert); Redo replaces the inserted text under KB7; continue speaking
+appends (merge later); the Record key shows before the tap whether it records here or opens the app (KB1).
+Docs: `docs/research/kb-inline-01/*.md`.

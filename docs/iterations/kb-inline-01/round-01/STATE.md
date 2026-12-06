@@ -7,3 +7,5 @@
 - Wave 1 started 23:42: t2pf K1 (kb-k1-recorder), t2pg K2+K3 (kb-k23-clients, owns pbxproj/entitlements), t2ph research A (#53–55), t2pj research B (#56–59). Worktrees in /Volumes/ZT/repos/Shinsoku-wt/. Follow-up issue #62 (C++ core).
 - 2026-12-06 00:0x: K1 PR #63 reviewed (stop flush on tap_stop requested; else approved). Research A PR #64 reviewed (2 mockup fixes requested). `recognition_done` added to the KB alphabet.
 - 2026-12-06: merged #63 (K1, files not yet in the keyboard target), #64 (research A), #66 (DESIGN exception + KB7, user approved). `mic_stopped` added to the KB alphabet. RA and K1 workers ended.
+- K4 recovery journal started (t2ps, kb-k4-journal). K8 waits for CPU load to drop (load ~7.7/10 cores at 23:52).
+- 2026-12-06: research merged (#64, #67), issues #53–#59 closed. User decided redesign scope (plan decisions 7–10). K8 spike started (t2pt). Running: t2pg K2+K3, t2ps K4, t2pt K8.
