@@ -33,6 +33,17 @@ enum ProfileGroup {
     let at: String
   }
 
+  /// The app's URL scheme for this build flavor, from Info.plist `ShinsokuURLScheme` (`$(SHINSOKU_URL_SCHEME)`,
+  /// mobile/ios/Flavor.xcconfig): Release `shinsoku`, dev builds their own. Empty when missing or unexpanded.
+  static let urlScheme = urlScheme(Bundle.main.infoDictionary)
+
+  static func urlScheme(_ info: [String: Any]?) -> String {
+    guard let scheme = info?["ShinsokuURLScheme"] as? String,
+      scheme.range(of: #"^[a-z][a-z0-9+.-]*$"#, options: .regularExpression) != nil
+    else { return "" }
+    return scheme
+  }
+
   static var defaults: UserDefaults? { appGroup.isEmpty ? nil : UserDefaults(suiteName: appGroup) }
 
   // MARK: JSON shape

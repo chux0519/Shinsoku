@@ -42,7 +42,7 @@ Audio of a dictation that is not finished (for example the keyboard was closed) 
 this iPhone, capped at 30 minutes / 200 MB / 72 hours, until it is inserted or discarded. The app shows it as
 "Recovered" with Insert / Copy / Discard.
 Kill switch: Settings > Keyboard > "Record inside the keyboard" (on by default). Off, or whenever recording in
-the keyboard cannot start, the keyboard opens the Shinsoku app to record (shinsoku://dictation) and the user
+the keyboard cannot start, the keyboard opens the Shinsoku app to record (its URL scheme) and the user
 returns and taps Insert. Without Full Access, tapping Record opens the Shinsoku app to record, as with the setting off.
 To test: do the Soniox step above, enable Full Access, open Notes, switch to Shinsoku, tap Record, speak,
 tap Stop: polished text is inserted. To see the fallback, turn the setting off and tap Record again.

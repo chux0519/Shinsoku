@@ -375,7 +375,14 @@ class SceneTestCase: XCTestCase {
         shot(shotName ?? "runner-\(arguments.first?.contains("Reset") == true ? "reset" : "seed")")
     }
 
-    /// Opens shinsoku://dictation through the system (as another app would) and accepts the
+    /// The app's URL scheme of the build under test: tool/ios_keyboard_scene.sh passes Info.plist
+    /// `ShinsokuURLScheme` as TEST_RUNNER_SHINSOKU_URL_SCHEME; scene builds are Debug, so the dev scheme otherwise.
+    static let appScheme = ProcessInfo.processInfo.environment["SHINSOKU_URL_SCHEME"] ?? "shinsoku-dev"
+
+    /// `<scheme>://<path>` for the app under test.
+    static func appURL(_ path: String) -> URL { URL(string: "\(appScheme)://\(path)")! }
+
+    /// Opens <scheme>://dictation through the system (as another app would) and accepts the
     /// 'Open in "Shinsoku"?' confirmation if SpringBoard shows one.
     func openDeepLink(_ url: URL, step: String) {
         XCUIDevice.shared.system.open(url)

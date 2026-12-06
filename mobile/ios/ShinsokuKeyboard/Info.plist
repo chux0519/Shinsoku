@@ -24,6 +24,8 @@
 	<string>$(SHINSOKU_APP_GROUP)</string>
 	<key>ShinsokuKeychainGroup</key>
 	<string>$(SHINSOKU_KEYCHAIN_GROUP)</string>
+	<key>ShinsokuURLScheme</key>
+	<string>$(SHINSOKU_URL_SCHEME)</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>

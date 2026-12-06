@@ -100,6 +100,25 @@ void main() {
     expect(settingsTabSelected(tester), isTrue);
   });
 
+  testWidgets('dev flavor: only the host\'s scheme opens pages', (
+    tester,
+  ) async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      DeepLinkBridge.channel,
+      (call) async => call.method == 'scheme' ? 'shinsoku-dev' : null,
+    );
+    DeepLinkBridge.resetScheme();
+    addTearDown(DeepLinkBridge.resetScheme);
+    await pumpPhone(tester);
+    // The App Store app's scheme is not this build's: ignored.
+    await openUrl(tester, 'shinsoku://settings/field-rules');
+    expect(find.byType(FieldRulesView), findsNothing);
+    await openUrl(tester, 'shinsoku-dev://settings/field-rules');
+    expect(find.byType(FieldRulesView), findsOneWidget);
+  });
+
   testWidgets('unknown settings pages are ignored', (tester) async {
     await pumpPhone(tester);
     await openUrl(tester, 'shinsoku://settings/nope');

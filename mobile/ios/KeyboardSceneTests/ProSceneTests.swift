@@ -27,7 +27,7 @@ final class ProSceneTests: SceneTestCase {
     private static let resetSelection = ["-ShinsokuSceneResetSelection", "YES"]
     private static let owned = ["-ShinsokuSceneProFixture", "owned"]
     private static let locked = ["-ShinsokuSceneProFixture", "locked"]
-    private static let fieldRulesURL = URL(string: "shinsoku://settings/field-rules")!
+    private static let fieldRulesURL = appURL("settings/field-rules")
     private static let searchKind = "Search"
     private static let noRule = "None"
     private static let lockedNote = ["Field rules need Shinsoku Pro", "输入框规则需要 Shinsoku Pro"]

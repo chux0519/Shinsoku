@@ -159,18 +159,25 @@ def store_metadata():
 
 # Built from parts so this file does not match itself.
 R09_GROUP = re.compile(r'group\.net\.potafree\.shinsoku|net\.potafree\.shinsoku(?:\.dev)?\.shared')
-R09_ALLOWED = {'mobile/ios/Flavor.xcconfig'}
+# An app link written out (the scheme is per flavor: Info.plist ShinsokuURLScheme). `<scheme>://` in docs is fine.
+R09_LINK = re.compile(r'\bshinsoku(?:-dev)?' + '://')
+R09_ALLOWED = {'mobile/ios/Flavor.xcconfig', 'tool/review_lint.py'}
+# Tests and fixtures may spell links out (they check exact URLs).
+R09_TEST_PATHS = re.compile(r'^(mobile/test/|mobile/ios/(KeyboardSceneTests|RunnerTests)/|'
+                            r'mobile/ios/ShinsokuKeyboard/\w+Checks/)|/fixtures/')
 
 
-@rule('R09', 'No hardcoded App Group / keychain group id outside mobile/ios/Flavor.xcconfig (M15)')
+@rule('R09', 'No hardcoded App Group / keychain group id or app link (shinsoku://) outside '
+             'mobile/ios/Flavor.xcconfig; links allowed in tests/fixtures (M15)')
 def no_hardcoded_groups():
     problems = []
     for f in tracked('mobile/**', 'tool/**'):
         rel = f.relative_to(ROOT).as_posix()
-        if rel in R09_ALLOWED or not f.is_file() or rel == 'tool/review_lint.py':
+        if rel in R09_ALLOWED or not f.is_file():
             continue
+        is_test = R09_TEST_PATHS.search(rel) is not None
         for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
-            if R09_GROUP.search(line):
+            if R09_GROUP.search(line) or (not is_test and R09_LINK.search(line)):
                 problems.append(f'{rel}:{n}: {line.strip()}')
     return problems
 

@@ -125,7 +125,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   /// Completes once the launch profile load (and field-rules sync) is done.
   Future<void> _profilesLoaded = Future<void>.value();
 
-  /// The Settings sub-page a `shinsoku://settings/<page>` link pushed and that is still open.
+  /// The Settings sub-page a `<scheme>://settings/<page>` link pushed and that is still open.
   String? _linkedSettingsPage;
 
   int get _selectedProfileIndex {
@@ -212,7 +212,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
 
   Future<void> _handleDeepLink(String value) async {
     final uri = Uri.tryParse(value);
-    if (uri == null || uri.scheme != 'shinsoku') {
+    if (uri == null || !await DeepLinkBridge.isAppLink(uri)) {
       return;
     }
     if (uri.host == 'dictation' || uri.pathSegments.contains('dictation')) {
@@ -223,10 +223,10 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     }
   }
 
-  /// Sub-pages reachable by `shinsoku://settings/<page>`. Unknown pages are ignored.
+  /// Sub-pages reachable by `<scheme>://settings/<page>` (scheme per flavor). Unknown pages are ignored.
   static const settingsLinkPages = {'field-rules', 'use-in-apps'};
 
-  /// `shinsoku://settings/field-rules` and `shinsoku://settings/use-in-apps`: select the Settings tab and push
+  /// `<scheme>://settings/field-rules` and `<scheme>://settings/use-in-apps`: select the Settings tab and push
   /// the page, as tapping its row does. The host can deliver one link more than once (openURL, its retry,
   /// consumeInitialURL), so a link for the page already open is ignored.
   Future<void> _openSettingsPage(String page) async {
