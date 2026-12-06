@@ -116,3 +116,14 @@ asserts that the three profiles the scene picks (Dictation, Chat, Review) are th
 that exactly the expected profile is selected, and it logs the whole list (`SCENE tray-…: tray [...]`). The test
 runner cannot read the App Group, so it can't take the names from there; a seed would change the profiles PR1/PR2
 are checked against.
+
+## Round 3 (coordinator light run on 24e3ca7)
+Tray checks pass (`tray [Dictation, Chat, Review, Translate -> EN]`). `tray-open-chat … selected ["Review"]` is
+intended: that tray opens while Review is still the current profile, then the scene picks Chat.
+New FAIL `set-chat-dialog`: **not the dev flavor and not flakiness.** Since i18n-01 I4 (`1707f58`), Shortcuts' Shinsoku
+section has a ready-made tile per profile (PHASE-12/13: Set Profile, Dictation, Chat, Review, Translate -> EN). After
+tapping Set Profile, the picker wait (`label == "Chat"`, any element) immediately matched the section's own **Chat
+tile**, tapped its label (the container does not react), and no intent ran, so no dialog. The scene predates I4.
+Fix (`SceneSupport.runAppShortcut`, also used by ProfileIntentSceneTests): with a `pick`, the per-profile tile's
+button runs when the tile exists (the same Set Profile intent, profile filled in, still an automation source);
+otherwise Set Profile + the picker as before.

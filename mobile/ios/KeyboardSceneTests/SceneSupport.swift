@@ -581,8 +581,22 @@ class SceneTestCase: XCTestCase {
 
     /// Opens Shinsoku's App Shortcuts in the Shortcuts app and taps the tile's icon button (the tile container
     /// itself does not react); when `pick` is set, chooses that profile in the parameter picker.
+    ///
+    /// i18n-01 I4: the section also has a ready-made tile per profile ("Dictation", "Chat", …; Set Profile with that
+    /// profile filled in). With `pick`, that tile runs when it is there; otherwise the generic tile and the picker.
+    /// The picker path runs only when no such tile exists, so its wait cannot match a tile (K7s: it matched the
+    /// "Chat" tile and the picker never showed).
     func runAppShortcut(_ titles: [String], step: String, pick: String?) {
         openAppShortcuts(step: step)
+        if let pick {
+            let ready = shortcuts.descendants(matching: .any).matching(labelEquals: [pick]).firstMatch
+            if ready.waitForExistence(timeout: 2) {
+                print("SCENE \(step): per-profile tile '\(pick)'")
+                let button = ready.buttons.firstMatch
+                tap(button.exists ? button : ready, "\(step)-profile-tile")
+                return
+            }
+        }
         let tile = shortcuts.descendants(matching: .any).matching(labelEquals: titles).firstMatch
         require(tile, "\(step)-tile")
         let button = tile.buttons.firstMatch
