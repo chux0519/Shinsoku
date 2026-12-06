@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -311,7 +312,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Tap Shinsoku and turn on Allow Full Access, so the keyboard can insert your latest text.';
+      'Tap Shinsoku and turn on Allow Full Access, so the keyboard can record and insert your text.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Why Full Access? To let you dictate right in the keyboard, Shinsoku records with the microphone permission you gave the app. Only while you dictate, the audio goes straight to the speech provider you chose and the text to your AI service, or recognition runs on this iPhone with no network. Nothing goes to Potafree. A dictation that is not finished stays on this iPhone until you insert or discard it. Turn off “Record inside the keyboard” in Settings and the keyboard opens the app to record instead.';
 
   @override
   String get useInAppsSummary =>
@@ -1201,7 +1206,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get keyboardStep3 =>
-      '[Ţàp Šhîñšökü àñđ ţürñ öñ Àllöw Füll Àççéšš, šö ţhé kéýböàrđ çàñ îñšérţ ýöür làţéšţ ţéxţ. lörém îpšüm đölör šîţ àméţ çöñšéçţ]';
+      '[Ţàp Šhîñšökü àñđ ţürñ öñ Àllöw Füll Àççéšš, šö ţhé kéýböàrđ çàñ réçörđ àñđ îñšérţ ýöür ţéxţ. lörém îpšüm đölör šîţ àméţ çöñšéçţéţ]';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '[Whý Füll Àççéšš? Ţö léţ ýöü đîçţàţé rîĝhţ îñ ţhé kéýböàrđ, Šhîñšökü réçörđš wîţh ţhé mîçröphöñé pérmîššîöñ ýöü ĝàvé ţhé àpp. Öñlý whîlé ýöü đîçţàţé, ţhé àüđîö ĝöéš šţràîĝhţ ţö ţhé špééçh prövîđér ýöü çhöšé àñđ ţhé ţéxţ ţö ýöür ÀÎ šérvîçé, ör réçöĝñîţîöñ rüñš öñ ţhîš îPhöñé wîţh ñö ñéţwörk. Ñöţhîñĝ ĝöéš ţö Pöţàfréé. À đîçţàţîöñ ţhàţ îš ñöţ fîñîšhéđ šţàýš öñ ţhîš îPhöñé üñţîl ýöü îñšérţ ör đîšçàrđ îţ. Ţürñ öff “Réçörđ îñšîđé ţhé kéýböàrđ” îñ Šéţţîñĝš àñđ ţhé kéýböàrđ öpéñš ţhé àpp ţö réçörđ îñšţéàđ. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñĝ élîţ šéđ đö]';
 
   @override
   String get useInAppsSummary =>

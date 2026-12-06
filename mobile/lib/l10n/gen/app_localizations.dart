@@ -683,8 +683,14 @@ abstract class AppLocalizations {
   /// Step 3. Use the exact iOS switch name of this language.
   ///
   /// In en, this message translates to:
-  /// **'Tap Shinsoku and turn on Allow Full Access, so the keyboard can insert your latest text.'**
+  /// **'Tap Shinsoku and turn on Allow Full Access, so the keyboard can record and insert your text.'**
   String get keyboardStep3;
+
+  /// Paragraph under the keyboard setup steps: why Full Access is needed, what is sent where, the kill switch. “Record inside the keyboard” is the Settings row name.
+  ///
+  /// In en, this message translates to:
+  /// **'Why Full Access? To let you dictate right in the keyboard, Shinsoku records with the microphone permission you gave the app. Only while you dictate, the audio goes straight to the speech provider you chose and the text to your AI service, or recognition runs on this iPhone with no network. Nothing goes to Potafree. A dictation that is not finished stays on this iPhone until you insert or discard it. Turn off “Record inside the keyboard” in Settings and the keyboard opens the app to record instead.'**
+  String get keyboardFullAccessWhy;
 
   /// Intro of the Use in apps page. Shortcuts is the iOS app name.
   ///

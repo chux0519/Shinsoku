@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -314,7 +315,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Toque em Shinsoku e ative “Permitir Acesso Total” para o teclado poder inserir seu texto mais recente.';
+      'Toque em Shinsoku e ative “Permitir Acesso Total” para o teclado poder gravar e inserir seu texto.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Por que o Acesso Total? Para você ditar direto no teclado, o Shinsoku grava com a permissão de microfone que você deu ao app. Só enquanto você dita, o áudio vai direto para o provedor de voz que você escolheu e o texto para o seu serviço de IA, ou o reconhecimento roda neste iPhone, sem rede. Nada vai para a Potafree. Um ditado não concluído fica neste iPhone até você inserir ou descartar. Se você desativar “Gravar no teclado” nos Ajustes, o teclado abre o app para gravar.';
 
   @override
   String get useInAppsSummary =>
@@ -1197,7 +1202,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get keyboardStep3 =>
-      'Toque em Shinsoku e ative “Permitir Acesso Total” para o teclado poder inserir seu texto mais recente.';
+      'Toque em Shinsoku e ative “Permitir Acesso Total” para o teclado poder gravar e inserir seu texto.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Por que o Acesso Total? Para você ditar direto no teclado, o Shinsoku grava com a permissão de microfone que você deu ao app. Só enquanto você dita, o áudio vai direto para o provedor de voz que você escolheu e o texto para o seu serviço de IA, ou o reconhecimento roda neste iPhone, sem rede. Nada vai para a Potafree. Um ditado não concluído fica neste iPhone até você inserir ou descartar. Se você desativar “Gravar no teclado” nos Ajustes, o teclado abre o app para gravar.';
 
   @override
   String get useInAppsSummary =>

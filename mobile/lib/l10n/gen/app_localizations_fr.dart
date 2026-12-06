@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -318,7 +319,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Touchez Shinsoku et activez « Autoriser l’accès complet » pour que le clavier puisse insérer votre dernier texte.';
+      'Touchez Shinsoku et activez « Autoriser l’accès complet » pour que le clavier puisse enregistrer et insérer votre texte.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Pourquoi l’accès complet ? Pour que vous puissiez dicter directement dans le clavier, Shinsoku enregistre avec l’autorisation du micro donnée à l’app. Uniquement pendant la dictée, l’audio part directement vers le fournisseur de reconnaissance choisi et le texte vers votre service d’IA, ou la reconnaissance se fait sur cet iPhone, sans réseau. Rien ne va chez Potafree. Une dictée inachevée reste sur cet iPhone jusqu’à ce que vous l’insériez ou la supprimiez. Si vous désactivez « Enregistrer dans le clavier » dans les réglages, le clavier ouvre l’app pour enregistrer.';
 
   @override
   String get useInAppsSummary =>
