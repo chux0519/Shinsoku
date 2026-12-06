@@ -44,7 +44,7 @@
 			<string>net.potafree.shinsoku</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>shinsoku</string>
+				<string>$(SHINSOKU_URL_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
@@ -52,6 +52,8 @@
 	<string>$(SHINSOKU_APP_GROUP)</string>
 	<key>ShinsokuKeychainGroup</key>
 	<string>$(SHINSOKU_KEYCHAIN_GROUP)</string>
+	<key>ShinsokuURLScheme</key>
+	<string>$(SHINSOKU_URL_SCHEME)</string>
 	<key>ShinsokuKeychainLegacyGroup</key>
 	<string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>LSRequiresIPhoneOS</key>

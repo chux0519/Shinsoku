@@ -15,7 +15,7 @@ import XCTest
 /// without recording a draft or editing persisted provider settings.
 final class KeyboardSceneTests: SceneTestCase {
     private static let latestText = "Scene text 1"
-    private static let dictationURL = URL(string: "shinsoku://dictation")!
+    private static let dictationURL = appURL("dictation")
 
     private var pasteBannerSeen: [String] = []
 

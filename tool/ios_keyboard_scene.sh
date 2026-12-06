@@ -122,7 +122,10 @@ fi
 APP_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
 KEYBOARD_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APPEX/Info.plist")
 APP_GROUP=$(/usr/libexec/PlistBuddy -c 'Print :ShinsokuAppGroup' "$APP/Info.plist")
-echo "== flavor: app $APP_ID, keyboard $KEYBOARD_ID, App Group $APP_GROUP"
+URL_SCHEME=$(/usr/libexec/PlistBuddy -c 'Print :ShinsokuURLScheme' "$APP/Info.plist")
+# xcodebuild passes TEST_RUNNER_* to the scene tests without the prefix (SceneSupport.appScheme).
+export TEST_RUNNER_SHINSOKU_URL_SCHEME=$URL_SCHEME
+echo "== flavor: app $APP_ID, keyboard $KEYBOARD_ID, App Group $APP_GROUP, URL scheme $URL_SCHEME"
 # App Groups of a bundle. Simulator builds carry entitlements in the binary's __TEXT,__entitlements
 # section (Entitlements-Simulated.plist), not in the code signature; read that, else the signature.
 app_groups() {

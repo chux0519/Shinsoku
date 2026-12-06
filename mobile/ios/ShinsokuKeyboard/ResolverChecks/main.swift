@@ -93,12 +93,18 @@ check(KeyboardProfileResolver.next(after: "a", in: profiles)?.id == "b", "cycle 
 check(KeyboardProfileResolver.next(after: "c", in: profiles)?.id == "a", "cycle wraps")
 check(KeyboardProfileResolver.next(after: "zz", in: profiles)?.id == "a", "cycle unknown → first")
 check(KeyboardProfileResolver.next(after: "a", in: []) == nil, "cycle empty")
-check(KeyboardProfileResolver.dictationURL(profileId: "b")?.absoluteString == "shinsoku://dictation?profile=b",
+check(KeyboardProfileResolver.dictationURL(profileId: "b", scheme: "shinsoku")?.absoluteString == "shinsoku://dictation?profile=b",
       "deep link")
-check(KeyboardProfileResolver.dictationURL(profileId: "a b&c")?.absoluteString
+check(KeyboardProfileResolver.dictationURL(profileId: "a b&c", scheme: "shinsoku")?.absoluteString
       == "shinsoku://dictation?profile=a%20b%26c", "deep link escapes")
-check(KeyboardProfileResolver.dictationURL(profileId: nil)?.absoluteString == "shinsoku://dictation",
+check(KeyboardProfileResolver.dictationURL(profileId: nil, scheme: "shinsoku")?.absoluteString == "shinsoku://dictation",
       "deep link without profile")
+check(KeyboardProfileResolver.dictationURL(profileId: "b", scheme: "shinsoku-dev")?.absoluteString
+      == "shinsoku-dev://dictation?profile=b", "dev flavor scheme")
+check(KeyboardProfileResolver.dictationURL(profileId: "b", scheme: "") == nil, "no scheme → no link")
+check(ProfileGroup.urlScheme(["ShinsokuURLScheme": "shinsoku-dev"]) == "shinsoku-dev", "scheme from Info.plist")
+check(ProfileGroup.urlScheme(["ShinsokuURLScheme": "$(SHINSOKU_URL_SCHEME)"]) == "", "unexpanded scheme rejected")
+check(ProfileGroup.urlScheme(nil) == "", "no Info.plist → empty")
 
 print(failures == 0 ? "resolver checks: all passed" : "resolver checks: \(failures) failed")
 exit(failures == 0 ? 0 : 1)

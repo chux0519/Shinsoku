@@ -160,7 +160,7 @@ ResolvedProfile resolveActive(
 /// The profile a recording uses, resolved once at the Record tap (PR1).
 ///
 /// A tap in the keyboard passes the profile the keyboard showed
-/// (`shinsoku://dictation?profile=<id>`): the keyboard may show a field-rule
+/// (`<scheme>://dictation?profile=<id>`): the keyboard may show a field-rule
 /// profile, or a stale one when it has no Full Access (PR4), and the app
 /// can't know either. The app records with it while it still exists;
 /// otherwise (and for a tap in the app) it resolves the stored selection.

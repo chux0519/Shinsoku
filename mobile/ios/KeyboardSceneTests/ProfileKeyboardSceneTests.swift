@@ -32,7 +32,7 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
     /// pricing-01: field rules and Shortcuts switching are Shinsoku Pro; the Debug fixture makes the mirror owned.
     private static let seedArguments = ["-ShinsokuSceneResetSelection", "YES", "-ShinsokuSceneProFixture", "owned"]
     private static let searchKind = "Search"
-    private static let fieldRulesURL = URL(string: "shinsoku://settings/field-rules")!
+    private static let fieldRulesURL = appURL("settings/field-rules")
     private static let noRule = "None"
     private static let lockedStatus = "Turn on Full Access to switch profiles"
     private static let cancel = ["Cancel", "取消"]

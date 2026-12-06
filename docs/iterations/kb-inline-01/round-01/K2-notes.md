@@ -129,3 +129,29 @@ On the user's iPhone, dev flavor only (`net.potafree.shinsoku.dev`; the App Stor
 
 ## Open questions
 - Items keep accessibility `unlocked` (as before); the keyboard only runs while unlocked.
+
+## URL scheme per flavor (coordinator follow-up, branch kb-flavor-url-scheme)
+With the dev and App Store apps on one phone, both answered `shinsoku://`; a dev keyboard could open the App Store app.
+- `Flavor.xcconfig`: `SHINSOKU_URL_SCHEME = shinsoku-dev`, `[config=Release] = shinsoku`. Runner
+  `CFBundleURLSchemes` = `$(SHINSOKU_URL_SCHEME)`; both Info.plists get `ShinsokuURLScheme`.
+- Swift: `ProfileGroup.urlScheme` (Info.plist, validated; empty → no link). Keyboard
+  `KeyboardProfileResolver.dictationURL(profileId:scheme:)` (used by `openDictationApp`) and Runner
+  `DeepLinkRouter` use it; the router forwards only its own scheme and answers `scheme` on the deep_link channel.
+- Dart: `DeepLinkBridge.isAppLink` checks the host's scheme (cached value, M13); when the host doesn't answer
+  (tests) it trusts the host's filter. New widget test: with `shinsoku-dev`, a `shinsoku://` link is ignored and
+  `shinsoku-dev://` opens the page.
+- Scene tests: `SceneTestCase.appURL(path)` with the scheme from `TEST_RUNNER_SHINSOKU_URL_SCHEME`, exported by
+  `tool/ios_keyboard_scene.sh` from the built app's Info.plist (default `shinsoku-dev`, scene builds are Debug).
+- ResolverChecks: explicit schemes, dev scheme, empty scheme → nil, Info.plist parsing.
+- R09 also rejects `shinsoku://` / `shinsoku-dev://` outside tests, fixtures and `*Checks/` (doc comments now say
+  `<scheme>://`; the App Review note in `tool/asc_submit.py` says "its URL scheme").
+
+Release unchanged — signed `flutter build ios --release`, Info.plist before (flavor commit build) → after:
+```
+Runner.app             + <key>ShinsokuURLScheme</key><string>shinsoku</string>   (only change)
+ShinsokuKeyboard.appex + <key>ShinsokuURLScheme</key><string>shinsoku</string>   (only change)
+CFBundleURLTypes[0].CFBundleURLSchemes = [shinsoku]  (unchanged); entitlements unchanged
+```
+Debug (scene build-for-testing, TEST BUILD SUCCEEDED): `CFBundleURLSchemes = [shinsoku-dev]`, `ShinsokuURLScheme =
+shinsoku-dev` in app and keyboard.
+Tier A on this branch: analyze clean, test_diff no new failures, review_lint all ok, all four host checks pass.

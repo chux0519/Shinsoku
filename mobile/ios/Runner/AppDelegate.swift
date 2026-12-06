@@ -321,12 +321,13 @@ final class DivisionRegionHook: NSObject, FlutterSceneLifeCycleDelegate {
   }
 }
 
-/// `shinsoku://` links → Dart over `net.potafree.shinsoku/deep_link`, same protocol as before the scene
-/// migration: Dart calls `consumeInitialURL` for the launch link; the host also invokes `openURL` (after
+/// App links (`<scheme>://`, scheme per flavor: `ProfileGroup.urlScheme`) → Dart over `net.potafree.shinsoku/deep_link`,
+/// same protocol as before the scene migration: Dart calls `consumeInitialURL` for the launch link and `scheme`
+/// for the expected scheme; the host also invokes `openURL` (after
 /// 0.4 s on a cold launch; immediately plus one retry after 0.4 s while running, until Dart consumed it).
 /// Returning true keeps Flutter's own deep-link routing out of these links, as before.
 final class DeepLinkRouter: NSObject, FlutterSceneLifeCycleDelegate {
-  private static let scheme = "shinsoku"
+  private static let scheme = ProfileGroup.urlScheme
   private let channel: FlutterMethodChannel
   private var pendingDeepLink: String?
 
@@ -338,6 +339,8 @@ final class DeepLinkRouter: NSObject, FlutterSceneLifeCycleDelegate {
       case "consumeInitialURL":
         result(self?.pendingDeepLink)
         self?.pendingDeepLink = nil
+      case "scheme":
+        result(Self.scheme.isEmpty ? nil : Self.scheme)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -379,7 +382,7 @@ final class DeepLinkRouter: NSObject, FlutterSceneLifeCycleDelegate {
   }
 
   private static func shinsokuURL(in contexts: Set<UIOpenURLContext>) -> URL? {
-    contexts.first { $0.url.scheme == scheme }?.url
+    contexts.first { !scheme.isEmpty && $0.url.scheme == scheme }?.url
   }
 }
 
