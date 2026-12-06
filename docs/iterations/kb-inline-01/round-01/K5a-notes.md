@@ -115,3 +115,15 @@ ko 다듬는 / de Überarbeitung / es pulir / fr retouche / pt polir / it rifini
 1. KB7 wording: add "and the text after the caret is unchanged since the insert" (see U17)?
 2. Cancel after words were heard shows "Cancelled — Insert puts it back" — OK, or silent?
 3. The Chat profile's newline suffix is applied on auto insert (research #55 Q4 still open for send-on-return apps).
+
+## Round 1 review follow-up (coordinator, 2026-12-06)
+1. **Profile control missing in the renders:** the fixture's fault, not the code's (Catalyst has no App Group, so
+   `refreshProfile` found no profiles). The render hook now seeds three profiles and Full Access
+   (`override var hasFullAccess` under `SHINSOKU_HOST_RENDER` only); all 54 scenes re-rendered — the control shows
+   next to the chip, dimmed while listening/polishing/review. Tap-to-cycle unchanged.
+2. **"Polishing…":** already U+2026 in the source and in all 10 catalog languages (checked byte-wise, and no
+   literal "..." in the PR's added lines); the Catalyst system font draws the ellipsis much like three dots.
+3. **Decisions:** Q1 KB7 gets the after-caret clause (coordinator edits the doc); Q2 Cancel status kept; Q3 done:
+   `KeyboardInsertRules.autoInsertSuffix` drops a newline suffix on **auto** insert when
+   `textDocumentProxy.returnKeyType == .send` (nothing appended instead); review Insert (an explicit tap) keeps the
+   profile's suffix. Named regression U19 (+ chat profile in a send field inserts no newline).

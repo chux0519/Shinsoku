@@ -639,6 +639,15 @@ do { // Named regressions.
     let noSwap = ins(nil, "same")
     check(!noSwap.canSwap && KeyboardInsertRules.swap(noSwap, FakeHost().snapshot()) == nil, "U15 not polished → no swap")
     check(!ins("same", "same").canSwap, "U15 polish equal to spoken → no swap")
+    // Coordinator 2026-12-06: a newline suffix is not added on auto insert when the return key is Send.
+    check(KeyboardInsertRules.autoInsertSuffix(.newline, returnKeyIsSend: true) == .none, "U19 send key → no newline")
+    check(KeyboardInsertRules.autoInsertSuffix(.newline, returnKeyIsSend: false) == .newline, "U19 other keys keep it")
+    check(KeyboardInsertRules.autoInsertSuffix(.space, returnKeyIsSend: true) == .space, "U19 space suffix unaffected")
+    let chat = KeyboardInsertion(polished: "On my way.", spoken: "on my way",
+                                 suffix: KeyboardInsertRules.autoInsertSuffix(.newline, returnKeyIsSend: true),
+                                 documentId: "doc-1", at: Date(timeIntervalSince1970: 1_000_000), inField: false)
+    check(KeyboardInsertRules.insert(chat, FakeHost().snapshot()).1 == [.insert("On my way.")],
+          "U19 chat profile in a send-on-return field inserts no newline")
     let profiles = #"[{"id":"dictation","intent":"x","commitSuffix":"space","autoCommit":true},"# +
         #"{"id":"review","intent":"y","commitSuffix":"none","autoCommit":false},{"id":"old","intent":"z"}]"#
     check(KeyboardPolishProfile.resolve(id: "review", json: profiles)?.autoCommit == false, "U18 review profile: no auto commit")

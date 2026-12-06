@@ -93,6 +93,13 @@ enum KeyboardInsertRules {
         return before.hasSuffix(inserted)
     }
 
+    /// The suffix an automatic insert uses (coordinator, 2026-12-06): a newline suffix is dropped when the host's
+    /// return key is Send, so a send-on-return field (chat apps) never sends the message by itself; nothing is
+    /// appended there instead.
+    static func autoInsertSuffix(_ profile: KeyboardCommitSuffix, returnKeyIsSend: Bool) -> KeyboardCommitSuffix {
+        profile == .newline && returnKeyIsSend ? .none : profile
+    }
+
     /// First insert of a finished dictation (auto commit) or the review's Insert.
     static func insert(_ r: KeyboardInsertion, _ h: KeyboardHostSnapshot) -> (KeyboardInsertion, [KeyboardHostEdit]) {
         var next = r

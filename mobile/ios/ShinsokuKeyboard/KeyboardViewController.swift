@@ -689,12 +689,16 @@ final class KeyboardViewController: UIInputViewController {
     private func finished(_ text: String, _ status: KeyboardDictationSession.TextStatus) {
         let polished = status == .polished ? text : nil
         let spoken = status == .polished ? dictation.session.rawText : text
-        let new = KeyboardInsertion(polished: polished, spoken: spoken,
-                                    suffix: dictationProfile?.commitSuffix ?? .space,
+        let autoCommit = dictationProfile?.autoCommit ?? true
+        let profileSuffix = dictationProfile?.commitSuffix ?? .space
+        let suffix = autoCommit
+            ? KeyboardInsertRules.autoInsertSuffix(profileSuffix, returnKeyIsSend: textDocumentProxy.returnKeyType == .send)
+            : profileSuffix
+        let new = KeyboardInsertion(polished: polished, spoken: spoken, suffix: suffix,
                                     documentId: currentDocument, at: Date(), inField: false)
         recordLatestId = LatestTextStore.publish(new.inserted)
         latest = .new
-        guard dictationProfile?.autoCommit ?? true else {
+        guard autoCommit else {
             record = new
             reviewing = true
             updateDictationUI()
@@ -918,6 +922,9 @@ final class KeyboardViewController: UIInputViewController {
     /// controller into one K5a state without a host, recorder or provider.
     private var sceneSnapshot: KeyboardHostSnapshot?
     var sceneCompact: Bool?
+    /// Catalyst has no App Group and no Full Access: the scenes show the profile control as a person with Full
+    /// Access and three profiles sees it.
+    override var hasFullAccess: Bool { true }
 
     func renderScene(_ name: String) {
         loadViewIfNeeded()
@@ -931,6 +938,12 @@ final class KeyboardViewController: UIInputViewController {
             record = KeyboardInsertRules.insert(r, sceneSnapshot!).0
         }
         dictationProfileName = "Dictation"
+        profiles = [ProfileGroup.Profile(id: "dictation", name: "Dictation"),
+                    ProfileGroup.Profile(id: "chat", name: "Chat"),
+                    ProfileGroup.Profile(id: "review", name: "Review")]
+        shownProfile = name == "review" ? profiles[2] : profiles[0]
+        if name == "review" { dictationProfileName = "Review" }
+        updateProfileButton()
         let long = "So I was thinking we could meet on Thursday instead, because the venue is booked on Wednesday "
             + "and half the team is travelling anyway. Let's ask Mia whether the projector works and whether "
             + "we need to bring our own adapters this time "
