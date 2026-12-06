@@ -912,6 +912,45 @@ do {
     check(bytes == Data([1, 0, 0xFE, 0xFF, 0x2C, 0x01]), "little-endian encoding")
 }
 
+// MARK: K5a crash fix — documentIdentifier can be nil (iOS 27.2, Safari, Full Access just turned off)
+
+/// Fake proxies: the getter UIKit declares (`documentIdentifier`, imported as non-optional UUID) returning nil, an id,
+/// or missing. A direct Swift read of the nil one traps in `UUID._unconditionallyBridgeFromObjectiveC` (the crash);
+/// `KeyboardDocumentId.read` must not.
+final class NilDocumentProxy: NSObject { @objc var documentIdentifier: NSUUID? { nil } }
+final class DocumentProxy: NSObject {
+    let id = NSUUID()
+    @objc var documentIdentifier: NSUUID? { id }
+}
+final class NoDocumentProxy: NSObject {}
+
+do {
+    check(KeyboardDocumentId.read(NilDocumentProxy()) == nil, "D1 nil documentIdentifier reads as unknown (no trap)")
+    let known = DocumentProxy()
+    check(KeyboardDocumentId.read(known) == known.id.uuidString, "D2 documentIdentifier read as its uuidString")
+    check(KeyboardDocumentId.read(NoDocumentProxy()) == nil, "D3 a proxy without the getter reads as unknown")
+    // D4: no Undo / swap / Redo in an unknown document, even when the text matches (KB7).
+    let at = Date(timeIntervalSince1970: 2_000_000)
+    let unknown = KeyboardInsertion(polished: "Hello there.", spoken: "hello there", suffix: .space, documentId: nil,
+                                    at: at, inField: false)
+    let snap = KeyboardHostSnapshot(contextBefore: "", contextAfter: "", selectedText: nil, documentId: nil, now: at)
+    let (placed, _) = KeyboardInsertRules.insert(unknown, snap)
+    let after = KeyboardHostSnapshot(contextBefore: placed.inserted, contextAfter: "", selectedText: nil,
+                                     documentId: nil, now: at)
+    check(!KeyboardInsertRules.canTakeBack(placed, after), "D4 unknown document: no take-back")
+    check(KeyboardInsertRules.undo(placed, after) == nil, "D4 unknown document: no undo")
+    check(KeyboardInsertRules.redo(placed, polished: "Hi.", after) == nil, "D4 unknown document: no redo")
+    // D5: the same insert in a known document still allows it (the guard is only about unknown ids).
+    let knownRecord = KeyboardInsertion(polished: "Hello there.", spoken: "hello there", suffix: .space,
+                                        documentId: "doc-1", at: at, inField: false)
+    let knownSnap = KeyboardHostSnapshot(contextBefore: "", contextAfter: "", selectedText: nil, documentId: "doc-1",
+                                         now: at)
+    let (knownPlaced, _) = KeyboardInsertRules.insert(knownRecord, knownSnap)
+    let knownAfter = KeyboardHostSnapshot(contextBefore: knownPlaced.inserted, contextAfter: "", selectedText: nil,
+                                          documentId: "doc-1", now: at)
+    check(KeyboardInsertRules.canTakeBack(knownPlaced, knownAfter), "D5 known document: take-back allowed")
+}
+
 if failures == 0 {
     print("SessionChecks OK (seeds \(seeds.map(String.init).joined(separator: "/")))")
 } else {

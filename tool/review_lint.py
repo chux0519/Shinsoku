@@ -182,6 +182,24 @@ def no_hardcoded_groups():
     return problems
 
 
+@rule('R11', 'No direct .documentIdentifier read in iOS Swift: it can be nil and the UUID bridge traps; use '
+             'KeyboardDocumentId.read (M18)')
+def no_direct_document_identifier():
+    problems = []
+    for f in tracked('mobile/ios/**/*.swift'):
+        rel = f.relative_to(ROOT).as_posix()
+        # DocumentIdChecks reproduces the trap on purpose.
+        if not f.is_file() or '/DocumentIdChecks/' in rel:
+            continue
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            s = line.strip()
+            if s.startswith('//'):
+                continue
+            if re.search(r'\.documentIdentifier\b', s):
+                problems.append(f'{rel}:{n}: {s}')
+    return problems
+
+
 def main(argv):
     selected = argv or sorted(RULES)
     failed = False
