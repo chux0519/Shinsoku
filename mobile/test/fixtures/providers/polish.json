@@ -1,0 +1,253 @@
+{
+ "description": "Polish via /chat/completions (Bailian base, OpenAI-compatible). `expected.text` is the polished text before the commit suffix; `expected.error` is the message the app throws and the keyboard reports as polishing failed (KB4: the keyboard then inserts the raw text).",
+ "cases": [
+  {
+   "name": "ok",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox",
+    "textTransformEnabled": "true"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Authorization": "Bearer example-key",
+     "Content-Type": "application/json"
+    },
+    "body": {
+     "model": "qwen-flash",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": "example",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "  Example polished text.\n"
+       },
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   }
+  },
+  {
+   "name": "trailing_slash_base",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1/",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox",
+    "textTransformEnabled": "true",
+    "bailianTextModel": "example-text-model"
+   },
+   "intent": "示例提示。",
+   "transcript": "示例原文",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Authorization": "Bearer example-key",
+     "Content-Type": "application/json"
+    },
+    "body": {
+     "model": "example-text-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "示例提示。\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "示例原文"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": "example",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "  Example polished text.\n"
+       },
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   }
+  },
+  {
+   "name": "empty_answer_keeps_transcript",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox",
+    "textTransformEnabled": "true"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Authorization": "Bearer example-key",
+     "Content-Type": "application/json"
+    },
+    "body": {
+     "model": "qwen-flash",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "choices": [
+      {
+       "message": {
+        "content": "   "
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "example raw text"
+   }
+  },
+  {
+   "name": "http_error_message",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox",
+    "textTransformEnabled": "true"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Authorization": "Bearer example-key",
+     "Content-Type": "application/json"
+    },
+    "body": {
+     "model": "qwen-flash",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 401,
+    "body": {
+     "error": {
+      "message": "Example invalid key.",
+      "type": "invalid_request_error"
+     }
+    }
+   },
+   "expected": {
+    "error": "Example invalid key."
+   }
+  },
+  {
+   "name": "http_error_without_message",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox",
+    "textTransformEnabled": "true"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Authorization": "Bearer example-key",
+     "Content-Type": "application/json"
+    },
+    "body": {
+     "model": "qwen-flash",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 503,
+    "body": {}
+   },
+   "expected": {
+    "error": "HTTP 503"
+   }
+  }
+ ]
+}
