@@ -10,3 +10,8 @@
 - K4 recovery journal started (t2ps, kb-k4-journal). K8 waits for CPU load to drop (load ~7.7/10 cores at 23:52).
 - 2026-12-06: research merged (#64, #67), issues #53–#59 closed. User decided redesign scope (plan decisions 7–10). K8 spike started (t2pt). Running: t2pg K2+K3, t2ps K4, t2pt K8.
 - 2026-12-06 13:xx: K2 #72 / K3 #73 reviewed: blocker = dev flavor (separate bundle id, App Group, keychain group) before the device check; sent to t2pg. K4 #71 reviewed: Duo stacked card pushes Record off screen; sent to t2ps. DESIGN §7 Recovered card + KB3 interrupted wording added.
+- **Pending user action (deferred by the user 2026-12-06):** tier B upgrade check of K2 (#72) on the user's
+  iPhone, steps in `K2-notes.md` "Device check". Needs the dev flavor from K2 first. Until then #72 (data
+  migration) is not merged to main; K3 (#73), K4 (#71) and the K5 UI work stack on an integration branch
+  `kb-inline-01-int` (main + #72 + #73 + #71) and land on main together after the check.
+- K6 (privacy/store/review text, Sonnet) started: t2pv, kb-k6-privacy. Running: t2pg K2 dev flavor, t2ps K4 fix, t2pt K8 spike, t2pv K6.
