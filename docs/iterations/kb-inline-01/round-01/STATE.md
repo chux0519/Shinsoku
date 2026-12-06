@@ -15,3 +15,23 @@
   migration) is not merged to main; K3 (#73), K4 (#71) and the K5 UI work stack on an integration branch
   `kb-inline-01-int` (main + #72 + #73 + #71) and land on main together after the check.
 - K6 (privacy/store/review text, Sonnet) started: t2pv, kb-k6-privacy. Running: t2pg K2 dev flavor, t2ps K4 fix, t2pt K8 spike, t2pv K6.
+- 2026-12-06 13:2x: integration branch `kb-inline-01-int` created; merged into it: #77 (K6 text), #72 (K2 + dev flavor), #73 (K3). potafree.net#11 (privacy page) open, not deployed. K6 worker ended. Running: t2pg K2 follow-up (URL scheme per flavor), t2ps K4 rebase onto int, t2pt K8 spike, t2pz K5a (new keyboard UI part 1).
+- 2026-12-06 13:50: #71 (K4), #80 (K5a) merged into kb-inline-01-int; KB7 now also pins the text after the caret (K5a U17). K8 step 2 running (t2pt). K5b next.
+- 2026-12-06 14:1x: #70 (K8 on-device, app + keyboard) merged into kb-inline-01-int; K8 worker ended. Only K5b (t2q0) running. M16 (AssetInventory status per process) added by K8; tier B must confirm the keyboard uses a model the app downloaded.
+- 2026-12-06 14:3x: #83 (K5b) merged into kb-inline-01-int — all code units K1–K6, K8 are on the integration branch; no workers running.
+  - Next (coordinator): simulator scene run of the keyboard on `kb-inline-01-int` (iPhone 17 sim) once the
+    simulator booted by Shinphony ("Shinphony comparison iPhone") is shut down; never boot while it runs.
+  - Next (user, deferred): K7 tier B on a physical iPhone with the dev flavor (net.potafree.shinsoku.dev):
+    K2 upgrade check (K2-notes.md), record in Notes/Messages, airplane mode → on-device / saved-for-later,
+    keyboard killed mid-recording → Recovered card, mic denied → app path, kill switch off, keyboard memory
+    numbers (mem marks), keyboard uses a model the app downloaded (M16), Duo hinge layout.
+  - After K7: merge `kb-inline-01-int` into main (data migration → user OK), deploy potafree.net#11 (user OK),
+    store text upload with the next release (user OK). Native read of new translations before release.
+- 2026-12-06 19:3x: simulator scene run on int: run 1 drove the stale release-id keyboard (two 'Shinsoku' keyboards); after uninstalling it, all three scenes fail to find the dev keyboard. Sim shut down and handed back to Shinphony (t255). K7s worker (t2q2) updates the scene tests (flavor-safe install, new UI, fake recorder for the sim).
+- 2026-12-06 21:xx: sim scenes on #86: Keyboard/InlineDictation/Live/ProfileIntent pass; ProfileKeyboard found a real crash (documentIdentifier nil → UUID bridge trap) fixed in #87 (merged into int); KB4/KB7 unknown-document wording added.
+- 2026-12-06 21:4x: **Simulator tier B passed** on kb-inline-01-int + #86 (head 4bd5811, iPhone 17 iOS 27.2): KeyboardSceneTests,
+  InlineDictationSceneTests (Debug-only scene fake recorder), LiveSceneTests, ProfileKeyboardSceneTests,
+  ProfileIntentSceneTests — all light + dark, no keyboard crash reports. Evidence: build/ui-review/kb-inline-01/round-01/sim-final/.
+  #86 merged into int. No workers, no extra worktrees, no simulator booted.
+- Remaining: K7 on a physical iPhone (user, deferred; list above), then merge int → main with the user's OK.
+- 2026-12-06 21:54: TestFlight 1.1.0 (24) uploaded from kb-tf-24 (= kb-inline-01-int + main, 0952a2e), M06 clean, delivery 2425aecd-0994-4b59-a527-af171fd7b3f3. Installing it over the App Store 1.0.0 runs the K2 key migration on the user's phone (= K2 upgrade check).
