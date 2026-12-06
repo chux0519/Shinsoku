@@ -77,6 +77,22 @@ enum KeyboardHostEdit: Equatable {
     case insert(String)
 }
 
+/// The host field's `UITextDocumentProxy.documentIdentifier`, read nil-safely.
+///
+/// UIKit imports the property as a non-optional `UUID`, but hosts can return nil (seen on iOS 27.2 in Safari's textarea
+/// right after Full Access was turned off: `UUID._unconditionallyBridgeFromObjectiveC` trapped in `textDidChange`).
+/// Reading it through Swift always bridges and traps on nil. This sends the Objective-C getter instead (`perform`,
+/// after `responds(to:)`) and takes the result as an optional `NSUUID`, so nil stays nil: "unknown document".
+/// Never read `.documentIdentifier` directly (review_lint R11).
+enum KeyboardDocumentId {
+    static func read(_ proxy: AnyObject) -> String? {
+        let getter = NSSelectorFromString("documentIdentifier")
+        guard let object = proxy as? NSObject, object.responds(to: getter),
+              let result = object.perform(getter) else { return nil }
+        return (result.takeUnretainedValue() as? NSUUID)?.uuidString
+    }
+}
+
 enum KeyboardInsertRules {
     /// Undo / swap expire after 10 min (Hisoyaka's cap), on top of the context check.
     static let lifetime: TimeInterval = 600
@@ -85,7 +101,8 @@ enum KeyboardInsertRules {
     /// same document, the text after the caret is what it was at the insert, within the lifetime. A host that reports less context than the text → false (never a blind
     /// delete count).
     static func canTakeBack(_ r: KeyboardInsertion, _ h: KeyboardHostSnapshot) -> Bool {
-        guard r.inField, r.documentId == h.documentId, h.now.timeIntervalSince(r.insertedAt) < lifetime,
+        // An unknown document (the host reported no identifier) is never "the same document" (K5a crash fix).
+        guard r.inField, r.documentId != nil, r.documentId == h.documentId, h.now.timeIntervalSince(r.insertedAt) < lifetime,
               h.now >= r.insertedAt, h.contextAfter == r.contextAfter else { return false }
         guard (h.selectedText ?? "").isEmpty, let before = h.contextBefore else { return false }
         let inserted = r.inserted

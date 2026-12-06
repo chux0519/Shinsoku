@@ -995,7 +995,9 @@ final class KeyboardViewController: UIInputViewController {
 
     // MARK: K5a dictation
 
-    private var currentDocument: String? { textDocumentProxy.documentIdentifier.uuidString }
+    /// nil = the host reported no document id (unknown): no Undo / swap / Redo there (KB7), and a dictation started in
+    /// a known document is dismissed when it turns unknown (KB4). `KeyboardDocumentId` explains the nil-safe read.
+    private var currentDocument: String? { KeyboardDocumentId.read(textDocumentProxy as AnyObject) }
 
     private var dictationActive: Bool { dictation.session.phase != .idle || reviewing || held != nil || replay != nil }
 
@@ -1512,11 +1514,11 @@ final class KeyboardViewController: UIInputViewController {
         loadViewIfNeeded()
         let now = Date()
         func inserted(_ polished: String?, _ spoken: String, variant spokenShown: Bool = false) {
-            var r = KeyboardInsertion(polished: polished, spoken: spoken, suffix: .space, documentId: nil, at: now,
+            var r = KeyboardInsertion(polished: polished, spoken: spoken, suffix: .space, documentId: "render", at: now,
                                       inField: false)
             if spokenShown { r.toggleInReview() }
             sceneSnapshot = KeyboardHostSnapshot(contextBefore: "Sure. " + r.inserted, contextAfter: "",
-                                                 selectedText: nil, documentId: nil, now: now)
+                                                 selectedText: nil, documentId: "render", now: now)
             record = KeyboardInsertRules.insert(r, sceneSnapshot!).0
         }
         dictationProfileName = "Dictation"
