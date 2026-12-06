@@ -147,7 +147,9 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
   No state shows "recording" while no track is live, and none is live while the state is not recording.
 - **KB3 Nothing heard is lost.** Every chunk is in the App Group recovery journal before it is sent to the
   provider. The journal of a dictation is deleted only after its text was inserted, or the user discarded it in
-  the app. After `kill`, the app offers the journal as "Recovered … Copy · Insert · Try again".
+  the app. After `kill`, the app offers the journal as "Recovered … Copy · Insert · Try again". An interrupted dictation
+  (`drop`) keeps its journal even though committed + pending were delivered, and the app labels it as partly
+  inserted.
 - **KB4 Insert once, into the field it was made for.** A finished dictation inserts exactly once: the polished
   text when polishing succeeds, otherwise the raw text with a status saying polishing failed. If the keyboard
   was dismissed or the host changed before the text is ready, nothing is inserted there; the text becomes the
