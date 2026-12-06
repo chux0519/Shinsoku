@@ -153,7 +153,9 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
 - **KB4 Insert once, into the field it was made for.** A finished dictation inserts exactly once: the polished
   text when polishing succeeds, otherwise the raw text with a status saying polishing failed. If the keyboard
   was dismissed or the host changed before the text is ready, nothing is inserted there; the text becomes the
-  latest dictation (Insert key, app) and the journal is kept per KB3.
+  latest dictation (Insert key, app) and the journal is kept per KB3. A dictation that failed after start (`drop`, key
+  rejected, offline without on-device) is held in the pane: nothing is inserted until the user taps Insert, and
+  its journal is kept until Insert or Dismiss (Retry replays the journal).
 - **KB5 Committed text only grows; a drop keeps it.** Inside the keyboard, L1 holds for the live preview, and on
   `drop` the dictation ends with committed + pending as its text (L2), never empty while words were shown.
 - **KB6 Keys stay in the keychain.** The keyboard reads provider keys only from the shared keychain access
