@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -302,7 +303,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Shinsoku를 탭하고 \'전체 접근 허용\'을 켜세요. 그래야 키보드가 최신 텍스트를 삽입할 수 있어요.';
+      'Shinsoku를 탭하고 \'전체 접근 허용\'을 켜세요. 그래야 키보드가 녹음하고 텍스트를 삽입할 수 있어요.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '왜 전체 접근이 필요한가요? 키보드에서 바로 음성 입력할 수 있도록, Shinsoku는 앱에 허용한 마이크 권한으로 녹음해요. 말하는 동안에만 오디오는 선택한 음성 인식 서비스로, 텍스트는 AI 서비스로 바로 전송돼요(이 iPhone에서 인식하면 네트워크를 쓰지 않아요). Potafree로는 아무것도 가지 않아요. 끝내지 못한 음성 입력은 삽입하거나 버릴 때까지 이 iPhone에 남아요. 설정에서 \'키보드에서 녹음\'을 끄면 키보드가 앱을 열어 녹음해요.';
 
   @override
   String get useInAppsSummary =>

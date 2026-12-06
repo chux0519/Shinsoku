@@ -24,10 +24,28 @@ To test, please add this Soniox key (created for App Review only, low quota):
   Settings > Recognition > Soniox > API key: {key}
 Then: Record tab > tap Record > speak > tap Stop. The text appears live and is cleaned up.
 
-Keyboard: Settings app > General > Keyboard > Keyboards > Add New Keyboard > Shinsoku, enable Allow Full Access.
-In any app, switch to Shinsoku; Record opens the app to record (keyboards cannot use the microphone), then
-return and tap Insert. The keyboard itself has no network code; Full Access lets it read the text, profiles
-and field rules the app shares through the App Group.
+THE KEYBOARD (Full Access)
+Add it: Settings app > General > Keyboard > Keyboards > Add New Keyboard > Shinsoku, enable Allow Full Access.
+In any text field, switch to Shinsoku with the globe key, tap Record, speak, stop: the text is inserted there.
+Why Full Access (RequestsOpenAccess):
+1. Microphone. A keyboard extension cannot open an audio session, so it records through a hidden WKWebView
+   (getUserMedia) under the Shinsoku app's microphone permission. The page is a local HTML string, every other
+   navigation is cancelled, and it loads nothing from the internet.
+2. Network. While the user dictates, the keyboard sends the audio straight to the speech provider the user set
+   up (Soniox or Bailian, with the user's own key) and the recognized text to the user's text-polishing service.
+   Alternatively, iOS on-device recognition (no network) is used; it is also the automatic offline path.
+   Nothing is sent to us: there is no Shinsoku server, no account and no analytics. Nothing is sent when the
+   user is not dictating.
+3. Shared storage. The app and the keyboard share profiles, field rules and the latest text in an App Group,
+   and the API keys in a keychain access group of the same team.
+Audio of a dictation that is not finished (for example the keyboard was closed) stays in the app's App Group on
+this iPhone, capped at 30 minutes / 200 MB / 72 hours, until it is inserted or discarded. The app shows it as
+"Recovered" with Copy / Insert / Try again.
+Kill switch: Settings > Keyboard > "Record inside the keyboard" (on by default). Off, or whenever recording in
+the keyboard cannot start, the keyboard opens the Shinsoku app to record (shinsoku://dictation) and the user
+returns and taps Insert. Without Full Access the keyboard asks the user to turn it on; the globe key still works.
+To test: do the Soniox step above, enable Full Access, open Notes, switch to Shinsoku, tap Record, speak,
+tap Stop: polished text is inserted. To see the fallback, turn the setting off and tap Record again.
 
 In-app purchase "Shinsoku Pro" (non-consumable, Family Sharing) unlocks custom profiles, per-app automatic
 switching (field rules and Shortcuts) and Desktop. Settings > Shinsoku Pro > Unlock / Restore Purchases.
@@ -77,6 +95,8 @@ def main():
     src = [x for x in ok(s, r, 'potasms')['included'] if x['type'] == 'appStoreReviewDetails'][0]['attributes']
     contact = {k: src[k] for k in ('contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail')}
     notes = NOTES.format(key=env_value('REVIEW_SONIOX_API_KEY'))
+    if len(notes) > 4000:
+        raise SystemExit(f'review notes too long: {len(notes)} > 4000')
     attrs = dict(contact, notes=notes, demoAccountRequired=False)
     print('review detail: contact copied (4 fields, not printed), notes', len(notes), 'chars (key not printed)')
     print('plan: attach build, set review detail, add version to a review submission (IAP must already be in it), submit')

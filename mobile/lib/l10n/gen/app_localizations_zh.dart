@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -299,7 +300,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keyboardStep2 => '轻点“添加新键盘”，然后选择 Shinsoku。';
 
   @override
-  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能插入你最新的文本。';
+  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能录音并插入你的文本。';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '为什么需要“完全访问”？为了让你直接在键盘里语音输入，Shinsoku 使用你授予 App 的麦克风权限录音。只在你说话时，音频直接发送到你选择的语音识别服务，文字直接发送到你的 AI 服务（在这台 iPhone 上识别则不联网）。不会发送给 Potafree。没说完的内容会保留在这台 iPhone 上，直到你插入或放弃。在设置中关闭“在键盘内录音”后，键盘会改为打开 App 来录音。';
 
   @override
   String get useInAppsSummary =>
@@ -1125,7 +1130,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get keyboardStep2 => '轻点“添加新键盘”，然后选择 Shinsoku。';
 
   @override
-  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能插入你最新的文本。';
+  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能录音并插入你的文本。';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '为什么需要“完全访问”？为了让你直接在键盘里语音输入，Shinsoku 使用你授予 App 的麦克风权限录音。只在你说话时，音频直接发送到你选择的语音识别服务，文字直接发送到你的 AI 服务（在这台 iPhone 上识别则不联网）。不会发送给 Potafree。没说完的内容会保留在这台 iPhone 上，直到你插入或放弃。在设置中关闭“在键盘内录音”后，键盘会改为打开 App 来录音。';
 
   @override
   String get useInAppsSummary =>
@@ -1951,7 +1960,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get keyboardStep2 => '點一下「新增鍵盤」，然後選擇 Shinsoku。';
 
   @override
-  String get keyboardStep3 => '點一下 Shinsoku，開啟「允許完整取用」，鍵盤才能插入你最新的文字。';
+  String get keyboardStep3 => '點一下 Shinsoku，開啟「允許完整取用」，鍵盤才能錄音並插入你的文字。';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '為什麼需要「完整取用」？為了讓你直接在鍵盤裡語音輸入，Shinsoku 使用你授予 App 的麥克風權限錄音。只在你說話時，音訊直接傳送到你選擇的語音辨識服務，文字直接傳送到你的 AI 服務（在這支 iPhone 上辨識則不連網）。不會傳送給 Potafree。沒說完的內容會保留在這支 iPhone 上，直到你插入或放棄。在設定中關閉「在鍵盤內錄音」後，鍵盤會改為開啟 App 來錄音。';
 
   @override
   String get useInAppsSummary =>

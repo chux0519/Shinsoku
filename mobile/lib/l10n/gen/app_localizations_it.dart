@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -316,7 +317,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Tocca Shinsoku e attiva “Consenti accesso completo”, così la tastiera può inserire il tuo testo più recente.';
+      'Tocca Shinsoku e attiva “Consenti accesso completo”, così la tastiera può registrare e inserire il tuo testo.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Perché l’accesso completo? Per farti dettare direttamente nella tastiera, Shinsoku registra con il permesso del microfono dato all’app. Solo mentre detti, l’audio va direttamente al fornitore di riconoscimento vocale scelto e il testo al tuo servizio IA, oppure il riconoscimento avviene su questo iPhone senza rete. Nulla va a Potafree. Una dettatura non conclusa resta su questo iPhone finché non la inserisci o la scarti. Se disattivi “Registra nella tastiera” nelle Impostazioni, la tastiera apre l’app per registrare.';
 
   @override
   String get useInAppsSummary =>

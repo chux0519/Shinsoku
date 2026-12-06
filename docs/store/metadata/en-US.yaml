@@ -2,7 +2,7 @@
 name: "Shinsoku"
 subtitle: "Voice keyboard & AI dictation"
 promotional_text: |
-  Fast, accurate voice typing for every app. Bring your own Soniox or Bailian key, pay the provider only for what you use, and unlock Pro once. No subscription.
+  Dictate right in the keyboard, in every app. Bring your own Soniox or Bailian key, pay the provider only for what you use, and unlock Pro once. No subscription.
 keywords: "speech,text,talk,dictate,transcribe,transcription,typing,rewrite,translate,notes,hands-free,mic"
 description: |
   Speak, and Shinsoku turns your voice into clean text, ready for whatever app you're typing in.
@@ -14,7 +14,7 @@ description: |
 
   FREE
   • Live text while you speak, editable in place when you stop
-  • A keyboard for every app: tap Record, speak, then insert the text
+  • A keyboard for every app: dictate right in it, without switching to the Shinsoku app
   • AI clean-up with built-in profiles: Dictation, Chat, Review and translation into English
   • Switch profiles in the app or right from the keyboard
   • Drafts: every recording is kept, ready to edit or copy
@@ -30,7 +30,7 @@ description: |
   • No account, no ads, no analytics
   • Audio and text go straight from your iPhone to the provider you chose, with your key
   • Your API keys stay on your device, in the iOS Keychain
-  • The keyboard sends nothing over the network. Full Access only lets it pick up the text you dictated in Shinsoku
+  • Dictating in the keyboard needs Full Access. Audio goes straight to your chosen speech provider and text to your chosen AI service, only while you dictate, or recognition runs on the iPhone with no network. Nothing goes to Potafree. An unfinished dictation stays on your iPhone until you insert or discard it. You can turn this off in Settings; the keyboard then opens the app instead
 
   GET STARTED
   1. Create an API key with Soniox or Bailian and add it in Settings.
@@ -39,7 +39,7 @@ description: |
 
   Which languages you can speak depends on your provider. Soniox recognizes dozens of languages, including English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese and Italian.
 whats_new: |
-  The first release of Shinsoku for iPhone.
+  Dictate right in the keyboard, without switching to the app.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
   record-live: "See your words as you speak"

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -317,7 +318,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Tippe auf Shinsoku und aktiviere „Vollen Zugriff erlauben“, damit die Tastatur deinen neuesten Text einfügen kann.';
+      'Tippe auf Shinsoku und aktiviere „Vollen Zugriff erlauben“, damit die Tastatur aufnehmen und deinen Text einfügen kann.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Warum Voller Zugriff? Damit du direkt in der Tastatur diktieren kannst, nimmt Shinsoku mit der Mikrofonberechtigung der App auf. Nur während des Diktats geht das Audio direkt an den gewählten Spracherkennungsanbieter und der Text an deinen KI-Dienst, oder die Erkennung läuft ohne Netzwerk auf diesem iPhone. Nichts geht an Potafree. Ein unfertiges Diktat bleibt auf diesem iPhone, bis du es einfügst oder verwirfst. Schaltest du „In der Tastatur aufnehmen“ in den Einstellungen aus, öffnet die Tastatur zum Aufnehmen stattdessen die App.';
 
   @override
   String get useInAppsSummary =>

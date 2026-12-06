@@ -402,9 +402,13 @@
   "@keyboardStep2": {
     "description": "Step 2. Use the exact iOS button name of this language."
   },
-  "keyboardStep3": "Tap Shinsoku and turn on Allow Full Access, so the keyboard can insert your latest text.",
+  "keyboardStep3": "Tap Shinsoku and turn on Allow Full Access, so the keyboard can record and insert your text.",
   "@keyboardStep3": {
     "description": "Step 3. Use the exact iOS switch name of this language."
+  },
+  "keyboardFullAccessWhy": "Why Full Access? To let you dictate right in the keyboard, Shinsoku records with the microphone permission you gave the app. Only while you dictate, the audio goes straight to the speech provider you chose and the text to your AI service, or recognition runs on this iPhone with no network. Nothing goes to Potafree. A dictation that is not finished stays on this iPhone until you insert or discard it. Turn off “Record inside the keyboard” in Settings and the keyboard opens the app to record instead.",
+  "@keyboardFullAccessWhy": {
+    "description": "Paragraph under the keyboard setup steps: why Full Access is needed, what is sent where, the kill switch. “Record inside the keyboard” is the Settings row name."
   },
   "useInAppsSummary": "Shinsoku can switch profile by itself when you open an app. Shortcuts watches for the app; Shinsoku sets the profile.",
   "@useInAppsSummary": {
