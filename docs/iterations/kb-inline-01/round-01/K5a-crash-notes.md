@@ -41,4 +41,4 @@ returned nil, and Swift's bridge traps on nil. `currentDocument` was the only re
 - Lint **R11** (new): no `.documentIdentifier` in `mobile/ios/**/*.swift` (comments and DocumentIdChecks excepted).
   Mutation: adding a direct read → 1 problem. Reading rule **M18**. Numbered R11/M18 because K7s (#86, not merged
   yet) takes R10/M17.
-- Build-only scene build + Release keyboard build: see the follow-up commit / report.
+- `tool/ios_keyboard_scene.sh --build-only` (Xcode 27.2): TEST BUILD SUCCEEDED, no new keyboard warnings. `xcodebuild -target ShinsokuKeyboard -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED. `review_lint.py`: all ok. Code state: e9b79cf.
