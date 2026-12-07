@@ -70,8 +70,6 @@
   "settingsModeStreaming": "Streaming",
   "settingsStreamingModel": "Streaming-ASR-Modell",
   "settingsBatchModel": "Qwen-ASR-Batchmodell",
-  "settingsPostProcessingModel": "OpenAI-Modell für Nachbearbeitung",
-  "settingsPostProcessingModelHelper": "Nur bei aktiver Text-Nachbearbeitung verwendet",
   "settingsBaseUrl": "OpenAI-kompatible Basis-URL",
   "settingsSectionPostProcessing": "Nachbearbeitung",
   "settingsPolishProvider": "Dienst",

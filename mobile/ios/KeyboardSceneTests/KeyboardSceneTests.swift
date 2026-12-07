@@ -283,3 +283,83 @@ final class InlineDictationSceneTests: SceneTestCase {
         check(ok, step, "\(step): should say '\(english)', says '\(element.exists ? element.label : "nothing")'")
     }
 }
+
+/// Tier-B scene for a retired post-processing model (polish-01 P4, invariant KB8).
+///
+/// Run by the coordinator only: `SCENE_TEST=KeyboardSceneTests/PolishModelSceneTests tool/ios_keyboard_scene.sh
+/// <UDID> <out-dir>`. Lives in this file so the test target needs no new project entry.
+///
+/// The Runner (Debug) is launched with `-ShinsokuSceneKeyboardFake on`, `-ShinsokuSceneKeyboardFakePolish
+/// model_unavailable` and `-ShinsokuScenePolishModel example-retired-model`: the Debug keyboard's fake polish fails
+/// as a retired model and writes the flag with the keyboard's real `KeychainKeys.writeModelUnavailable` (shared
+/// keychain group; the build must carry a team-prefixed group, else the write is refused and the Settings step
+/// fails — see the keyboard log line "scene fake polish: … flag written=").
+///
+/// Checks: Record → Stop → the spoken words are inserted as said (no polished text) and the status says "Model
+/// unavailable — change it in Shinsoku" (PHASE) → the app via `<scheme>://settings/post-processing` shows the
+/// warning for example-retired-model on the post-processing card (PHASE) → Browse opens the model sheet (PHASE;
+/// any end state: list, key rejected or network error).
+final class PolishModelSceneTests: SceneTestCase {
+    private enum Fake {
+        static let spoken = "Scene words from the keyboard"
+        static let polished = "Scene text, polished."
+        static let model = "example-retired-model"
+    }
+
+    func testRetiredModelScene() throws {
+        ensureKeyboardAdded()
+        setFullAccess(true)
+        shot("full-access-on")
+        addTeardownBlock { [unowned self] in
+            self.launchRunner(["-ShinsokuSceneKeyboardFake", "off", "-ShinsokuSceneKeyboardFakePolish", "reset",
+                               "-ShinsokuScenePolishModel", "reset", "-ShinsokuSceneRecordInKeyboard", "reset"],
+                              shotName: "runner-reset")
+            self.runner.terminate()
+            self.restoreSystemKeyboard()
+        }
+        launchRunner(["-ShinsokuSceneKeyboardFake", "on", "-ShinsokuSceneKeyboardFakePolish", "model_unavailable",
+                      "-ShinsokuScenePolishModel", Fake.model, "-ShinsokuSceneRecordInKeyboard", "reset",
+                      "-ShinsokuSceneResetSelection", "YES", "-ShinsokuSceneResetLatest", "YES"],
+                     shotName: "runner-retired-model")
+        runner.terminate()
+
+        // 1. Dictate in Safari: the polish fails as a retired model → the words as said + the status.
+        focusFieldWithShinsoku()
+        kb("kb.delete").press(forDuration: 2.0)
+        expectRecordKey("Record", step: "record-key-here")
+        tap(recordKey(), "record-tap")
+        require(kb("kb.stop"), "stop-key", timeout: 5)
+        let heard = waitUntil(timeout: 5) { ((self.kb("kb.pane").value as? String) ?? "").contains(Fake.spoken) }
+        check(heard, "pane-words", "pane: '\((kb("kb.pane").value as? String) ?? "nil")'")
+        tap(kb("kb.stop"), "stop-tap")
+        let inserted = waitUntil(timeout: 8) { self.fieldValue().contains(Fake.spoken) }
+        check(inserted, "inserted-as-said", "field '\(fieldValue())' (status '\(statusLine())')")
+        check(!fieldValue().contains(Fake.polished), "not-polished", "field '\(fieldValue())'")
+        require(statusText("Model unavailable — change it in Shinsoku"), "status-model-unavailable", timeout: 5)
+        print("SCENE inserted: field '\(fieldValue())' status '\(statusLine())'")
+        shot("keyboard-model-unavailable")
+
+        // 2. The app (English UI) at Settings › Post-processing: the warning names the retired model.
+        launchRunner([], shotName: "runner-relaunched")
+        openDeepLink(Self.appURL("settings/post-processing"), step: "settings-link")
+        check(runner.wait(for: .runningForeground, timeout: 15), "settings-link-foreground", "Shinsoku not in front")
+        let warning = runner.descendants(matching: .any).matching(NSPredicate(
+            format: "elementType != %lu AND label CONTAINS %@ AND label CONTAINS[c] 'unavailable'",
+            XCUIElement.ElementType.textField.rawValue, Fake.model
+        )).firstMatch
+        require(warning, "settings-warning", timeout: 10)
+        print("SCENE settings warning: '\(warning.label)'")
+        shot("settings-model-warning")
+
+        // 3. Browse → the model sheet opens and settles (list, or an error state without a key / network).
+        let browse = runner.buttons.matching(labelEquals: ["Browse models"]).firstMatch
+        tap(browse, "browse-tap")
+        let title = runner.descendants(matching: .any).matching(labelEquals: ["Models"]).firstMatch
+        require(title, "browse-sheet", timeout: 5)
+        let loading = runner.descendants(matching: .any).matching(labelEquals: ["Loading models…"]).firstMatch
+        _ = waitUntil(timeout: 15) { !loading.exists }
+        shot("browse-sheet")
+        runner.terminate()
+    }
+}
+

@@ -410,12 +410,19 @@ enum KeyboardSceneFake {
     nonisolated static let partial = "Scene words"
     nonisolated static let spoken = "Scene words from the keyboard"
     nonisolated static let polished = "Scene text, polished."
+    /// polish-01 P4: App Group string `scene.keyboardFakePolish`; `model_unavailable` makes the fake polish fail as a
+    /// retired model would (`retiredModel`), through the real flag write. Absent = polish succeeds.
+    static let polishModeKey = "scene.keyboardFakePolish"
+    nonisolated static let modelUnavailable = "model_unavailable"
+    nonisolated static let retiredModel = "example-retired-model"
 
     /// Read at each keyboard appearance (`refresh`), so a relaunched app can switch it between scenes.
     private(set) static var active = false
+    private(set) static var polishMode = ""
 
     static func refresh(_ defaults: UserDefaults? = ProfileGroup.defaults) {
         active = defaults?.bool(forKey: defaultsKey) ?? false
+        polishMode = defaults?.string(forKey: polishModeKey) ?? ""
     }
 }
 
@@ -506,7 +513,19 @@ final class KeyboardSceneFakeBackend: KeyboardDictationBackend {
     func cancelRecognition() { onEvent = nil }
 
     func polish(_ text: String, completion: @escaping (Result<String, Error>) -> Void) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { completion(.success(KeyboardSceneFake.polished)) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            let mode = MainActor.assumeIsolated { KeyboardSceneFake.polishMode }
+            guard mode == KeyboardSceneFake.modelUnavailable else {
+                return completion(.success(KeyboardSceneFake.polished))
+            }
+            // polish-01 P4: what ProviderDictationBackend does on a model-unavailable answer (real flag write).
+            let model = KeyboardSceneFake.retiredModel
+            let written = KeychainKeys.writeModelUnavailable(model)
+            Logger(subsystem: "net.potafree.shinsoku.keyboard", category: "scene")
+                .notice("scene fake polish: model unavailable, flag written=\(written)")
+            completion(.failure(ProviderWire.ProviderError(message: "Scene: model unavailable.",
+                                                           kind: .modelUnavailable, model: model)))
+        }
     }
 
     private func sendFinal() {

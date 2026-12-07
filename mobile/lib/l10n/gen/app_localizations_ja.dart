@@ -227,12 +227,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR一括モデル';
 
   @override
-  String get settingsPostProcessingModel => '後処理用OpenAIモデル';
-
-  @override
-  String get settingsPostProcessingModelHelper => 'テキストの後処理がオンのときだけ使います';
-
-  @override
   String get settingsBaseUrl => 'OpenAI互換のベースURL';
 
   @override

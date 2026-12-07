@@ -174,6 +174,10 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       fake: value(after: "-ShinsokuSceneKeyboardFake"),
       recordInKeyboard: value(after: "-ShinsokuSceneRecordInKeyboard")
     )
+    applyScenePolishArguments(
+      fakePolish: value(after: "-ShinsokuSceneKeyboardFakePolish"),
+      model: value(after: "-ShinsokuScenePolishModel")
+    )
   }
 
   /// kb-inline-01 K7s scene hooks: `-ShinsokuSceneKeyboardFake on|off` sets / removes the App Group bool
@@ -201,6 +205,51 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     log.notice(
       "scene keyboard: fake=\(fake ?? "-", privacy: .public) recordInKeyboard=\(recordInKeyboard ?? "-", privacy: .public) synchronize=\(synced)"
     )
+  }
+
+  /// polish-01 P4 scene hooks: `-ShinsokuSceneKeyboardFakePolish model_unavailable|reset` sets / removes the App
+  /// Group string `scene.keyboardFakePolish` (the Debug keyboard's fake polish then fails as a retired model);
+  /// `-ShinsokuScenePolishModel <id>|reset` writes the post-processing model `provider_settings.polishModel` into the
+  /// shared keychain group (pinned, M14) as Settings would, or removes it together with the keyboard's flag
+  /// `provider_settings.polishModelUnavailable`. Never touches a key.
+  private static func applyScenePolishArguments(fakePolish: String?, model: String?) {
+    if let fakePolish, let shared = ProfileGroup.defaults {
+      if fakePolish == "reset" {
+        shared.removeObject(forKey: "scene.keyboardFakePolish")
+      } else {
+        shared.set(fakePolish, forKey: "scene.keyboardFakePolish")
+      }
+      log.notice("scene fake polish: \(fakePolish, privacy: .public) synchronize=\(shared.synchronize())")
+    }
+    guard let model else { return }
+    guard let group = KeychainGroupChannel.groups()?["shared"] else {
+      log.error("scene polish model: no shared keychain group in this build")
+      return
+    }
+    func item(_ account: String) -> [CFString: Any] {
+      [
+        kSecClass: kSecClassGenericPassword,
+        kSecAttrService: "flutter_secure_storage_service",
+        kSecAttrAccount: account,
+        kSecAttrAccessGroup: group,
+      ]
+    }
+    if model == "reset" {
+      let a = SecItemDelete(item("provider_settings.polishModel") as CFDictionary)
+      let b = SecItemDelete(item("provider_settings.polishModelUnavailable") as CFDictionary)
+      log.notice("scene polish model reset: status=\(a) flag=\(b)")
+      return
+    }
+    let data = Data(model.utf8)
+    var status = SecItemUpdate(item("provider_settings.polishModel") as CFDictionary,
+                               [kSecValueData: data] as CFDictionary)
+    if status == errSecItemNotFound {
+      var add = item("provider_settings.polishModel")
+      add[kSecValueData] = data
+      add[kSecAttrAccessible] = kSecAttrAccessibleWhenUnlocked
+      status = SecItemAdd(add as CFDictionary, nil)
+    }
+    log.notice("scene polish model: \(model, privacy: .public) status=\(status)")
   }
 
   /// release-01 R3 scene hook: `-ShinsokuSceneResetProfiles YES` deletes Dart's stored profile list

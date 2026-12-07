@@ -536,18 +536,6 @@ abstract class AppLocalizations {
   /// **'Qwen-ASR batch model'**
   String get settingsBatchModel;
 
-  /// Field label for the text model used for post-processing.
-  ///
-  /// In en, this message translates to:
-  /// **'Post-processing OpenAI model'**
-  String get settingsPostProcessingModel;
-
-  /// Helper text under the post-processing model field.
-  ///
-  /// In en, this message translates to:
-  /// **'Used only when Text post-processing is on'**
-  String get settingsPostProcessingModelHelper;
-
   /// Field label for the API address.
   ///
   /// In en, this message translates to:

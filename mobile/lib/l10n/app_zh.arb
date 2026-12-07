@@ -70,8 +70,6 @@
   "settingsModeStreaming": "流式",
   "settingsStreamingModel": "流式 ASR 模型",
   "settingsBatchModel": "Qwen-ASR 批量模型",
-  "settingsPostProcessingModel": "后处理 OpenAI 模型",
-  "settingsPostProcessingModelHelper": "仅在开启文本后处理时使用",
   "settingsBaseUrl": "OpenAI 兼容的 Base URL",
   "settingsSectionPostProcessing": "后处理",
   "settingsPolishProvider": "服务商",

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
@@ -42,6 +43,7 @@ class SettingsView extends StatefulWidget {
     this.polishModelCache,
     this.polishModelsLoader,
     this.polishFlaggedModel,
+    this.revealPostProcessing,
     super.key,
   });
 
@@ -80,6 +82,10 @@ class SettingsView extends StatefulWidget {
   final PolishModelsLoader? polishModelsLoader;
   final String? polishFlaggedModel;
 
+  /// Each change scrolls the page to the post-processing card (deep link
+  /// `settings/post-processing`).
+  final ValueListenable<int>? revealPostProcessing;
+
   @override
   State<SettingsView> createState() => _SettingsViewState();
 }
@@ -98,6 +104,8 @@ class _SettingsViewState extends State<SettingsView> {
   late final TextEditingController _bailianBaseController;
   late final TextEditingController _bailianKeyController;
   final _polish = PolishForm();
+  final _scroll = ScrollController();
+  final _polishKey = GlobalKey();
   late final TextEditingController _bailianAsrModelController;
   late final TextEditingController bailianRealtimeUrlController;
   late final TextEditingController bailianRealtimeModelController;
@@ -110,6 +118,10 @@ class _SettingsViewState extends State<SettingsView> {
     _bailianBaseController = TextEditingController();
     _bailianKeyController = TextEditingController();
     _polish.addListener(_refreshPostProcessingModelLabel);
+    widget.revealPostProcessing?.addListener(_reveal);
+    if ((widget.revealPostProcessing?.value ?? 0) > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
+    }
     _bailianAsrModelController = TextEditingController();
     bailianRealtimeUrlController = TextEditingController();
     bailianRealtimeModelController = TextEditingController();
@@ -129,6 +141,8 @@ class _SettingsViewState extends State<SettingsView> {
   @override
   void dispose() {
     _polish.removeListener(_refreshPostProcessingModelLabel);
+    widget.revealPostProcessing?.removeListener(_reveal);
+    _scroll.dispose();
     _polish.dispose();
     _bailianBaseController.dispose();
     _bailianKeyController.dispose();
@@ -138,6 +152,24 @@ class _SettingsViewState extends State<SettingsView> {
     _sonioxKeyController.dispose();
     _sonioxModelController.dispose();
     super.dispose();
+  }
+
+  /// Scrolls until the (lazily built) card exists, then brings it to the top.
+  Future<void> _reveal() async {
+    for (var i = 0; i < 30 && mounted; i++) {
+      final target = _polishKey.currentContext;
+      if (target != null && target.mounted) {
+        await Scrollable.ensureVisible(target, alignment: 0.02);
+        return;
+      }
+      if (_scroll.hasClients) {
+        final p = _scroll.position;
+        _scroll.jumpTo(
+          (p.pixels + p.viewportDimension * 0.6).clamp(0, p.maxScrollExtent),
+        );
+      }
+      await WidgetsBinding.instance.endOfFrame;
+    }
   }
 
   void _refreshPostProcessingModelLabel() {
@@ -231,6 +263,7 @@ class _SettingsViewState extends State<SettingsView> {
     const fieldGap = SizedBox(height: SkSpace.m);
 
     return SkPage(
+      controller: _scroll,
       title: l.settingsTitle,
       children: [
         // pricing-01: first, so Restore Purchases is easy to find.
@@ -383,6 +416,7 @@ class _SettingsViewState extends State<SettingsView> {
         ),
         gap,
         PostProcessingSection(
+          key: _polishKey,
           form: _polish,
           recognitionKey: () => _bailianKeyController.text,
           cache: widget.polishModelCache,

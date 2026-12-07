@@ -2,6 +2,8 @@
 - Done: research #91 (PR #94); plan + decisions confirmed; Bailian probe. P1 merged (#100). **P2** on
   `polish-01-p2` (PR into `kb-inline-01-int`): 404 split (endpointNotFound) from the #100 review, Settings
   post-processing card, Browse sheet, Test, l10n, renders — see P2-notes.md.
+- P2 merged (#101). Cleanup PR: unused settingsPostProcessingModel* strings removed; P4 scene
+  `KeyboardSceneTests/PolishModelSceneTests` + `settings/post-processing` link (P4-scene-notes.md), build-only OK.
 - In progress: none (worker waits for review).
 - Next: coordinator review of P2 → tier B (keyboard flag write → app read; P4 simulator scene) → TestFlight on request.
 - Open: DESIGN call on the sheet list surface (P2-notes); preset default model ids unverified.

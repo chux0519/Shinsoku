@@ -227,12 +227,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR 일괄 모델';
 
   @override
-  String get settingsPostProcessingModel => '후처리 OpenAI 모델';
-
-  @override
-  String get settingsPostProcessingModelHelper => '텍스트 후처리가 켜져 있을 때만 사용';
-
-  @override
   String get settingsBaseUrl => 'OpenAI 호환 기본 URL';
 
   @override
