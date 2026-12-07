@@ -302,4 +302,48 @@ void main() {
     expect(saved!.effectivePolishKey, 'example-key');
     expect(saved!.bailianTextModel, 'qwen3.5-flash', reason: 'legacy kept');
   });
+
+  testWidgets('the settings/post-processing link scrolls to the card', (
+    tester,
+  ) async {
+    final reveal = ValueNotifier<int>(0);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildSkTheme(Brightness.light),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SettingsView(
+            microphoneAllowed: true,
+            keyboardExtensionEnabled: false,
+            cloudProcessingEnabled: true,
+            providerSettings: ProviderSettings.defaults(),
+            providerSettingsLoading: false,
+            providerSettingsSaving: false,
+            onMicrophonePressed: () {},
+            onKeyboardChanged: (_) {},
+            onCloudProcessingChanged: (_) {},
+            onProviderSettingsSaved: (_) async {},
+            polishModelCache: _MemoryCache(),
+            polishFlaggedModel: '',
+            revealPostProcessing: reveal,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final browse = find.byKey(const ValueKey('polish-browse'));
+    bool onScreen() =>
+        browse.evaluate().isNotEmpty &&
+        tester.getRect(browse).bottom <=
+            tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    expect(onScreen(), isFalse);
+    reveal.value++;
+    await tester.pumpAndSettle();
+    expect(onScreen(), isTrue);
+    expect(
+      tester.getRect(find.byKey(const ValueKey('polish-provider'))).top,
+      lessThan(160),
+    );
+  });
 }

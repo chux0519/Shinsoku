@@ -126,7 +126,8 @@ class PostProcessingSection extends StatefulWidget {
   State<PostProcessingSection> createState() => _PostProcessingSectionState();
 }
 
-class _PostProcessingSectionState extends State<PostProcessingSection> {
+class _PostProcessingSectionState extends State<PostProcessingSection>
+    with WidgetsBindingObserver {
   bool _showKey = false;
   PolishModelList? _list;
   String? _listKey;
@@ -143,20 +144,33 @@ class _PostProcessingSectionState extends State<PostProcessingSection> {
     form.addListener(_changed);
     _flagged = widget.flaggedModel ?? '';
     if (widget.flaggedModel == null) {
-      unawaited(
-        ProviderSettingsStore()
-            .readModelUnavailable()
-            .then((m) {
-              if (mounted) setState(() => _flagged = m);
-            })
-            .catchError((Object _) {}),
-      );
+      WidgetsBinding.instance.addObserver(this);
+      _readFlag();
     }
     unawaited(_loadCached());
   }
 
+  /// The keyboard writes the flag while the app is in the background: read it
+  /// again whenever the app comes back.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _readFlag();
+  }
+
+  void _readFlag() {
+    unawaited(
+      ProviderSettingsStore()
+          .readModelUnavailable()
+          .then((m) {
+            if (mounted) setState(() => _flagged = m);
+          })
+          .catchError((Object _) {}),
+    );
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     form.removeListener(_changed);
     super.dispose();
   }

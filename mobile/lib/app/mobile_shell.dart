@@ -304,6 +304,16 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     if (uri.host == 'dictation' || uri.pathSegments.contains('dictation')) {
       // PR1: the keyboard passes the profile it showed.
       await _handleKeyboardRecordRequest(uri.queryParameters['profile']);
+    } else if (uri.host == 'settings' &&
+        uri.pathSegments.length == 1 &&
+        uri.pathSegments.single == 'post-processing') {
+      if (!mounted) return;
+      if (_linkedSettingsPage != null) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+        _linkedSettingsPage = null;
+      }
+      _selectTab(3);
+      _revealPostProcessing.value++;
     } else if (uri.host == 'settings' && uri.pathSegments.length == 1) {
       await _openSettingsPage(uri.pathSegments.single);
     }
@@ -311,6 +321,10 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
 
   /// Sub-pages reachable by `<scheme>://settings/<page>` (scheme per flavor). Unknown pages are ignored.
   static const settingsLinkPages = {'field-rules', 'use-in-apps'};
+
+  /// polish-01: `<scheme>://settings/post-processing` selects Settings and
+  /// scrolls to the post-processing card (a removed model's warning).
+  final _revealPostProcessing = ValueNotifier<int>(0);
 
   /// `<scheme>://settings/field-rules` and `<scheme>://settings/use-in-apps`: select the Settings tab and push
   /// the page, as tapping its row does. The host can deliver one link more than once (openURL, its retry,
@@ -1242,6 +1256,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         fieldRules: _fieldRules,
         onFieldRulesChanged: _saveFieldRules,
         onOpenShortcuts: openShortcutsApp,
+        revealPostProcessing: _revealPostProcessing,
       ),
     ];
 

@@ -39,6 +39,8 @@ read -r -a SIGN_ARGS <<<"${SCENE_SIGN_ARGS:-$DEFAULT_SIGN_ARGS}"
 # release-01 R3 (App Store keyboard frames in Messages, else Safari's start page; zh-Hans only): SCENE_TEST=KeyboardSceneTests/StoreSceneTests
 # kb-inline-01 K7s (Record inside the keyboard with the Debug scene fake; kill switch off → the app):
 # SCENE_TEST=KeyboardSceneTests/InlineDictationSceneTests
+# polish-01 P4 (retired post-processing model: keyboard status, the flag, Settings warning, Browse):
+# SCENE_TEST=KeyboardSceneTests/PolishModelSceneTests
 # (TEST_RUNNER_STORE_LOCALES limits the locales).
 SCENE_TEST=${SCENE_TEST:-KeyboardSceneTests/KeyboardSceneTests}
 # SCENE_STATUS_BAR=clean: 9:41, full bars, charged battery for the run (simctl status_bar override, cleared on exit).
