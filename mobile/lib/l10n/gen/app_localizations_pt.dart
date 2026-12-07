@@ -234,14 +234,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsBatchModel => 'Modelo em lote do Qwen-ASR';
 
   @override
-  String get settingsPostProcessingModel =>
-      'Modelo OpenAI de pós-processamento';
-
-  @override
-  String get settingsPostProcessingModelHelper =>
-      'Usado só com o pós-processamento de texto ativado';
-
-  @override
   String get settingsBaseUrl => 'URL base compatível com OpenAI';
 
   @override
@@ -1386,14 +1378,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsBatchModel => 'Modelo em lote do Qwen-ASR';
-
-  @override
-  String get settingsPostProcessingModel =>
-      'Modelo OpenAI de pós-processamento';
-
-  @override
-  String get settingsPostProcessingModelHelper =>
-      'Usado só com o pós-processamento de texto ativado';
 
   @override
   String get settingsBaseUrl => 'URL base compatível com OpenAI';

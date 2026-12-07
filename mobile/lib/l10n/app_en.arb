@@ -301,14 +301,6 @@
   "@settingsBatchModel": {
     "description": "Field label for the batch recognition model name."
   },
-  "settingsPostProcessingModel": "Post-processing OpenAI model",
-  "@settingsPostProcessingModel": {
-    "description": "Field label for the text model used for post-processing."
-  },
-  "settingsPostProcessingModelHelper": "Used only when Text post-processing is on",
-  "@settingsPostProcessingModelHelper": {
-    "description": "Helper text under the post-processing model field."
-  },
   "settingsBaseUrl": "OpenAI-compatible base URL",
   "@settingsBaseUrl": {
     "description": "Field label for the API address."

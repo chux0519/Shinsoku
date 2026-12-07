@@ -225,12 +225,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR 批量模型';
 
   @override
-  String get settingsPostProcessingModel => '后处理 OpenAI 模型';
-
-  @override
-  String get settingsPostProcessingModelHelper => '仅在开启文本后处理时使用';
-
-  @override
   String get settingsBaseUrl => 'OpenAI 兼容的 Base URL';
 
   @override
@@ -1298,12 +1292,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsBatchModel => 'Qwen-ASR 批量模型';
 
   @override
-  String get settingsPostProcessingModel => '后处理 OpenAI 模型';
-
-  @override
-  String get settingsPostProcessingModelHelper => '仅在开启文本后处理时使用';
-
-  @override
   String get settingsBaseUrl => 'OpenAI 兼容的 Base URL';
 
   @override
@@ -2369,12 +2357,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsBatchModel => 'Qwen-ASR 批次模型';
-
-  @override
-  String get settingsPostProcessingModel => '後處理 OpenAI 模型';
-
-  @override
-  String get settingsPostProcessingModelHelper => '僅在開啟文字後處理時使用';
 
   @override
   String get settingsBaseUrl => 'OpenAI 相容的 Base URL';

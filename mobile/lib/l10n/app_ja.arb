@@ -70,8 +70,6 @@
   "settingsModeStreaming": "ストリーミング",
   "settingsStreamingModel": "ストリーミングASRモデル",
   "settingsBatchModel": "Qwen-ASR一括モデル",
-  "settingsPostProcessingModel": "後処理用OpenAIモデル",
-  "settingsPostProcessingModelHelper": "テキストの後処理がオンのときだけ使います",
   "settingsBaseUrl": "OpenAI互換のベースURL",
   "settingsSectionPostProcessing": "後処理",
   "settingsPolishProvider": "サービス",

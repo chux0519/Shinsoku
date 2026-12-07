@@ -236,13 +236,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR-Batchmodell';
 
   @override
-  String get settingsPostProcessingModel => 'OpenAI-Modell für Nachbearbeitung';
-
-  @override
-  String get settingsPostProcessingModelHelper =>
-      'Nur bei aktiver Text-Nachbearbeitung verwendet';
-
-  @override
   String get settingsBaseUrl => 'OpenAI-kompatible Basis-URL';
 
   @override

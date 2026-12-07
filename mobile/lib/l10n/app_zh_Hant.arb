@@ -70,8 +70,6 @@
   "settingsModeStreaming": "串流",
   "settingsStreamingModel": "串流 ASR 模型",
   "settingsBatchModel": "Qwen-ASR 批次模型",
-  "settingsPostProcessingModel": "後處理 OpenAI 模型",
-  "settingsPostProcessingModelHelper": "僅在開啟文字後處理時使用",
   "settingsBaseUrl": "OpenAI 相容的 Base URL",
   "settingsSectionPostProcessing": "後處理",
   "settingsPolishProvider": "服務商",
