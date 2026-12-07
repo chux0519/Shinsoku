@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -233,6 +232,135 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsBaseUrl => 'OpenAI 兼容的 Base URL';
+
+  @override
+  String get settingsSectionPostProcessing => '后处理';
+
+  @override
+  String get settingsPolishProvider => '服务商';
+
+  @override
+  String get settingsPolishProviderCustom => '自定义（兼容 OpenAI）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '后处理服务商';
+
+  @override
+  String get settingsPolishSameKey => '与语音识别使用同一密钥';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '使用上方的 Bailian API 密钥';
+
+  @override
+  String get settingsPolishModel => '模型';
+
+  @override
+  String get settingsPolishBrowse => '浏览模型';
+
+  @override
+  String get settingsPolishTest => '测试';
+
+  @override
+  String get settingsPolishTesting => '正在测试…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '“$model”已回应。后处理可以使用。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '测试失败';
+
+  @override
+  String get settingsPolishBaseInvalid => '请输入以 https:// 开头的地址';
+
+  @override
+  String get settingsPolishBaseInsecure => '未加密的 http 只能用于本地网络中的服务器。请使用 https。';
+
+  @override
+  String get settingsPolishBaseNoVersion => '地址中没有版本（如 /v1）。大多数服务商都需要。';
+
+  @override
+  String get settingsPolishBaseLocal => '本地服务器：可在 App 中使用。键盘无法连接，会按原话插入。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '你的密钥和听写文本会发送到 $host。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '“$model”不在此服务商的列表中。请选择其他模型。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近一次听写时“$model”不可用。请选择其他模型。';
+  }
+
+  @override
+  String get polishModelsTitle => '模型';
+
+  @override
+  String get polishModelsSearch => '搜索或输入模型 ID';
+
+  @override
+  String polishModelsUse(String id) {
+    return '使用“$id”';
+  }
+
+  @override
+  String get polishModelsShowAll => '显示全部模型';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已隐藏 $count 个：语音、图像或嵌入模型',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '刷新';
+
+  @override
+  String get polishModelsLoading => '正在加载模型…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的列表';
+  }
+
+  @override
+  String get polishModelsEmpty => '没有匹配的模型。仍可使用你输入的 ID。';
+
+  @override
+  String get polishModelsErrKey => '服务商未接受该密钥。请检查后刷新。';
+
+  @override
+  String get polishModelsErrNoList => '此服务商没有模型列表。请输入模型 ID。';
+
+  @override
+  String get polishModelsErrTimeout => '加载模型列表超时。请重试。';
+
+  @override
+  String get polishModelsErrNetwork => '无法连接服务商。请检查网络连接。';
+
+  @override
+  String get polishModelsErrOther => '无法加载模型列表。请输入模型 ID 或重试。';
+
+  @override
+  String get polishModelsReasoning => '推理';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K 上下文';
+  }
 
   @override
   String get settingsRealtimeUrl => '实时 WebSocket URL';
@@ -544,6 +672,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String failureModelUnavailable(String model) {
     return '模型“$model”已不可用。请在设置中选择其他模型。';
   }
+
+  @override
+  String get failurePolishEndpointNotFound => '后处理服务器找不到这个地址。请在设置中检查基础 URL。';
 
   @override
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
@@ -1176,6 +1307,135 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsBaseUrl => 'OpenAI 兼容的 Base URL';
 
   @override
+  String get settingsSectionPostProcessing => '后处理';
+
+  @override
+  String get settingsPolishProvider => '服务商';
+
+  @override
+  String get settingsPolishProviderCustom => '自定义（兼容 OpenAI）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '后处理服务商';
+
+  @override
+  String get settingsPolishSameKey => '与语音识别使用同一密钥';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '使用上方的 Bailian API 密钥';
+
+  @override
+  String get settingsPolishModel => '模型';
+
+  @override
+  String get settingsPolishBrowse => '浏览模型';
+
+  @override
+  String get settingsPolishTest => '测试';
+
+  @override
+  String get settingsPolishTesting => '正在测试…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '“$model”已回应。后处理可以使用。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '测试失败';
+
+  @override
+  String get settingsPolishBaseInvalid => '请输入以 https:// 开头的地址';
+
+  @override
+  String get settingsPolishBaseInsecure => '未加密的 http 只能用于本地网络中的服务器。请使用 https。';
+
+  @override
+  String get settingsPolishBaseNoVersion => '地址中没有版本（如 /v1）。大多数服务商都需要。';
+
+  @override
+  String get settingsPolishBaseLocal => '本地服务器：可在 App 中使用。键盘无法连接，会按原话插入。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '你的密钥和听写文本会发送到 $host。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '“$model”不在此服务商的列表中。请选择其他模型。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近一次听写时“$model”不可用。请选择其他模型。';
+  }
+
+  @override
+  String get polishModelsTitle => '模型';
+
+  @override
+  String get polishModelsSearch => '搜索或输入模型 ID';
+
+  @override
+  String polishModelsUse(String id) {
+    return '使用“$id”';
+  }
+
+  @override
+  String get polishModelsShowAll => '显示全部模型';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已隐藏 $count 个：语音、图像或嵌入模型',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '刷新';
+
+  @override
+  String get polishModelsLoading => '正在加载模型…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的列表';
+  }
+
+  @override
+  String get polishModelsEmpty => '没有匹配的模型。仍可使用你输入的 ID。';
+
+  @override
+  String get polishModelsErrKey => '服务商未接受该密钥。请检查后刷新。';
+
+  @override
+  String get polishModelsErrNoList => '此服务商没有模型列表。请输入模型 ID。';
+
+  @override
+  String get polishModelsErrTimeout => '加载模型列表超时。请重试。';
+
+  @override
+  String get polishModelsErrNetwork => '无法连接服务商。请检查网络连接。';
+
+  @override
+  String get polishModelsErrOther => '无法加载模型列表。请输入模型 ID 或重试。';
+
+  @override
+  String get polishModelsReasoning => '推理';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K 上下文';
+  }
+
+  @override
   String get settingsRealtimeUrl => '实时 WebSocket URL';
 
   @override
@@ -1485,6 +1745,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String failureModelUnavailable(String model) {
     return '模型“$model”已不可用。请在设置中选择其他模型。';
   }
+
+  @override
+  String get failurePolishEndpointNotFound => '后处理服务器找不到这个地址。请在设置中检查基础 URL。';
 
   @override
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
@@ -2117,6 +2380,135 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsBaseUrl => 'OpenAI 相容的 Base URL';
 
   @override
+  String get settingsSectionPostProcessing => '後處理';
+
+  @override
+  String get settingsPolishProvider => '服務商';
+
+  @override
+  String get settingsPolishProviderCustom => '自訂（相容 OpenAI）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '後處理服務商';
+
+  @override
+  String get settingsPolishSameKey => '與語音辨識使用同一金鑰';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '使用上方的 Bailian API 金鑰';
+
+  @override
+  String get settingsPolishModel => '模型';
+
+  @override
+  String get settingsPolishBrowse => '瀏覽模型';
+
+  @override
+  String get settingsPolishTest => '測試';
+
+  @override
+  String get settingsPolishTesting => '正在測試…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '「$model」已回應。後處理可以使用。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '測試失敗';
+
+  @override
+  String get settingsPolishBaseInvalid => '請輸入以 https:// 開頭的位址';
+
+  @override
+  String get settingsPolishBaseInsecure => '未加密的 http 只能用於區域網路中的伺服器。請使用 https。';
+
+  @override
+  String get settingsPolishBaseNoVersion => '位址中沒有版本（如 /v1）。大多數服務商都需要。';
+
+  @override
+  String get settingsPolishBaseLocal => '本地伺服器：可在 App 中使用。鍵盤無法連線，會按原話插入。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '你的金鑰和聽寫文字會傳送到 $host。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '「$model」不在此服務商的列表中。請選擇其他模型。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近一次聽寫時「$model」無法使用。請選擇其他模型。';
+  }
+
+  @override
+  String get polishModelsTitle => '模型';
+
+  @override
+  String get polishModelsSearch => '搜尋或輸入模型 ID';
+
+  @override
+  String polishModelsUse(String id) {
+    return '使用「$id」';
+  }
+
+  @override
+  String get polishModelsShowAll => '顯示全部模型';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已隱藏 $count 個：語音、影像或嵌入模型',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '重新整理';
+
+  @override
+  String get polishModelsLoading => '正在載入模型…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的列表';
+  }
+
+  @override
+  String get polishModelsEmpty => '沒有符合的模型。仍可使用你輸入的 ID。';
+
+  @override
+  String get polishModelsErrKey => '服務商不接受此金鑰。請檢查後重新整理。';
+
+  @override
+  String get polishModelsErrNoList => '此服務商沒有模型列表。請輸入模型 ID。';
+
+  @override
+  String get polishModelsErrTimeout => '載入模型列表逾時。請再試一次。';
+
+  @override
+  String get polishModelsErrNetwork => '無法連線到服務商。請檢查網路連線。';
+
+  @override
+  String get polishModelsErrOther => '無法載入模型列表。請輸入模型 ID 或再試一次。';
+
+  @override
+  String get polishModelsReasoning => '推理';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K 上下文';
+  }
+
+  @override
   String get settingsRealtimeUrl => '即時 WebSocket URL';
 
   @override
@@ -2427,6 +2819,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String failureModelUnavailable(String model) {
     return '模型「$model」已無法使用。請在設定中選擇其他模型。';
   }
+
+  @override
+  String get failurePolishEndpointNotFound => '後處理伺服器找不到這個位址。請在設定中檢查基礎 URL。';
 
   @override
   String get failureQuota => '服務表示額度已用完或請求過多。請檢查你的帳號。';

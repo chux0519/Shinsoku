@@ -1,10 +1,10 @@
 # polish-01 round 01 — STATE (2026-12-07)
-- Done: research #91 (PR #94); plan + decisions confirmed; Bailian probe. **P1** (settings model + migration,
-  Dart + Swift polish client with quirks, shared fixtures, model-unavailable handling, keyboard status) on
-  `polish-01-p1`, PR into `kb-inline-01-int` — see P1-notes.md.
-- In progress: P2 (Settings UI: own card, presets, base warnings, key, model Browse sheet, Test, l10n, renders) on
-  `polish-01-p2` from P1.
-- Next: coordinator review of P1 → P2 → P4 simulator scene → TestFlight on request.
-- Open: flag write/read through the real keychain needs a tier-B check (P1-notes "Not verified").
-- Verify: `cd mobile && flutter test test/services/provider_fixtures_test.dart test/services/polish_provider_test.dart`;
-  `mobile/ios/ShinsokuKeyboard/ClientChecks/run.sh`; `KeychainChecks/run.sh`.
+- Done: research #91 (PR #94); plan + decisions confirmed; Bailian probe. P1 merged (#100). **P2** on
+  `polish-01-p2` (PR into `kb-inline-01-int`): 404 split (endpointNotFound) from the #100 review, Settings
+  post-processing card, Browse sheet, Test, l10n, renders — see P2-notes.md.
+- In progress: none (worker waits for review).
+- Next: coordinator review of P2 → tier B (keyboard flag write → app read; P4 simulator scene) → TestFlight on request.
+- Open: DESIGN call on the sheet list surface (P2-notes); preset default model ids unverified.
+- Verify: `cd mobile && flutter test test/services/polish_models_test.dart test/features/post_processing_section_test.dart
+  test/services/provider_fixtures_test.dart`; `mobile/ios/ShinsokuKeyboard/ClientChecks/run.sh`;
+  `tool/host_review.sh polish-01/round-01/p2 settings-polish,settings-polish-custom,settings-polish-lan,polish-models,polish-models-search,polish-models-error`.

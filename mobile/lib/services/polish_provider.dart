@@ -284,6 +284,10 @@ enum PolishFailureKind {
   /// 401/403.
   keyRejected,
 
+  /// 404 that does not name the model: wrong base URL (no flag, no model
+  /// warning).
+  endpointNotFound,
+
   /// A LAN host from the keyboard (no local-network permission there).
   unavailableInKeyboard,
   other,
@@ -318,24 +322,32 @@ String polishErrorMessage(int status, Object? decoded) {
 String _errorCode(Object? decoded) {
   if (decoded is! Map) return '';
   final error = decoded['error'];
-  final code = error is Map
-      ? (error['code'] ?? error['type'])
-      : decoded['code'];
-  return code?.toString() ?? '';
+  final parts = error is Map
+      ? [error['code'], error['type']]
+      : [decoded['code']];
+  return parts.whereType<Object>().join(' ');
 }
 
-/// Classifies a non-2xx answer.
+/// Classifies a non-2xx answer. A 404 is model-unavailable only when the
+/// code says so (`model_not_found`, `resource_not_found*`) or the message
+/// names the model; any other 404 (a base without `/v1`, an HTML page) is
+/// [PolishFailureKind.endpointNotFound].
 PolishFailure parsePolishError(int status, Object? decoded, String model) {
   final message = polishErrorMessage(status, decoded);
   final code = _errorCode(decoded).toLowerCase();
   final lower = message.toLowerCase();
+  final namesModel =
+      lower.contains('model') ||
+      (model.trim().isNotEmpty && lower.contains(model.trim().toLowerCase()));
   final PolishFailureKind kind;
   if (status == 401 || status == 403) {
     kind = PolishFailureKind.keyRejected;
   } else if (code.contains('model_not_found') ||
-      (status == 404 && decoded is Map) ||
-      ((status == 400 || status == 422) && lower.contains('model'))) {
+      code.contains('resource_not_found') ||
+      ((status == 404 || status == 400 || status == 422) && namesModel)) {
     kind = PolishFailureKind.modelUnavailable;
+  } else if (status == 404) {
+    kind = PolishFailureKind.endpointNotFound;
   } else {
     kind = PolishFailureKind.other;
   }

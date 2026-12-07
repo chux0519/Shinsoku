@@ -21,6 +21,8 @@ String describeFailure(AppLocalizations l, Object error) {
         return l.failureModelUnavailable(error.model);
       case PolishFailureKind.keyRejected:
         return l.failureKeyInvalid;
+      case PolishFailureKind.endpointNotFound:
+        return l.failurePolishEndpointNotFound;
       case PolishFailureKind.unavailableInKeyboard:
       case PolishFailureKind.other:
         break;

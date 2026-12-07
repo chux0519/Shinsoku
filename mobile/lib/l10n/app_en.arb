@@ -313,6 +313,192 @@
   "@settingsBaseUrl": {
     "description": "Field label for the API address."
   },
+  "settingsSectionPostProcessing": "Post-processing",
+  "@settingsSectionPostProcessing": {
+    "description": "Settings section label: post-processing (polishing) of the transcript with a language model."
+  },
+  "settingsPolishProvider": "Provider",
+  "@settingsPolishProvider": {
+    "description": "Settings row title: which service post-processes the text."
+  },
+  "settingsPolishProviderCustom": "Custom (OpenAI-compatible)",
+  "@settingsPolishProviderCustom": {
+    "description": "Post-processing provider option: any server that speaks the OpenAI chat API."
+  },
+  "settingsPolishProviderSheetTitle": "Post-processing provider",
+  "@settingsPolishProviderSheetTitle": {
+    "description": "Title of the sheet that lists post-processing providers."
+  },
+  "settingsPolishSameKey": "Same key as recognition",
+  "@settingsPolishSameKey": {
+    "description": "Toggle: post-processing uses the same Bailian API key as recognition."
+  },
+  "settingsPolishSameKeySubtitle": "Uses the Bailian API key above",
+  "@settingsPolishSameKeySubtitle": {
+    "description": "Subtitle of the same-key toggle."
+  },
+  "settingsPolishModel": "Model",
+  "@settingsPolishModel": {
+    "description": "Field label: the post-processing model id."
+  },
+  "settingsPolishBrowse": "Browse models",
+  "@settingsPolishBrowse": {
+    "description": "Button: open the list of models from the provider."
+  },
+  "settingsPolishTest": "Test",
+  "@settingsPolishTest": {
+    "description": "Button: send one short request with the chosen model to check it works."
+  },
+  "settingsPolishTesting": "Testing…",
+  "@settingsPolishTesting": {
+    "description": "Status while the post-processing test runs."
+  },
+  "settingsPolishTestOk": "“{model}” answered. Post-processing works.",
+  "@settingsPolishTestOk": {
+    "description": "Status after a successful post-processing test. {model} is the model id.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen-flash"
+      }
+    }
+  },
+  "settingsPolishTestFailed": "Test failed",
+  "@settingsPolishTestFailed": {
+    "description": "Status title after a failed post-processing test; the reason follows as detail."
+  },
+  "settingsPolishBaseInvalid": "Enter an address that starts with https://",
+  "@settingsPolishBaseInvalid": {
+    "description": "Warning under the post-processing base URL: not a web address."
+  },
+  "settingsPolishBaseInsecure": "Plain http works only for a server on your local network. Use https.",
+  "@settingsPolishBaseInsecure": {
+    "description": "Warning under the base URL: plain http to a public server is blocked."
+  },
+  "settingsPolishBaseNoVersion": "No version in the address (like /v1). Most providers need it.",
+  "@settingsPolishBaseNoVersion": {
+    "description": "Warning under the base URL: the path has no API version segment such as /v1."
+  },
+  "settingsPolishBaseLocal": "Local server: works in the app. The keyboard can't reach it and inserts your words as said.",
+  "@settingsPolishBaseLocal": {
+    "description": "Note under the base URL: a server on the local network works in the app only."
+  },
+  "settingsPolishCustomHost": "Your key and dictated text go to {host}.",
+  "@settingsPolishCustomHost": {
+    "description": "Note for a custom post-processing server. {host} is the server's host name.",
+    "placeholders": {
+      "host": {
+        "type": "String",
+        "example": "api.example.com"
+      }
+    }
+  },
+  "settingsPolishModelMissing": "“{model}” isn't in this provider's list. Choose another model.",
+  "@settingsPolishModelMissing": {
+    "description": "Warning under the model field: the saved model id is not in the provider's latest list. {model} is the id.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen3.5-flash"
+      }
+    }
+  },
+  "settingsPolishModelFlagged": "“{model}” was unavailable in a recent dictation. Choose another model.",
+  "@settingsPolishModelFlagged": {
+    "description": "Warning under the model field: the provider rejected this model during a recent dictation. {model} is the id.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen3.5-flash"
+      }
+    }
+  },
+  "polishModelsTitle": "Models",
+  "@polishModelsTitle": {
+    "description": "Title of the model browser sheet."
+  },
+  "polishModelsSearch": "Search or type a model id",
+  "@polishModelsSearch": {
+    "description": "Search field in the model browser; the text can also be used as a model id."
+  },
+  "polishModelsUse": "Use “{id}”",
+  "@polishModelsUse": {
+    "description": "Row in the model browser: use the typed text as the model id. {id} is the typed id.",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "my-model"
+      }
+    }
+  },
+  "polishModelsShowAll": "Show all models",
+  "@polishModelsShowAll": {
+    "description": "Toggle in the model browser: also show models that look like speech, image or embedding models."
+  },
+  "polishModelsShowAllSubtitle": "{count, plural, =1{1 hidden: speech, image or embedding} other{{count} hidden: speech, image or embedding}}",
+  "@polishModelsShowAllSubtitle": {
+    "description": "Subtitle of the show-all toggle.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "polishModelsRefresh": "Refresh",
+  "@polishModelsRefresh": {
+    "description": "Button: fetch the model list again."
+  },
+  "polishModelsLoading": "Loading models…",
+  "@polishModelsLoading": {
+    "description": "Status while the model list loads."
+  },
+  "polishModelsListFrom": "List from {date}",
+  "@polishModelsListFrom": {
+    "description": "Caption: when the shown model list was fetched.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "polishModelsEmpty": "No models match. You can still use the id you typed.",
+  "@polishModelsEmpty": {
+    "description": "Model browser: nothing matches the search."
+  },
+  "polishModelsErrKey": "The provider did not accept the key. Check it, then refresh.",
+  "@polishModelsErrKey": {
+    "description": "Model browser error: the provider rejected the API key."
+  },
+  "polishModelsErrNoList": "This provider has no model list. Type the model id.",
+  "@polishModelsErrNoList": {
+    "description": "Model browser error: the provider has no model list endpoint."
+  },
+  "polishModelsErrTimeout": "The model list took too long. Try again.",
+  "@polishModelsErrTimeout": {
+    "description": "Model browser error: the list took too long."
+  },
+  "polishModelsErrNetwork": "Can't reach the provider. Check your connection.",
+  "@polishModelsErrNetwork": {
+    "description": "Model browser error: no connection to the provider."
+  },
+  "polishModelsErrOther": "Couldn't load the model list. Type the model id or try again.",
+  "@polishModelsErrOther": {
+    "description": "Model browser error: any other failure."
+  },
+  "polishModelsReasoning": "Reasoning",
+  "@polishModelsReasoning": {
+    "description": "Badge on a model that reasons before answering (slower)."
+  },
+  "polishModelsContext": "{k}K context",
+  "@polishModelsContext": {
+    "description": "Badge: the model's context window in thousands of tokens.",
+    "placeholders": {
+      "k": {
+        "type": "int"
+      }
+    }
+  },
   "settingsRealtimeUrl": "Realtime WebSocket URL",
   "@settingsRealtimeUrl": {
     "description": "Field label for the real-time WebSocket address."
@@ -723,6 +909,10 @@
         "example": "qwen-flash"
       }
     }
+  },
+  "failurePolishEndpointNotFound": "The post-processing server did not find this address. Check the base URL in Settings.",
+  "@failurePolishEndpointNotFound": {
+    "description": "Friendly error: the post-processing server answered 404 for the chat address (usually a base URL without /v1). The recording's text is kept."
   },
   "failureQuota": "The provider reports no quota left or too many requests. Check your account.",
   "@failureQuota": {

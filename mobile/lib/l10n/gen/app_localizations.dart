@@ -554,6 +554,216 @@ abstract class AppLocalizations {
   /// **'OpenAI-compatible base URL'**
   String get settingsBaseUrl;
 
+  /// Settings section label: post-processing (polishing) of the transcript with a language model.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-processing'**
+  String get settingsSectionPostProcessing;
+
+  /// Settings row title: which service post-processes the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get settingsPolishProvider;
+
+  /// Post-processing provider option: any server that speaks the OpenAI chat API.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom (OpenAI-compatible)'**
+  String get settingsPolishProviderCustom;
+
+  /// Title of the sheet that lists post-processing providers.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-processing provider'**
+  String get settingsPolishProviderSheetTitle;
+
+  /// Toggle: post-processing uses the same Bailian API key as recognition.
+  ///
+  /// In en, this message translates to:
+  /// **'Same key as recognition'**
+  String get settingsPolishSameKey;
+
+  /// Subtitle of the same-key toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the Bailian API key above'**
+  String get settingsPolishSameKeySubtitle;
+
+  /// Field label: the post-processing model id.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get settingsPolishModel;
+
+  /// Button: open the list of models from the provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse models'**
+  String get settingsPolishBrowse;
+
+  /// Button: send one short request with the chosen model to check it works.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get settingsPolishTest;
+
+  /// Status while the post-processing test runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get settingsPolishTesting;
+
+  /// Status after a successful post-processing test. {model} is the model id.
+  ///
+  /// In en, this message translates to:
+  /// **'“{model}” answered. Post-processing works.'**
+  String settingsPolishTestOk(String model);
+
+  /// Status title after a failed post-processing test; the reason follows as detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed'**
+  String get settingsPolishTestFailed;
+
+  /// Warning under the post-processing base URL: not a web address.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address that starts with https://'**
+  String get settingsPolishBaseInvalid;
+
+  /// Warning under the base URL: plain http to a public server is blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain http works only for a server on your local network. Use https.'**
+  String get settingsPolishBaseInsecure;
+
+  /// Warning under the base URL: the path has no API version segment such as /v1.
+  ///
+  /// In en, this message translates to:
+  /// **'No version in the address (like /v1). Most providers need it.'**
+  String get settingsPolishBaseNoVersion;
+
+  /// Note under the base URL: a server on the local network works in the app only.
+  ///
+  /// In en, this message translates to:
+  /// **'Local server: works in the app. The keyboard can\'t reach it and inserts your words as said.'**
+  String get settingsPolishBaseLocal;
+
+  /// Note for a custom post-processing server. {host} is the server's host name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your key and dictated text go to {host}.'**
+  String settingsPolishCustomHost(String host);
+
+  /// Warning under the model field: the saved model id is not in the provider's latest list. {model} is the id.
+  ///
+  /// In en, this message translates to:
+  /// **'“{model}” isn\'t in this provider\'s list. Choose another model.'**
+  String settingsPolishModelMissing(String model);
+
+  /// Warning under the model field: the provider rejected this model during a recent dictation. {model} is the id.
+  ///
+  /// In en, this message translates to:
+  /// **'“{model}” was unavailable in a recent dictation. Choose another model.'**
+  String settingsPolishModelFlagged(String model);
+
+  /// Title of the model browser sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get polishModelsTitle;
+
+  /// Search field in the model browser; the text can also be used as a model id.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or type a model id'**
+  String get polishModelsSearch;
+
+  /// Row in the model browser: use the typed text as the model id. {id} is the typed id.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “{id}”'**
+  String polishModelsUse(String id);
+
+  /// Toggle in the model browser: also show models that look like speech, image or embedding models.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all models'**
+  String get polishModelsShowAll;
+
+  /// Subtitle of the show-all toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hidden: speech, image or embedding} other{{count} hidden: speech, image or embedding}}'**
+  String polishModelsShowAllSubtitle(int count);
+
+  /// Button: fetch the model list again.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get polishModelsRefresh;
+
+  /// Status while the model list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading models…'**
+  String get polishModelsLoading;
+
+  /// Caption: when the shown model list was fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'List from {date}'**
+  String polishModelsListFrom(DateTime date);
+
+  /// Model browser: nothing matches the search.
+  ///
+  /// In en, this message translates to:
+  /// **'No models match. You can still use the id you typed.'**
+  String get polishModelsEmpty;
+
+  /// Model browser error: the provider rejected the API key.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider did not accept the key. Check it, then refresh.'**
+  String get polishModelsErrKey;
+
+  /// Model browser error: the provider has no model list endpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'This provider has no model list. Type the model id.'**
+  String get polishModelsErrNoList;
+
+  /// Model browser error: the list took too long.
+  ///
+  /// In en, this message translates to:
+  /// **'The model list took too long. Try again.'**
+  String get polishModelsErrTimeout;
+
+  /// Model browser error: no connection to the provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the provider. Check your connection.'**
+  String get polishModelsErrNetwork;
+
+  /// Model browser error: any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the model list. Type the model id or try again.'**
+  String get polishModelsErrOther;
+
+  /// Badge on a model that reasons before answering (slower).
+  ///
+  /// In en, this message translates to:
+  /// **'Reasoning'**
+  String get polishModelsReasoning;
+
+  /// Badge: the model's context window in thousands of tokens.
+  ///
+  /// In en, this message translates to:
+  /// **'{k}K context'**
+  String polishModelsContext(int k);
+
   /// Field label for the real-time WebSocket address.
   ///
   /// In en, this message translates to:
@@ -1123,6 +1333,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Model “{model}” is no longer available. Choose another in Settings.'**
   String failureModelUnavailable(String model);
+
+  /// Friendly error: the post-processing server answered 404 for the chat address (usually a base URL without /v1). The recording's text is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'The post-processing server did not find this address. Check the base URL in Settings.'**
+  String get failurePolishEndpointNotFound;
 
   /// Friendly error: quota or rate limit.
   ///

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -245,6 +244,149 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsBaseUrl => 'OpenAI-kompatible Basis-URL';
+
+  @override
+  String get settingsSectionPostProcessing => 'Nachbearbeitung';
+
+  @override
+  String get settingsPolishProvider => 'Dienst';
+
+  @override
+  String get settingsPolishProviderCustom => 'Eigener (OpenAI-kompatibel)';
+
+  @override
+  String get settingsPolishProviderSheetTitle =>
+      'Dienst für die Nachbearbeitung';
+
+  @override
+  String get settingsPolishSameKey =>
+      'Gleicher Schlüssel wie bei der Erkennung';
+
+  @override
+  String get settingsPolishSameKeySubtitle =>
+      'Verwendet den Bailian-API-Schlüssel oben';
+
+  @override
+  String get settingsPolishModel => 'Modell';
+
+  @override
+  String get settingsPolishBrowse => 'Modelle ansehen';
+
+  @override
+  String get settingsPolishTest => 'Testen';
+
+  @override
+  String get settingsPolishTesting => 'Wird getestet…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '„$model“ hat geantwortet. Die Nachbearbeitung funktioniert.';
+  }
+
+  @override
+  String get settingsPolishTestFailed => 'Test fehlgeschlagen';
+
+  @override
+  String get settingsPolishBaseInvalid =>
+      'Gib eine Adresse ein, die mit https:// beginnt';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      'Einfaches http funktioniert nur für einen Server im lokalen Netzwerk. Verwende https.';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      'Keine Version in der Adresse (z. B. /v1). Die meisten Dienste brauchen sie.';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      'Lokaler Server: funktioniert in der App. Die Tastatur erreicht ihn nicht und fügt deine Worte wie gesagt ein.';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return 'Dein Schlüssel und dein diktierter Text gehen an $host.';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '„$model“ steht nicht in der Liste dieses Dienstes. Wähle ein anderes Modell.';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '„$model“ war bei einem letzten Diktat nicht verfügbar. Wähle ein anderes Modell.';
+  }
+
+  @override
+  String get polishModelsTitle => 'Modelle';
+
+  @override
+  String get polishModelsSearch => 'Suchen oder Modell-ID eingeben';
+
+  @override
+  String polishModelsUse(String id) {
+    return '„$id“ verwenden';
+  }
+
+  @override
+  String get polishModelsShowAll => 'Alle Modelle zeigen';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ausgeblendet: Sprache, Bild oder Embedding',
+      one: '1 ausgeblendet: Sprache, Bild oder Embedding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => 'Aktualisieren';
+
+  @override
+  String get polishModelsLoading => 'Modelle werden geladen…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Liste vom $dateString';
+  }
+
+  @override
+  String get polishModelsEmpty =>
+      'Keine passenden Modelle. Du kannst die eingegebene ID trotzdem verwenden.';
+
+  @override
+  String get polishModelsErrKey =>
+      'Der Dienst hat den Schlüssel nicht akzeptiert. Prüfe ihn und aktualisiere dann.';
+
+  @override
+  String get polishModelsErrNoList =>
+      'Dieser Dienst hat keine Modellliste. Gib die Modell-ID ein.';
+
+  @override
+  String get polishModelsErrTimeout =>
+      'Die Modellliste hat zu lange gedauert. Versuche es erneut.';
+
+  @override
+  String get polishModelsErrNetwork =>
+      'Der Dienst ist nicht erreichbar. Prüfe deine Verbindung.';
+
+  @override
+  String get polishModelsErrOther =>
+      'Die Modellliste konnte nicht geladen werden. Gib die Modell-ID ein oder versuche es erneut.';
+
+  @override
+  String get polishModelsReasoning => 'Denkend';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K Kontext';
+  }
 
   @override
   String get settingsRealtimeUrl => 'Echtzeit-WebSocket-URL';
@@ -578,6 +720,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String failureModelUnavailable(String model) {
     return 'Das Modell „$model“ ist nicht mehr verfügbar. Wähle in den Einstellungen ein anderes.';
   }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      'Der Nachbearbeitungsserver hat diese Adresse nicht gefunden. Prüfe die Basis-URL in den Einstellungen.';
 
   @override
   String get failureQuota =>

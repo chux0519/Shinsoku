@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -235,6 +234,138 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsBaseUrl => 'OpenAI 호환 기본 URL';
+
+  @override
+  String get settingsSectionPostProcessing => '후처리';
+
+  @override
+  String get settingsPolishProvider => '서비스';
+
+  @override
+  String get settingsPolishProviderCustom => '사용자 지정(OpenAI 호환)';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '후처리 서비스';
+
+  @override
+  String get settingsPolishSameKey => '음성 인식과 같은 키';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '위의 Bailian API 키를 사용해요';
+
+  @override
+  String get settingsPolishModel => '모델';
+
+  @override
+  String get settingsPolishBrowse => '모델 둘러보기';
+
+  @override
+  String get settingsPolishTest => '테스트';
+
+  @override
+  String get settingsPolishTesting => '테스트하는 중…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '\'$model\'이(가) 응답했어요. 후처리가 작동해요.';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '테스트 실패';
+
+  @override
+  String get settingsPolishBaseInvalid => 'https://로 시작하는 주소를 입력하세요';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      '암호화되지 않은 http는 로컬 네트워크의 서버에서만 작동해요. https를 사용하세요.';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      '주소에 버전(/v1 등)이 없어요. 대부분의 서비스에 필요해요.';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      '로컬 서버: 앱에서는 작동해요. 키보드에서는 연결할 수 없어 말한 그대로 삽입해요.';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '키와 받아쓴 텍스트는 $host(으)로 전송돼요.';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '\'$model\'이(가) 이 서비스의 목록에 없어요. 다른 모델을 선택하세요.';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '최근 받아쓰기에서 \'$model\'을(를) 사용할 수 없었어요. 다른 모델을 선택하세요.';
+  }
+
+  @override
+  String get polishModelsTitle => '모델';
+
+  @override
+  String get polishModelsSearch => '검색하거나 모델 ID 입력';
+
+  @override
+  String polishModelsUse(String id) {
+    return '\'$id\' 사용';
+  }
+
+  @override
+  String get polishModelsShowAll => '모든 모델 보기';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 숨김: 음성, 이미지, 임베딩',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '새로 고침';
+
+  @override
+  String get polishModelsLoading => '모델을 불러오는 중…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 기준 목록';
+  }
+
+  @override
+  String get polishModelsEmpty => '일치하는 모델이 없어요. 입력한 ID는 그대로 사용할 수 있어요.';
+
+  @override
+  String get polishModelsErrKey => '서비스가 키를 받아들이지 않았어요. 확인한 뒤 새로 고침하세요.';
+
+  @override
+  String get polishModelsErrNoList => '이 서비스에는 모델 목록이 없어요. 모델 ID를 입력하세요.';
+
+  @override
+  String get polishModelsErrTimeout => '모델 목록을 불러오는 데 너무 오래 걸렸어요. 다시 시도하세요.';
+
+  @override
+  String get polishModelsErrNetwork => '서비스에 연결할 수 없어요. 연결을 확인하세요.';
+
+  @override
+  String get polishModelsErrOther => '모델 목록을 불러오지 못했어요. 모델 ID를 입력하거나 다시 시도하세요.';
+
+  @override
+  String get polishModelsReasoning => '추론';
+
+  @override
+  String polishModelsContext(int k) {
+    return '컨텍스트 ${k}K';
+  }
 
   @override
   String get settingsRealtimeUrl => '실시간 WebSocket URL';
@@ -551,6 +682,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String failureModelUnavailable(String model) {
     return '모델 \'$model\'을(를) 더 이상 사용할 수 없어요. 설정에서 다른 모델을 선택하세요.';
   }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      '후처리 서버에서 이 주소를 찾지 못했어요. 설정에서 기본 URL을 확인하세요.';
 
   @override
   String get failureQuota => '사용량이 남아 있지 않거나 요청이 너무 많다고 해요. 계정을 확인하세요.';

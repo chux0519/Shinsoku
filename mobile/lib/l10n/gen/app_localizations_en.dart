@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -242,6 +241,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBaseUrl => 'OpenAI-compatible base URL';
+
+  @override
+  String get settingsSectionPostProcessing => 'Post-processing';
+
+  @override
+  String get settingsPolishProvider => 'Provider';
+
+  @override
+  String get settingsPolishProviderCustom => 'Custom (OpenAI-compatible)';
+
+  @override
+  String get settingsPolishProviderSheetTitle => 'Post-processing provider';
+
+  @override
+  String get settingsPolishSameKey => 'Same key as recognition';
+
+  @override
+  String get settingsPolishSameKeySubtitle => 'Uses the Bailian API key above';
+
+  @override
+  String get settingsPolishModel => 'Model';
+
+  @override
+  String get settingsPolishBrowse => 'Browse models';
+
+  @override
+  String get settingsPolishTest => 'Test';
+
+  @override
+  String get settingsPolishTesting => 'Testing…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '“$model” answered. Post-processing works.';
+  }
+
+  @override
+  String get settingsPolishTestFailed => 'Test failed';
+
+  @override
+  String get settingsPolishBaseInvalid =>
+      'Enter an address that starts with https://';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      'Plain http works only for a server on your local network. Use https.';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      'No version in the address (like /v1). Most providers need it.';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      'Local server: works in the app. The keyboard can\'t reach it and inserts your words as said.';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return 'Your key and dictated text go to $host.';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '“$model” isn\'t in this provider\'s list. Choose another model.';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '“$model” was unavailable in a recent dictation. Choose another model.';
+  }
+
+  @override
+  String get polishModelsTitle => 'Models';
+
+  @override
+  String get polishModelsSearch => 'Search or type a model id';
+
+  @override
+  String polishModelsUse(String id) {
+    return 'Use “$id”';
+  }
+
+  @override
+  String get polishModelsShowAll => 'Show all models';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hidden: speech, image or embedding',
+      one: '1 hidden: speech, image or embedding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => 'Refresh';
+
+  @override
+  String get polishModelsLoading => 'Loading models…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'List from $dateString';
+  }
+
+  @override
+  String get polishModelsEmpty =>
+      'No models match. You can still use the id you typed.';
+
+  @override
+  String get polishModelsErrKey =>
+      'The provider did not accept the key. Check it, then refresh.';
+
+  @override
+  String get polishModelsErrNoList =>
+      'This provider has no model list. Type the model id.';
+
+  @override
+  String get polishModelsErrTimeout =>
+      'The model list took too long. Try again.';
+
+  @override
+  String get polishModelsErrNetwork =>
+      'Can\'t reach the provider. Check your connection.';
+
+  @override
+  String get polishModelsErrOther =>
+      'Couldn\'t load the model list. Type the model id or try again.';
+
+  @override
+  String get polishModelsReasoning => 'Reasoning';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K context';
+  }
 
   @override
   String get settingsRealtimeUrl => 'Realtime WebSocket URL';
@@ -567,6 +706,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String failureModelUnavailable(String model) {
     return 'Model “$model” is no longer available. Choose another in Settings.';
   }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      'The post-processing server did not find this address. Check the base URL in Settings.';
 
   @override
   String get failureQuota =>
@@ -1254,6 +1397,149 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get settingsBaseUrl => '[ÖpéñÀÎ-çömpàţîblé bàšé ÜRL lörém îpš]';
 
   @override
+  String get settingsSectionPostProcessing => '[Pöšţ-pröçéššîñĝ lörém]';
+
+  @override
+  String get settingsPolishProvider => '[Prövîđér lö]';
+
+  @override
+  String get settingsPolishProviderCustom =>
+      '[Çüšţöm (ÖpéñÀÎ-çömpàţîblé) lörém îpš]';
+
+  @override
+  String get settingsPolishProviderSheetTitle =>
+      '[Pöšţ-pröçéššîñĝ prövîđér lörém îpš]';
+
+  @override
+  String get settingsPolishSameKey => '[Šàmé kéý àš réçöĝñîţîöñ lörém îp]';
+
+  @override
+  String get settingsPolishSameKeySubtitle =>
+      '[Üšéš ţhé Bàîlîàñ ÀPÎ kéý àbövé lörém îpšüm]';
+
+  @override
+  String get settingsPolishModel => '[Möđél lö]';
+
+  @override
+  String get settingsPolishBrowse => '[Bröwšé möđélš löré]';
+
+  @override
+  String get settingsPolishTest => '[Ţéšţ lö]';
+
+  @override
+  String get settingsPolishTesting => '[Ţéšţîñĝ… lö]';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '[“ lö$model” àñšwéréđ. Pöšţ-pröçéššîñĝ wörkš. lörém îpšüm đ]';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '[Ţéšţ fàîléđ lör]';
+
+  @override
+  String get settingsPolishBaseInvalid =>
+      '[Éñţér àñ àđđréšš ţhàţ šţàrţš wîţh hţţpš:// lörém îpšüm đölö]';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      '[Plàîñ hţţp wörkš öñlý för à šérvér öñ ýöür löçàl ñéţwörk. Üšé hţţpš. lörém îpšüm đölör šîţ àméţ]';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      '[Ñö véršîöñ îñ ţhé àđđréšš (lîké /v1). Möšţ prövîđérš ñééđ îţ. lörém îpšüm đölör šîţ à]';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      '[Löçàl šérvér: wörkš îñ ţhé àpp. Ţhé kéýböàrđ çàñ\'ţ réàçh îţ àñđ îñšérţš ýöür wörđš àš šàîđ. lörém îpšüm đölör šîţ àméţ çöñšéçţé]';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '[Ýöür kéý àñđ đîçţàţéđ ţéxţ ĝö ţö  lörém îpšüm$host. lö]';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '[“ lö$model” îšñ\'ţ îñ ţhîš prövîđér\'š lîšţ. Çhööšé àñöţhér möđél. lörém îpšüm đölör šîţ]';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '[“ lö$model” wàš üñàvàîlàblé îñ à réçéñţ đîçţàţîöñ. Çhööšé àñöţhér möđél. lörém îpšüm đölör šîţ àm]';
+  }
+
+  @override
+  String get polishModelsTitle => '[Möđélš lö]';
+
+  @override
+  String get polishModelsSearch => '[Šéàrçh ör ţýpé à möđél îđ lörém îpš]';
+
+  @override
+  String polishModelsUse(String id) {
+    return '[Üšé “ lö$id” lö]';
+  }
+
+  @override
+  String get polishModelsShowAll => '[Šhöw àll möđélš lörém]';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hîđđéñ: špééçh, îmàĝé ör émbéđđîñĝ lörém îpšüm đ',
+      one: '1 hîđđéñ: špééçh, îmàĝé ör émbéđđîñĝ lörém îpšüm đ',
+    );
+    return '[$_temp0]';
+  }
+
+  @override
+  String get polishModelsRefresh => '[Réfréšh lö]';
+
+  @override
+  String get polishModelsLoading => '[Löàđîñĝ möđélš… lörém]';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '[Lîšţ fröm  lör$dateString]';
+  }
+
+  @override
+  String get polishModelsEmpty =>
+      '[Ñö möđélš màţçh. Ýöü çàñ šţîll üšé ţhé îđ ýöü ţýpéđ. lörém îpšüm đölör šî]';
+
+  @override
+  String get polishModelsErrKey =>
+      '[Ţhé prövîđér đîđ ñöţ àççépţ ţhé kéý. Çhéçk îţ, ţhéñ réfréšh. lörém îpšüm đölör šîţ à]';
+
+  @override
+  String get polishModelsErrNoList =>
+      '[Ţhîš prövîđér hàš ñö möđél lîšţ. Ţýpé ţhé möđél îđ. lörém îpšüm đölör š]';
+
+  @override
+  String get polishModelsErrTimeout =>
+      '[Ţhé möđél lîšţ ţöök ţöö löñĝ. Ţrý àĝàîñ. lörém îpšüm đöl]';
+
+  @override
+  String get polishModelsErrNetwork =>
+      '[Çàñ\'ţ réàçh ţhé prövîđér. Çhéçk ýöür çöññéçţîöñ. lörém îpšüm đölör]';
+
+  @override
+  String get polishModelsErrOther =>
+      '[Çöülđñ\'ţ löàđ ţhé möđél lîšţ. Ţýpé ţhé möđél îđ ör ţrý àĝàîñ. lörém îpšüm đölör šîţ à]';
+
+  @override
+  String get polishModelsReasoning => '[Réàšöñîñĝ lör]';
+
+  @override
+  String polishModelsContext(int k) {
+    return '[${k}K çöñţéxţ lör]';
+  }
+
+  @override
   String get settingsRealtimeUrl => '[Réàlţîmé WébŠöçkéţ ÜRL lörém îp]';
 
   @override
@@ -1591,6 +1877,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String failureModelUnavailable(String model) {
     return '[Möđél “ lö$model” îš ñö löñĝér àvàîlàblé. Çhööšé àñöţhér îñ Šéţţîñĝš. lörém îpšüm đölör šî]';
   }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      '[Ţhé pöšţ-pröçéššîñĝ šérvér đîđ ñöţ fîñđ ţhîš àđđréšš. Çhéçk ţhé bàšé ÜRL îñ Šéţţîñĝš. lörém îpšüm đölör šîţ àméţ çöñšéç]';
 
   @override
   String get failureQuota =>
