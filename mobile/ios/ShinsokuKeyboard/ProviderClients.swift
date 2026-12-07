@@ -246,9 +246,14 @@ enum PolishClient {
     /// `_postProcessTimeout`.
     static let timeout: TimeInterval = 8
 
-    /// Polishes `transcript` with the profile prompt. Unlike the app (which keeps the transcript on a timeout and
-    /// fails the whole result on an HTTP error), the keyboard reports both as a failure so K1 inserts the raw text
-    /// with "polishing failed" (KB4). Without polishing configured it returns the transcript unchanged.
+    static let localNetworkMessage = "Polishing with a local-network server is not available in the keyboard."
+
+    /// Polishes `transcript` with the profile prompt (`runPolish` in Dart). Unlike the app (which keeps the
+    /// transcript on a timeout and fails the whole result on an HTTP error), the keyboard reports both as a failure
+    /// so K1 inserts the raw text with "polishing failed" (KB4). Without polishing configured it returns the
+    /// transcript unchanged. polish-01: a LAN server fails without a request (no local-network permission here);
+    /// a 400 naming an optional field is retried once without it; a model-unavailable answer is never retried with
+    /// another model.
     static func polish(_ transcript: String, intent: String, config: KeyboardProviderConfig,
                        transport: PolishTransport,
                        completion: @escaping (Result<String, ProviderWire.ProviderError>) -> Void)
@@ -257,7 +262,20 @@ enum PolishClient {
             completion(.success(transcript))
             return
         }
-        guard let request = ProviderWire.polishRequest(config, intent: intent, transcript: transcript) else {
+        guard !config.polishOnLocalNetwork else {
+            completion(.failure(ProviderWire.ProviderError(message: localNetworkMessage,
+                                                           kind: .unavailableInKeyboard)))
+            return
+        }
+        attempt(transcript, intent: intent, config: config, transport: transport, drop: [], completion: completion)
+    }
+
+    private static func attempt(_ transcript: String, intent: String, config: KeyboardProviderConfig,
+                                transport: PolishTransport, drop: Set<String>,
+                                completion: @escaping (Result<String, ProviderWire.ProviderError>) -> Void)
+    {
+        guard let request = ProviderWire.polishRequest(config, intent: intent, transcript: transcript, drop: drop)
+        else {
             completion(.failure(ProviderWire.ProviderError(message: "Invalid polish URL.")))
             return
         }
@@ -266,7 +284,15 @@ enum PolishClient {
             case .failure(let error):
                 completion(.failure(error))
             case .success(let (status, body)):
-                completion(ProviderWire.parsePolishResponse(status: status, body: body, transcript: transcript))
+                if drop.isEmpty, let field = ProviderWire.rejectedOptionalField(
+                    status: status, decoded: ProviderWire.decodeAny(body), body: request.body)
+                {
+                    attempt(transcript, intent: intent, config: config, transport: transport, drop: [field],
+                            completion: completion)
+                    return
+                }
+                completion(ProviderWire.parsePolishResponse(status: status, body: body, transcript: transcript,
+                                                            model: config.effectivePolishModel))
             }
         }
     }
@@ -284,6 +310,8 @@ final class ProviderDictationBackend: KeyboardDictationBackend {
     private let transport: PolishTransport
     private let scheduler: ProviderScheduler
     private let queue: DispatchQueue
+    /// polish-01: records the rejected model for the app's Settings (`KeychainKeys.writeModelUnavailable`).
+    private let onModelUnavailable: (String) -> Void
     private var session: RealtimeSession?
     private var sentCommitted = ""
     private var sentPending = ""
@@ -291,8 +319,10 @@ final class ProviderDictationBackend: KeyboardDictationBackend {
     init(config: KeyboardProviderConfig, profile: KeyboardPolishProfile?,
          queue: DispatchQueue = DispatchQueue(label: "net.potafree.shinsoku.keyboard.provider"),
          connect: ProviderSocketConnector? = nil, transport: PolishTransport = URLSessionPolishTransport(),
-         scheduler: ProviderScheduler? = nil)
+         scheduler: ProviderScheduler? = nil,
+         onModelUnavailable: @escaping (String) -> Void = { KeychainKeys.writeModelUnavailable($0) })
     {
+        self.onModelUnavailable = onModelUnavailable
         self.config = config
         self.profile = profile
         self.queue = queue
@@ -337,7 +367,8 @@ final class ProviderDictationBackend: KeyboardDictationBackend {
             completion(.failure(ProviderWire.ProviderError(message: "No profile to polish with.")))
             return
         }
-        PolishClient.polish(text, intent: profile.intent, config: config, transport: transport) { result in
+        PolishClient.polish(text, intent: profile.intent, config: config, transport: transport) { [onModelUnavailable] result in
+            if case .failure(let error) = result, error.kind == .modelUnavailable { onModelUnavailable(error.model) }
             completion(result.mapError { $0 as Error })
         }
     }

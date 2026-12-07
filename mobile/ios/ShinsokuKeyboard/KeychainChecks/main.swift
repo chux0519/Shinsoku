@@ -36,8 +36,12 @@ check(secret.isPresent, "present")
 check(!"\(secret)".contains("example-secret"), "description redacted")
 check(!String(reflecting: secret).contains("example-secret"), "debugDescription redacted")
 check(!KeychainKeys.ProviderKey(value: "  \n").isPresent, "blank key is missing")
-check(KeychainKeys.Item.allCases.map(\.rawValue) == ["provider_settings.sonioxApiKey", "provider_settings.bailianApiKey"],
+check(KeychainKeys.Item.allCases.map(\.rawValue) == ["provider_settings.sonioxApiKey", "provider_settings.bailianApiKey",
+                                                    "provider_settings.polishApiKey"],
       "storage keys match ProviderSettingsStore")
+// polish-01: the keyboard's only write is the flag, and only into a known group.
+check(!KeychainKeys.writeModelUnavailable("example-model", group: nil), "no group → no write")
+check(KeychainKeys.modelUnavailableAccount == "provider_settings.polishModelUnavailable", "flag account (Dart)")
 
 if failures > 0 {
     print("\(failures) check(s) failed")
