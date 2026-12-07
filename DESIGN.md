@@ -48,7 +48,8 @@ or an icon. Contrast is checked in every theme: 4.5:1 for body text, 3:1 for ico
   survive the largest accessibility size without clipping.
 - Spacing: 4 / 8 / 12 / 16 / 24. Screen margins 16 (20 on widths ≥ 600).
 - Touch targets ≥ 44×44; keyboard keys ≥ 44 high where height allows, never below 40.
-- Radii: control 10, card 14, sheet 28, pill 999. Hairlines 0.5 pt (1 px on 2×).
+- Radii: control 10, card 14, sheet 28, pill 999. Hairlines 0.5 pt (1 px on 2×). Keyboard keys may be capsules
+  (Record, space, return) and icon-only keys circles (user 2026-12-07, kb-visual-01).
 - No shadows except on floating sheets/menus.
 
 ## 4. Motion
@@ -76,8 +77,9 @@ Own component layer (`mobile/lib/ui/`), new UI uses it, not raw Material widgets
   crosses the hinge; use the display-feature APIs, not a width guess. Posture changes keep state (an active
   recording never stops because the device folded). Follow the `iphone-duo-*` skills.
 - Keyboard extension: fixed height that fits the system keyboard; top row status + mode; primary row
-  Record (largest key) and Insert/Paste; edit row Return, Delete, Next keyboard (globe). No scrolling, no
-  settings inside the keyboard beyond mode switching.
+  Record (the most prominent key: the only accent-filled one) and Insert/Paste; edit row Return, Delete, Next
+  keyboard (globe). Insert/Undo and Delete may be icon-only in the keyboard, with VoiceOver labels (user
+  2026-12-07, kb-visual-01). No scrolling, no settings inside the keyboard beyond mode switching.
 - Keyboard dictated text (exception, user 2026-12-05, kb-inline-01): the keyboard may show the text being
   dictated — a live-text pane in place of the primary row while recording or polishing (committed text in
   text-primary, pending tail in text-tertiary), and after insert a status chip to swap polished ↔ "What I said".
