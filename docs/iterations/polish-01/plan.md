@@ -1,6 +1,6 @@
 # Iteration polish-01 — post-processing with any OpenAI-compatible API and a model picker
 
-Status: **draft, waiting for the user's confirmation.** Base: `kb-inline-01-int` (ships with 1.1.0; PRs go into
+Status: **confirmed by the user 2026-12-07.** Base: `kb-inline-01-int` (ships with 1.1.0; PRs go into
 the integration branch). Issue #92; research #91.
 
 ## Problem (user, 2026-12-07)
@@ -22,10 +22,34 @@ OpenAI `GET {base}/models`), and use any OpenAI-compatible API for post-processi
 5. **Keys:** in the shared keychain group (K2), never logged; the keyboard reads the chosen provider/model.
 6. Profiles keep their prompts; the model is global for now (per-profile model = later, if wanted).
 
-## Work units (after confirmation; model by difficulty)
+## Decisions (user, 2026-12-07)
+1. Presets: Bailian CN, Bailian intl, DeepSeek, Moonshot/Kimi (CN, intl), SiliconFlow, OpenRouter, OpenAI, Groq,
+   Custom (any OpenAI-compatible base). Ollama/LAN: app only (the keyboard can't get local-network permission);
+   the keyboard shows "unavailable in the keyboard" for a LAN host.
+2. Post-processing has its own API key slot. With a Bailian preset it defaults to the recognition Bailian key
+   ("same as recognition") until the user enters another.
+3. Model: Browse sheet from `GET {base}/models` (deny-list filter, search, manual entry always, refresh, cache) +
+   Test button. A removed model keeps the text and says "Model unavailable — change it in Shinsoku"; never a silent
+   fallback to another model.
+4. One global post-processing model; per-profile model later.
+5. Recognition (ASR) providers unchanged; only post-processing opens up.
+
+## Probe with a real Bailian CN key (coordinator, 2026-12-07; key read inside the script, not printed)
+- `GET /compatible-mode/v1/models` → 200, OpenAI shape plus `first_id`/`last_id`/`has_more` (false; 195 ids in one
+  page). Items: `id`, `object`, `created`, `owned_by` only, no capability metadata → deny-list filter by id (the list
+  mixes ASR/TTS/realtime, e.g. `fun-asr-flash-*`, `qwen-audio-*-realtime-*`, `MiniMax/speech-*`). Ids may contain `/`.
+- Client must follow `has_more` (pass `after=last_id`) for other providers; stop at a sane cap.
+- `qwen-flash` and `qwen3.5-flash` are both still listed: the user's issue is the fixed field, not a dead model.
+- Unknown model on chat → **404** `{"error":{"code":"model_not_found","type":"invalid_request_error",…}}`.
+- `max_completion_tokens` and unknown body fields are accepted (200).
+- The CN key on the intl base → 401 `invalid_api_key` (region-bound keys): show "key rejected for this region".
+
+## Work units (model by difficulty)
+One worker runs P1 then P2 (machine limit: kb-visual-01 V2 is the other worker); P3 folds into P1/P2.
+
 | # | Unit | Model | Tier |
 |---|---|---|---|
-| R1 | Research #91 (running now, docs only) | Sonnet | — |
+| R1 | Research #91 (done, PR #94) | Sonnet | — |
 | P1 | Settings model + storage + migration (Dart), `/models` client, picker UI, l10n | Opus | A |
 | P2 | Generic OpenAI-compatible polish client in Dart + Swift (keyboard), quirks table, shared fixtures, removed-model handling | Opus | A |
 | P3 | Keyboard/app status strings for model errors; review notes/privacy text mention "the post-processing provider you choose" | Sonnet | A |
@@ -39,8 +63,5 @@ OpenAI `GET {base}/models`), and use any OpenAI-compatible API for post-processi
 - Tier A: analyze, lint, test_diff, Swift checks with shared fixtures; renders of Settings (light/dark, iPhone,
   Duo, text 200%, all languages without truncation). No key in logs/IPA (M06).
 
-## Open questions for the user
-1. Which presets to show (beyond Bailian and Custom)? Proposal after #91.
-2. Model per profile (e.g. Translate uses a bigger model) — now or later?
-3. Should recognition (ASR) also accept a custom OpenAI-compatible endpoint (`/audio/transcriptions`), or only
-   post-processing for now?
+## Open questions
+None (see Decisions).
