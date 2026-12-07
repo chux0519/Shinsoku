@@ -15,6 +15,7 @@ import 'package:shinsoku_mobile/services/recovered_dictations.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
 import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
+import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
@@ -25,6 +26,8 @@ import 'package:shinsoku_mobile/nearby/nearby_tab.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
 import 'package:shinsoku_mobile/services/on_device_speech.dart';
+import 'package:shinsoku_mobile/services/polish_models.dart';
+import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
@@ -405,6 +408,25 @@ final scenes = <String, SceneBuilder>{
   // kb-inline-01 K8: "On this iPhone" — chosen without a Bailian key, chosen
   // before the download, and disabled below iOS 26.
   'settings-ondevice': _onDeviceRows,
+  // polish-01 P2: Settings › Post-processing and the model browser.
+  'settings-polish': () => _polishSection(_polishBailian()),
+  'settings-polish-custom': () =>
+      _polishSection(_polishCustom(), flagged: 'example-retired-model'),
+  'settings-polish-lan': () => _polishSection(_polishLan(), cached: false),
+  'polish-models': () => _sheetOver(
+    _polishSection(_polishBailian()),
+    _modelSheet(cached: _polishModelList()),
+  ),
+  'polish-models-search': () => _sheetOver(
+    _polishSection(_polishBailian()),
+    _modelSheet(cached: _polishModelList(), query: 'example-own'),
+  ),
+  'polish-models-error': () => _sheetOver(
+    _polishSection(_polishBailian()),
+    _modelSheet(
+      error: const PolishModelsFailure(PolishModelsFailureKind.noList, 'x'),
+    ),
+  ),
   // kb-inline-01 K4: the keyboard stopped before a dictation was delivered.
   'record-recovered': () =>
       _record(recovered: _recovered(RecoveredPhase.ready, count: 2)),
@@ -500,6 +522,18 @@ const largeTextScenes = {
   'settings',
   'settings-ondevice',
   ..._recoveredScenes,
+  ..._polishScenes,
+};
+
+/// polish-01 P2: the post-processing card and the model browser, also at
+/// 200 % text.
+const _polishScenes = {
+  'settings-polish',
+  'settings-polish-custom',
+  'settings-polish-lan',
+  'polish-models',
+  'polish-models-search',
+  'polish-models-error',
 };
 
 /// kb-inline-01 K4: the Recovered card must leave the picker and the record
@@ -581,3 +615,88 @@ final sceneSetups =
         await t.pumpAndSettle();
       },
     };
+
+// polish-01 P2 fixtures (example-* hosts only).
+class _MemoryModelCache extends PolishModelCache {
+  _MemoryModelCache(this.list);
+
+  final PolishModelList? list;
+
+  @override
+  Future<PolishModelList?> read(String preset, String base) async => list;
+
+  @override
+  Future<void> write(String preset, String base, PolishModelList list) async {}
+}
+
+PolishModelList _polishModelList() => PolishModelList([
+  const PolishModelInfo('example-chat-large', contextLength: 131072),
+  const PolishModelInfo('example-chat-small', contextLength: 32768),
+  const PolishModelInfo('example-reasoner-v2', reasoning: true),
+  const PolishModelInfo('qwen-flash', contextLength: 1000000),
+  const PolishModelInfo('qwen-plus'),
+  const PolishModelInfo('example-asr-realtime'),
+  const PolishModelInfo('example-text-embedding-v4'),
+], DateTime(2026, 12, 7, 9, 30));
+
+PolishForm _polishBailian() => PolishForm()
+  ..apply(ProviderSettings.defaults().copyWith(bailianApiKey: 'example-key'));
+
+PolishForm _polishCustom() => PolishForm()
+  ..apply(
+    ProviderSettings.defaults().copyWith(
+      polishPreset: polishPresetCustom,
+      polishApiBase: 'https://llm.example-provider.invalid',
+      polishApiKey: 'example-own-key',
+      polishModel: 'example-retired-model',
+    ),
+  );
+
+PolishForm _polishLan() => PolishForm()
+  ..apply(
+    ProviderSettings.defaults().copyWith(
+      polishPreset: polishPresetCustom,
+      polishApiBase: 'http://192.168.1.20:11434/v1',
+      polishModel: 'example-local-model',
+    ),
+  );
+
+Widget _polishSection(
+  PolishForm form, {
+  String flagged = '',
+  bool cached = true,
+}) => Scaffold(
+  body: SafeArea(
+    child: ListView(
+      padding: const EdgeInsets.all(SkSpace.l),
+      children: [
+        PostProcessingSection(
+          form: form,
+          recognitionKey: () => 'example-key',
+          cache: _MemoryModelCache(cached ? _polishModelList() : null),
+          loadModels: (_) async => _polishModelList().models,
+          flaggedModel: flagged,
+        ),
+      ],
+    ),
+  ),
+);
+
+Widget _modelSheet({
+  PolishModelList? cached,
+  PolishModelsFailure? error,
+  String query = '',
+}) => PolishModelSheet(
+  target: const PolishTarget(
+    preset: polishPresetBailianCn,
+    base: 'https://example-provider.invalid/v1',
+    apiKey: 'example-key',
+    model: 'qwen-flash',
+  ),
+  cached: cached == null
+      ? null
+      : PolishModelList(cached.models, DateTime.now()),
+  current: 'qwen-flash',
+  initialQuery: query,
+  load: (_) async => error == null ? _polishModelList().models : throw error,
+);

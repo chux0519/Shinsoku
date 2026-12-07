@@ -236,6 +236,139 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBaseUrl => 'OpenAI互換のベースURL';
 
   @override
+  String get settingsSectionPostProcessing => '後処理';
+
+  @override
+  String get settingsPolishProvider => 'サービス';
+
+  @override
+  String get settingsPolishProviderCustom => 'カスタム（OpenAI互換）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '後処理のサービス';
+
+  @override
+  String get settingsPolishSameKey => '音声認識と同じキー';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '上のBailianのAPIキーを使います';
+
+  @override
+  String get settingsPolishModel => 'モデル';
+
+  @override
+  String get settingsPolishBrowse => 'モデルを見る';
+
+  @override
+  String get settingsPolishTest => 'テスト';
+
+  @override
+  String get settingsPolishTesting => 'テスト中…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '「$model」が応答しました。後処理は使えます。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => 'テストに失敗しました';
+
+  @override
+  String get settingsPolishBaseInvalid => 'https:// で始まるアドレスを入力してください';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      '暗号化なしのhttpはローカルネットワーク上のサーバーにしか使えません。httpsを使ってください。';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      'アドレスにバージョン（/v1 など）がありません。ほとんどのサービスで必要です。';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      'ローカルサーバー：アプリでは使えます。キーボードからは接続できず、話したままのテキストを挿入します。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return 'キーと音声入力したテキストは $host に送られます。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '「$model」はこのサービスの一覧にありません。別のモデルを選んでください。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近の音声入力で「$model」が使えませんでした。別のモデルを選んでください。';
+  }
+
+  @override
+  String get polishModelsTitle => 'モデル';
+
+  @override
+  String get polishModelsSearch => '検索、またはモデルIDを入力';
+
+  @override
+  String polishModelsUse(String id) {
+    return '「$id」を使う';
+  }
+
+  @override
+  String get polishModelsShowAll => 'すべてのモデルを表示';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件を非表示：音声・画像・埋め込み',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '更新';
+
+  @override
+  String get polishModelsLoading => 'モデルを読み込み中…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString時点の一覧';
+  }
+
+  @override
+  String get polishModelsEmpty => '一致するモデルはありません。入力したIDはそのまま使えます。';
+
+  @override
+  String get polishModelsErrKey => 'キーがサービスに受け付けられませんでした。確認してから更新してください。';
+
+  @override
+  String get polishModelsErrNoList => 'このサービスにはモデル一覧がありません。モデルIDを入力してください。';
+
+  @override
+  String get polishModelsErrTimeout => 'モデル一覧の取得に時間がかかりすぎました。もう一度お試しください。';
+
+  @override
+  String get polishModelsErrNetwork => 'サービスに接続できません。接続を確認してください。';
+
+  @override
+  String get polishModelsErrOther =>
+      'モデル一覧を読み込めませんでした。モデルIDを入力するか、もう一度お試しください。';
+
+  @override
+  String get polishModelsReasoning => '推論';
+
+  @override
+  String polishModelsContext(int k) {
+    return 'コンテキスト ${k}K';
+  }
+
+  @override
   String get settingsRealtimeUrl => 'リアルタイムWebSocket URL';
 
   @override

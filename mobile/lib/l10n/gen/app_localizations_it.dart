@@ -246,6 +246,149 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsBaseUrl => 'URL di base compatibile con OpenAI';
 
   @override
+  String get settingsSectionPostProcessing => 'Post-elaborazione';
+
+  @override
+  String get settingsPolishProvider => 'Servizio';
+
+  @override
+  String get settingsPolishProviderCustom =>
+      'Personalizzato (compatibile OpenAI)';
+
+  @override
+  String get settingsPolishProviderSheetTitle =>
+      'Servizio di post-elaborazione';
+
+  @override
+  String get settingsPolishSameKey => 'Stessa chiave del riconoscimento';
+
+  @override
+  String get settingsPolishSameKeySubtitle =>
+      'Usa la chiave API Bailian qui sopra';
+
+  @override
+  String get settingsPolishModel => 'Modello';
+
+  @override
+  String get settingsPolishBrowse => 'Sfoglia i modelli';
+
+  @override
+  String get settingsPolishTest => 'Prova';
+
+  @override
+  String get settingsPolishTesting => 'Prova in corso…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '«$model» ha risposto. La post-elaborazione funziona.';
+  }
+
+  @override
+  String get settingsPolishTestFailed => 'Prova non riuscita';
+
+  @override
+  String get settingsPolishBaseInvalid =>
+      'Inserisci un indirizzo che inizia con https://';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      'L’http semplice funziona solo con un server della rete locale. Usa https.';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      'Manca la versione nell’indirizzo (come /v1). Quasi tutti i servizi la richiedono.';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      'Server locale: funziona nell’app. La tastiera non lo raggiunge e inserisce le parole come dette.';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return 'La chiave e il testo dettato vengono inviati a $host.';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '«$model» non è nell’elenco di questo servizio. Scegli un altro modello.';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '«$model» non era disponibile in una dettatura recente. Scegli un altro modello.';
+  }
+
+  @override
+  String get polishModelsTitle => 'Modelli';
+
+  @override
+  String get polishModelsSearch => 'Cerca o scrivi l’id di un modello';
+
+  @override
+  String polishModelsUse(String id) {
+    return 'Usa «$id»';
+  }
+
+  @override
+  String get polishModelsShowAll => 'Mostra tutti i modelli';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nascosti: voce, immagini o embedding',
+      one: '1 nascosto: voce, immagini o embedding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => 'Aggiorna';
+
+  @override
+  String get polishModelsLoading => 'Caricamento dei modelli…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Elenco del $dateString';
+  }
+
+  @override
+  String get polishModelsEmpty =>
+      'Nessun modello corrisponde. Puoi comunque usare l’id scritto.';
+
+  @override
+  String get polishModelsErrKey =>
+      'Il servizio non ha accettato la chiave. Controllala, poi aggiorna.';
+
+  @override
+  String get polishModelsErrNoList =>
+      'Questo servizio non ha un elenco di modelli. Scrivi l’id del modello.';
+
+  @override
+  String get polishModelsErrTimeout =>
+      'L’elenco dei modelli ha impiegato troppo. Riprova.';
+
+  @override
+  String get polishModelsErrNetwork =>
+      'Impossibile raggiungere il servizio. Controlla la connessione.';
+
+  @override
+  String get polishModelsErrOther =>
+      'Impossibile caricare l’elenco dei modelli. Scrivi l’id o riprova.';
+
+  @override
+  String get polishModelsReasoning => 'Ragionamento';
+
+  @override
+  String polishModelsContext(int k) {
+    return 'Contesto ${k}K';
+  }
+
+  @override
   String get settingsRealtimeUrl => 'URL WebSocket in tempo reale';
 
   @override

@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
 import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
+import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
 import 'package:shinsoku_mobile/features/settings/record_in_keyboard_row.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/services/on_device_speech.dart';
+import 'package:shinsoku_mobile/services/polish_models.dart';
 import 'package:shinsoku_mobile/services/pro_entitlement.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
@@ -37,6 +39,9 @@ class SettingsView extends StatefulWidget {
     this.onOpenShortcuts,
     this.recordInKeyboardPreview,
     this.onDevicePreview,
+    this.polishModelCache,
+    this.polishModelsLoader,
+    this.polishFlaggedModel,
     super.key,
   });
 
@@ -69,6 +74,12 @@ class SettingsView extends StatefulWidget {
   /// Host renders / tests: the "On this iPhone" state instead of asking iOS.
   final OnDeviceState? onDevicePreview;
 
+  /// Host renders / tests: post-processing model list cache, loader, and the
+  /// flagged (unavailable) model instead of the stored flag.
+  final PolishModelCache? polishModelCache;
+  final PolishModelsLoader? polishModelsLoader;
+  final String? polishFlaggedModel;
+
   @override
   State<SettingsView> createState() => _SettingsViewState();
 }
@@ -86,7 +97,7 @@ class _SettingsViewState extends State<SettingsView> {
 
   late final TextEditingController _bailianBaseController;
   late final TextEditingController _bailianKeyController;
-  late final TextEditingController _bailianTextModelController;
+  final _polish = PolishForm();
   late final TextEditingController _bailianAsrModelController;
   late final TextEditingController bailianRealtimeUrlController;
   late final TextEditingController bailianRealtimeModelController;
@@ -98,8 +109,7 @@ class _SettingsViewState extends State<SettingsView> {
     super.initState();
     _bailianBaseController = TextEditingController();
     _bailianKeyController = TextEditingController();
-    _bailianTextModelController = TextEditingController();
-    _bailianTextModelController.addListener(_refreshPostProcessingModelLabel);
+    _polish.addListener(_refreshPostProcessingModelLabel);
     _bailianAsrModelController = TextEditingController();
     bailianRealtimeUrlController = TextEditingController();
     bailianRealtimeModelController = TextEditingController();
@@ -118,12 +128,10 @@ class _SettingsViewState extends State<SettingsView> {
 
   @override
   void dispose() {
-    _bailianTextModelController.removeListener(
-      _refreshPostProcessingModelLabel,
-    );
+    _polish.removeListener(_refreshPostProcessingModelLabel);
+    _polish.dispose();
     _bailianBaseController.dispose();
     _bailianKeyController.dispose();
-    _bailianTextModelController.dispose();
     _bailianAsrModelController.dispose();
     bailianRealtimeUrlController.dispose();
     bailianRealtimeModelController.dispose();
@@ -155,8 +163,8 @@ class _SettingsViewState extends State<SettingsView> {
     _textTransformEnabled = settings.textTransformEnabled;
     _bailianBaseController.text = settings.bailianApiBase;
     _bailianKeyController.text = settings.bailianApiKey;
-    // polish-01: the post-processing model (migrated from bailianTextModel).
-    _bailianTextModelController.text = settings.effectivePolishModel;
+    // polish-01: post-processing has its own card (migrated values).
+    _polish.apply(settings);
     _bailianAsrModelController.text = settings.bailianAsrModel;
     bailianRealtimeUrlController.text = settings.bailianRealtimeUrl;
     bailianRealtimeModelController.text = settings.bailianRealtimeModel;
@@ -165,26 +173,24 @@ class _SettingsViewState extends State<SettingsView> {
   }
 
   Future<void> _save() async {
-    final settings = ProviderSettings(
-      speechProvider: _speechProvider,
-      textTransformEnabled: _textTransformEnabled,
-      bailianAsrMode: _bailianAsrMode,
-      bailianApiBase: _bailianBaseController.text.trim(),
-      bailianApiKey: _bailianKeyController.text.trim(),
-      // Legacy field, kept as stored (the polish model below replaces it).
-      bailianTextModel: widget.providerSettings.bailianTextModel,
-      bailianAsrModel: _bailianAsrModelController.text.trim(),
-      bailianRealtimeUrl: bailianRealtimeUrlController.text.trim(),
-      bailianRealtimeModel: bailianRealtimeModelController.text.trim(),
-      sonioxApiKey: _sonioxKeyController.text.trim(),
-      sonioxModel: _sonioxModelController.text.trim(),
-      // Not edited here (I3): keep what first launch or the user stored.
-      sonioxLanguageHints: widget.providerSettings.sonioxLanguageHints,
-      bailianLanguageHint: widget.providerSettings.bailianLanguageHint,
-      polishPreset: widget.providerSettings.polishPreset,
-      polishApiBase: widget.providerSettings.polishApiBase,
-      polishApiKey: widget.providerSettings.polishApiKey,
-      polishModel: _bailianTextModelController.text.trim(),
+    final settings = _polish.applyTo(
+      ProviderSettings(
+        speechProvider: _speechProvider,
+        textTransformEnabled: _textTransformEnabled,
+        bailianAsrMode: _bailianAsrMode,
+        bailianApiBase: _bailianBaseController.text.trim(),
+        bailianApiKey: _bailianKeyController.text.trim(),
+        // Legacy field, kept as stored (the polish model below replaces it).
+        bailianTextModel: widget.providerSettings.bailianTextModel,
+        bailianAsrModel: _bailianAsrModelController.text.trim(),
+        bailianRealtimeUrl: bailianRealtimeUrlController.text.trim(),
+        bailianRealtimeModel: bailianRealtimeModelController.text.trim(),
+        sonioxApiKey: _sonioxKeyController.text.trim(),
+        sonioxModel: _sonioxModelController.text.trim(),
+        // Not edited here (I3): keep what first launch or the user stored.
+        sonioxLanguageHints: widget.providerSettings.sonioxLanguageHints,
+        bailianLanguageHint: widget.providerSettings.bailianLanguageHint,
+      ),
     );
 
     try {
@@ -218,9 +224,9 @@ class _SettingsViewState extends State<SettingsView> {
       'soniox' => _sonioxKeyController.text.trim().isNotEmpty,
       _ => _bailianKeyController.text.trim().isNotEmpty,
     };
-    final textModel = _bailianTextModelController.text.trim().isEmpty
-        ? 'qwen-flash'
-        : _bailianTextModelController.text.trim();
+    final textModel = _polish.model.text.trim().isEmpty
+        ? polishPresetLabel(l, _polish.presetInfo)
+        : _polish.model.text.trim();
     const gap = SizedBox(height: SkSpace.xl);
     const fieldGap = SizedBox(height: SkSpace.m);
 
@@ -269,7 +275,10 @@ class _SettingsViewState extends State<SettingsView> {
                 ),
                 deviceLocaleIds(),
               ),
-              polishKeyPresent: _bailianKeyController.text.trim().isNotEmpty,
+              polishKeyPresent: _polish
+                  .target(_bailianKeyController.text)
+                  .apiKey
+                  .isNotEmpty,
               preview: widget.onDevicePreview,
             ),
             SkListRow.toggle(
@@ -357,12 +366,6 @@ class _SettingsViewState extends State<SettingsView> {
                         ),
                         fieldGap,
                         SkTextArea.field(
-                          controller: _bailianTextModelController,
-                          label: l.settingsPostProcessingModel,
-                          helper: l.settingsPostProcessingModelHelper,
-                        ),
-                        fieldGap,
-                        SkTextArea.field(
                           controller: _bailianBaseController,
                           label: l.settingsBaseUrl,
                           keyboardType: TextInputType.url,
@@ -377,6 +380,14 @@ class _SettingsViewState extends State<SettingsView> {
                     ),
             ),
           ],
+        ),
+        gap,
+        PostProcessingSection(
+          form: _polish,
+          recognitionKey: () => _bailianKeyController.text,
+          cache: widget.polishModelCache,
+          loadModels: widget.polishModelsLoader,
+          flaggedModel: widget.polishFlaggedModel,
         ),
         const SizedBox(height: SkSpace.l),
         SkButton(
