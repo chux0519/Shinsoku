@@ -7,7 +7,7 @@ Evidence labels: **[doc]** read in public docs, **[probe]** unauthenticated `cur
 ## 1. Today in Shinsoku
 
 - App: `transcription_service.dart` `_postProcess` POSTs `{base}/chat/completions` with `model: settings.bailianTextModel`,
-  `enable_thinking: false`, `temperature: 0`, 20s-class timeout (`_postProcessTimeout`); non-2xx throws with
+  `enable_thinking: false`, `temperature: 0`, 8 s timeout (`_postProcessTimeout`); non-2xx throws with
   `error.message`.
 - Defaults (`provider_settings.dart`, mirrored in `KeyboardProviderConfig.swift`): base
   `https://dashscope.aliyuncs.com/compatible-mode/v1`, model `qwen-flash`. The key is stored once, shared with the
