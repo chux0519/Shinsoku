@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -544,6 +543,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String failureModelUnavailable(String model) {
     return '模型“$model”已不可用。请在设置中选择其他模型。';
   }
+
+  @override
+  String get failurePolishEndpointNotFound => '后处理服务器找不到这个地址。请在设置中检查基础 URL。';
 
   @override
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
@@ -1487,6 +1489,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
+  String get failurePolishEndpointNotFound => '后处理服务器找不到这个地址。请在设置中检查基础 URL。';
+
+  @override
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
 
   @override
@@ -2427,6 +2432,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String failureModelUnavailable(String model) {
     return '模型「$model」已無法使用。請在設定中選擇其他模型。';
   }
+
+  @override
+  String get failurePolishEndpointNotFound => '後處理伺服器找不到這個位址。請在設定中檢查基礎 URL。';
 
   @override
   String get failureQuota => '服務表示額度已用完或請求過多。請檢查你的帳號。';

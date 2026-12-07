@@ -724,6 +724,10 @@
       }
     }
   },
+  "failurePolishEndpointNotFound": "The post-processing server did not find this address. Check the base URL in Settings.",
+  "@failurePolishEndpointNotFound": {
+    "description": "Friendly error: the post-processing server answered 404 for the chat address (usually a base URL without /v1). The recording's text is kept."
+  },
   "failureQuota": "The provider reports no quota left or too many requests. Check your account.",
   "@failureQuota": {
     "description": "Friendly error: quota or rate limit."

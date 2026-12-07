@@ -1124,6 +1124,12 @@ abstract class AppLocalizations {
   /// **'Model “{model}” is no longer available. Choose another in Settings.'**
   String failureModelUnavailable(String model);
 
+  /// Friendly error: the post-processing server answered 404 for the chat address (usually a base URL without /v1). The recording's text is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'The post-processing server did not find this address. Check the base URL in Settings.'**
+  String get failurePolishEndpointNotFound;
+
   /// Friendly error: quota or rate limit.
   ///
   /// In en, this message translates to:

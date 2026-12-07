@@ -168,6 +168,7 @@
   "failureKeyMissing": "Nenhuma chave de API salva. Adicione uma em Ajustes.",
   "failureKeyInvalid": "O provedor não aceitou sua chave de API. Verifique-a em Ajustes.",
   "failureModelUnavailable": "O modelo “{model}” não está mais disponível. Escolha outro em Ajustes.",
+  "failurePolishEndpointNotFound": "O servidor de pós-processamento não encontrou este endereço. Verifique a URL base em Ajustes.",
   "failureQuota": "O provedor informa que a cota acabou ou que há solicitações demais. Verifique sua conta.",
   "failureNothingHeard": "Nenhuma fala foi reconhecida. Tente de novo.",
   "failureRecording": "Não foi possível concluir a gravação. Tente de novo.",

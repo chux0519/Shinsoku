@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -578,6 +577,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String failureModelUnavailable(String model) {
     return 'Das Modell „$model“ ist nicht mehr verfügbar. Wähle in den Einstellungen ein anderes.';
   }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      'Der Nachbearbeitungsserver hat diese Adresse nicht gefunden. Prüfe die Basis-URL in den Einstellungen.';
 
   @override
   String get failureQuota =>

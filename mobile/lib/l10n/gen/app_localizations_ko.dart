@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -551,6 +550,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String failureModelUnavailable(String model) {
     return '모델 \'$model\'을(를) 더 이상 사용할 수 없어요. 설정에서 다른 모델을 선택하세요.';
   }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      '후처리 서버에서 이 주소를 찾지 못했어요. 설정에서 기본 URL을 확인하세요.';
 
   @override
   String get failureQuota => '사용량이 남아 있지 않거나 요청이 너무 많다고 해요. 계정을 확인하세요.';

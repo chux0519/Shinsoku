@@ -199,7 +199,8 @@ for c in cases("bailian_run_task") {
 }
 
 func reply(_ response: [String: Any]) -> Result<(Int, Data), ProviderWire.ProviderError> {
-    .success((response["status"] as! Int, try! JSONSerialization.data(withJSONObject: response["body"]!)))
+    if let text = response["body_text"] as? String { return .success((response["status"] as! Int, Data(text.utf8))) }
+    return .success((response["status"] as! Int, try! JSONSerialization.data(withJSONObject: response["body"]!)))
 }
 
 for c in cases("polish") {
@@ -281,7 +282,14 @@ do {
         transport: FakeTransport(.success((500, Data("{}".utf8)))), scheduler: ManualScheduler(),
         onModelUnavailable: { flagged.append($0) })
     other.polish("example raw") { _ in }
-    check(flagged.count == 1, "other failures: no flag")
+    let html = ProviderDictationBackend(
+        config: cfg, profile: KeyboardPolishProfile(id: "p", intent: "Example.", commitSuffix: .none),
+        transport: FakeTransport(.success((404, Data("<html>404</html>".utf8)))), scheduler: ManualScheduler(),
+        onModelUnavailable: { flagged.append($0) })
+    var htmlError: Error?
+    html.polish("example raw") { if case .failure(let e) = $0 { htmlError = e } }
+    check((htmlError as? ProviderWire.ProviderError)?.kind == .endpointNotFound, "404 page → endpoint not found")
+    check(flagged.count == 1, "other failures (500, 404 page): no flag")
     check(!String(describing: cfg.effectivePolishKey).contains("example-key"), "key never in description")
 }
 

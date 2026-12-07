@@ -58,6 +58,7 @@ ProviderSettings _settings(Map<String, dynamic> raw) {
 const _kinds = {
   'model_unavailable': PolishFailureKind.modelUnavailable,
   'key_rejected': PolishFailureKind.keyRejected,
+  'endpoint_not_found': PolishFailureKind.endpointNotFound,
   'unavailable_in_keyboard': PolishFailureKind.unavailableInKeyboard,
   'other': PolishFailureKind.other,
 };
@@ -177,7 +178,9 @@ void main() {
           sent.add(request);
           final response = responses[sent.length - 1];
           return http.Response.bytes(
-            utf8.encode(jsonEncode(response['body'])),
+            utf8.encode(
+              response['body_text'] as String? ?? jsonEncode(response['body']),
+            ),
             response['status'] as int,
             headers: {'content-type': 'application/json; charset=utf-8'},
           );

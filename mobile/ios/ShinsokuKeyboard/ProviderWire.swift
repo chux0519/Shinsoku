@@ -127,6 +127,8 @@ enum ProviderWire {
     enum FailureKind: String, Equatable {
         case modelUnavailable = "model_unavailable"
         case keyRejected = "key_rejected"
+        /// A 404 that does not name the model (wrong base URL): plain "not polished", no flag.
+        case endpointNotFound = "endpoint_not_found"
         case unavailableInKeyboard = "unavailable_in_keyboard"
         case other
     }
@@ -152,23 +154,28 @@ enum ProviderWire {
         return "HTTP \(status)"
     }
 
-    /// `parsePolishError`.
+    /// `parsePolishError`: a 404 is model-unavailable only by code or a message naming the model.
     static func parsePolishError(status: Int, decoded: Any?, model: String) -> ProviderError {
         let message = polishErrorMessage(status: status, decoded: decoded)
         let map = decoded as? [String: Any]
         let code: String = {
             if let error = map?["error"] as? [String: Any] {
-                return "\(error["code"] ?? error["type"] ?? "")"
+                return [error["code"], error["type"]].compactMap { $0.map { "\($0)" } }.joined(separator: " ")
             }
             return map?["code"].map { "\($0)" } ?? ""
         }().lowercased()
+        let lower = message.lowercased()
+        let trimmedModel = model.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let namesModel = lower.contains("model") || (!trimmedModel.isEmpty && lower.contains(trimmedModel))
         let kind: FailureKind
         if status == 401 || status == 403 {
             kind = .keyRejected
-        } else if code.contains("model_not_found") || (status == 404 && map != nil)
-            || ((status == 400 || status == 422) && message.lowercased().contains("model"))
+        } else if code.contains("model_not_found") || code.contains("resource_not_found")
+            || ([400, 404, 422].contains(status) && namesModel)
         {
             kind = .modelUnavailable
+        } else if status == 404 {
+            kind = .endpointNotFound
         } else {
             kind = .other
         }

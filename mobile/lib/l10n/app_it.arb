@@ -168,6 +168,7 @@
   "failureKeyMissing": "Nessuna chiave API salvata. Aggiungine una in Impostazioni.",
   "failureKeyInvalid": "Il servizio non ha accettato la tua chiave API. Controllala in Impostazioni.",
   "failureModelUnavailable": "Il modello «{model}» non è più disponibile. Scegline un altro in Impostazioni.",
+  "failurePolishEndpointNotFound": "Il server di post-elaborazione non ha trovato questo indirizzo. Controlla l’URL di base in Impostazioni.",
   "failureQuota": "Il servizio segnala quota esaurita o troppe richieste. Controlla il tuo account.",
   "failureNothingHeard": "Nessun parlato riconosciuto. Riprova.",
   "failureRecording": "Impossibile completare la registrazione. Riprova.",

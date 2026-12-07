@@ -172,14 +172,15 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
   (an unknown id never offers Undo, swap, Redo or Retry).
 
 - **KB8 A rejected post-processing model is reported, never replaced (polish-01).** When the polish provider
-  answers model-unavailable (404 with an error body, `model_not_found`, or 400/422 naming the model), the
+  answers model-unavailable (`model_not_found` / `resource_not_found*`, or a 400/404/422 whose message names
+  the model; any other 404 is a wrong base URL: "check the base URL", no flag), the
   dictation delivers the raw text exactly as for any polish failure (KB4 in the keyboard, L2 in the app), the
   status names the cause ("Model unavailable — change it in Shinsoku"), and `provider_settings.polishModelUnavailable`
   holds that model id until a different model is saved. No request goes to another model; at most one retry, and
   only without an optional field the server named (`enable_thinking`, `temperature`). A local-network polish
   server is never contacted from the keyboard (status "not available in the keyboard", raw text).
   Tests: `polish.json` fixture cases (Dart `provider_fixtures_test.dart`, Swift `ClientChecks`), named cases
-  `model_not_found_404`, `retry_only_once`, `lan_host_unavailable_in_keyboard`.
+  `model_not_found_404`, `not_found_html_page`, `retry_only_once`, `lan_host_unavailable_in_keyboard`.
 
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.

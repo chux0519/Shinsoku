@@ -168,6 +168,7 @@
   "failureKeyMissing": "Kein API-Schlüssel gesichert. Füge einen in den Einstellungen hinzu.",
   "failureKeyInvalid": "Der Dienst hat deinen API-Schlüssel nicht akzeptiert. Prüfe ihn in den Einstellungen.",
   "failureModelUnavailable": "Das Modell „{model}“ ist nicht mehr verfügbar. Wähle in den Einstellungen ein anderes.",
+  "failurePolishEndpointNotFound": "Der Nachbearbeitungsserver hat diese Adresse nicht gefunden. Prüfe die Basis-URL in den Einstellungen.",
   "failureQuota": "Der Dienst meldet kein Kontingent mehr oder zu viele Anfragen. Prüfe dein Konto.",
   "failureNothingHeard": "Es wurde keine Sprache erkannt. Versuche es erneut.",
   "failureRecording": "Die Aufnahme konnte nicht abgeschlossen werden. Versuche es erneut.",

@@ -1,5 +1,5 @@
 {
- "description": "Polish via /chat/completions on any OpenAI-compatible base (polish-01). `settings` are stored ProviderSettings values; cases without polish* fields are installs from before polish-01 (Bailian fields migrate). `expected.text` is the polished text before the commit suffix; `expected.error` / `expected.error_kind` (model_unavailable | key_rejected | unavailable_in_keyboard | other) are what the app throws and the keyboard reports (KB4: the raw text is kept). `retry` (optional): the server rejected an optional field, so one more request goes out without it. `keyboard_only`: Swift checks only (the app has no such rule).",
+ "description": "Polish via /chat/completions on any OpenAI-compatible base (polish-01). `settings` are stored ProviderSettings values; cases without polish* fields are installs from before polish-01 (Bailian fields migrate). `expected.text` is the polished text before the commit suffix; `expected.error` / `expected.error_kind` (model_unavailable | key_rejected | endpoint_not_found | unavailable_in_keyboard | other) are what the app throws and the keyboard reports (KB4: the raw text is kept). A 404 is model_unavailable only when the code says model_not_found / resource_not_found* or the message names the model; any other 404 is endpoint_not_found (wrong base URL, no flag). `response.body_text` (instead of `body`): a raw non-JSON body. `retry` (optional): the server rejected an optional field, so one more request goes out without it. `keyboard_only`: Swift checks only (the app has no such rule).",
  "cases": [
   {
    "name": "ok",
@@ -568,6 +568,196 @@
    },
    "expected": {
     "error": "The model `example-retired-model` does not exist.",
+    "error_kind": "model_unavailable",
+    "model": "example-retired-model"
+   }
+  },
+  {
+   "name": "not_found_json_without_model",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_cn",
+    "polishApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "polishModel": "example-retired-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-retired-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": {
+     "error": {
+      "message": "Not Found",
+      "type": "invalid_request_error"
+     }
+    }
+   },
+   "expected": {
+    "error": "Not Found",
+    "error_kind": "endpoint_not_found"
+   }
+  },
+  {
+   "name": "not_found_html_page",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_cn",
+    "polishApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "polishModel": "example-retired-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-retired-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 404,
+    "body_text": "<html><body>404 Not Found</body></html>"
+   },
+   "expected": {
+    "error": "HTTP 404",
+    "error_kind": "endpoint_not_found"
+   }
+  },
+  {
+   "name": "resource_not_found_type",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_cn",
+    "polishApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "polishModel": "example-retired-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-retired-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": {
+     "error": {
+      "message": "Not found the resource",
+      "type": "resource_not_found_error"
+     }
+    }
+   },
+   "expected": {
+    "error": "Not found the resource",
+    "error_kind": "model_unavailable",
+    "model": "example-retired-model"
+   }
+  },
+  {
+   "name": "not_found_message_names_model_id",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_cn",
+    "polishApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "polishModel": "example-retired-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-retired-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": {
+     "message": "example-retired-model does not exist"
+    }
+   },
+   "expected": {
+    "error": "example-retired-model does not exist",
     "error_kind": "model_unavailable",
     "model": "example-retired-model"
    }
