@@ -37,11 +37,26 @@ func truncatedLabels(_ root: UIView) -> [String] {
 }
 var truncations: [String] = []
 
+/// polish-01: the status text hidden to make room for the chip (`fitStatusText`) — the user sees only the chip. Counts
+/// like a truncation: every status must fit next to the chip it gets (review rule R12).
+func hiddenStatus(_ root: UIView) -> String? {
+    func find(_ v: UIView) -> UILabel? {
+        if let label = v as? UILabel, label.accessibilityIdentifier == "kb.status" { return label }
+        for sub in v.subviews { if let hit = find(sub) { return hit } }
+        return nil
+    }
+    guard let label = find(root), let text = label.text, !text.isEmpty, label.alpha < 0.01 else { return nil }
+    var view = label.superview
+    while let current = view { if current.isHidden || current.alpha < 0.01 { return nil }; view = current.superview }
+    return "status \"\(text)\" hidden behind the chip (\(Int(label.bounds.width)) pt)"
+}
+
 /// SHINSOKU_RENDER_SCENES=a,b renders only those scenes.
 let only = Set((ProcessInfo.processInfo.environment["SHINSOKU_RENDER_SCENES"] ?? "").split(separator: ",").map(String.init))
 let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/k5a-render")
 try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-let scenes = ["idle", "listening", "listening-long", "polishing", "inserted", "as-said", "polish-failed", "undone",
+let scenes = ["idle", "listening", "listening-long", "polishing", "inserted", "as-said", "polish-failed", "polish-model-unavailable", "polish-not-here",
+              "polish-endpoint", "undone",
               "review",
               // K5b
               "tray-pick", "tray-rule", "tray-many", "tray-redo", "redoing", "replaced", "path-no-key",
@@ -91,7 +106,10 @@ for style in [UIUserInterfaceStyle.dark, .light] {
                 let image = UIGraphicsImageRenderer(bounds: vc.view.bounds, format: format).image { ctx in
                     vc.view.layer.render(in: ctx.cgContext)
                 }
-                for t in truncatedLabels(vc.view) {
+                // As said / review / replaced: the chip ("Back to …", "What I said") says what the status says; the
+                // status may yield to it. Any other status (a warning above all) must stay readable.
+                let hidden = ["as-said", "review", "replaced"].contains(scene) ? nil : hiddenStatus(vc.view)
+                for t in truncatedLabels(vc.view) + [hidden].compactMap({ $0 }) {
                     truncations.append("\(renderLang) \(canvas.name) \(scene) \(style == .dark ? "dark" : "light"): \(t)")
                 }
                 let file = out.appendingPathComponent("\(canvas.name)-\(scene)-\(style == .dark ? "dark" : "light").png")

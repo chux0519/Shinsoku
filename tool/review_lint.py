@@ -248,6 +248,31 @@ def no_direct_document_identifier():
     return problems
 
 
+# R12: keyboard statuses that had no RenderChecks scene when the rule came in (polish-01). Shrink it, never grow it.
+R12_NO_SCENE_YET = {
+    'latestReady', 'noLatest', 'needsFullAccess', 'insertedAgain', 'opening', 'openFailed', 'profileLocked',
+    'finishing', 'insertedInterrupted', 'swappedToPolished', 'cancelledKept', 'keptForInsert', 'nothingHeard',
+    'needsKey', 'micDenied', 'lowMemoryHere', 'offlineOnDevice', 'listeningNote', 'redoFailed', 'redoNotReplaced',
+    'held', 'stillOffline', 'recordingGone',
+}
+
+
+@rule('R12', 'Every keyboard status (KeyboardViewController.Status case) is set by a RenderChecks scene '
+             '(renderScene names it), so tier A renders it with its chip in every language')
+def keyboard_status_scenes():
+    f = ROOT / 'mobile/ios/ShinsokuKeyboard/KeyboardViewController.swift'
+    s = f.read_text()
+    if 'enum Status' not in s or 'func renderScene' not in s:
+        return [f'{f.relative_to(ROOT)}: Status enum or renderScene not found']
+    enum = s[s.index('enum Status'):]
+    enum = enum[:enum.index('var symbol')]
+    cases = re.findall(r'^\s*case (\w+)', enum, re.M)
+    start = s.index('func renderScene')
+    region = s[start:s.index('#endif', start)]
+    return [f'Status .{c} has no RenderChecks scene (add one in renderScene + RenderChecks/main.swift)'
+            for c in cases if c not in R12_NO_SCENE_YET and not re.search(r'\.' + c + r'\b', region)]
+
+
 def main(argv):
     selected = argv or sorted(RULES)
     failed = False

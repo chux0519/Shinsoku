@@ -2430,134 +2430,134 @@
         }
       }
     },
-    "Local server not available in the keyboard · as said" : {
+    "Local server: app only · as said" : {
       "comment" : "Keyboard status: post-processing uses a server on the local network, which the keyboard cannot reach; the spoken words were inserted",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lokaler Server in der Tastatur nicht verfügbar · wie gesagt"
+            "value" : "Lokaler Server: nur App · wie gesagt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local server not available in the keyboard · as said"
+            "value" : "Local server: app only · as said"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Servidor local no disponible en el teclado · tal cual"
+            "value" : "Servidor local: solo app · tal cual"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serveur local indisponible dans le clavier · tel quel"
+            "value" : "Serveur local : app seule · tel quel"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server locale non disponibile nella tastiera · come detto"
+            "value" : "Server locale: solo app · come detto"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ローカルサーバーはキーボードでは使えません · 話したまま"
+            "value" : "ローカルサーバーはアプリのみ · 話したまま"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "키보드에서는 로컬 서버를 쓸 수 없음 · 말한 그대로"
+            "value" : "로컬 서버는 앱 전용 · 말한 그대로"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Servidor local indisponível no teclado · como falado"
+            "value" : "Servidor local: só app · como falado"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "键盘无法使用本地服务器 · 按原话"
+            "value" : "本地服务器仅限 App · 按原话"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "鍵盤無法使用本地伺服器 · 按原話"
+            "value" : "本機伺服器僅限 App · 按原話"
           }
         }
       }
     },
-    "Model unavailable — change it in Shinsoku" : {
+    "Model unavailable · change in Shinsoku" : {
       "comment" : "Keyboard status: the post-processing model no longer exists at the provider; the spoken words were inserted",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modell nicht verfügbar — in Shinsoku ändern"
+            "value" : "Modell fehlt · in Shinsoku ändern"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Model unavailable — change it in Shinsoku"
+            "value" : "Model unavailable · change in Shinsoku"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelo no disponible — cámbialo en Shinsoku"
+            "value" : "Sin modelo · cámbialo en Shinsoku"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modèle indisponible — changez-le dans Shinsoku"
+            "value" : "Modèle absent · voir Shinsoku"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modello non disponibile — cambialo in Shinsoku"
+            "value" : "Modello assente · vedi Shinsoku"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "モデルが使えません — Shinsokuで変更"
+            "value" : "モデルが使えません · Shinsokuで変更"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모델을 사용할 수 없음 — Shinsoku에서 변경"
+            "value" : "모델 사용 불가 · Shinsoku에서 변경"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelo indisponível — altere no Shinsoku"
+            "value" : "Sem modelo · troque no Shinsoku"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模型不可用 — 请在 Shinsoku 中更改"
+            "value" : "模型不可用 · 请在 Shinsoku 中更改"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模型無法使用 — 請在 Shinsoku 中更改"
+            "value" : "模型無法使用 · 請在 Shinsoku 中更改"
           }
         }
       }
@@ -3027,7 +3027,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht überarbeitet · wie gesagt"
+            "value" : "Unbearbeitet · wie gesagt"
           }
         },
         "en" : {
@@ -3045,7 +3045,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non retouché · tel quel"
+            "value" : "Non retouché"
           }
         },
         "it" : {

@@ -111,8 +111,8 @@ final class KeyboardViewController: UIInputViewController {
             case .polishing: return String(localized: "Polishing…", comment: "Keyboard status: the dictated text is being polished")
             case .review: return String(localized: "Check, then insert", comment: "Keyboard status: review step before inserting (profile without auto insert)")
             case .insertedPolishFailed: return String(localized: "Not polished · as said", comment: "Keyboard status: polishing failed, the spoken words were inserted")
-            case .insertedModelUnavailable: return String(localized: "Model unavailable — change it in Shinsoku", comment: "Keyboard status: the post-processing model no longer exists at the provider; the spoken words were inserted")
-            case .insertedPolishNotHere: return String(localized: "Local server not available in the keyboard · as said", comment: "Keyboard status: post-processing uses a server on the local network, which the keyboard cannot reach; the spoken words were inserted")
+            case .insertedModelUnavailable: return String(localized: "Model unavailable · change in Shinsoku", comment: "Keyboard status: the post-processing model no longer exists at the provider; the spoken words were inserted")
+            case .insertedPolishNotHere: return String(localized: "Local server: app only · as said", comment: "Keyboard status: post-processing uses a server on the local network, which the keyboard cannot reach; the spoken words were inserted")
             case .insertedInterrupted: return String(localized: "Connection lost — inserted what was heard", comment: "Keyboard status: recognition dropped, the words heard so far were inserted")
             case .undone: return String(localized: "Removed — Insert puts it back", comment: "Keyboard status after Undo")
             case .swappedToSpoken: return String(localized: "As said", comment: "Keyboard status after the What I said swap")
@@ -220,8 +220,6 @@ final class KeyboardViewController: UIInputViewController {
     /// A Redo / polish Retry in flight (#57): its token; any change of `record` drops its answer.
     private var redoToken: UUID?
     private var redoBackend: KeyboardDictationBackend?
-    /// The last insert was the spoken words because polishing failed: the chip offers Retry (#58, `58c`).
-    private var recordPolishFailed = false
     private enum ChipAction { case swap, retryPolish, dismissHeld }
     private var chipAction = ChipAction.swap
 
@@ -858,7 +856,6 @@ final class KeyboardViewController: UIInputViewController {
         record = next
         dictationProfile = polishProfile
         dictationProfileName = profile.name
-        recordPolishFailed = false
         if let id = recordLatestId { LatestTextStore.publish(next.inserted, id: id); LatestTextStore.markInserted(id) }
         insertFeedback.notificationOccurred(.success)
         setStatus(.replaced(profile: profile.name))
@@ -1059,7 +1056,6 @@ final class KeyboardViewController: UIInputViewController {
         dictationDocument = currentDocument
         record = nil
         recordLatestId = nil
-        recordPolishFailed = false
         var polish = (plan.route?.polishes(plan.config) ?? false) && plan.profile != nil
         #if SHINSOKU_SCENE_HOOKS
         if KeyboardSceneFake.active { polish = plan.profile != nil }
@@ -1114,8 +1110,9 @@ final class KeyboardViewController: UIInputViewController {
         let suffix = autoCommit
             ? KeyboardInsertRules.autoInsertSuffix(profileSuffix, returnKeyIsSend: textDocumentProxy.returnKeyType == .send)
             : profileSuffix
-        let new = KeyboardInsertion(polished: polished, spoken: spoken, suffix: suffix,
+        var new = KeyboardInsertion(polished: polished, spoken: spoken, suffix: suffix,
                                     documentId: currentDocument, at: Date(), inField: false)
+        if status == .polishFailed { new.polishFailure = Self.polishFailure(dictation.lastPolishError) }
         recordLatestId = latestId.flatMap { LatestTextStore.publish(new.inserted, id: $0) }
             ?? LatestTextStore.publish(new.inserted)
         latest = .new
@@ -1130,21 +1127,34 @@ final class KeyboardViewController: UIInputViewController {
         let (placed, edits) = KeyboardInsertRules.insert(new, hostSnapshot())
         apply(edits)
         record = placed
-        recordPolishFailed = status == .polishFailed
         if let id = recordLatestId { LatestTextStore.markInserted(id) }
         latest = .inserted
         insertFeedback.notificationOccurred(.success)
         switch status {
         case .polishFailed:
-            switch (dictation.lastPolishError as? ProviderWire.ProviderError)?.kind {
-            case .modelUnavailable?: setStatus(.insertedModelUnavailable)
-            case .unavailableInKeyboard?: setStatus(.insertedPolishNotHere)
-            default: setStatus(.insertedPolishFailed)
-            }
+            setStatus(Self.polishFailedStatus(placed.polishFailure ?? .other))
         case .interrupted: setStatus(.insertedInterrupted)
         default: setStatus(dictationRoute == .onDeviceOffline ? .offlineOnDevice : .inserted)
         }
         updateDictationUI()
+    }
+
+    /// polish-01: the provider error → what the record keeps (a plain error, e.g. no profile, counts as `.other`).
+    static func polishFailure(_ error: Error?) -> KeyboardPolishFailure {
+        switch (error as? ProviderWire.ProviderError)?.kind {
+        case .modelUnavailable?: return .modelUnavailable
+        case .unavailableInKeyboard?: return .notInKeyboard
+        case .endpointNotFound?: return .endpointNotFound
+        default: return .other
+        }
+    }
+
+    private static func polishFailedStatus(_ failure: KeyboardPolishFailure) -> Status {
+        switch failure {
+        case .modelUnavailable: return .insertedModelUnavailable
+        case .notInKeyboard: return .insertedPolishNotHere
+        case .endpointNotFound, .other: return .insertedPolishFailed
+        }
     }
 
     // MARK: K5b — held dictation (#58 option B)
@@ -1364,9 +1374,10 @@ final class KeyboardViewController: UIInputViewController {
             title = record.variant == .polished
                 ? String(localized: "What I said", comment: "Status chip: replace the polished text with the exact spoken words")
                 : String(localized: "Back to \(dictationProfileName)", comment: "Status chip: back to the polished text; %@ is the profile name")
-        } else if held == nil, redoToken == nil, recordPolishFailed, let record, !reviewing,
+        } else if held == nil, redoToken == nil, let record, record.polishFailure?.retryable == true, !reviewing,
                   KeyboardInsertRules.canTakeBack(record, hostSnapshot()) {
-            // #58 `58c`: polishing failed, the words went in; Retry polishes them again and replaces them (KB7).
+            // #58 `58c`: polishing failed, the words went in; Retry polishes them again and replaces them (KB7). Not
+            // for a removed model, a local server or a wrong base URL: a retry cannot succeed (polish-01).
             chipAction = .retryPolish
             title = String(localized: "Retry", comment: "Key / chip title: try again (polishing, or sending the saved recording)")
         } else {
@@ -1537,10 +1548,12 @@ final class KeyboardViewController: UIInputViewController {
     func renderScene(_ name: String) {
         loadViewIfNeeded()
         let now = Date()
-        func inserted(_ polished: String?, _ spoken: String, variant spokenShown: Bool = false) {
+        func inserted(_ polished: String?, _ spoken: String, variant spokenShown: Bool = false,
+                      failure: KeyboardPolishFailure? = nil) {
             var r = KeyboardInsertion(polished: polished, spoken: spoken, suffix: .space, documentId: "render", at: now,
                                       inField: false)
             if spokenShown { r.toggleInReview() }
+            r.polishFailure = failure
             sceneSnapshot = KeyboardHostSnapshot(contextBefore: "Sure. " + r.inserted, contextAfter: "",
                                                  selectedText: nil, documentId: "render", now: now)
             record = KeyboardInsertRules.insert(r, sceneSnapshot!).0
@@ -1588,11 +1601,18 @@ final class KeyboardViewController: UIInputViewController {
                      variant: true)
             renderPanel(Panel(phase: .idle, committed: "", pending: ""))
             setStatus(.swappedToSpoken, announce: false)
-        case "polish-failed":
-            inserted(nil, "um let's meet on Thursday")
-            recordPolishFailed = true
+        case "polish-failed", "polish-model-unavailable", "polish-not-here", "polish-endpoint":
+            // polish-01: each failure kind with the chip it really gets (Retry only for `.other`). R12 statuses:
+            // .insertedPolishFailed, .insertedModelUnavailable, .insertedPolishNotHere.
+            let failure: KeyboardPolishFailure = switch name {
+            case "polish-model-unavailable": .modelUnavailable
+            case "polish-not-here": .notInKeyboard
+            case "polish-endpoint": .endpointNotFound
+            default: .other
+            }
+            inserted(nil, "um let's meet on Thursday", failure: failure)
             renderPanel(Panel(phase: .idle, committed: "", pending: ""))
-            setStatus(.insertedPolishFailed, announce: false)
+            setStatus(Self.polishFailedStatus(failure), announce: false)
         // K5b scenes
         case "tray-pick", "tray-rule", "tray-many":
             setStatus(.ready, announce: false)

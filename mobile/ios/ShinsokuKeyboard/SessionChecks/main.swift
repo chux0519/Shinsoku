@@ -951,6 +951,32 @@ do {
     check(KeyboardInsertRules.canTakeBack(knownPlaced, knownAfter), "D5 known document: take-back allowed")
 }
 
+do { // polish-01: the polish failure stays with the record; only a plain failure offers Retry.
+    check(KeyboardPolishFailure.other.retryable, "PF1 a timeout/5xx failure may be retried")
+    check(![KeyboardPolishFailure.modelUnavailable, .notInKeyboard, .endpointNotFound].contains { $0.retryable },
+          "PF1 a removed model, a local server or a wrong base URL never offer Retry")
+    var h = FakeHost()
+    var p = 0
+    var failed = ins(nil, "um hello")
+    failed.polishFailure = .modelUnavailable
+    let (placed, e) = KeyboardInsertRules.insert(failed, h.snapshot())
+    _ = applyKeyboard(e, &h, placement: &p)
+    check(placed.polishFailure == .modelUnavailable, "PF2 the kind survives the insert")
+    guard let (undone, ue) = KeyboardInsertRules.undo(placed, h.snapshot()) else { fatalError("PF2 undo refused") }
+    _ = applyKeyboard(ue, &h, placement: &p)
+    guard let (back, _) = KeyboardInsertRules.reinsert(undone, h.snapshot()) else { fatalError("PF2 reinsert refused") }
+    check(undone.polishFailure == .modelUnavailable && back.polishFailure == .modelUnavailable,
+          "PF2 the kind survives Undo and Insert again")
+    var h2 = FakeHost()
+    var p2 = 0
+    var retry = ins(nil, "um hello")
+    retry.polishFailure = .other
+    let (placed2, e2) = KeyboardInsertRules.insert(retry, h2.snapshot())
+    _ = applyKeyboard(e2, &h2, placement: &p2)
+    let redone = KeyboardInsertRules.redo(placed2, polished: "Hello.", h2.snapshot())
+    check(redone != nil && redone?.0.polishFailure == nil, "PF3 a successful Retry clears the failure")
+}
+
 if failures == 0 {
     print("SessionChecks OK (seeds \(seeds.map(String.init).joined(separator: "/")))")
 } else {
