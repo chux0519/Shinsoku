@@ -6,6 +6,22 @@ import Foundation
 /// text, nothing is selected and it is the same document. Pure (Foundation only) so `SessionChecks` drives it
 /// against a simulated host; `KeyboardViewController` turns the returned edits into `deleteBackward` /
 /// `insertText`. Kept in memory only: a dismissed or reloaded keyboard forgets it (no Undo rather than a guess).
+/// polish-01: why a record holds the spoken words although polishing was asked for. Kept with the record, so the
+/// status and the chip (`updateSwapChip`) follow it for as long as the record lives.
+enum KeyboardPolishFailure: Equatable {
+    /// Timeout, network, quota, a 5xx … : Retry may succeed.
+    case other
+    /// The provider no longer has the model (KB8): Retry would fail the same way.
+    case modelUnavailable
+    /// A local-network polish server, which the keyboard cannot reach.
+    case notInKeyboard
+    /// A 404 that does not name the model: the base URL is wrong.
+    case endpointNotFound
+
+    /// Whether a Retry chip makes sense.
+    var retryable: Bool { self == .other }
+}
+
 struct KeyboardInsertion: Equatable {
     enum Variant: Equatable { case polished, spoken }
 
@@ -24,6 +40,8 @@ struct KeyboardInsertion: Equatable {
     /// The host's context after the caret when the text was placed. A caret moved back to an earlier, identical
     /// copy has different text after it, so the check below refuses it (stricter than KB7's wording, never looser).
     private(set) var contextAfter: String?
+    /// polish-01: set when polishing failed for this dictation (nil = polished, or no polishing asked for).
+    var polishFailure: KeyboardPolishFailure?
 
     init(polished: String?, spoken: String, suffix: KeyboardCommitSuffix, documentId: String?, at: Date,
          inField: Bool)

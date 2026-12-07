@@ -90,7 +90,7 @@ class SceneTestCase: XCTestCase {
         "Not enough memory here · Record opens Shinsoku": "内存不足 · 录音将打开 Shinsoku",
         "Not inserted — Insert puts it in": "未插入 — 按“插入”可放入",
         "Not polished · as said": "未润色 · 按原话",
-        "Model unavailable — change it in Shinsoku": "模型不可用 — 请在 Shinsoku 中更改",
+        "Model unavailable · change in Shinsoku": "模型不可用 · 请在 Shinsoku 中更改",
         "Not replaced — the text changed": "未替换 — 文字已变动",
         "Nothing heard": "没有听到内容",
         "Nothing yet": "暂无内容",

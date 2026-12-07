@@ -335,7 +335,9 @@ final class PolishModelSceneTests: SceneTestCase {
         let inserted = waitUntil(timeout: 8) { self.fieldValue().contains(Fake.spoken) }
         check(inserted, "inserted-as-said", "field '\(fieldValue())' (status '\(statusLine())')")
         check(!fieldValue().contains(Fake.polished), "not-polished", "field '\(fieldValue())'")
-        require(statusText("Model unavailable — change it in Shinsoku"), "status-model-unavailable", timeout: 5)
+        require(statusText("Model unavailable · change in Shinsoku"), "status-model-unavailable", timeout: 5)
+        // polish-01 fix: a removed model cannot be retried — no Retry chip, which would hide the status text.
+        check(!kb("kb.chip").exists, "no-retry-chip", "chip '\(kb("kb.chip").label)'")
         print("SCENE inserted: field '\(fieldValue())' status '\(statusLine())'")
         shot("keyboard-model-unavailable")
 
