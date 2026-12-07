@@ -157,7 +157,7 @@ final class KeyboardViewController: UIInputViewController {
     private let profileButton = KeyboardProfileButton()
     private let globeKey = KeyboardKey(style: .raised, symbol: "globe", title: nil)
     private let insertKey = KeyboardKey(style: .raised, symbol: "text.insert", title: String(localized: "Insert", comment: "Key title: inserts the latest dictated text"), axis: .vertical)
-    private let recordKey = KeyboardKey(style: .accent, symbol: "mic.fill", title: String(localized: "Record", comment: "Key title: opens the app to record"), axis: .vertical)
+    private let recordKey = KeyboardKey(style: .accent, symbol: "mic.fill", title: String(localized: "Record", comment: "Key title: opens the app to record"), axis: .horizontal, spacing: 8)
     private let deleteKey = KeyboardKey(style: .raised, symbol: "delete.left", title: nil)
     private let spaceKey = KeyboardKey(style: .raised, symbol: nil, title: String(localized: "space", comment: "Key title of the space bar (lowercase, like the system keyboard)"))
     private let returnKey = KeyboardKey(style: .raised, symbol: nil, title: ReturnKeyTitle.title(for: .default).title)
@@ -355,11 +355,17 @@ final class KeyboardViewController: UIInputViewController {
         statusRow.isAccessibilityElement = false
         statusLabel.accessibilityTraits = .updatesFrequently
 
+        // kb-visual-01 A: Record is an accent capsule in the middle of the slot; Insert (→ Undo) and Delete are round
+        // icon-only keys at the edges; the rest of the slot is frame colour.
         let mainRow = idleRow
-        [insertKey, recordKey, deleteKey].forEach(mainRow.addArrangedSubview)
+        let leftGap = UIView(), rightGap = UIView()
+        [insertKey, leftGap, recordKey, rightGap, deleteKey].forEach(mainRow.addArrangedSubview)
         mainRow.axis = .horizontal
-        mainRow.spacing = KeyboardTheme.spacing
-        mainRow.alignment = .fill
+        mainRow.spacing = 0
+        mainRow.alignment = .center
+        [insertKey, deleteKey].forEach { $0.isIconOnly = true }
+        [insertKey, recordKey, deleteKey, stopKey, asSpokenKey, reviewInsertKey, cancelKey, swapChip, spaceKey, returnKey]
+            .forEach { $0.isCapsule = true }
 
         // K5a: pane + side column, same place and height as the main row (no height change while recording).
         let side = sideColumn
@@ -427,8 +433,8 @@ final class KeyboardViewController: UIInputViewController {
         height.priority = .defaultHigh + 1
         heightConstraint = height
 
-        // Edit row prefers 48 pt (never below 40); the main row takes the rest (never below 56).
-        let editRowHeight = editRow.heightAnchor.constraint(equalToConstant: 48)
+        // Edit row prefers 44 pt like the system keyboard (never below 40); the main row takes the rest (never below 56).
+        let editRowHeight = editRow.heightAnchor.constraint(equalToConstant: 44)
         editRowHeight.priority = .defaultHigh
 
         NSLayoutConstraint.activate([
@@ -452,9 +458,14 @@ final class KeyboardViewController: UIInputViewController {
             editRowHeight,
             editRow.heightAnchor.constraint(greaterThanOrEqualToConstant: 40),
 
-            // Record is the largest key; Insert and Delete share the rest.
-            recordKey.widthAnchor.constraint(equalTo: mainRow.widthAnchor, multiplier: 0.42),
-            insertKey.widthAnchor.constraint(equalTo: deleteKey.widthAnchor, multiplier: 1.4),
+            // Record: 52 pt capsule, half the row; Insert and Delete: 48 pt circles; equal gaps between them.
+            recordKey.heightAnchor.constraint(equalToConstant: KeyboardTheme.recordHeight),
+            recordKey.widthAnchor.constraint(equalTo: mainRow.widthAnchor, multiplier: 0.5),
+            insertKey.widthAnchor.constraint(equalToConstant: KeyboardTheme.roundKeySize),
+            insertKey.heightAnchor.constraint(equalToConstant: KeyboardTheme.roundKeySize),
+            deleteKey.widthAnchor.constraint(equalToConstant: KeyboardTheme.roundKeySize),
+            deleteKey.heightAnchor.constraint(equalToConstant: KeyboardTheme.roundKeySize),
+            leftGap.widthAnchor.constraint(equalTo: rightGap.widthAnchor),
 
             returnKey.widthAnchor.constraint(equalTo: editRow.widthAnchor, multiplier: 0.3),
         ])
@@ -470,13 +481,13 @@ final class KeyboardViewController: UIInputViewController {
         asSpokenKey.accessibilityHint = String(localized: "Inserts your exact words without polishing", comment: "VoiceOver hint of the As spoken key")
         cancelKey.accessibilityHint = String(localized: "Inserts nothing. Insert puts the words back later.", comment: "VoiceOver hint of the Cancel key")
         swapChip.accessibilityHint = String(localized: "Replaces the inserted text", comment: "VoiceOver hint of the What I said / Back to chip")
-        stopKey.setSymbol("stop.fill", pointSize: 20)
+        stopKey.setSymbol("stop.fill", pointSize: 18)
         deleteKey.accessibilityLabel = String(localized: "Delete", comment: "VoiceOver label of the Delete key")
         spaceKey.accessibilityLabel = String(localized: "Space", comment: "VoiceOver label of the space bar")
         returnKey.accessibilityLabel = ReturnKeyTitle.title(for: .default).label
         globeKey.accessibilityLabel = String(localized: "Next keyboard", comment: "VoiceOver label of the globe key")
-        recordKey.setSymbol("mic.fill", pointSize: 22)
-        deleteKey.setSymbol("delete.left", pointSize: 20)
+        recordKey.setSymbol("mic.fill", pointSize: 17)
+        deleteKey.setSymbol("delete.left", pointSize: 18)
         // K7s: stable ids for the tier-B scenes (labels change with the state and the language; ids never do).
         let ids: [(UIView, String)] = [
             (insertKey, "kb.insert"), (recordKey, "kb.record"), (deleteKey, "kb.delete"), (spaceKey, "kb.space"),
@@ -634,7 +645,7 @@ final class KeyboardViewController: UIInputViewController {
         let detail: String?
         switch recordPath {
         case .here(let note):
-            recordKey.setSymbol("mic.fill", pointSize: 22)
+            recordKey.setSymbol("mic.fill", pointSize: 17)
             recordKey.setTitle(String(localized: "Record", comment: "Key title: opens the app to record"))
             recordKey.accessibilityLabel = String(localized: "Record", comment: "VoiceOver label of the Record key")
             recordKey.accessibilityHint = String(localized: "Starts dictation", comment: "VoiceOver hint of the Record key")
@@ -644,7 +655,7 @@ final class KeyboardViewController: UIInputViewController {
             case .offlineSaves: detail = Self.savedForLater
             }
         case .app(let reason):
-            recordKey.setSymbol("arrow.up.forward.app", pointSize: 20)
+            recordKey.setSymbol("arrow.up.forward.app", pointSize: 17)
             let title = String(localized: "Open Shinsoku", comment: "Record key title when the tap opens the app to record")
             recordKey.setTitle(title)
             recordKey.accessibilityLabel = title
@@ -873,7 +884,7 @@ final class KeyboardViewController: UIInputViewController {
     /// Never shows the text itself: not on screen, not in accessibility values. K5a: becomes Undo while KB7 allows.
     private func updateInsertKey() {
         if canUndo {
-            insertKey.setSymbol("arrow.uturn.backward")
+            insertKey.setSymbol("arrow.uturn.backward", pointSize: 18)
             insertKey.setTitle(String(localized: "Undo", comment: "Key title: removes the text the keyboard just inserted"))
             insertKey.isDimmed = false
             insertKey.accessibilityLabel = String(localized: "Undo", comment: "VoiceOver label of the Insert key while it is Undo")
@@ -881,7 +892,7 @@ final class KeyboardViewController: UIInputViewController {
             insertKey.accessibilityHint = String(localized: "Removes the text just inserted", comment: "VoiceOver hint of the Undo key")
             return
         }
-        insertKey.setSymbol("text.insert")
+        insertKey.setSymbol("text.insert", pointSize: 18)
         insertKey.setTitle(String(localized: "Insert", comment: "Key title: inserts the latest dictated text"))
         insertKey.accessibilityHint = nil
         insertKey.isDimmed = !hasFullAccess || latest == .none
@@ -1385,7 +1396,7 @@ final class KeyboardViewController: UIInputViewController {
         livePane.compact = compact
         sideColumn.axis = compact ? .horizontal : .vertical
         // Landscape side-by-side keys are 72 pt tall: title only (the symbols don't fit above the title).
-        stopKey.setSymbol(compact ? nil : "stop.fill", pointSize: 20)
+        stopKey.setSymbol(compact ? nil : "stop.fill", pointSize: 18)
         asSpokenKey.setSymbol(compact ? nil : "quote.bubble")
         stopKey.isHidden = !(phase == .starting || phase == .recording || phase == .finishing)
         stopKey.isDimmed = phase == .finishing

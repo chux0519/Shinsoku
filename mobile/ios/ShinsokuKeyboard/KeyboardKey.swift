@@ -14,9 +14,23 @@ final class KeyboardKey: UIControl {
     private let iconView = UIImageView()
     private let titleLabel = UILabel()
     private let detailLabel = UILabel()
+    /// Title over detail; beside the icon on horizontal keys (Record), under it on vertical ones.
+    private let textStack = UIStackView()
     private let stack = UIStackView()
 
-    init(style: Style, symbol: String?, title: String?, axis: NSLayoutConstraint.Axis = .horizontal) {
+    /// kb-visual-01 (DESIGN §3): capsule corners, radius = half the shorter side, capped at 24 so tall side keys
+    /// stay rounded rectangles. A square key becomes a circle.
+    var isCapsule = false {
+        didSet { setNeedsLayout() }
+    }
+
+    /// kb-visual-01 (DESIGN §6): the title is not drawn; the accessibility label names the key.
+    var isIconOnly = false {
+        didSet { updateTextVisibility() }
+    }
+
+    init(style: Style, symbol: String?, title: String?, axis: NSLayoutConstraint.Axis = .horizontal,
+         spacing: CGFloat? = nil) {
         self.style = style
         super.init(frame: .zero)
         layer.cornerRadius = KeyboardTheme.controlRadius
@@ -36,9 +50,12 @@ final class KeyboardKey: UIControl {
         detailLabel.textAlignment = .center
         detailLabel.isHidden = true
 
+        textStack.axis = .vertical
+        textStack.alignment = .center
+        textStack.spacing = 2
         stack.axis = axis
         stack.alignment = .center
-        stack.spacing = axis == .horizontal ? 6 : 2
+        stack.spacing = spacing ?? (axis == .horizontal ? 6 : 2)
         stack.isUserInteractionEnabled = false
         stack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(stack)
@@ -50,9 +67,10 @@ final class KeyboardKey: UIControl {
         ])
         setSymbol(symbol)
         setTitle(title)
+        textStack.addArrangedSubview(titleLabel)
+        textStack.addArrangedSubview(detailLabel)
         stack.addArrangedSubview(iconView)
-        stack.addArrangedSubview(titleLabel)
-        stack.addArrangedSubview(detailLabel)
+        stack.addArrangedSubview(textStack)
 
         isAccessibilityElement = true
         accessibilityTraits = .keyboardKey
@@ -64,20 +82,33 @@ final class KeyboardKey: UIControl {
         fatalError("init(coder:) is not used")
     }
 
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if isCapsule { layer.cornerRadius = min(min(bounds.width, bounds.height) / 2, 24) }
+    }
+
+    /// SF Symbols in regular weight (kb-visual-01: 16–18 pt, lighter than the old medium 20–22).
     func setSymbol(_ name: String?, pointSize: CGFloat = 17) {
-        let config = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .medium)
+        let config = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .regular)
         iconView.image = name.flatMap { UIImage(systemName: $0, withConfiguration: config) }
         iconView.isHidden = iconView.image == nil
     }
 
     func setTitle(_ title: String?) {
         titleLabel.text = title
-        titleLabel.isHidden = (title ?? "").isEmpty
+        updateTextVisibility()
     }
 
     func setDetail(_ detail: String?) {
         detailLabel.text = detail
-        detailLabel.isHidden = (detail ?? "").isEmpty
+        updateTextVisibility()
+    }
+
+    /// An empty text block is hidden too, so an icon-only key keeps its glyph centred (no stack spacing).
+    private func updateTextVisibility() {
+        titleLabel.isHidden = isIconOnly || (titleLabel.text ?? "").isEmpty
+        detailLabel.isHidden = (detailLabel.text ?? "").isEmpty
+        textStack.isHidden = titleLabel.isHidden && detailLabel.isHidden
     }
 
     override var isHighlighted: Bool {
