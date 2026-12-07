@@ -7,6 +7,7 @@
 - Tier B FAIL @ a125247 (Retry chip hid the model-unavailable status in zh-Hans) → fix PR `polish-01-fix`
   (fix-notes.md): no Retry for non-retryable failures, shorter strings, RenderChecks scenes + R12.
 - In progress: none (worker waits for review).
+- Tier B @ af91faa: product OK, test errored reading `.label` of the missing chip → `polish-01-fix2` (lazy check message, M19).
 - Next: review of the fix → rerun tier B (keyboard flag write → app read; P4 simulator scene) → TestFlight on request.
 - Open: DESIGN call on the sheet list surface (P2-notes); preset default model ids unverified.
 - Verify: `cd mobile && flutter test test/services/polish_models_test.dart test/features/post_processing_section_test.dart
