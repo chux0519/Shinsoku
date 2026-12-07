@@ -167,6 +167,7 @@
   "failureConnectionLost": "[Ţhé çöññéçţîöñ wàš löšţ. Ţrý àĝàîñ. lörém îpšüm đ]",
   "failureKeyMissing": "[Ñö ÀPÎ kéý îš šàvéđ. Àđđ öñé îñ Šéţţîñĝš. lörém îpšüm đöl]",
   "failureKeyInvalid": "[Ţhé prövîđér đîđ ñöţ àççépţ ýöür ÀPÎ kéý. Çhéçk îţ îñ Šéţţîñĝš. lörém îpšüm đölör šîţ àm]",
+  "failureModelUnavailable": "[Möđél “ lö{model}” îš ñö löñĝér àvàîlàblé. Çhööšé àñöţhér îñ Šéţţîñĝš. lörém îpšüm đölör šî]",
   "failureQuota": "[Ţhé prövîđér répörţš ñö qüöţà léfţ ör ţöö màñý réqüéšţš. Çhéçk ýöür àççöüñţ. lörém îpšüm đölör šîţ àméţ çö]",
   "failureNothingHeard": "[Ñö špééçh wàš réçöĝñîzéđ. Ţrý àĝàîñ. lörém îpšüm đ]",
   "failureRecording": "[Ţhé réçörđîñĝ çöülđ ñöţ bé çömpléţéđ. Ţrý àĝàîñ. lörém îpšüm đölör]",

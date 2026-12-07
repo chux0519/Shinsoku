@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/shared_keychain.dart';
 
 import 'package:shinsoku_mobile/services/transcription_service.dart';
@@ -19,6 +20,10 @@ class ProviderSettings {
     required this.sonioxModel,
     required this.sonioxLanguageHints,
     required this.bailianLanguageHint,
+    this.polishPreset = '',
+    this.polishApiBase = '',
+    this.polishApiKey = '',
+    this.polishModel = '',
   });
 
   factory ProviderSettings.defaults() {
@@ -80,6 +85,56 @@ class ProviderSettings {
   /// Fun-ASR realtime `language_hints` (one value). Empty = auto-detect.
   final String bailianLanguageHint;
 
+  /// polish-01: post-processing provider (`polish_provider.dart`), separate
+  /// from recognition. Stored as typed; empty = not set yet, which reads as
+  /// the pre-polish-01 values (migration without re-entry, same rule in the
+  /// keyboard's `KeyboardProviderConfig`): preset from [bailianApiBase], base
+  /// = [bailianApiBase], model = [bailianTextModel].
+  final String polishPreset;
+  final String polishApiBase;
+
+  /// Own key for post-processing. Empty with a Bailian preset = "same as
+  /// recognition" ([bailianApiKey]).
+  final String polishApiKey;
+  final String polishModel;
+
+  String get effectivePolishPreset => polishPreset.isEmpty
+      ? legacyPolishPreset(bailianApiBase)
+      : polishPresetFor(polishPreset).id;
+
+  String get effectivePolishBase => normalizePolishBase(
+    polishApiBase.isEmpty ? bailianApiBase : polishApiBase,
+  );
+
+  String get effectivePolishModel =>
+      (polishModel.isEmpty ? bailianTextModel : polishModel).trim();
+
+  /// The key post-processing sends (may be the recognition key, see
+  /// [polishApiKey]).
+  String get effectivePolishKey {
+    if (polishApiKey.trim().isNotEmpty) return polishApiKey.trim();
+    return polishPresetFor(effectivePolishPreset).usesBailianKey
+        ? bailianApiKey.trim()
+        : '';
+  }
+
+  PolishTarget get polishTarget => PolishTarget(
+    preset: effectivePolishPreset,
+    base: effectivePolishBase,
+    apiKey: effectivePolishKey,
+    model: effectivePolishModel,
+  );
+
+  /// Post-processing runs in the app: switched on, a model, and a key (a LAN
+  /// server such as Ollama may need none).
+  bool get polishConfigured {
+    if (!textTransformEnabled || effectivePolishModel.isEmpty) return false;
+    if (effectivePolishKey.isNotEmpty) return true;
+    return polishBaseIssues(
+      effectivePolishBase,
+    ).contains(PolishBaseIssue.localNetwork);
+  }
+
   ProviderSettings copyWith({
     String? speechProvider,
     bool? textTransformEnabled,
@@ -94,6 +149,10 @@ class ProviderSettings {
     String? sonioxModel,
     List<String>? sonioxLanguageHints,
     String? bailianLanguageHint,
+    String? polishPreset,
+    String? polishApiBase,
+    String? polishApiKey,
+    String? polishModel,
   }) {
     return ProviderSettings(
       speechProvider: speechProvider ?? this.speechProvider,
@@ -109,6 +168,10 @@ class ProviderSettings {
       sonioxModel: sonioxModel ?? this.sonioxModel,
       sonioxLanguageHints: sonioxLanguageHints ?? this.sonioxLanguageHints,
       bailianLanguageHint: bailianLanguageHint ?? this.bailianLanguageHint,
+      polishPreset: polishPreset ?? this.polishPreset,
+      polishApiBase: polishApiBase ?? this.polishApiBase,
+      polishApiKey: polishApiKey ?? this.polishApiKey,
+      polishModel: polishModel ?? this.polishModel,
     );
   }
 
@@ -120,6 +183,16 @@ class ProviderSettings {
       _ => bailianApiKey.trim().isNotEmpty,
     };
   }
+}
+
+/// polish-01: records a model the provider rejected so Settings warns about
+/// it. Never throws (a storage error only loses the warning).
+void flagPolishModelUnavailable(String model) {
+  unawaited(
+    ProviderSettingsStore()
+        .writeModelUnavailable(model)
+        .catchError((Object _) {}),
+  );
 }
 
 class ProviderSettingsStore {
@@ -203,8 +276,24 @@ class ProviderSettingsStore {
         'bailianLanguageHint',
         defaults.bailianLanguageHint,
       ),
+      polishPreset: await readString('polishPreset', ''),
+      polishApiBase: await readString('polishApiBase', ''),
+      polishApiKey: await readString('polishApiKey', ''),
+      polishModel: await readString('polishModel', ''),
     );
   }
+
+  /// polish-01: the model id the keyboard (or the app) found unavailable
+  /// (`provider_settings.polishModelUnavailable`, written by the keyboard
+  /// into the shared group). Empty = none.
+  Future<String> readModelUnavailable() async =>
+      (await _storage.read(key: '${_prefix}polishModelUnavailable'))?.trim() ??
+      '';
+
+  Future<void> writeModelUnavailable(String model) => _storage.write(
+    key: '${_prefix}polishModelUnavailable',
+    value: model.trim(),
+  );
 
   Future<void> save(ProviderSettings settings) async {
     Future<void> write(String key, String value) {
@@ -225,7 +314,16 @@ class ProviderSettingsStore {
       write('sonioxModel', settings.sonioxModel),
       write('sonioxLanguageHints', encodeHints(settings.sonioxLanguageHints)),
       write('bailianLanguageHint', settings.bailianLanguageHint),
+      write('polishPreset', settings.polishPreset),
+      write('polishApiBase', normalizePolishBase(settings.polishApiBase)),
+      write('polishApiKey', settings.polishApiKey.trim()),
+      write('polishModel', settings.polishModel.trim()),
     ]);
+    // A flag for another model than the saved one is stale.
+    final flagged = await readModelUnavailable();
+    if (flagged.isNotEmpty && flagged != settings.effectivePolishModel) {
+      await writeModelUnavailable('');
+    }
   }
 }
 

@@ -208,7 +208,8 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     RecoveredDictation d,
   ) async {
     await _providerSettingsReady;
-    final service = RealTranscriptionService(settings: _providerSettings);
+    final service = RealTranscriptionService(settings: _providerSettings)
+      ..onModelUnavailable = flagPolishModelUnavailable;
     try {
       final result = await service.transcribe(
         wavBytes: wav,

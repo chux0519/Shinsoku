@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -567,6 +568,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get failureKeyInvalid =>
       'El proveedor no aceptó tu clave API. Revísala en Ajustes.';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return 'El modelo «$model» ya no está disponible. Elige otro en Ajustes.';
+  }
 
   @override
   String get failureQuota =>

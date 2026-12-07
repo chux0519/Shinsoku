@@ -167,6 +167,7 @@
   "failureConnectionLost": "Se perdió la conexión. Inténtalo de nuevo.",
   "failureKeyMissing": "No hay ninguna clave API guardada. Añade una en Ajustes.",
   "failureKeyInvalid": "El proveedor no aceptó tu clave API. Revísala en Ajustes.",
+  "failureModelUnavailable": "El modelo «{model}» ya no está disponible. Elige otro en Ajustes.",
   "failureQuota": "El proveedor indica que no queda cuota o que hay demasiadas solicitudes. Revisa tu cuenta.",
   "failureNothingHeard": "No se reconoció ninguna voz. Inténtalo de nuevo.",
   "failureRecording": "No se pudo completar la grabación. Inténtalo de nuevo.",

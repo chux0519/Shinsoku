@@ -167,6 +167,7 @@
   "failureConnectionLost": "連線已中斷。請再試一次。",
   "failureKeyMissing": "尚未儲存 API 金鑰。請在設定中新增。",
   "failureKeyInvalid": "服務不接受你的 API 金鑰。請在設定中檢查。",
+  "failureModelUnavailable": "模型「{model}」已無法使用。請在設定中選擇其他模型。",
   "failureQuota": "服務表示額度已用完或請求過多。請檢查你的帳號。",
   "failureNothingHeard": "沒有辨識到語音。請再試一次。",
   "failureRecording": "錄音未能完成。請再試一次。",

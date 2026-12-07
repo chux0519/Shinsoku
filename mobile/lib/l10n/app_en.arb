@@ -714,6 +714,16 @@
   "@failureKeyInvalid": {
     "description": "Friendly error: key rejected."
   },
+  "failureModelUnavailable": "Model “{model}” is no longer available. Choose another in Settings.",
+  "@failureModelUnavailable": {
+    "description": "Friendly error: the post-processing model was removed or is not available to this key. The recording's text is kept. {model} is the model id, e.g. qwen-flash.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen-flash"
+      }
+    }
+  },
   "failureQuota": "The provider reports no quota left or too many requests. Check your account.",
   "@failureQuota": {
     "description": "Friendly error: quota or rate limit."

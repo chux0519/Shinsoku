@@ -1,0 +1,47 @@
+{
+ "description": "polish-01 pure rules shared by Dart (polish_provider.dart) and the keyboard (ProviderWire.swift): base URL normalisation, base issues, local-network hosts, reasoning ids, and the migration of pre-polish-01 settings (absent polish* fields).",
+ "normalize": [
+  ["https://example-llm.invalid/v1", "https://example-llm.invalid/v1"],
+  ["  https://example-llm.invalid/v1/  ", "https://example-llm.invalid/v1"],
+  ["https://example-llm.invalid/v1/chat/completions", "https://example-llm.invalid/v1"],
+  ["https://example-llm.invalid/v1/chat/completions/", "https://example-llm.invalid/v1"],
+  ["https://example-llm.invalid/v1/models", "https://example-llm.invalid/v1"],
+  ["https://example-llm.invalid/compatible-mode/v1//", "https://example-llm.invalid/compatible-mode/v1"]
+ ],
+ "issues": [
+  ["https://example-llm.invalid/v1", []],
+  ["https://example-llm.invalid/compatible-mode/v1", []],
+  ["https://example-llm.invalid/api/v1beta", []],
+  ["https://example-llm.invalid", ["no_version"]],
+  ["https://example-llm.invalid/api", ["no_version"]],
+  ["http://example-llm.invalid/v1", ["insecure"]],
+  ["http://192.168.1.20:11434/v1", ["local_network"]],
+  ["http://localhost:11434/v1", ["local_network"]],
+  ["https://example-box.local/v1", ["local_network"]],
+  ["ftp://example-llm.invalid/v1", ["invalid"]],
+  ["not a url", ["invalid"]],
+  ["", ["invalid"]]
+ ],
+ "local_hosts": [
+  ["localhost", true], ["127.0.0.1", true], ["10.0.0.5", true], ["172.16.0.1", true], ["172.31.255.255", true],
+  ["172.32.0.1", false], ["192.168.0.10", true], ["169.254.1.1", true], ["example-box.local", true], ["::1", true],
+  ["fd00::1", true], ["example-llm.invalid", false], ["8.8.8.8", false], ["fdexample.invalid", false]
+ ],
+ "reasoning": [
+  ["gpt-5-mini", true], ["o3-mini", true], ["o1", true], ["deepseek-reasoner", true], ["kimi-k2-thinking", true],
+  ["deepseek/deepseek-r1:free", true], ["deepseek-r1-distill-qwen-7b", true], ["gpt-4o-mini", false],
+  ["qwen-flash", false], ["deepseek-chat", false], ["openai/gpt-4o", false], ["llama-3.1-8b-instant", false]
+ ],
+ "migration": [
+  {"name": "pre_polish_cn", "settings": {"bailianApiKey": "example-key", "bailianTextModel": "qwen3.5-flash"},
+   "expected": {"preset": "bailian_cn", "base": "https://dashscope.aliyuncs.com/compatible-mode/v1", "model": "qwen3.5-flash", "key": "example-key"}},
+  {"name": "pre_polish_intl", "settings": {"bailianApiKey": "example-key", "bailianApiBase": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/"},
+   "expected": {"preset": "bailian_intl", "base": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "model": "qwen-flash", "key": "example-key"}},
+  {"name": "fresh_install", "settings": {},
+   "expected": {"preset": "bailian_cn", "base": "https://dashscope.aliyuncs.com/compatible-mode/v1", "model": "qwen-flash", "key": ""}},
+  {"name": "custom_no_key_falls_back_to_nothing", "settings": {"bailianApiKey": "example-key", "polishPreset": "openai", "polishApiBase": "https://example-openai.invalid/v1", "polishModel": "gpt-4o-mini"},
+   "expected": {"preset": "openai", "base": "https://example-openai.invalid/v1", "model": "gpt-4o-mini", "key": ""}},
+  {"name": "bailian_own_key_wins", "settings": {"bailianApiKey": "example-key", "polishPreset": "bailian_cn", "polishApiKey": "example-own-key"},
+   "expected": {"preset": "bailian_cn", "base": "https://dashscope.aliyuncs.com/compatible-mode/v1", "model": "qwen-flash", "key": "example-own-key"}}
+ ]
+}
