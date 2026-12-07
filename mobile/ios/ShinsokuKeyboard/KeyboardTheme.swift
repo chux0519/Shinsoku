@@ -41,6 +41,9 @@ enum KeyboardTheme {
     static let statusRowHeight: CGFloat = 28
     static let minKeyHeight: CGFloat = 44
     static let minRecordHeight: CGFloat = 56
+    /// kb-visual-01 A: the Record capsule's height and the round icon keys' diameter.
+    static let recordHeight: CGFloat = 52
+    static let roundKeySize: CGFloat = 48
 
     static let statusFont = UIFont.systemFont(ofSize: 13, weight: .regular)
     static let keyFont = UIFont.systemFont(ofSize: 15, weight: .regular)
