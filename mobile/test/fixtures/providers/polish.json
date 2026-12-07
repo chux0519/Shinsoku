@@ -1,5 +1,5 @@
 {
- "description": "Polish via /chat/completions (Bailian base, OpenAI-compatible). `expected.text` is the polished text before the commit suffix; `expected.error` is the message the app throws and the keyboard reports as polishing failed (KB4: the keyboard then inserts the raw text).",
+ "description": "Polish via /chat/completions on any OpenAI-compatible base (polish-01). `settings` are stored ProviderSettings values; cases without polish* fields are installs from before polish-01 (Bailian fields migrate). `expected.text` is the polished text before the commit suffix; `expected.error` / `expected.error_kind` (model_unavailable | key_rejected | unavailable_in_keyboard | other) are what the app throws and the keyboard reports (KB4: the raw text is kept). `retry` (optional): the server rejected an optional field, so one more request goes out without it. `keyboard_only`: Swift checks only (the app has no such rule).",
  "cases": [
   {
    "name": "ok",
@@ -204,7 +204,8 @@
     }
    },
    "expected": {
-    "error": "Example invalid key."
+    "error": "Example invalid key.",
+    "error_kind": "key_rejected"
    }
   },
   {
@@ -246,7 +247,594 @@
     "body": {}
    },
    "expected": {
-    "error": "HTTP 503"
+    "error": "HTTP 503",
+    "error_kind": "other"
+   }
+  },
+  {
+   "name": "custom_preset_own_key",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "custom",
+    "polishApiBase": " https://example-llm.invalid/v1/chat/completions/ ",
+    "polishApiKey": "example-own-key",
+    "polishModel": "example-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-llm.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-own-key"
+    },
+    "body": {
+     "model": "example-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": "example",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "  Example polished text.\n"
+       },
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   }
+  },
+  {
+   "name": "bailian_same_as_recognition",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_intl",
+    "polishApiBase": "https://example-bailian.invalid/compatible-mode/v1",
+    "bailianApiKey": "example-recognition-key",
+    "polishModel": "qwen-plus"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-bailian.invalid/compatible-mode/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-recognition-key"
+    },
+    "body": {
+     "model": "qwen-plus",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": "example",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "  Example polished text.\n"
+       },
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   }
+  },
+  {
+   "name": "deepseek_no_temperature",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "deepseek",
+    "polishApiBase": "https://example-deepseek.invalid/v1",
+    "polishApiKey": "example-key",
+    "polishModel": "deepseek-chat",
+    "bailianApiKey": "example-other-key"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-deepseek.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "deepseek-chat",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": "example",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "  Example polished text.\n"
+       },
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   }
+  },
+  {
+   "name": "openai_reasoning_model_no_temperature",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "openai",
+    "polishApiBase": "https://example-openai.invalid/v1",
+    "polishApiKey": "example-key",
+    "polishModel": "gpt-5-mini"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-openai.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "gpt-5-mini",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": "example",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "  Example polished text.\n"
+       },
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   }
+  },
+  {
+   "name": "unknown_preset_is_custom",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "example-future-preset",
+    "polishApiBase": "https://example-llm.invalid/v1",
+    "polishApiKey": "example-key",
+    "polishModel": "example/model:free"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-llm.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example/model:free",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": "example",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "  Example polished text.\n"
+       },
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   }
+  },
+  {
+   "name": "model_not_found_404",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_cn",
+    "polishApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "polishModel": "example-retired-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-retired-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 404,
+    "body": {
+     "error": {
+      "code": "model_not_found",
+      "message": "The model `example-retired-model` does not exist.",
+      "type": "invalid_request_error"
+     }
+    }
+   },
+   "expected": {
+    "error": "The model `example-retired-model` does not exist.",
+    "error_kind": "model_unavailable",
+    "model": "example-retired-model"
+   }
+  },
+  {
+   "name": "model_400_mentions_model",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "custom",
+    "polishApiBase": "https://example-llm.invalid/v1",
+    "polishApiKey": "example-key",
+    "polishModel": "example-gone"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-llm.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-gone",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 400,
+    "body": {
+     "error": {
+      "message": "Model example-gone is not supported."
+     }
+    }
+   },
+   "expected": {
+    "error": "Model example-gone is not supported.",
+    "error_kind": "model_unavailable",
+    "model": "example-gone"
+   }
+  },
+  {
+   "name": "top_level_code_message_error",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "siliconflow",
+    "polishApiBase": "https://example-sf.invalid/v1",
+    "polishApiKey": "example-key",
+    "polishModel": "example-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-sf.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 401,
+    "body": {
+     "code": 30014,
+     "message": "Example invalid token.",
+     "data": null
+    }
+   },
+   "expected": {
+    "error": "Example invalid token.",
+    "error_kind": "key_rejected"
+   }
+  },
+  {
+   "name": "retry_without_rejected_field",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_cn",
+    "polishApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "polishModel": "example-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 400,
+    "body": {
+     "error": {
+      "message": "Unrecognized request argument supplied: enable_thinking"
+     }
+    }
+   },
+   "expected": {
+    "text": "Example polished text."
+   },
+   "retry": {
+    "body": {
+     "model": "example-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "temperature": 0
+    },
+    "response": {
+     "status": 200,
+     "body": {
+      "id": "example",
+      "choices": [
+       {
+        "index": 0,
+        "message": {
+         "role": "assistant",
+         "content": "  Example polished text.\n"
+        },
+        "finish_reason": "stop"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "retry_only_once",
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "bailian_cn",
+    "polishApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "polishModel": "example-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": {
+    "url": "https://example-provider.invalid/v1/chat/completions",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer example-key"
+    },
+    "body": {
+     "model": "example-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "enable_thinking": false,
+     "temperature": 0
+    }
+   },
+   "response": {
+    "status": 400,
+    "body": {
+     "error": {
+      "message": "Unsupported parameter: enable_thinking"
+     }
+    }
+   },
+   "expected": {
+    "error": "Unsupported parameter: temperature",
+    "error_kind": "other"
+   },
+   "retry": {
+    "body": {
+     "model": "example-model",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Clean up the example text.\nReturn only the final text."
+      },
+      {
+       "role": "user",
+       "content": "example raw text"
+      }
+     ],
+     "temperature": 0
+    },
+    "response": {
+     "status": 400,
+     "body": {
+      "error": {
+       "message": "Unsupported parameter: temperature"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "lan_host_unavailable_in_keyboard",
+   "keyboard_only": true,
+   "settings": {
+    "speechProvider": "soniox",
+    "sonioxApiKey": "example-key",
+    "textTransformEnabled": "true",
+    "polishPreset": "custom",
+    "polishApiBase": "http://192.168.1.20:11434/v1",
+    "polishModel": "example-local-model"
+   },
+   "intent": "Clean up the example text.",
+   "transcript": "example raw text",
+   "expected_request": null,
+   "expected": {
+    "error": "Polishing with a local-network server is not available in the keyboard.",
+    "error_kind": "unavailable_in_keyboard"
    }
   }
  ]

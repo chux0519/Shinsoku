@@ -5,8 +5,9 @@ import Security
 ///
 /// The app (Dart, `mobile/lib/services/shared_keychain.dart`) keeps provider settings and voice profiles in the
 /// access group `<team>.<bundle base>.shared` (per flavor, mobile/ios/Flavor.xcconfig), written by flutter_secure_storage: generic passwords with
-/// service `flutter_secure_storage_service`, account = storage key, value = UTF-8. The keyboard never writes,
-/// never logs a value, and never copies a key anywhere else (App Group, UserDefaults, journal).
+/// service `flutter_secure_storage_service`, account = storage key, value = UTF-8. The keyboard never writes a key
+/// (its only write is the non-secret polish-01 flag `provider_settings.polishModelUnavailable`), never logs a value,
+/// and never copies a key anywhere else (App Group, UserDefaults, journal).
 /// Needs Full Access; without it every read returns nil. Foundation + Security only (host-compilable).
 enum KeychainKeys {
     static let service = "flutter_secure_storage_service"
@@ -16,13 +17,15 @@ enum KeychainKeys {
     enum Item: String, CaseIterable {
         case sonioxApiKey = "provider_settings.sonioxApiKey"
         case bailianApiKey = "provider_settings.bailianApiKey"
+        case polishApiKey = "provider_settings.polishApiKey"
     }
 
     /// A provider key. `description` never shows the value, so string interpolation into a log is safe.
     struct ProviderKey: CustomStringConvertible, CustomDebugStringConvertible {
         let value: String
 
-        var isPresent: Bool { !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        var isPresent: Bool { !trimmedValue.isEmpty }
+        var trimmedValue: String { value.trimmingCharacters(in: .whitespacesAndNewlines) }
         var description: String { isPresent ? "ProviderKey(present)" : "ProviderKey(missing)" }
         var debugDescription: String { description }
 
@@ -74,5 +77,29 @@ enum KeychainKeys {
             return nil
         }
         return String(data: data, encoding: .utf8)
+    }
+
+    /// polish-01: the model id the provider rejected, for the app's Settings warning.
+    static let modelUnavailableAccount = "provider_settings.polishModelUnavailable"
+
+    /// Writes the non-secret flag `polishModelUnavailable` into the shared group (pinned, M14), the way
+    /// flutter_secure_storage stores it (accessible when unlocked), so the app reads it with `SharedKeychain`.
+    /// Never used for keys. False when the group is unknown or the keychain refuses.
+    @discardableResult
+    static func writeModelUnavailable(_ model: String, group: String? = sharedGroup()) -> Bool {
+        guard let group, let data = model.data(using: .utf8) else { return false }
+        let query: [CFString: Any] = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service,
+            kSecAttrAccount: modelUnavailableAccount,
+            kSecAttrAccessGroup: group,
+        ]
+        let update = SecItemUpdate(query as CFDictionary, [kSecValueData: data] as CFDictionary)
+        if update == errSecSuccess { return true }
+        guard update == errSecItemNotFound else { return false }
+        var add = query
+        add[kSecValueData] = data
+        add[kSecAttrAccessible] = kSecAttrAccessibleWhenUnlocked
+        return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
     }
 }

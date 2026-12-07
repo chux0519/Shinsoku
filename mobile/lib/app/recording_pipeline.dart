@@ -37,7 +37,8 @@ class MicrophonePipeline implements RecordingPipeline {
   MicrophonePipeline({
     required ProviderSettings settings,
     required this.recorder,
-  }) : service = RealTranscriptionService(settings: settings);
+  }) : service = RealTranscriptionService(settings: settings)
+         ..onModelUnavailable = flagPolishModelUnavailable;
 
   final AudioRecorder recorder;
   final RealTranscriptionService service;

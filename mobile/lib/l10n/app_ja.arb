@@ -167,6 +167,7 @@
   "failureConnectionLost": "接続が切れました。もう一度お試しください。",
   "failureKeyMissing": "APIキーが保存されていません。設定で追加してください。",
   "failureKeyInvalid": "APIキーがサービスに受け付けられませんでした。設定で確認してください。",
+  "failureModelUnavailable": "モデル「{model}」は利用できなくなりました。設定で別のモデルを選んでください。",
   "failureQuota": "利用枠の上限に達したか、リクエストが多すぎます。アカウントを確認してください。",
   "failureNothingHeard": "音声を認識できませんでした。もう一度お試しください。",
   "failureRecording": "録音を完了できませんでした。もう一度お試しください。",

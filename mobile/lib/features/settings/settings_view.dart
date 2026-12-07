@@ -155,7 +155,8 @@ class _SettingsViewState extends State<SettingsView> {
     _textTransformEnabled = settings.textTransformEnabled;
     _bailianBaseController.text = settings.bailianApiBase;
     _bailianKeyController.text = settings.bailianApiKey;
-    _bailianTextModelController.text = settings.bailianTextModel;
+    // polish-01: the post-processing model (migrated from bailianTextModel).
+    _bailianTextModelController.text = settings.effectivePolishModel;
     _bailianAsrModelController.text = settings.bailianAsrModel;
     bailianRealtimeUrlController.text = settings.bailianRealtimeUrl;
     bailianRealtimeModelController.text = settings.bailianRealtimeModel;
@@ -170,7 +171,8 @@ class _SettingsViewState extends State<SettingsView> {
       bailianAsrMode: _bailianAsrMode,
       bailianApiBase: _bailianBaseController.text.trim(),
       bailianApiKey: _bailianKeyController.text.trim(),
-      bailianTextModel: _bailianTextModelController.text.trim(),
+      // Legacy field, kept as stored (the polish model below replaces it).
+      bailianTextModel: widget.providerSettings.bailianTextModel,
       bailianAsrModel: _bailianAsrModelController.text.trim(),
       bailianRealtimeUrl: bailianRealtimeUrlController.text.trim(),
       bailianRealtimeModel: bailianRealtimeModelController.text.trim(),
@@ -179,6 +181,10 @@ class _SettingsViewState extends State<SettingsView> {
       // Not edited here (I3): keep what first launch or the user stored.
       sonioxLanguageHints: widget.providerSettings.sonioxLanguageHints,
       bailianLanguageHint: widget.providerSettings.bailianLanguageHint,
+      polishPreset: widget.providerSettings.polishPreset,
+      polishApiBase: widget.providerSettings.polishApiBase,
+      polishApiKey: widget.providerSettings.polishApiKey,
+      polishModel: _bailianTextModelController.text.trim(),
     );
 
     try {

@@ -31,6 +31,10 @@ final class KeyboardViewController: UIInputViewController {
         case polishing
         case review
         case insertedPolishFailed
+        /// polish-01: the provider no longer has the chosen model (the raw text was inserted).
+        case insertedModelUnavailable
+        /// polish-01: post-processing uses a local-network server, which the keyboard cannot reach.
+        case insertedPolishNotHere
         case insertedInterrupted
         case undone
         case swappedToSpoken
@@ -67,7 +71,8 @@ final class KeyboardViewController: UIInputViewController {
             case .listening: return "record.circle"
             case .finishing, .polishing: return "ellipsis"
             case .review, .keptForInsert, .cancelledKept, .undone: return "text.insert"
-            case .insertedPolishFailed, .insertedInterrupted: return "exclamationmark.triangle"
+            case .insertedPolishFailed, .insertedInterrupted, .insertedModelUnavailable, .insertedPolishNotHere:
+                return "exclamationmark.triangle"
             case .nothingHeard: return "mic.slash"
             case .needsKey: return "key"
             case .micDenied: return "mic.slash"
@@ -106,6 +111,8 @@ final class KeyboardViewController: UIInputViewController {
             case .polishing: return String(localized: "Polishing…", comment: "Keyboard status: the dictated text is being polished")
             case .review: return String(localized: "Check, then insert", comment: "Keyboard status: review step before inserting (profile without auto insert)")
             case .insertedPolishFailed: return String(localized: "Not polished · as said", comment: "Keyboard status: polishing failed, the spoken words were inserted")
+            case .insertedModelUnavailable: return String(localized: "Model unavailable — change it in Shinsoku", comment: "Keyboard status: the post-processing model no longer exists at the provider; the spoken words were inserted")
+            case .insertedPolishNotHere: return String(localized: "Local server not available in the keyboard · as said", comment: "Keyboard status: post-processing uses a server on the local network, which the keyboard cannot reach; the spoken words were inserted")
             case .insertedInterrupted: return String(localized: "Connection lost — inserted what was heard", comment: "Keyboard status: recognition dropped, the words heard so far were inserted")
             case .undone: return String(localized: "Removed — Insert puts it back", comment: "Keyboard status after Undo")
             case .swappedToSpoken: return String(localized: "As said", comment: "Keyboard status after the What I said swap")
@@ -142,6 +149,7 @@ final class KeyboardViewController: UIInputViewController {
         var tint: UIColor {
             switch self {
             case .needsFullAccess, .openFailed, .profileLocked, .insertedPolishFailed, .insertedInterrupted,
+                 .insertedModelUnavailable, .insertedPolishNotHere,
                  .needsKey, .micDenied, .lowMemoryHere, .offlineOnDevice, .offlineSaves, .redoFailed, .redoNotReplaced,
                  .held, .stillOffline, .recordingGone:
                 return KeyboardTheme.warning
@@ -1127,7 +1135,12 @@ final class KeyboardViewController: UIInputViewController {
         latest = .inserted
         insertFeedback.notificationOccurred(.success)
         switch status {
-        case .polishFailed: setStatus(.insertedPolishFailed)
+        case .polishFailed:
+            switch (dictation.lastPolishError as? ProviderWire.ProviderError)?.kind {
+            case .modelUnavailable?: setStatus(.insertedModelUnavailable)
+            case .unavailableInKeyboard?: setStatus(.insertedPolishNotHere)
+            default: setStatus(.insertedPolishFailed)
+            }
         case .interrupted: setStatus(.insertedInterrupted)
         default: setStatus(dictationRoute == .onDeviceOffline ? .offlineOnDevice : .inserted)
         }

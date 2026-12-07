@@ -23,6 +23,9 @@ final class KeyboardDictationController {
     /// K5b: why the last dictation's provider ended early (connection, key rejected, quota, offline); nil when it
     /// did not. Reset at each Record tap. The UI reads it when an interrupted dictation is delivered (#58).
     private(set) var lastFailure: KeyboardProviderFailure?
+    /// polish-01: the error of the last failed polish (the UI says "model unavailable" / "not in the keyboard"
+    /// instead of the plain polishing-failed status). Reset at each Record tap.
+    private(set) var lastPolishError: Error?
     /// K5b: the journal the last dictation left for the app (KB3); Retry re-sends it. Reset at each Record tap.
     private(set) var keptJournalId: String?
     /// The journal of the dictation being delivered (still open during the insert / nothing-heard callback, which
@@ -75,6 +78,7 @@ final class KeyboardDictationController {
         journalProvider = provider
         journalProfileId = profileId
         lastFailure = nil
+        lastPolishError = nil
         keptJournalId = nil
         KeyboardMemory.mark("tap_record")
         let reason = KeyboardRecordGate.fallbackReason(conditions)
@@ -141,7 +145,9 @@ final class KeyboardDictationController {
                     guard let self, self.session.generation == generation else { return }
                     switch result {
                     case .success(let polished): self.send(.polishOk(polished))
-                    case .failure: self.send(.polishFail)
+                    case .failure(let error):
+                        self.lastPolishError = error
+                        self.send(.polishFail)
                     }
                 }
             }

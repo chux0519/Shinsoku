@@ -2,66 +2,66 @@
   "sourceLanguage" : "en",
   "strings" : {
     "NSLocalNetworkUsageDescription" : {
-      "comment" : "Permission prompt: local network (Nearby desktop)",
+      "comment" : "Permission prompt: local network (Nearby desktop, a post-processing server on the LAN such as Ollama)",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku verwendet dein lokales Netzwerk, um deinen Shinsoku-Computer zu finden und sich mit ihm zu verbinden."
+            "value" : "Shinsoku verwendet dein lokales Netzwerk, um deinen Shinsoku-Computer zu finden und sich mit ihm zu verbinden, und um einen Nachbearbeitungsserver in deinem Netzwerk zu erreichen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku uses your local network to find and connect to your Shinsoku desktop."
+            "value" : "Shinsoku uses your local network to find and connect to your Shinsoku desktop, and to reach a post-processing server you set up on your network."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku usa tu red local para encontrar tu ordenador con Shinsoku y conectarse a él."
+            "value" : "Shinsoku usa tu red local para encontrar tu ordenador con Shinsoku y conectarse a él, y para llegar a un servidor de posprocesado que configures en tu red."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku utilise votre réseau local pour trouver votre ordinateur Shinsoku et s’y connecter."
+            "value" : "Shinsoku utilise votre réseau local pour trouver votre ordinateur Shinsoku et s’y connecter, et pour joindre un serveur de post-traitement configuré sur votre réseau."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku usa la rete locale per trovare il tuo computer con Shinsoku e connettersi."
+            "value" : "Shinsoku usa la rete locale per trovare il tuo computer con Shinsoku e connettersi, e per raggiungere un server di post-elaborazione configurato nella tua rete."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsokuはローカルネットワークを使って、お使いのShinsokuデスクトップを探して接続します。"
+            "value" : "Shinsokuはローカルネットワークを使って、お使いのShinsokuデスクトップを探して接続し、ネットワーク上に設定した後処理サーバーに接続します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku는 로컬 네트워크를 사용해 Shinsoku 데스크톱을 찾고 연결해요."
+            "value" : "Shinsoku는 로컬 네트워크를 사용해 Shinsoku 데스크톱을 찾고 연결하며, 네트워크에 설정한 후처리 서버에 연결해요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Shinsoku usa sua rede local para encontrar e se conectar ao seu computador com Shinsoku."
+            "value" : "O Shinsoku usa sua rede local para encontrar e se conectar ao seu computador com Shinsoku e para acessar um servidor de pós-processamento configurado na sua rede."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 使用本地网络查找并连接你的 Shinsoku 电脑。"
+            "value" : "Shinsoku 使用本地网络查找并连接你的 Shinsoku 电脑，以及连接你在网络中设置的后处理服务器。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 會使用區域網路尋找並連線到你的 Shinsoku 電腦。"
+            "value" : "Shinsoku 會使用區域網路尋找並連線到你的 Shinsoku 電腦，以及你在網路上設定的後處理伺服器。"
           }
         }
       }

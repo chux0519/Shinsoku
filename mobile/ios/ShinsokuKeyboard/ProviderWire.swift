@@ -92,7 +92,7 @@ enum ProviderWire {
         }
     }
 
-    // MARK: Polish (OpenAI-compatible /chat/completions, Bailian base)
+    // MARK: Polish (OpenAI-compatible /chat/completions, polish-01: any provider, see `PolishWire`)
 
     struct HTTPRequest {
         let url: URL
@@ -100,46 +100,100 @@ enum ProviderWire {
         let body: [String: Any]
     }
 
-    /// `_bailianEndpoint`: one trailing slash of the base is dropped.
-    static func bailianEndpoint(_ c: KeyboardProviderConfig, _ path: String) -> URL? {
-        var base = c.bailianApiBase
-        if base.hasSuffix("/") { base.removeLast() }
-        return URL(string: base + path)
+    /// `polishRequestBody` + `PolishTarget.endpoint/headers`. Nil when the base URL is invalid.
+    static func polishRequest(_ c: KeyboardProviderConfig, intent: String, transcript: String,
+                              drop: Set<String> = []) -> HTTPRequest?
+    {
+        guard let url = URL(string: c.effectivePolishBase + "/chat/completions"), url.host != nil else { return nil }
+        var headers = ["Content-Type": "application/json"]
+        let key = c.effectivePolishKey
+        if key.isPresent { headers["Authorization"] = "Bearer \(key.trimmedValue)" }
+        let model = c.effectivePolishModel
+        let quirks = PolishWire.preset(c.effectivePolishPreset).quirks
+        var body: [String: Any] = [
+            "model": model,
+            "messages": [
+                ["role": "system", "content": "\(intent)\nReturn only the final text."],
+                ["role": "user", "content": transcript],
+            ],
+        ]
+        if quirks.enableThinkingFalse, !drop.contains("enable_thinking") { body["enable_thinking"] = false }
+        if quirks.temperatureZero, !PolishWire.isReasoningModel(model), !drop.contains("temperature") {
+            body["temperature"] = 0
+        }
+        return HTTPRequest(url: url, headers: headers, body: body)
     }
 
-    /// `_postProcess` request. Nil when the base URL is invalid.
-    static func polishRequest(_ c: KeyboardProviderConfig, intent: String, transcript: String) -> HTTPRequest? {
-        guard let url = bailianEndpoint(c, "/chat/completions") else { return nil }
-        return HTTPRequest(
-            url: url,
-            headers: ["Authorization": "Bearer \(c.bailianApiKey.value)", "Content-Type": "application/json"],
-            body: [
-                "model": c.bailianTextModel,
-                "messages": [
-                    ["role": "system", "content": "\(intent)\nReturn only the final text."],
-                    ["role": "user", "content": transcript],
-                ],
-                "enable_thinking": false,
-                "temperature": 0,
-            ])
+    enum FailureKind: String, Equatable {
+        case modelUnavailable = "model_unavailable"
+        case keyRejected = "key_rejected"
+        case unavailableInKeyboard = "unavailable_in_keyboard"
+        case other
     }
 
     struct ProviderError: Error, Equatable, CustomStringConvertible {
         let message: String
+        var kind: FailureKind = .other
+        /// The model a `.modelUnavailable` failure is about.
+        var model: String = ""
         var description: String { message }
     }
 
-    /// `_postProcess` response: non-2xx → the provider's `error.message` or `HTTP <status>`; an empty answer
-    /// keeps the transcript. A body that is not a JSON object is an error (Dart's cast throws too).
-    static func parsePolishResponse(status: Int, body: Data, transcript: String) -> Result<String, ProviderError> {
-        guard let decoded = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any] else {
+    /// The parsed body of a polish answer (nil when it is not JSON).
+    static func decodeAny(_ body: Data) -> Any? { try? JSONSerialization.jsonObject(with: body) }
+
+    /// `polishErrorMessage`: `{error:{message}}`, `{error:"…"}`, top-level `{code,message}`, else `HTTP <status>`.
+    static func polishErrorMessage(status: Int, decoded: Any?) -> String {
+        if let map = decoded as? [String: Any] {
+            if let message = (map["error"] as? [String: Any])?["message"] as? String { return message }
+            if let error = map["error"] as? String, !error.isEmpty { return error }
+            if let message = map["message"] as? String { return message }
+        }
+        return "HTTP \(status)"
+    }
+
+    /// `parsePolishError`.
+    static func parsePolishError(status: Int, decoded: Any?, model: String) -> ProviderError {
+        let message = polishErrorMessage(status: status, decoded: decoded)
+        let map = decoded as? [String: Any]
+        let code: String = {
+            if let error = map?["error"] as? [String: Any] {
+                return "\(error["code"] ?? error["type"] ?? "")"
+            }
+            return map?["code"].map { "\($0)" } ?? ""
+        }().lowercased()
+        let kind: FailureKind
+        if status == 401 || status == 403 {
+            kind = .keyRejected
+        } else if code.contains("model_not_found") || (status == 404 && map != nil)
+            || ((status == 400 || status == 422) && message.lowercased().contains("model"))
+        {
+            kind = .modelUnavailable
+        } else {
+            kind = .other
+        }
+        return ProviderError(message: message, kind: kind, model: model)
+    }
+
+    /// `rejectedOptionalField`: the optional field a 400/422 names (one we sent), else nil.
+    static func rejectedOptionalField(status: Int, decoded: Any?, body: [String: Any]) -> String? {
+        guard status == 400 || status == 422 else { return nil }
+        let message = polishErrorMessage(status: status, decoded: decoded).lowercased()
+        return PolishWire.optionalFields.first { body[$0] != nil && message.contains($0) }
+    }
+
+    /// One polish answer: 2xx → the text (an empty answer keeps the transcript); a non-JSON 2xx body is an error.
+    static func parsePolishResponse(status: Int, body: Data, transcript: String, model: String = "")
+        -> Result<String, ProviderError>
+    {
+        let decoded = decodeAny(body)
+        guard (200..<300).contains(status) else {
+            return .failure(parsePolishError(status: status, decoded: decoded, model: model))
+        }
+        guard let map = decoded as? [String: Any] else {
             return .failure(ProviderError(message: "Polish response is not JSON (HTTP \(status))."))
         }
-        guard (200..<300).contains(status) else {
-            let message = (decoded["error"] as? [String: Any])?["message"] as? String
-            return .failure(ProviderError(message: message ?? "HTTP \(status)"))
-        }
-        let content = (((decoded["choices"] as? [Any])?.first as? [String: Any])?["message"]
+        let content = (((map["choices"] as? [Any])?.first as? [String: Any])?["message"]
             as? [String: Any])?["content"] as? String
         let trimmed = content?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return .success(trimmed.isEmpty ? transcript : trimmed)

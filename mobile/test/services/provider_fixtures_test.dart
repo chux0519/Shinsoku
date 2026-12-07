@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
+import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
@@ -47,8 +48,19 @@ ProviderSettings _settings(Map<String, dynamic> raw) {
       raw['sonioxLanguageHints'] as String?,
     ),
     bailianLanguageHint: s('bailianLanguageHint', d.bailianLanguageHint),
+    polishPreset: s('polishPreset', ''),
+    polishApiBase: s('polishApiBase', ''),
+    polishApiKey: s('polishApiKey', ''),
+    polishModel: s('polishModel', ''),
   );
 }
+
+const _kinds = {
+  'model_unavailable': PolishFailureKind.modelUnavailable,
+  'key_rejected': PolishFailureKind.keyRejected,
+  'unavailable_in_keyboard': PolishFailureKind.unavailableInKeyboard,
+  'other': PolishFailureKind.other,
+};
 
 /// Replaces the generated task id so frames compare with the fixture.
 Object? _withTaskIdPlaceholder(Object? frame, String taskId) {
@@ -150,20 +162,27 @@ void main() {
   }
 
   for (final c in _cases('polish')) {
+    if (c['keyboard_only'] == true) continue;
     test('polish/${c['name']}', () async {
-      http.Request? sent;
-      final response = c['response'] as Map<String, dynamic>;
+      final sent = <http.Request>[];
+      final retry = c['retry'] as Map<String, dynamic>?;
+      final responses = [
+        c['response'] as Map<String, dynamic>,
+        if (retry != null) retry['response'] as Map<String, dynamic>,
+      ];
+      final flagged = <String>[];
       final service = RealTranscriptionService(
         settings: _settings(c['settings'] as Map<String, dynamic>),
         httpClient: () => MockClient((request) async {
-          sent = request;
+          sent.add(request);
+          final response = responses[sent.length - 1];
           return http.Response.bytes(
             utf8.encode(jsonEncode(response['body'])),
             response['status'] as int,
             headers: {'content-type': 'application/json; charset=utf-8'},
           );
         }),
-      );
+      )..onModelUnavailable = flagged.add;
       final profile = VoiceProfile(
         id: 'example-profile',
         name: 'Example',
@@ -180,24 +199,35 @@ void main() {
         await expectLater(
           future,
           throwsA(
-            isA<StateError>().having(
-              (e) => e.message,
-              'message',
-              expected['error'],
-            ),
+            isA<PolishFailure>()
+                .having((e) => e.message, 'message', expected['error'])
+                .having((e) => e.kind, 'kind', _kinds[expected['error_kind']]),
           ),
+        );
+        expect(
+          flagged,
+          expected['error_kind'] == 'model_unavailable'
+              ? [expected['model']]
+              : isEmpty,
         );
       } else {
         expect((await future).text, expected['text']);
       }
       final request = c['expected_request'] as Map<String, dynamic>;
-      expect(sent!.method, 'POST');
-      expect(sent!.url.toString(), request['url']);
-      final headers = request['headers'] as Map<String, dynamic>;
-      for (final h in headers.entries) {
-        expect(sent!.headers[h.key]?.split(';').first, h.value, reason: h.key);
+      expect(sent, hasLength(responses.length));
+      for (final r in sent) {
+        expect(r.method, 'POST');
+        expect(r.url.toString(), request['url']);
+        expect(r.headers.keys.map((k) => k.toLowerCase()).toSet(), {
+          for (final h in (request['headers'] as Map).keys) h.toLowerCase(),
+        }, reason: 'no other headers');
+        final headers = request['headers'] as Map<String, dynamic>;
+        for (final h in headers.entries) {
+          expect(r.headers[h.key]?.split(';').first, h.value, reason: h.key);
+        }
       }
-      expect(jsonDecode(sent!.body), request['body']);
+      expect(jsonDecode(sent.first.body), request['body']);
+      if (retry != null) expect(jsonDecode(sent.last.body), retry['body']);
     });
   }
 }

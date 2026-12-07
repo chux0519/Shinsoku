@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:shinsoku_mobile/services/polish_provider.dart';
 
 import 'l10n.dart';
 
@@ -14,6 +15,17 @@ String describeFailure(AppLocalizations l, Object error) {
   debugPrint('Failure: $error');
   final text = error.toString().toLowerCase();
   if (error is TimeoutException) return l.failureTimeout;
+  if (error is PolishFailure) {
+    switch (error.kind) {
+      case PolishFailureKind.modelUnavailable:
+        return l.failureModelUnavailable(error.model);
+      case PolishFailureKind.keyRejected:
+        return l.failureKeyInvalid;
+      case PolishFailureKind.unavailableInKeyboard:
+      case PolishFailureKind.other:
+        break;
+    }
+  }
   if (error is SocketException ||
       error is HttpException ||
       error is HandshakeException ||

@@ -1118,6 +1118,12 @@ abstract class AppLocalizations {
   /// **'The provider did not accept your API key. Check it in Settings.'**
   String get failureKeyInvalid;
 
+  /// Friendly error: the post-processing model was removed or is not available to this key. The recording's text is kept. {model} is the model id, e.g. qwen-flash.
+  ///
+  /// In en, this message translates to:
+  /// **'Model “{model}” is no longer available. Choose another in Settings.'**
+  String failureModelUnavailable(String model);
+
   /// Friendly error: quota or rate limit.
   ///
   /// In en, this message translates to:

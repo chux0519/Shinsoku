@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/services/on_device_speech.dart';
+import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/wav.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
@@ -437,6 +438,11 @@ class RealTranscriptionService {
   bool offlineOnDevice = false;
   final LiveSocketConnector _connect;
   final http.Client Function() _httpClient;
+
+  /// polish-01: called with the model id when the provider says the
+  /// post-processing model is unavailable (the app stores the flag that
+  /// Settings shows).
+  void Function(String model)? onModelUnavailable;
   final _live = ValueNotifier<LiveTranscript>(LiveTranscript.idle);
 
   /// Pinned phase while a finished recording is uploaded (batch path): provider text still flows in, the
@@ -607,9 +613,7 @@ class RealTranscriptionService {
 
     var detail = raw.detail;
     var postProcessTimedOut = false;
-    if (!offlineOnDevice &&
-        settings.textTransformEnabled &&
-        settings.bailianApiKey.trim().isNotEmpty) {
+    if (!offlineOnDevice && settings.polishConfigured) {
       _live.value = LiveTranscript(
         committed: text,
         phase: LivePhase.processing,
@@ -766,52 +770,42 @@ class RealTranscriptionService {
     }
   }
 
+  /// polish-01: any OpenAI-compatible provider (`polish_provider.dart`).
+  /// A timeout keeps the transcript; any other failure throws
+  /// [PolishFailure] and the recording keeps the raw text (L2). A model the
+  /// provider no longer has is flagged for Settings ([onModelUnavailable]);
+  /// never a silent fallback to another model.
   Future<_PostProcessResult> _postProcess(
     String transcript,
     VoiceProfile profile,
   ) async {
     final client = _httpClient();
     try {
-      final response = await client
-          .post(
-            _bailianEndpoint('/chat/completions'),
-            headers: {
-              'Authorization': 'Bearer ${settings.bailianApiKey}',
-              'Content-Type': 'application/json',
-            },
-            body: jsonEncode({
-              'model': settings.bailianTextModel,
-              'messages': [
-                {
-                  'role': 'system',
-                  'content': '${profile.intent}\nReturn only the final text.',
-                },
-                {'role': 'user', 'content': transcript},
-              ],
-              'enable_thinking': false,
-              'temperature': 0,
-            }),
-          )
-          .timeout(_postProcessTimeout);
-      final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        final error = decoded['error'];
-        throw StateError(
-          error is Map && error['message'] is String
-              ? error['message'] as String
-              : 'HTTP ${response.statusCode}',
-        );
-      }
-      final content =
-          (((decoded['choices'] as List?)?.firstOrNull as Map?)?['message']
-                  as Map?)?['content']
-              as String?;
-      return _PostProcessResult(
-        text: content?.trim().isNotEmpty == true ? content!.trim() : transcript,
-        timedOut: false,
+      final text = await runPolish(
+        settings.polishTarget,
+        intent: profile.intent,
+        transcript: transcript,
+        post: (url, headers, body) async {
+          final response = await client
+              .post(url, headers: headers, body: body)
+              .timeout(_postProcessTimeout);
+          Object? decoded;
+          try {
+            decoded = jsonDecode(utf8.decode(response.bodyBytes));
+          } on FormatException {
+            decoded = null;
+          }
+          return (response.statusCode, decoded);
+        },
       );
+      return _PostProcessResult(text: text, timedOut: false);
     } on TimeoutException {
       return _PostProcessResult(text: transcript, timedOut: true);
+    } on PolishFailure catch (failure) {
+      if (failure.kind == PolishFailureKind.modelUnavailable) {
+        onModelUnavailable?.call(failure.model);
+      }
+      rethrow;
     } finally {
       client.close();
     }

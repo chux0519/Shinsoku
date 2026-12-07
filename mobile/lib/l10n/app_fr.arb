@@ -167,6 +167,7 @@
   "failureConnectionLost": "La connexion a été perdue. Réessayez.",
   "failureKeyMissing": "Aucune clé API enregistrée. Ajoutez-en une dans Réglages.",
   "failureKeyInvalid": "Le service n’a pas accepté votre clé API. Vérifiez-la dans Réglages.",
+  "failureModelUnavailable": "Le modèle « {model} » n’est plus disponible. Choisissez-en un autre dans Réglages.",
   "failureQuota": "Le service signale un quota épuisé ou trop de requêtes. Vérifiez votre compte.",
   "failureNothingHeard": "Aucune parole reconnue. Réessayez.",
   "failureRecording": "L’enregistrement n’a pas pu aboutir. Réessayez.",

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -547,6 +548,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get failureKeyInvalid => 'APIキーがサービスに受け付けられませんでした。設定で確認してください。';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return 'モデル「$model」は利用できなくなりました。設定で別のモデルを選んでください。';
+  }
 
   @override
   String get failureQuota => '利用枠の上限に達したか、リクエストが多すぎます。アカウントを確認してください。';

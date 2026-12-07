@@ -130,16 +130,18 @@ final class ManualScheduler: ProviderScheduler {
 }
 
 final class FakeTransport: PolishTransport {
-    var request: ProviderWire.HTTPRequest?
+    var requests: [ProviderWire.HTTPRequest] = []
+    var request: ProviderWire.HTTPRequest? { requests.first }
     var timeout: TimeInterval?
-    var reply: Result<(Int, Data), ProviderWire.ProviderError>
-    init(_ reply: Result<(Int, Data), ProviderWire.ProviderError>) { self.reply = reply }
+    /// One reply per request; the last one repeats.
+    var replies: [Result<(Int, Data), ProviderWire.ProviderError>]
+    init(_ reply: Result<(Int, Data), ProviderWire.ProviderError>...) { replies = reply }
     func post(_ request: ProviderWire.HTTPRequest, timeout: TimeInterval,
               completion: @escaping (Result<(Int, Data), ProviderWire.ProviderError>) -> Void)
     {
-        self.request = request
+        requests.append(request)
         self.timeout = timeout
-        completion(reply)
+        completion(replies[min(requests.count, replies.count) - 1])
     }
 }
 
@@ -196,27 +198,91 @@ for c in cases("bailian_run_task") {
     check(session.phase == .finished, "\(name) finished")
 }
 
+func reply(_ response: [String: Any]) -> Result<(Int, Data), ProviderWire.ProviderError> {
+    .success((response["status"] as! Int, try! JSONSerialization.data(withJSONObject: response["body"]!)))
+}
+
 for c in cases("polish") {
     let name = "polish/\(c["name"] as? String ?? "?")"
-    let response = c["response"] as! [String: Any]
-    let body = try! JSONSerialization.data(withJSONObject: response["body"]!)
-    let transport = FakeTransport(.success((response["status"] as! Int, body)))
+    let retry = c["retry"] as? [String: Any]
+    var replies = [reply(c["response"] as? [String: Any] ?? ["status": 599, "body": [String: Any]()])]
+    if let retry { replies.append(reply(retry["response"] as! [String: Any])) }
+    let transport = FakeTransport(.failure(.init(message: "unused")))
+    transport.replies = replies
     var result: Result<String, ProviderWire.ProviderError>?
     let cfg = config(c["settings"] as! [String: Any])
     check(cfg.polishes, "\(name) polishing configured")
     PolishClient.polish(c["transcript"] as! String, intent: c["intent"] as! String, config: cfg,
                         transport: transport) { result = $0 }
-    let expectedRequest = c["expected_request"] as! [String: Any]
-    check(transport.request?.url.absoluteString == expectedRequest["url"] as? String, "\(name) url")
-    check(transport.request?.headers == (expectedRequest["headers"] as? [String: String]), "\(name) headers")
-    check(transport.request.map { canon($0.body) } == canon(expectedRequest["body"]!), "\(name) body")
-    check(transport.timeout == 8, "\(name) 8 s timeout")
+    if let expectedRequest = c["expected_request"] as? [String: Any] {
+        check(transport.requests.count == replies.count, "\(name) \(replies.count) request(s)")
+        for request in transport.requests {
+            check(request.url.absoluteString == expectedRequest["url"] as? String, "\(name) url")
+            check(request.headers == (expectedRequest["headers"] as? [String: String]), "\(name) headers")
+        }
+        check(transport.request.map { canon($0.body) } == canon(expectedRequest["body"]!), "\(name) body")
+        if let retry { check(canon(transport.requests.last!.body) == canon(retry["body"]!), "\(name) retry body") }
+        check(transport.timeout == 8, "\(name) 8 s timeout")
+    } else {
+        check(transport.requests.isEmpty, "\(name) no request")
+    }
     let expected = c["expected"] as! [String: Any]
     switch result {
     case .success(let text)?: check(text == expected["text"] as? String, "\(name) text \"\(text)\"")
-    case .failure(let error)?: check(error.message == expected["error"] as? String, "\(name) error \"\(error)\"")
+    case .failure(let error)?:
+        check(error.message == expected["error"] as? String, "\(name) error \"\(error)\"")
+        check(error.kind.rawValue == expected["error_kind"] as? String, "\(name) kind \(error.kind)")
+        if error.kind == .modelUnavailable { check(error.model == expected["model"] as? String, "\(name) model") }
     case nil: check(false, "\(name) no result")
     }
+}
+
+// MARK: polish-01 rules (providers/polish_rules.json, same file as polish_provider_test.dart)
+
+let rules = load("providers/polish_rules.json")
+for pair in rules["normalize"] as! [[String]] {
+    check(PolishWire.normalizeBase(pair[0]) == pair[1], "normalize \(pair[0])")
+}
+for pair in rules["issues"] as! [[Any]] {
+    let got = Set(PolishWire.baseIssues(pair[0] as! String).map(\.rawValue))
+    check(got == Set(pair[1] as! [String]), "issues \(pair[0]) → \(got)")
+}
+for pair in rules["local_hosts"] as! [[Any]] {
+    check(PolishWire.isLocalNetworkHost(pair[0] as! String) == pair[1] as! Bool, "local host \(pair[0])")
+}
+for pair in rules["reasoning"] as! [[Any]] {
+    check(PolishWire.isReasoningModel(pair[0] as! String) == pair[1] as! Bool, "reasoning \(pair[0])")
+}
+for m in rules["migration"] as! [[String: Any]] {
+    let cfg = config(m["settings"] as! [String: Any])
+    let e = m["expected"] as! [String: String]
+    let name = "migration/\(m["name"] as! String)"
+    check(cfg.effectivePolishPreset == e["preset"], "\(name) preset \(cfg.effectivePolishPreset)")
+    check(cfg.effectivePolishBase == e["base"], "\(name) base \(cfg.effectivePolishBase)")
+    check(cfg.effectivePolishModel == e["model"], "\(name) model")
+    check(cfg.effectivePolishKey.value == e["key"], "\(name) key")
+}
+do {
+    // The model-unavailable flag: written once with the model id, never for other failures.
+    var flagged: [String] = []
+    let body = try! JSONSerialization.data(withJSONObject: ["error": ["code": "model_not_found", "message": "gone"]])
+    let cfg = config(["bailianApiKey": "example-key", "polishModel": "example-retired",
+                      "bailianRealtimeUrl": "wss://example-provider.invalid/ws"])
+    let backend = ProviderDictationBackend(
+        config: cfg, profile: KeyboardPolishProfile(id: "p", intent: "Example.", commitSuffix: .none),
+        transport: FakeTransport(.success((404, body))), scheduler: ManualScheduler(),
+        onModelUnavailable: { flagged.append($0) })
+    var failed: Error?
+    backend.polish("example raw") { if case .failure(let e) = $0 { failed = e } }
+    check(flagged == ["example-retired"], "404 model → flag written with the id")
+    check((failed as? ProviderWire.ProviderError)?.kind == .modelUnavailable, "404 model → kind")
+    let other = ProviderDictationBackend(
+        config: cfg, profile: KeyboardPolishProfile(id: "p", intent: "Example.", commitSuffix: .none),
+        transport: FakeTransport(.success((500, Data("{}".utf8)))), scheduler: ManualScheduler(),
+        onModelUnavailable: { flagged.append($0) })
+    other.polish("example raw") { _ in }
+    check(flagged.count == 1, "other failures: no flag")
+    check(!String(describing: cfg.effectivePolishKey).contains("example-key"), "key never in description")
 }
 
 // MARK: Streaming replays (streaming/*.json): L1, L2, KB5, and the K1 event mapping
