@@ -269,7 +269,7 @@ final class InlineDictationSceneTests: SceneTestCase {
 
     private func waitValue(_ element: XCUIElement, containing part: String, step: String, timeout: TimeInterval) {
         let ok = waitUntil(timeout: timeout) { ((element.value as? String) ?? "").contains(part) }
-        check(ok, step, "\(step): '\(part)' not in '\((element.value as? String) ?? "nil")'")
+        check(ok, step, "\(step): '\(part)' not in '\(element.exists ? (element.value as? String) ?? "nil" : "no element")'")
     }
 
     private func waitField(containing part: String, step: String, timeout: TimeInterval) {
@@ -330,14 +330,15 @@ final class PolishModelSceneTests: SceneTestCase {
         tap(recordKey(), "record-tap")
         require(kb("kb.stop"), "stop-key", timeout: 5)
         let heard = waitUntil(timeout: 5) { ((self.kb("kb.pane").value as? String) ?? "").contains(Fake.spoken) }
-        check(heard, "pane-words", "pane: '\((kb("kb.pane").value as? String) ?? "nil")'")
+        check(heard, "pane-words", "pane: '\(kb("kb.pane").exists ? (kb("kb.pane").value as? String) ?? "nil" : "no pane")'")
         tap(kb("kb.stop"), "stop-tap")
         let inserted = waitUntil(timeout: 8) { self.fieldValue().contains(Fake.spoken) }
         check(inserted, "inserted-as-said", "field '\(fieldValue())' (status '\(statusLine())')")
         check(!fieldValue().contains(Fake.polished), "not-polished", "field '\(fieldValue())'")
         require(statusText("Model unavailable · change in Shinsoku"), "status-model-unavailable", timeout: 5)
         // polish-01 fix: a removed model cannot be retried — no Retry chip, which would hide the status text.
-        check(!kb("kb.chip").exists, "no-retry-chip", "chip '\(kb("kb.chip").label)'")
+        let chip = kb("kb.chip")
+        check(!chip.exists, "no-retry-chip", "chip '\(chip.exists ? chip.label : "gone")'")
         print("SCENE inserted: field '\(fieldValue())' status '\(statusLine())'")
         shot("keyboard-model-unavailable")
 

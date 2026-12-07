@@ -467,7 +467,8 @@ class SceneTestCase: XCTestCase {
     }
 
     func fieldValue() -> String {
-        (field().value as? String) ?? ""
+        let field = field()
+        return field.exists ? (field.value as? String) ?? "" : ""
     }
 
     func key(_ label: String) -> XCUIElement {
@@ -755,11 +756,14 @@ class SceneTestCase: XCTestCase {
         check(element.waitForExistence(timeout: timeout), step, "\(step): element not found", file: file, line: line)
     }
 
+    /// `message` is built only on failure: it may read an element that is gone (polish-01 fix2: `.label` on a missing
+    /// element fails the test with "Failed to get matching snapshot").
     func check(
-        _ condition: Bool, _ step: String, _ message: String,
+        _ condition: Bool, _ step: String, _ message: @autoclosure () -> String,
         file: StaticString = #filePath, line: UInt = #line
     ) {
         guard !condition else { return }
+        let message = message()
         attachFailure(step)
         print("SCENE FAIL \(step): \(message)")
         XCTFail(message, file: file, line: line)
