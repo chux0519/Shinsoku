@@ -1,5 +1,5 @@
 {
-"description": "Full and guarded conversion (Chinese gate, hans-first for Traditional input, clause guard) from the reference in tool/gen_zh_hant.py. Generated; do not edit.",
+"description": "Full and guarded conversion (Chinese gate on the whole text, then clause by clause: hans-first for Traditional input; guarded = only clauses with wrong-script characters) from the reference in tool/gen_zh_hant.py. Generated; do not edit.",
 "clause_separators": "，。！？；：、,.!?;:\n",
 "cases": [
 {
@@ -7884,7 +7884,7 @@
 "target": "hans",
 "mode": "full",
 "input": "你先把衣服晾乾，再放進櫃子裡。",
-"expected": "你先把衣服晾干，再放进柜子里。"
+"expected": "你先把衣服晾乾，再放进柜子里。"
 },
 {
 "target": "hans",

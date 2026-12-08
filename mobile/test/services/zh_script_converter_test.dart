@@ -94,6 +94,20 @@ void main() {
     expect(isChineseText('会議の'), isFalse);
   });
 
+  test('full() is clause-local: converting a prefix of whole clauses never changes later (live preview, Z1)', () {
+    for (final f in ['tw_cases.json', 'held_out.json']) {
+      for (final k in _cases(f)) {
+        final text = k['zh_hans'] as String;
+        final whole = c.full(text, ZhScript.tw);
+        for (var i = 0; i < text.length; i++) {
+          if (!zhClauseSeparators.contains(text[i])) continue;
+          final head = text.substring(0, i + 1);
+          expect(whole.startsWith(c.full(head, ZhScript.tw)), isTrue, reason: '$f ${k['id']} at $i');
+        }
+      }
+    }
+  });
+
   test('issue vocabulary converts to Taiwan words', () {
     expect(c.full('软件 视频 信息 网络 打印', ZhScript.tw), '軟體 影片 資訊 網路 列印');
     expect(c.full('我们周末去台北', ZhScript.tw), '我們週末去台北');

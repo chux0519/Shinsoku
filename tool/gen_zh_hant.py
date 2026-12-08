@@ -163,30 +163,21 @@ class Reference:
     def __init__(self, conv, st_only, ts_only):
         self.conv, self.st_only, self.ts_only = conv, set(st_only), set(ts_only)
 
-    def full(self, text, target):
-        """Full conversion of recognizer text. tw/hk: Traditional-only characters present (e.g. on-device zh-TW
-        output) → hans first. hans: only when Traditional-only characters are present."""
-        if not is_chinese(text):
-            return text
-        has_trad = any(c in self.ts_only for c in text)
+    def _clause(self, s, target):
+        """One clause, no gate. tw/hk: Traditional-only characters present (e.g. on-device zh-TW output) → hans
+        first. hans: only when Traditional-only characters are present."""
+        has_trad = any(c in self.ts_only for c in s)
         if target == 'hans':
-            return self.conv['hans'].convert(text) if has_trad else text
-        if has_trad:
-            text = self.conv['hans'].convert(text)
-        return self.conv[target].convert(text)
+            return self.conv['hans'].convert(s) if has_trad else s
+        return self.conv[target].convert(self.conv['hans'].convert(s) if has_trad else s)
 
-    def guarded(self, text, target):
-        """After polish: convert only clauses that still contain a character of the wrong script; others are kept
-        exactly (the model's Taiwan wording survives). Idempotent on correct text."""
-        if not is_chinese(text):
-            return text
-        wrong = self.ts_only if target == 'hans' else self.st_only
+    def _clauses(self, text, keep):
+        """Applies `keep(clause)` → converted or not, clause by clause; separators are copied. Clause-local, so
+        full(a + sep + b) == full(a + sep) + full(b) once the gate passes (the live preview relies on it, L1/Z1)."""
         out, clause = [], []
         def flush():
             if clause:
-                s = ''.join(clause)
-                out.append(self.full(s, target) if any(c in wrong for c in s) else s)
-                clause.clear()
+                out.append(keep(''.join(clause))); clause.clear()
         for ch in text:
             if ch in CLAUSE_SEPARATORS:
                 flush(); out.append(ch)
@@ -194,6 +185,20 @@ class Reference:
                 clause.append(ch)
         flush()
         return ''.join(out)
+
+    def full(self, text, target):
+        """Full conversion of recognizer text: Chinese gate on the whole text, then clause by clause."""
+        if not is_chinese(text):
+            return text
+        return self._clauses(text, lambda s: self._clause(s, target))
+
+    def guarded(self, text, target):
+        """After polish: convert only clauses that still contain a character of the wrong script; others are kept
+        exactly (the model's Taiwan wording survives). Idempotent on correct text."""
+        if not is_chinese(text):
+            return text
+        wrong = self.ts_only if target == 'hans' else self.st_only
+        return self._clauses(text, lambda s: self._clause(s, target) if any(c in wrong for c in s) else s)
 
 
 def fixture_texts():
@@ -240,8 +245,8 @@ def main():
                                  'Generated; do not edit.',
                   'cases': [{'variant': v, 'input': t, 'expected': conv[v].convert(t)}
                             for v in ['tw', 'hk', 'hans'] for t in texts + rand]}
-        pipeline = {'description': 'Full and guarded conversion (Chinese gate, hans-first for Traditional input, '
-                                   'clause guard) from the reference in tool/gen_zh_hant.py. Generated; do not edit.',
+        pipeline = {'description': 'Full and guarded conversion (Chinese gate on the whole text, then clause by clause: '
+                                   'hans-first for Traditional input; guarded = only clauses with wrong-script characters) from the reference in tool/gen_zh_hant.py. Generated; do not edit.',
                     'clause_separators': CLAUSE_SEPARATORS,
                     'cases': [{'target': v, 'mode': m, 'input': t,
                                'expected': (ref.full if m == 'full' else ref.guarded)(t, v)}

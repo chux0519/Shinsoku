@@ -15,10 +15,12 @@ so the app's behaviour is unchanged.
   asset (`pubspec.yaml`) and a folder reference in the keyboard target (`zh_hant` in Resources).
 - **Variants:** tw = s2twp − 20 deny-list entries + 臺→台; hk = s2hk unchanged; hans = t2s without
   `TSCharactersExt` (it may output characters with no glyph).
-- **Pipeline (both ports):** `full(text, target)`: Chinese gate (Han present, no kana/hangul); tw/hk: if the text
-  has Traditional-only characters (on-device zh-TW output) → hans first; hans: converts only when Traditional-only
-  characters occur. `guarded(text, target)`: split at `，。！？；：、,.!?;:\n`, convert only clauses with a
-  wrong-script character.
+- **Pipeline (both ports):** `full(text, target)`: Chinese gate on the whole text (Han present, no kana/hangul),
+  then **clause by clause** (split at `，。！？；：、,.!?;:\n`): tw/hk: a clause with Traditional-only characters
+  (on-device zh-TW output) → hans first; hans: converts only clauses with Traditional-only characters.
+  `guarded(text, target)`: same split, converts only clauses with a wrong-script character. Clause-local by design
+  so the live preview can convert finished clauses without ever rewriting them (L1; Z3 adds rule Z1); test
+  "full() is clause-local".
 - **Dart:** `mobile/lib/services/zh_script_converter.dart` (`ZhScriptConverter.load()` caches the resolved value,
   M13). **Swift:** `mobile/ios/ShinsokuKeyboard/ZhScriptConverter.swift` (`MappedDict`: memory-mapped file, offset
   index, binary search; `ZhScriptConverter.shared` lazy).
@@ -26,8 +28,8 @@ so the app's behaviour is unchanged.
 ## Evidence (source = this branch at the commit that adds these notes)
 | Check | Result |
 |---|---|
-| `flutter test test/services/zh_script_converter_test.dart` | 6/6: parity, pipeline, CER bars, guarded idempotent, gate, issue words |
-| `ZhScriptChecks/run.sh` (swiftc -O) | all 4,080 cases pass; **load 5.0 ms, footprint +0.94 MB** (bar ≤ 20 ms / +2 MB) |
+| `flutter test test/services/zh_script_converter_test.dart` | 7/7: parity, pipeline, CER bars, guarded idempotent, gate, clause-local, issue words |
+| `ZhScriptChecks/run.sh` (swiftc -O) | all 4,080 cases pass; **load 5.0 ms, footprint +0.88–0.94 MB** (bar ≤ 20 ms / +2 MB) |
 | CER tw (Dart, gold with `accept`) | tw_cases 2.7 % (bar ≤ 3.0), **held-out 1.5 %** (bar ≤ 4.0; s2twp 1.9 %) |
 | guarded pass on all 156 Taiwan golds | unchanged |
 | `gen_zh_hant.py --check` | clean |

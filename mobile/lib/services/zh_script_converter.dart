@@ -171,26 +171,22 @@ class ZhScriptConverter {
 
   bool _hasAny(String text, Set<int> set) => text.runes.any(set.contains);
 
-  /// Full conversion of recognizer text (gated to Chinese). tw/hk: text with Traditional-only characters (e.g.
-  /// on-device zh-TW output) goes to Simplified first. hans: converts only when Traditional-only characters occur.
-  String full(String text, ZhScript target) {
-    if (!isChineseText(text)) return text;
-    final hasTraditional = _hasAny(text, _traditionalOnly);
-    if (target == ZhScript.hans) return hasTraditional ? stage(text, ZhScript.hans) : text;
-    return stage(hasTraditional ? stage(text, ZhScript.hans) : text, target);
+  /// One clause, no gate. tw/hk: Traditional-only characters present (e.g. on-device zh-TW output) → hans
+  /// first. hans: converts only when Traditional-only characters occur.
+  String _clause(String s, ZhScript target) {
+    final hasTraditional = _hasAny(s, _traditionalOnly);
+    if (target == ZhScript.hans) return hasTraditional ? stage(s, ZhScript.hans) : s;
+    return stage(hasTraditional ? stage(s, ZhScript.hans) : s, target);
   }
 
-  /// After polish: converts only clauses that still contain a character of the wrong script, keeps the others
-  /// exactly. Idempotent on text already in [target].
-  String guarded(String text, ZhScript target) {
-    if (!isChineseText(text)) return text;
-    final wrong = target == ZhScript.hans ? _traditionalOnly : _simplifiedOnly;
+  /// Applies [convert] clause by clause (split at [zhClauseSeparators], which are copied). Clause-local, so
+  /// `full(a + sep + b) == full(a + sep) + full(b)` once the gate passes; the live preview relies on it (Z1).
+  String _clauses(String text, String Function(String clause) convert) {
     final out = StringBuffer();
     final clause = StringBuffer();
     void flush() {
       if (clause.isEmpty) return;
-      final s = clause.toString();
-      out.write(_hasAny(s, wrong) ? full(s, target) : s);
+      out.write(convert(clause.toString()));
       clause.clear();
     }
 
@@ -205,5 +201,17 @@ class ZhScriptConverter {
     }
     flush();
     return out.toString();
+  }
+
+  /// Full conversion of recognizer text: Chinese gate on the whole text ([isChineseText]), then clause by clause.
+  String full(String text, ZhScript target) =>
+      isChineseText(text) ? _clauses(text, (s) => _clause(s, target)) : text;
+
+  /// After polish: converts only clauses that still contain a character of the wrong script, keeps the others
+  /// exactly. Idempotent on text already in [target].
+  String guarded(String text, ZhScript target) {
+    if (!isChineseText(text)) return text;
+    final wrong = target == ZhScript.hans ? _traditionalOnly : _simplifiedOnly;
+    return _clauses(text, (s) => _hasAny(s, wrong) ? _clause(s, target) : s);
   }
 }

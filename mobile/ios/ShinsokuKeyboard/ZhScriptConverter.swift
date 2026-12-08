@@ -114,25 +114,21 @@ final class ZhScriptConverter {
 
     private func hasAny(_ text: String, _ set: Set<Unicode.Scalar>) -> Bool { text.unicodeScalars.contains(where: set.contains) }
 
-    /// Full conversion of recognizer text (gated to Chinese). tw/hk: text with Traditional-only characters (e.g.
-    /// on-device zh-TW output) goes to Simplified first. hans: converts only when Traditional-only characters occur.
-    func full(_ text: String, _ target: ZhScript) -> String {
-        guard Self.isChinese(text) else { return text }
-        let traditional = hasAny(text, traditionalOnly)
-        if target == .hans { return traditional ? stage(text, .hans) : text }
-        return stage(traditional ? stage(text, .hans) : text, target)
+    /// One clause, no gate. tw/hk: Traditional-only characters present (e.g. on-device zh-TW output) → hans
+    /// first. hans: converts only when Traditional-only characters occur.
+    private func clause(_ s: String, _ target: ZhScript) -> String {
+        let traditional = hasAny(s, traditionalOnly)
+        if target == .hans { return traditional ? stage(s, .hans) : s }
+        return stage(traditional ? stage(s, .hans) : s, target)
     }
 
-    /// After polish: converts only clauses that still contain a character of the wrong script; keeps the others
-    /// exactly. Idempotent on text already in `target`.
-    func guarded(_ text: String, _ target: ZhScript) -> String {
-        guard Self.isChinese(text) else { return text }
-        let wrong = target == .hans ? traditionalOnly : simplifiedOnly
+    /// Applies `convert` clause by clause (split at `clauseSeparators`, which are copied). Clause-local, so
+    /// `full(a + sep + b) == full(a + sep) + full(b)` once the gate passes; the live preview relies on it (Z1).
+    private func clauses(_ text: String, _ convert: (String) -> String) -> String {
         var out = "", clause = String.UnicodeScalarView()
         func flush() {
             guard !clause.isEmpty else { return }
-            let s = String(clause)
-            out += hasAny(s, wrong) ? full(s, target) : s
+            out += convert(String(clause))
             clause = .init()
         }
         for ch in text.unicodeScalars {
@@ -140,6 +136,19 @@ final class ZhScriptConverter {
         }
         flush()
         return out
+    }
+
+    /// Full conversion of recognizer text: Chinese gate on the whole text (`isChinese`), then clause by clause.
+    func full(_ text: String, _ target: ZhScript) -> String {
+        Self.isChinese(text) ? clauses(text) { clause($0, target) } : text
+    }
+
+    /// After polish: converts only clauses that still contain a character of the wrong script; keeps the others
+    /// exactly. Idempotent on text already in `target`.
+    func guarded(_ text: String, _ target: ZhScript) -> String {
+        guard Self.isChinese(text) else { return text }
+        let wrong = target == .hans ? traditionalOnly : simplifiedOnly
+        return clauses(text) { hasAny($0, wrong) ? clause($0, target) : $0 }
     }
 }
 
