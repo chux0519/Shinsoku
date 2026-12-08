@@ -244,10 +244,11 @@ class SceneTestCase: XCTestCase {
     /// of iOS 27's floating search bar, and the tap counts only once the sheet has closed.
     func ensureKeyboardAdded() {
         openKeyboardsList()
-        if !keyboardCell().waitForExistence(timeout: 2) {
+        if !scrollToExist(keyboardCell(), wait: 2, maxSwipes: 2) {
             navTap(L.addNewKeyboard, "add-new-keyboard", prefix: true)
             for attempt in 1...3 {
                 let row = addListRow()
+                scrollToExist(row)
                 require(row, "shinsoku-in-add-list")
                 tapClearOfSearchBar(row, step: "shinsoku-in-add-list")
                 if waitUntil(timeout: 5, { !self.addKeyboardSheetOpen() }) { break }
@@ -255,6 +256,7 @@ class SceneTestCase: XCTestCase {
                 check(attempt < 3, "add-sheet-closed", "Add New Keyboard sheet did not close after 3 taps")
             }
         }
+        scrollToExist(keyboardCell())
         require(keyboardCell(), "shinsoku-in-keyboards-list")
         print("SCENE keyboard in list: \(Self.keyboardBundleId)")
     }
@@ -301,8 +303,9 @@ class SceneTestCase: XCTestCase {
             openKeyboardsList()
             tap(keyboardCell(), "shinsoku-in-keyboards-list")
         }
-        require(settings.descendants(matching: .any).matching(labelBeginsWith: L.allowFullAccess).firstMatch,
-                "allow-full-access-switch")
+        let allowRow = settings.descendants(matching: .any).matching(labelBeginsWith: L.allowFullAccess).firstMatch
+        scrollToExist(allowRow)
+        require(allowRow, "allow-full-access-switch")
         let toggle = fullAccessToggle()
         let allow = settings.alerts.buttons.matching(labelEquals: L.allow).firstMatch
         if isOn(toggle) != on {
@@ -355,15 +358,32 @@ class SceneTestCase: XCTestCase {
         return query.firstMatch
     }
 
+    /// Settings rows can be lazy (M20): a row below the fold is not in the accessibility tree until scrolled (iPhone
+    /// Duo unfolded shows only the first rows of General). Waits briefly, then swipes the list up (≤ 8), then back
+    /// down (≤ 8), re-querying each time. Returns whether the element exists; scrolls nothing when it is already there.
+    @discardableResult
+    func scrollToExist(
+        _ first: XCUIElement, find: (() -> XCUIElement)? = nil, wait: TimeInterval = 3, maxSwipes: Int = 8
+    ) -> Bool {
+        let lookup = find ?? { first }
+        if lookup().waitForExistence(timeout: wait) { return true }
+        for _ in 0..<maxSwipes where settings.state == .runningForeground {
+            settings.swipeUp()
+            if lookup().waitForExistence(timeout: 0.5) { return true }
+        }
+        for _ in 0..<maxSwipes where settings.state == .runningForeground {
+            settings.swipeDown()
+            if lookup().waitForExistence(timeout: 0.5) { return true }
+        }
+        return lookup().waitForExistence(timeout: 5)
+    }
+
     /// Waits for a Settings row, scrolls it into view and taps it (coordinate tap at its centre as fallback).
     func navTap(
         _ labels: [String], _ step: String, prefix: Bool = false,
         file: StaticString = #filePath, line: UInt = #line
     ) {
-        let deadline = Date().addingTimeInterval(10)
-        while !settingsItem(labels, prefix: prefix).exists, Date() < deadline {
-            _ = settingsItem(labels, prefix: prefix).waitForExistence(timeout: 1)
-        }
+        _ = scrollToExist(settingsItem(labels, prefix: prefix), find: { self.settingsItem(labels, prefix: prefix) })
         var item = settingsItem(labels, prefix: prefix)
         check(item.exists, step, "\(step): \(labels) not found", file: file, line: line)
         var swipes = 0
@@ -731,6 +751,7 @@ class SceneTestCase: XCTestCase {
 
     /// Waits for the element; scrolls Settings or Shortcuts (whichever is in front) until it is hittable.
     func tap(_ element: XCUIElement, _ step: String, file: StaticString = #filePath, line: UInt = #line) {
+        if settings.state == .runningForeground { scrollToExist(element) }
         require(element, step, file: file, line: line)
         if settings.state == .runningForeground {
             var swipes = 0
