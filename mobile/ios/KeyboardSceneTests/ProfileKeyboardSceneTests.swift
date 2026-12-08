@@ -9,10 +9,11 @@ import XCTest
 /// Checks PR1 (Record uses the shown profile), PR2 (strict precedence: manual > automation > field rule >
 /// default) and PR4 (read-only without Full Access) of `docs/design/state_invariants.md`.
 ///
-/// Profiles: the app's built-in list (`defaultVoiceProfiles`): Dictation (`dictation`, the default), Chat, Review,
-/// and a translation profile whose name depends on the region defaults ("ZH -> EN", "Translate -> EN", …), so the
-/// scene only names the three it uses. A simulator whose profiles were edited in the app fails at the first name
-/// check.
+/// Profiles: the app's built-in list (`localizedDefaultProfiles`): `dictation` (the default), `chat`, `review` and a
+/// translation profile. duo-110 (#110): the scene works by profile id. Built-in names are user data written in the
+/// language of the first launch (the iPhone Duo simulator has 听写 / 聊天 / 检查), so the first tray open reads each
+/// id's name from the keyboard (`kb.tray.<id>`, labelled with the name) and every later name check uses those names.
+/// The field rule is set after that, by the name the tray showed.
 ///
 /// Seed (Runner Debug launch argument `-ShinsokuSceneResetSelection`, `AppDelegate.applySceneProfileArguments`):
 /// the selection is removed, so Dart's launch sync publishes the list and writes the default selection.
@@ -30,12 +31,16 @@ import XCTest
 /// NO`), so the Record key says "Open Shinsoku" and opens `<scheme>://dictation?profile=…`; the teardown resets it.
 final class ProfileKeyboardSceneTests: SceneTestCase {
     private enum Profile {
-        /// The built-ins the scene picks (the fourth one's name varies with the region defaults).
-        static let used = ["Dictation", "Chat", "Review"]
-        static let defaultName = "Dictation"
-        static let chat = "Chat"
-        static let review = "Review"
+        /// The built-in ids the scene picks (the fourth one varies with the region defaults).
+        static let used = ["dictation", "chat", "review"]
+        static let defaultId = "dictation"
+        static let chat = "chat"
+        static let review = "review"
     }
+
+    /// Profile id → the name the keyboard shows, read from the tray in step 2 (`readProfileNames`).
+    private var names: [String: String] = [:]
+    private func name(_ id: String) -> String { names[id] ?? id }
 
     /// pricing-01: field rules and Shortcuts switching are Shinsoku Pro; the Debug fixture makes the mirror owned.
     private static let seedArguments = ["-ShinsokuSceneResetSelection", "YES", "-ShinsokuSceneProFixture", "owned",
@@ -52,8 +57,9 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         setFullAccess(true)
         shot("full-access-on")
 
-        // 1. Seed: profiles published, selection reset to default; field rule Search → Review set in the app.
-        launchSeededRunner("seed", searchRule: Profile.review)
+        // 1. Seed: profiles published, selection reset to default. (The field rule Search → Review is set in step 5,
+        //    by the name the keyboard shows.)
+        launchSeededRunner("seed")
         addTeardownBlock { [unowned self] in
             self.launchRunner(["-ShinsokuSceneProFixture", "owned", "-ShinsokuSceneRecordInKeyboard", "reset"],
                               shotName: "runner-rule-reset")
@@ -61,34 +67,35 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
             self.runner.terminate()
         }
 
-        // 2. Textarea (kind other): no rule applies → the default profile.
+        // 2. Textarea (kind other): no rule applies → the default profile. The tray tells the names by id.
         focusFieldWithShinsoku()
-        expectProfile(Profile.defaultName, step: "textarea-default")
+        readProfileNames()
+        expectProfile(name(Profile.defaultId), step: "textarea-default")
         shot("textarea-default")
 
         // 3. Tap opens the tray (all profiles, the shown one selected); a pick is a manual pick. Long-press opens the
         //    same tray; ✕ closes it without a change. Ends on Chat.
         tap(profileButton(), "profile-tap")
-        expectTray(selected: Profile.defaultName, step: "tray-open")
+        expectTray(selected: Profile.defaultId, step: "tray-open")
         shot("tray-open")
         tap(trayCell(Profile.chat), "tray-pick-chat")
         expectTrayClosed(step: "tray-closed-after-pick")
-        expectProfile(Profile.chat, step: "tray-chat")
+        expectProfile(name(Profile.chat), step: "tray-chat")
         shot("tray-chat")
         profileButton().press(forDuration: 1.0)
         expectTray(selected: Profile.chat, step: "tray-long-press")
         tap(trayCell(Profile.review), "tray-pick-review")
-        expectProfile(Profile.review, step: "tray-review")
+        expectProfile(name(Profile.review), step: "tray-review")
         shot("tray-review")
         tap(profileButton(), "profile-tap-close")
         expectTray(selected: Profile.review, step: "tray-open-again")
         tap(kb("kb.tray.close"), "tray-close")
         expectTrayClosed(step: "tray-closed")
-        expectProfile(Profile.review, step: "tray-close-keeps-review")
+        expectProfile(name(Profile.review), step: "tray-close-keeps-review")
         tap(profileButton(), "profile-tap-chat")
         expectTray(selected: Profile.review, step: "tray-open-chat")
         tap(trayCell(Profile.chat), "tray-pick-chat-2")
-        expectProfile(Profile.chat, step: "picked-chat")
+        expectProfile(name(Profile.chat), step: "picked-chat")
         shot("picked-chat")
 
         // 4. Record (kill switch off: "Open Shinsoku") → <scheme>://dictation?profile=chat → the app records with
@@ -98,33 +105,39 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         acceptOpenConfirmation(step: "keyboard-record")
         expectDictationStarted(runner, step: "keyboard-record")
         let chatSelected = runner.descendants(matching: .any).matching(NSPredicate(
-            format: "label BEGINSWITH %@ AND selected == YES", Profile.chat
+            format: "label BEGINSWITH %@ AND selected == YES", name(Profile.chat)
         )).firstMatch
         require(chatSelected, "record-shows-chat", timeout: 5)
         shot("record-chat")
         runner.terminate()
 
-        // 5. Selection back to default; Safari's address bar (kind search) → the field rule: Review.
-        launchSeededRunner("reset")
+        // 5. Selection back to default, field rule Search → Review; Safari's address bar (kind search) → Review.
+        launchSeededRunner("reset", searchRule: name(Profile.review))
         focusAddressBarWithShinsoku(step: "address-bar-rule")
-        expectProfile(Profile.review, step: "address-bar-rule")
+        expectProfile(name(Profile.review), step: "address-bar-rule")
         shot("address-bar-rule-review")
 
         // 6. "Set Shinsoku Profile: Chat" (automation) → the address bar shows Chat, not Review (PR2).
-        runAppShortcut(Self.setTitles, step: "set-chat", pick: Profile.chat)
-        expectDialog("Shinsoku profile: \(Profile.chat)", step: "set-chat")
-        shortcuts.terminate()
-        focusAddressBarWithShinsoku(step: "address-bar-automation")
-        expectProfile(Profile.chat, step: "address-bar-automation")
-        shot("address-bar-automation-chat")
+        //    duo-110: without Shortcuts on the simulator (iPhone Duo iOS 27.1) this step is a SCENE SKIP; the last
+        //    shown profile is then Review (the field rule).
+        var lastShown = Profile.review
+        if shortcutsAvailable(step: "set-chat-automation") {
+            runAppShortcut(Self.setTitles, step: "set-chat", pick: name(Profile.chat))
+            expectDialog("Shinsoku profile: \(name(Profile.chat))", step: "set-chat")
+            shortcuts.terminate()
+            focusAddressBarWithShinsoku(step: "address-bar-automation")
+            expectProfile(name(Profile.chat), step: "address-bar-automation")
+            shot("address-bar-automation-chat")
+            lastShown = Profile.chat
+        }
         leaveAddressBar()
 
         // 7. Full Access off → last shown name, read-only with the lock; tap explains why (PR4).
         setFullAccess(false)
         shot("full-access-off")
         focusFieldWithShinsoku()
-        expectProfile("\(Profile.chat), read only", step: "read-only-chat")
-        shot("read-only-chat")
+        expectProfile("\(name(lastShown)), read only", step: "read-only-\(lastShown)")
+        shot("read-only-\(lastShown)")
         tap(profileButton(), "read-only-tap")
         require(statusText(Self.lockedStatus), "read-only-status", timeout: 5)
         expectTrayClosed(step: "read-only-no-tray")
@@ -165,6 +178,7 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
             search.tap()
             let option = runner.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@",
                                                              profile, "\(profile)\n")).firstMatch
+            scrollSheetToHittable(option)
             waitHittable(option, "\(step)-option-\(profile)")
             option.tap()
         }
@@ -176,6 +190,16 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         shot(step)
         let back = runner.buttons.matching(labelEquals: ["Back"]).firstMatch
         if back.exists { back.tap() }
+    }
+
+    /// The option sheet lists None + every profile; on a short screen (iPhone Duo folded, landscape) the row may be
+    /// below the fold or not in the tree yet (M20): swipe the sheet up (≤ 4) until it is hittable, re-querying.
+    private func scrollSheetToHittable(_ option: XCUIElement) {
+        if option.waitForExistence(timeout: 3), option.isHittable { return }
+        for _ in 0..<4 where !(option.exists && option.isHittable) {
+            runner.swipeUp()
+            Thread.sleep(forTimeInterval: 0.5)
+        }
     }
 
     /// The Field rules page's Search row (`"Search\n<profile>"`); not the Settings row whose subtitle starts
@@ -261,26 +285,43 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         )).firstMatch
     }
 
-    /// A tray cell by profile name (ids are `kb.tray.<profile id>`; the name is the label).
-    private func trayCell(_ name: String) -> XCUIElement {
-        safari.descendants(matching: .any).matching(NSPredicate(
-            format: "identifier BEGINSWITH 'kb.tray.' AND label == %@", name
-        )).firstMatch
+    /// A tray cell by profile id (`kb.tray.<profile id>`; the name is its label).
+    private func trayCell(_ id: String) -> XCUIElement {
+        kb("kb.tray.\(id)")
     }
 
-    /// The tray is open with the profiles the scene uses, every cell named, and exactly `selected` selected.
+    /// The tray's profile cells as (id, name, selected).
+    private func trayCells() -> [(id: String, name: String, selected: Bool)] {
+        safari.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'kb.tray.' AND NOT identifier IN {'kb.tray.close', 'kb.tray.all'}"
+        )).allElementsBoundByIndex.map {
+            (String($0.identifier.dropFirst("kb.tray.".count)), $0.label, $0.isSelected)
+        }
+    }
+
+    /// The tray is open with the profiles the scene uses, every cell named, and exactly `selected` (an id) selected.
     private func expectTray(selected: String, step: String) {
         require(kb("kb.tray.close"), "\(step)-tray", timeout: 5)
-        let cells = safari.descendants(matching: .any).matching(NSPredicate(
-            format: "identifier BEGINSWITH 'kb.tray.' AND NOT identifier IN {'kb.tray.close', 'kb.tray.all'}"
-        )).allElementsBoundByIndex
-        let names = cells.map(\.label)
-        let picked = cells.filter(\.isSelected).map(\.label)
-        print("SCENE \(step): tray \(names), selected \(picked)")
-        let missing = Profile.used.filter { !names.contains($0) }
-        check(missing.isEmpty, "\(step)-cells", "\(step): tray \(names) misses \(missing)")
-        check(!names.contains(""), "\(step)-names", "\(step): a tray cell has no name: \(names)")
+        let cells = trayCells()
+        let ids = cells.map(\.id)
+        let picked = cells.filter(\.selected).map(\.id)
+        print("SCENE \(step): tray \(cells.map { "\($0.id)=\($0.name)" }), selected \(picked)")
+        let missing = Profile.used.filter { !ids.contains($0) }
+        check(missing.isEmpty, "\(step)-cells", "\(step): tray \(ids) misses \(missing)")
+        check(!cells.contains { $0.name.isEmpty }, "\(step)-names", "\(step): a tray cell has no name: \(ids)")
         check(picked == [selected], "\(step)-selected", "\(step): selected \(picked), expected [\(selected)]")
+    }
+
+    /// Opens the tray once, records every used id's name (`names`), closes it with ✕.
+    private func readProfileNames() {
+        tap(profileButton(), "names-tray-open")
+        require(kb("kb.tray.close"), "names-tray", timeout: 5)
+        for cell in trayCells() where Profile.used.contains(cell.id) { names[cell.id] = cell.name }
+        print("SCENE profile names: \(Profile.used.map { "\($0)=\(name($0))" })")
+        let missing = Profile.used.filter { names[$0] == nil }
+        check(missing.isEmpty, "names", "profile ids \(missing) not in the tray")
+        tap(kb("kb.tray.close"), "names-tray-close")
+        expectTrayClosed(step: "names-tray-closed")
     }
 
     private func expectTrayClosed(step: String) {

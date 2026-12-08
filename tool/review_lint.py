@@ -273,6 +273,28 @@ def keyboard_status_scenes():
             for c in cases if c not in R12_NO_SCENE_YET and not re.search(r'\.' + c + r'\b', region)]
 
 
+@rule('R13', 'Keyboard globe visibility comes from KeyboardGlobeRule.showsGlobe, not needsInputModeSwitchKey alone '
+             '(iPhone Duo draws no system globe; App Review 4.4.1)')
+def globe_rule():
+    f = ROOT / 'mobile/ios/ShinsokuKeyboard/KeyboardViewController.swift'
+    problems = []
+    func = None
+    for n, line in enumerate(f.read_text().splitlines(), 1):
+        s = line.strip()
+        m = re.search(r'func (\w+)', s)
+        if m:
+            func = m.group(1)
+        if s.startswith('//') or 'needsInputModeSwitchKey' not in s:
+            continue
+        if func == 'updateGlobeKey' or s.startswith('override var needsInputModeSwitchKey') \
+                or 'KeyboardGlobeRule.showsGlobe' in s or 'Self.dictationLog' in s:
+            continue
+        problems.append(f'{f.relative_to(ROOT)}:{n}: {s}')
+    if 'KeyboardGlobeRule.showsGlobe' not in f.read_text():
+        problems.append(f'{f.relative_to(ROOT)}: globe visibility does not use KeyboardGlobeRule.showsGlobe')
+    return problems
+
+
 def main(argv):
     selected = argv or sorted(RULES)
     failed = False
