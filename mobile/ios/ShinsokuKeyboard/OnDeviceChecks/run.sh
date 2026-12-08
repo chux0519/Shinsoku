@@ -11,7 +11,8 @@ trap 'rm -rf "${out:?}"' EXIT
 xcrun swiftc -swift-version 5 -target arm64-apple-macos26.0 -o "$out/checks" "$here/main.swift" \
   "$kb/OnDeviceRecognizer.swift" "$kb/OnDeviceDictationBackend.swift" "$kb/KeyboardBackendFactory.swift" \
   "$kb/KeyboardProviderConfig.swift" "$kb/KeychainKeys.swift" "$kb/KeyboardDictationBackend.swift" \
-  "$kb/KeyboardRecordGate.swift" "$kb/KeyboardMemory.swift" "$kb/ProviderWire.swift" "$kb/ProviderClients.swift"
+  "$kb/KeyboardRecordGate.swift" "$kb/KeyboardMemory.swift" "$kb/ProviderWire.swift" "$kb/ProviderClients.swift" \
+  "$kb/ZhScriptConverter.swift"
 if [ "${1:-}" = "--rules" ]; then
   "$out/checks"
   exit

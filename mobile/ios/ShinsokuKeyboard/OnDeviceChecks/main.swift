@@ -113,6 +113,23 @@ check(KeyboardBackendFactory.make(config: config("soniox"), offline: false,
 check(KeyboardBackendFactory.make(config: config("ondevice"), offline: false,
                                   onDevice: FixedAvailability(status: .lowMemory)) == nil, "make: nil")
 
+// zh-hant-01: the Chinese output setting picks the on-device locale (shared fixture with Dart).
+let zhLocaleFixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+    .appendingPathComponent("../../../test/fixtures/zh_hant/ondevice_locale.json")
+if let data = try? Data(contentsOf: zhLocaleFixture),
+   let cases = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["cases"] as? [[String]] {
+    for c in cases {
+        check(OnDeviceSpeech.chineseOutputLocale(c[0], c[1]) == c[2], "chineseOutputLocale \(c)")
+    }
+    var tw = config("ondevice")
+    tw.chineseOutput = "tw"
+    tw.bailianLanguageHint = "zh"
+    check(KeyboardBackendFactory.onDeviceLocale(tw, deviceLanguages: ["en-US"]).identifier == "zh-TW",
+          "Taiwan output records with zh-TW")
+} else {
+    check(false, "ondevice_locale.json readable")
+}
+
 print(failures == 0 ? "rules: all passed" : "rules: \(failures) failed")
 
 // MARK: Real recognition on this Mac (optional)

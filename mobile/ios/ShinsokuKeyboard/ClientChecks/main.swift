@@ -14,6 +14,9 @@ func check(_ condition: Bool, _ name: String, line: Int = #line) {
 }
 
 let fixtureRoot = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "fixtures")
+// zh-hant-01: the polish cases with `chineseOutput` need the conversion data (the app bundle has it as `zh_hant`).
+ZhScriptConverter.shared = try? ZhScriptConverter(directory: fixtureRoot.appendingPathComponent("../../assets/zh_hant"))
+check(ZhScriptConverter.shared != nil, "zh_hant data loads")
 
 func load(_ path: String) -> [String: Any] {
     guard

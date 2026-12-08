@@ -15,7 +15,8 @@ final class ZhScriptConverter {
     static let clauseSeparators: Set<Unicode.Scalar> = Set("，。！？；：、,.!?;:\n".unicodeScalars)
 
     /// The bundled converter (`zh_hant` folder in the extension's bundle); nil when the data is missing.
-    static let shared: ZhScriptConverter? = {
+    /// Settable for the host checks (they point it at `mobile/assets/zh_hant`).
+    static var shared: ZhScriptConverter? = {
         guard let dir = Bundle.main.url(forResource: "zh_hant", withExtension: nil) else { return nil }
         return try? ZhScriptConverter(directory: dir)
     }()
@@ -149,6 +150,118 @@ final class ZhScriptConverter {
         guard Self.isChinese(text) else { return text }
         let wrong = target == .hans ? traditionalOnly : simplifiedOnly
         return clauses(text) { hasAny($0, wrong) ? clause($0, target) : $0 }
+    }
+}
+
+/// Live preview (state invariant Z1), the Swift twin of Dart's `ZhLiveMapper`: finished clauses of the provider's
+/// committed text are converted once and only appended to (L1); the open clause and the pending words are shown
+/// converted as pending. Checked against `test/fixtures/zh_hant/live.json`.
+final class ZhLiveMapper {
+    private let converter: ZhScriptConverter
+    private let target: ZhScript
+    private var rawHead: [Unicode.Scalar] = []
+    private(set) var shownHead = ""
+
+    init(converter: ZhScriptConverter, target: ZhScript) {
+        self.converter = converter
+        self.target = target
+    }
+
+    /// (shown committed, shown pending) for the provider's (committed, pending).
+    func map(_ committed: String, _ pending: String) -> (String, String) {
+        let s = Array(committed.unicodeScalars)
+        let k = s.lastIndex(where: ZhScriptConverter.clauseSeparators.contains) ?? -1
+        let head = Array(s[0..<(k + 1)])
+        let tail = String(String.UnicodeScalarView(s[(k + 1)...]))
+        if head != rawHead {
+            if head.starts(with: rawHead) {
+                shownHead += converter.full(String(String.UnicodeScalarView(head[rawHead.count...])), target)
+            } else {
+                shownHead = converter.full(String(String.UnicodeScalarView(head)), target)
+            }
+            rawHead = head
+        }
+        return (shownHead, converter.full(tail + pending, target))
+    }
+
+    /// The text the recording delivers: the preview of all of `committed` with nothing pending.
+    func finalText(_ committed: String) -> String {
+        let (c, p) = map(committed, "")
+        return c + p
+    }
+}
+
+/// zh-hant-01: wraps a dictation backend so its words reach the session converted (`ZhLiveMapper`): `.final`
+/// carries only newly finished clauses (converted), the open clause travels as `.partial`. The session's preview
+/// (committed + pending) is then the mapper's preview, and what it delivers at `.done` / `.dropped` is the
+/// converted text (KB4/KB5 unchanged). Polishing is passed through; `PolishClient` applies the guarded pass.
+final class ZhScriptBackend: KeyboardDictationBackend {
+    private let inner: KeyboardDictationBackend
+    private let converter: ZhScriptConverter
+    private let target: ZhScript
+    private let lock = NSLock()
+    private var mapper: ZhLiveMapper
+    private var rawCommitted = ""
+    private var shownCommitted: [Unicode.Scalar] = []
+
+    init(inner: KeyboardDictationBackend, converter: ZhScriptConverter, target: ZhScript) {
+        self.inner = inner
+        self.converter = converter
+        self.target = target
+        mapper = ZhLiveMapper(converter: converter, target: target)
+    }
+
+    /// `backend` wrapped when the Chinese output setting asks for a script and the data is there; else unchanged
+    /// (As recognized = the 1.1.0 path).
+    static func wrap(_ backend: KeyboardDictationBackend, chineseOutput: String,
+                     converter: ZhScriptConverter? = ZhScriptConverter.shared) -> KeyboardDictationBackend {
+        guard let target = ZhScript(rawValue: chineseOutput), let converter else { return backend }
+        return ZhScriptBackend(inner: backend, converter: converter, target: target)
+    }
+
+    /// The guarded pass for polished text (`ProviderSettings.chineseOutput` value); unchanged for As recognized.
+    static func guarded(_ text: String, chineseOutput: String,
+                        converter: ZhScriptConverter? = ZhScriptConverter.shared) -> String {
+        guard let target = ZhScript(rawValue: chineseOutput), let converter else { return text }
+        return converter.guarded(text, target)
+    }
+
+    /// The converted events for one provider event (what the session receives).
+    func map(_ event: KeyboardRecognitionEvent) -> [KeyboardRecognitionEvent] {
+        lock.lock()
+        defer { lock.unlock() }
+        switch event {
+        case .partial(let words):
+            return [.partial(mapper.map(rawCommitted, words).1)]
+        case .final(let words):
+            rawCommitted += words
+            let (shown, pending) = mapper.map(rawCommitted, "")
+            let scalars = Array(shown.unicodeScalars)
+            let delta = String(String.UnicodeScalarView(scalars[shownCommitted.count...]))
+            shownCommitted = scalars
+            return (delta.isEmpty ? [] : [.final(delta)]) + [.partial(pending)]
+        default:
+            return [event]
+        }
+    }
+
+    func startRecognition(onEvent: @escaping (KeyboardRecognitionEvent) -> Void) {
+        lock.lock()
+        mapper = ZhLiveMapper(converter: converter, target: target)
+        rawCommitted = ""
+        shownCommitted = []
+        lock.unlock()
+        inner.startRecognition { [weak self] event in
+            guard let self else { return onEvent(event) }
+            for mapped in self.map(event) { onEvent(mapped) }
+        }
+    }
+
+    func sendAudio(_ pcm16k: Data) { inner.sendAudio(pcm16k) }
+    func finishRecognition() { inner.finishRecognition() }
+    func cancelRecognition() { inner.cancelRecognition() }
+    func polish(_ text: String, completion: @escaping (Result<String, Error>) -> Void) {
+        inner.polish(text, completion: completion)
     }
 }
 

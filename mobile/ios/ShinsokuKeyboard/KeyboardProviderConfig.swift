@@ -25,6 +25,9 @@ struct KeyboardProviderConfig {
     var polishApiBase = ""
     var polishApiKey = KeychainKeys.ProviderKey.missing
     var polishModel = ""
+    /// zh-hant-01: Chinese output (`ProviderSettings.chineseOutput`): "" As recognized (absent = 1.1.0 behaviour),
+    /// `hans`, `tw`, `hk`. Converted by `ZhScriptBackend` / `PolishClient` with `ZhScriptConverter`.
+    var chineseOutput = ""
 
     var usesSoniox: Bool { speechProvider == "soniox" }
 
@@ -75,6 +78,7 @@ struct KeyboardProviderConfig {
         c.polishApiBase = string("polishApiBase", "")
         c.polishApiKey = KeychainKeys.ProviderKey(value: read("polishApiKey") ?? "")
         c.polishModel = string("polishModel", "")
+        c.chineseOutput = string("chineseOutput", "")
         return c
     }
 
@@ -211,6 +215,17 @@ enum PolishWire {
         if scheme == "http", !local { issues.insert(.insecure) }
         if url.path.range(of: #"/v\d+[a-z0-9]*(/|$)"#, options: .regularExpression) == nil { issues.insert(.noVersion) }
         return issues
+    }
+
+    /// zh-hant-01: the polish system prompt line for a Chinese output value (`zhPromptLine` in Dart, shared fixture
+    /// `zh_hant/prompt_lines.json`); nil for As recognized and unknown values.
+    static func chineseOutputLine(_ value: String) -> String? {
+        switch value {
+        case "tw": return "Write Chinese in Traditional Chinese as used in Taiwan (台灣繁體中文與台灣用語), for example 軟體, 影片, 資訊, 網路, 列印, 檔案. Leave other languages as they are."
+        case "hk": return "Write Chinese in Traditional Chinese as used in Hong Kong (香港繁體中文). Leave other languages as they are."
+        case "hans": return "Write Chinese in Simplified Chinese (简体中文). Leave other languages as they are."
+        default: return nil
+        }
     }
 
     static func isReasoningModel(_ model: String) -> Bool {

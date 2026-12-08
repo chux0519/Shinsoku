@@ -56,8 +56,64 @@ for k in pipeline {
 }
 let chars = pipeline.reduce(0) { $0 + ($1["input"] as! String).count }
 print(String(format: "pipeline: %d cases, %d chars in %.0f ms", pipeline.count, chars, Date().timeIntervalSince(t1) * 1000))
+// Z1 live preview: the mapper on absolute states, and the backend decorator on the provider's delta events with a
+// session-like accumulation (final appends and clears pending, partial replaces pending; KeyboardDictationSession).
+final class ScriptedBackend: KeyboardDictationBackend {
+    var onEvent: ((KeyboardRecognitionEvent) -> Void)?
+    func startRecognition(onEvent: @escaping (KeyboardRecognitionEvent) -> Void) { self.onEvent = onEvent }
+    func sendAudio(_ pcm16k: Data) {}
+    func finishRecognition() {}
+    func cancelRecognition() {}
+    func polish(_ text: String, completion: @escaping (Result<String, Error>) -> Void) { completion(.success(text)) }
+}
+let live = cases("live.json")
+for k in live {
+    let target = ZhScript(rawValue: k["target"] as! String)!
+    let steps = k["steps"] as! [[String: String]]
+    let m = ZhLiveMapper(converter: c, target: target)
+    var previous = ""
+    for st in steps {
+        let (shown, pending) = m.map(st["committed"]!, st["pending"]!)
+        check(shown == st["shown_committed"]! && pending == st["shown_pending"]!,
+              "live \(target) \(st["committed"]!)|\(st["pending"]!) → \(shown)|\(pending)")
+        check(shown.hasPrefix(previous), "L1 \(shown)")
+        previous = shown
+    }
+    check(m.finalText(steps.last!["committed"]!) == k["final"] as! String, "live final \(k["final"]!)")
+
+    // Decorator: the provider sends deltas.
+    let inner = ScriptedBackend()
+    let backend = ZhScriptBackend(inner: inner, converter: c, target: target)
+    var committed = "", pending = "", lastCommitted = ""
+    backend.startRecognition { event in
+        switch event {
+        case .partial(let w): pending = w
+        case .final(let w): committed += w; pending = ""
+        default: break
+        }
+    }
+    var rawCommitted = ""
+    for st in steps {
+        let next = st["committed"]!
+        if next != rawCommitted {
+            inner.onEvent?(.final(String(next.dropFirst(rawCommitted.count))))
+            rawCommitted = next
+        }
+        if !st["pending"]!.isEmpty || next == rawCommitted { inner.onEvent?(.partial(st["pending"]!)) }
+        check(committed == st["shown_committed"]! && pending == st["shown_pending"]!,
+              "backend \(target) \(next)|\(st["pending"]!) → \(committed)|\(pending)")
+        check(committed.hasPrefix(lastCommitted), "backend L1")
+        lastCommitted = committed
+    }
+    check(committed + pending == k["final"] as! String, "backend delivers final \(k["final"]!)")
+}
+check(ZhScriptBackend.wrap(ScriptedBackend(), chineseOutput: "", converter: c) is ScriptedBackend,
+      "As recognized: backend not wrapped")
+check(ZhScriptBackend.guarded("软件", chineseOutput: "", converter: c) == "软件", "As recognized: no guarded pass")
+check(ZhScriptBackend.guarded("這個软件", chineseOutput: "tw", converter: c) == "這個軟體", "guarded tw")
+
 check(!ZhScriptConverter.isChinese("会議の資料"), "kana → not Chinese")
 check(ZhScriptConverter.isChinese("后来"), "Han → Chinese")
 
-print(failures == 0 ? "ZhScriptChecks: all \(parity.count + pipeline.count) cases pass" : "ZhScriptChecks: \(failures) FAIL")
+print(failures == 0 ? "ZhScriptChecks: all \(parity.count + pipeline.count) cases + \(live.count) live sequences pass" : "ZhScriptChecks: \(failures) FAIL")
 exit(failures == 0 ? 0 : 1)

@@ -55,6 +55,18 @@ enum OnDeviceSpeech {
         return normalize(deviceLanguages.first ?? "en-US")
     }
 
+    /// zh-hant-01: a Chinese locale follows the Chinese output setting (`tw` → zh-TW, `hk` → zh-HK, `hans` → zh-CN);
+    /// others and As recognized are unchanged. Dart: `zhOnDeviceLocale` (shared fixture `zh_hant/ondevice_locale.json`).
+    static func chineseOutputLocale(_ locale: String, _ chineseOutput: String) -> String {
+        guard locale.split(separator: "-").first == "zh" else { return locale }
+        switch chineseOutput {
+        case "tw": return "zh-TW"
+        case "hk": return "zh-HK"
+        case "hans": return "zh-CN"
+        default: return locale
+        }
+    }
+
     /// `zh_Hans_CN` / `en_us` → `zh-Hans-CN` / `en-US`.
     static func normalize(_ id: String) -> String {
         let parts = id.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "_", with: "-")
