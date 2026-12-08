@@ -1,0 +1,11670 @@
+{
+"description": "Full and guarded conversion (Chinese gate, hans-first for Traditional input, clause guard) from the reference in tool/gen_zh_hant.py. Generated; do not edit.",
+"clause_separators": "，。！？；：、,.!?;:\n",
+"cases": [
+{
+"target": "tw",
+"mode": "full",
+"input": "",
+"expected": ""
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "Hello, world.",
+"expected": "Hello, world."
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "Meeting at 10:30, room 3.",
+"expected": "Meeting at 10:30, room 3."
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "会議の資料を送ります。",
+"expected": "会議の資料を送ります。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这是日文：会議の資料。",
+"expected": "这是日文：会議の資料。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "회의 자료를 보내 드립니다.",
+"expected": "회의 자료를 보내 드립니다."
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我用 iPhone 录了一段 4K 视频。",
+"expected": "我用 iPhone 錄了一段 4K 影片。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "𠀀𠀁 rare",
+"expected": "𠀀𠀁 rare"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "后来\n头发\n面条",
+"expected": "後來\n頭髮\n麵條"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個軟體的界面很简洁，我把视频上傳到網站了。",
+"expected": "這個軟體的介面很簡潔，我把影片上傳到網站了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "理發 ，順便把頭發染一下",
+"expected": "理髮 ，順便把頭髮染一下"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我明天下午去理发，顺便把头发染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我明天下午去理髮，順便把頭髮染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "后来我们在面馆吃了一碗牛肉面。",
+"expected": "後來我們在麵館吃了一碗牛肉麵。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "後來我們在麵館吃了一碗牛肉麵。",
+"expected": "後來我們在麵館吃了一碗牛肉麵。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你先把衣服晾干，再放进柜子里。",
+"expected": "你先把衣服晾乾，再放進櫃子裡。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你先把衣服晾乾，再放進櫃子裡。",
+"expected": "你先把衣服晾乾，再放進櫃子裡。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这件事你别干涉，让他自己干。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這件事你別干涉，讓他自己幹。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "皇后在后宫里发了一顿脾气。",
+"expected": "皇后在後宮裡發了一頓脾氣。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "皇后在後宮裡發了一頓脾氣。",
+"expected": "皇后在後宮裡發了一頓脾氣。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "晚上一起去夜市吃东西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "晚上一起去夜市吃東西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们周末去台北看展览。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "外面在下雨，记得带伞。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "外面在下雨，記得帶傘。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他的发型看起来很干净。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他的髮型看起來很乾淨。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "冰箱里还有一些干面条和饼干。",
+"expected": "冰箱裡還有一些乾麵條和餅乾。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "冰箱裡還有一些乾麵條和餅乾。",
+"expected": "冰箱裡還有一些乾麵條和餅乾。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我刚才在出租车上睡着了。",
+"expected": "我剛才在計程車上睡著了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我剛才在計程車上睡著了。",
+"expected": "我剛才在計程車上睡著了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个周末我想在家里看视频。",
+"expected": "這個週末我想在家裡看影片。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個週末我想在家裡看影片。",
+"expected": "這個週末我想在家裡看影片。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "她在超市买了酸奶和土豆。",
+"expected": "她在超市買了酸奶和土豆。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "她在超市買了優格和馬鈴薯。",
+"expected": "她在超市買了優格和馬鈴薯。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们坐地铁去机场吧。",
+"expected": "我們坐地鐵去機場吧。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們坐捷運去機場吧。",
+"expected": "我們坐捷運去機場吧。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你吃饭了没？我们在楼下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你吃飯了沒？我們在樓下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这家店的面包特别好吃。",
+"expected": "這家店的麵包特別好吃。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這家店的麵包特別好吃。",
+"expected": "這家店的麵包特別好吃。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "天气太干了，皮肤都发痒。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "天氣太乾了，皮膚都發癢。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他从里到外都很干净。",
+"expected": "他從裡到外都很乾淨。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他從裡到外都很乾淨。",
+"expected": "他從裡到外都很乾淨。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我先去冲个澡，等一下再聊。",
+"expected": "我先去衝個澡，等一下再聊。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我先去沖個澡，等一下再聊。",
+"expected": "我先去衝個澡，等一下再聊。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你的头发长了，该剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你的頭髮長了，該剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个台灯是在网上买的。",
+"expected": "這個檯燈是在網上買的。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個檯燈是在網路上買的。",
+"expected": "這個檯燈是在網路上買的。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们干杯，祝大家新年快乐！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們乾杯，祝大家新年快樂！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "前面那个十字路口往左转。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "前面那個十字路口往左轉。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的手机快没电了，借我充电器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的手機快沒電了，借我充電器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "先把垃圾拿出去，然后洗碗。",
+"expected": "先把垃圾拿出去，然後洗碗。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "先把垃圾拿出去，然後洗碗。",
+"expected": "先把垃圾拿出去，然後洗碗。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在微信上给你发了信息。",
+"expected": "我在微信上給你發了資訊。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在微信上給你發了訊息。",
+"expected": "我在微信上給你發了訊息。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这里的面积有多大？",
+"expected": "這裡的面積有多大？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這裡的面積有多大？",
+"expected": "這裡的面積有多大？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他们在一楼的大厅里等着。",
+"expected": "他們在一樓的大廳裡等著。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他們在一樓的大廳裡等著。",
+"expected": "他們在一樓的大廳裡等著。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把头发扎起来了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把頭髮紮起來了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他是一个很能干的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他是一個很能幹的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个包裹里面有什么？",
+"expected": "這個包裹裡面有什麼？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個包裹裡面有什麼？",
+"expected": "這個包裹裡面有什麼？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "冷静一点，别发火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "冷靜一點，別發火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请先下载最新版本的软件。",
+"expected": "請先下載最新版本的軟體。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請先下載最新版本的軟體。",
+"expected": "請先下載最新版本的軟體。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个程序在后台运行，占用很多内存。",
+"expected": "這個程式在後台執行，佔用很多記憶體。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個程式在背景執行，佔用很多記憶體。",
+"expected": "這個程式在背景執行，佔用很多記憶體。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "网络不稳定，视频一直在缓冲。",
+"expected": "網路不穩定，影片一直在緩衝。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "網路不穩定，影片一直在緩衝。",
+"expected": "網路不穩定，影片一直在緩衝。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "打印机没有连接到电脑。",
+"expected": "印表機沒有連接到電腦。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "印表機沒有連接到電腦。",
+"expected": "印表機沒有連接到電腦。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请把文件发到我的邮箱。",
+"expected": "請把文件發到我的郵箱。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請把檔案發到我的信箱。",
+"expected": "請把檔案發到我的信箱。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在服务器上部署了新的数据库。",
+"expected": "我在伺服器上部署了新的資料庫。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在伺服器上部署了新的資料庫。",
+"expected": "我在伺服器上部署了新的資料庫。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个函数的返回值是一个字符串。",
+"expected": "這個函式的返回值是一個字串。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個函式的回傳值是一個字串。",
+"expected": "這個函式的回傳值是一個字串。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你可以用鼠标右键点击这个图标。",
+"expected": "你可以用滑鼠右鍵點擊這個圖示。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你可以用滑鼠右鍵點擊這個圖示。",
+"expected": "你可以用滑鼠右鍵點擊這個圖示。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "硬盘空间不足，请删除一些文件。",
+"expected": "硬碟空間不足，請刪除一些文件。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "硬碟空間不足，請刪除一些檔案。",
+"expected": "硬碟空間不足，請刪除一些檔案。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个应用程序支持蓝牙耳机。",
+"expected": "這個應用程式支援藍牙耳機。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個應用程式支援藍牙耳機。",
+"expected": "這個應用程式支援藍牙耳機。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "打开设置，然后找到隐私选项。",
+"expected": "打開設定，然後找到隱私選項。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "打開設定，然後找到隱私選項。",
+"expected": "打開設定，然後找到隱私選項。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们需要优化一下算法的性能。",
+"expected": "我們需要最佳化一下演算法的效能。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們需要最佳化一下演算法的效能。",
+"expected": "我們需要最佳化一下演算法的效能。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "屏幕分辨率太低了。",
+"expected": "螢幕解析度太低了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "螢幕解析度太低了。",
+"expected": "螢幕解析度太低了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他用笔记本电脑写代码。",
+"expected": "他用筆記型電腦寫代碼。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他用筆記型電腦寫程式碼。",
+"expected": "他用筆記型電腦寫程式碼。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请输入用户名和密码登录。",
+"expected": "請輸入使用者名稱和密碼登入。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請輸入使用者名稱和密碼登入。",
+"expected": "請輸入使用者名稱和密碼登入。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个接口返回的数据格式是 JSON。",
+"expected": "這個介面返回的數據格式是 JSON。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個介面回傳的資料格式是 JSON。",
+"expected": "這個介面回傳的資料格式是 JSON。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把照片保存到云端了。",
+"expected": "我把照片儲存到雲端了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把照片儲存到雲端了。",
+"expected": "我把照片儲存到雲端了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "系统更新以后，手机变得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "系統更新以後，手機變得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这款芯片的功耗很低。",
+"expected": "這款晶片的功耗很低。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這款晶片的功耗很低。",
+"expected": "這款晶片的功耗很低。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请检查一下网络设置。",
+"expected": "請檢查一下網路設定。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請檢查一下網路設定。",
+"expected": "請檢查一下網路設定。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在写一个脚本自动备份文件夹。",
+"expected": "我在寫一個腳本自動備份資料夾。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在寫一個腳本自動備份資料夾。",
+"expected": "我在寫一個腳本自動備份資料夾。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "光标移到文本框里面。",
+"expected": "游標移到文本框裡面。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "游標移到文字方塊裡面。",
+"expected": "游標移到文字方塊裡面。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个项目使用开源的框架。",
+"expected": "這個專案使用開源的框架。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個專案使用開源的框架。",
+"expected": "這個專案使用開源的框架。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "视频通话的时候声音有回声。",
+"expected": "視訊通話的時候聲音有回聲。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "視訊通話的時候聲音有回音。",
+"expected": "視訊通話的時候聲音有迴音。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "信息安全非常重要。",
+"expected": "資訊安全非常重要。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "資訊安全非常重要。",
+"expected": "資訊安全非常重要。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我收到了一条短信。",
+"expected": "我收到了一條簡訊。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我收到了一則簡訊。",
+"expected": "我收到了一則簡訊。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "内存泄漏导致程序崩溃。",
+"expected": "記憶體洩漏導致程式崩潰。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "記憶體洩漏導致程式崩潰。",
+"expected": "記憶體洩漏導致程式崩潰。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "默认的字体有点小。",
+"expected": "預設的字型有點小。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "預設的字型有點小。",
+"expected": "預設的字型有點小。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在博客上发了一篇文章。",
+"expected": "他在部落格上發了一篇文章。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在部落格上發了一篇文章。",
+"expected": "他在部落格上發了一篇文章。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把视频上传到网站了。",
+"expected": "我把影片上傳到網站了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把影片上傳到網站了。",
+"expected": "我把影片上傳到網站了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个软件的界面很简洁。",
+"expected": "這個軟體的介面很簡潔。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個軟體的介面很簡潔。",
+"expected": "這個軟體的介面很簡潔。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "您好，附件是本周的会议纪要，请查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "您好，附件是本週的會議紀要，請查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "关于下周的项目进度，我们需要开个会。",
+"expected": "關於下週的專案進度，我們需要開個會。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "關於下週的專案進度，我們需要開個會。",
+"expected": "關於下週的專案進度，我們需要開個會。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请在周五之前把报告发给我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請在週五之前把報告發給我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们的产品质量得到了客户的认可。",
+"expected": "我們的產品質量得到了客戶的認可。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們的產品品質得到了客戶的認可。",
+"expected": "我們的產品品質得到了客戶的認可。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "如有任何问题，请随时联系我。",
+"expected": "如有任何問題，請隨時聯絡我。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "如有任何問題，請隨時聯絡我。",
+"expected": "如有任何問題，請隨時聯絡我。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我已经把合同发给法务部门审核。",
+"expected": "我已經把合同發給法務部門審核。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我已經把合約發給法務部門審核。",
+"expected": "我已經把合約發給法務部門審核。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "明天上午十点在三楼会议室开会。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "明天上午十點在三樓會議室開會。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "感谢您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "感謝您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这次活动的预算还没有批下来。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這次活動的預算還沒有批下來。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请把发票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請把發票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们团队下个月要招聘两个工程师。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們團隊下個月要招聘兩個工程師。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他的发言很有说服力。",
+"expected": "他的發言很有說服力。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他的發言很有說服力。",
+"expected": "他的發言很有說服力。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "后天的航班延误了两个小时。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "後天的航班延誤了兩個小時。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请注意，系统将于今晚十二点进行维护。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請注意，系統將於今晚十二點進行維護。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个数据和上个季度相比增长了百分之二十。",
+"expected": "這個數據和上個季度相比增長了百分之二十。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個數據和上個季度相比成長了百分之二十。",
+"expected": "這個數據和上個季度相比成長了百分之二十。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在公司里负责市场营销。",
+"expected": "我在公司裡負責市場行銷。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在公司裡負責市場行銷。",
+"expected": "我在公司裡負責市場行銷。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "麻烦帮我打印两份文件。",
+"expected": "麻煩幫我列印兩份文件。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "麻煩幫我列印兩份文件。",
+"expected": "麻煩幫我列印兩份文件。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "下个星期我请假，工作交给小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "下個星期我請假，工作交給小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们的网站上线了，欢迎访问。",
+"expected": "我們的網站上線了，歡迎訪問。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們的網站上線了，歡迎造訪。",
+"expected": "我們的網站上線了，歡迎造訪。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这份简历的格式需要调整。",
+"expected": "這份簡歷的格式需要調整。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這份履歷的格式需要調整。",
+"expected": "這份履歷的格式需要調整。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们要在台中开一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們要在台中開一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "会议的录音已经上传到共享文件夹。",
+"expected": "會議的錄音已經上傳到共享資料夾。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "會議的錄音已經上傳到共用資料夾。",
+"expected": "會議的錄音已經上傳到共用資料夾。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "新的政策从下个月一号开始执行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "新的政策從下個月一號開始執行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "发货以后我会通知你。",
+"expected": "發貨以後我會通知你。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "出貨以後我會通知你。",
+"expected": "出貨以後我會通知你。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这封邮件请抄送给项目经理。",
+"expected": "這封郵件請抄送給專案經理。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這封郵件請副本給專案經理。",
+"expected": "這封郵件請副本給專案經理。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我昨天在便利店买了一瓶矿泉水。",
+"expected": "我昨天在便利店買了一瓶礦泉水。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我昨天在便利商店買了一瓶礦泉水。",
+"expected": "我昨天在便利商店買了一瓶礦泉水。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这家餐厅的菜单上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這家餐廳的菜單上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们下个月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們下個月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "她的头发又黑又长。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "她的頭髮又黑又長。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "今天的天气预报说下午会有雷阵雨。",
+"expected": "今天的天氣預報說下午會有雷陣雨。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "今天的天氣預報說下午會有雷陣雨。",
+"expected": "今天的天氣預報說下午會有雷陣雨。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我想吃一碗热腾腾的拉面。",
+"expected": "我想吃一碗熱騰騰的拉麵。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我想吃一碗熱騰騰的拉麵。",
+"expected": "我想吃一碗熱騰騰的拉麵。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在里面等了半个小时。",
+"expected": "他在裡面等了半個小時。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他在裡面等了半個小時。",
+"expected": "他在裡面等了半個小時。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "把这些衣服拿去干洗吧。",
+"expected": "把這些衣服拿去幹洗吧。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "把這些衣服拿去乾洗吧。",
+"expected": "把這些衣服拿去幹洗吧。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你最近在干什么？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你最近在幹什麼？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "周末我们一起去爬山怎么样？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "週末我們一起去爬山怎麼樣？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "孩子们在公园里放风筝。",
+"expected": "孩子們在公園裡放風箏。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "孩子們在公園裡放風箏。",
+"expected": "孩子們在公園裡放風箏。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的钱包好像丢在出租车上了。",
+"expected": "我的錢包好像丟在出租車上了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的錢包好像丟在計程車上了。",
+"expected": "我的錢包好像丟在計程車上了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个台风明天会登陆。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個颱風明天會登陸。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "晚饭以后我们去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "晚飯以後我們去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把钥匙忘在家里了。",
+"expected": "我把鑰匙忘在家裡了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我把鑰匙忘在家裡了。",
+"expected": "我把鑰匙忘在家裡了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个面包店的蛋糕很有名。",
+"expected": "這個麵包店的蛋糕很有名。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個麵包店的蛋糕很有名。",
+"expected": "這個麵包店的蛋糕很有名。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的朋友后天要结婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的朋友後天要結婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在等公交车，可能会晚到。",
+"expected": "我在等公交車，可能會晚到。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在等公車，可能會晚到。",
+"expected": "我在等公車，可能會晚到。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个周日是母亲节。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個週日是母親節。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的手机内存不够了，装不了新的应用。",
+"expected": "我的手機記憶體不夠了，裝不了新的應用。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的手機記憶體不夠了，裝不了新的應用程式。",
+"expected": "我的手機記憶體不夠了，裝不了新的應用程式。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请把这个视频转发给大家。",
+"expected": "請把這個影片轉發給大家。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請把這個影片轉發給大家。",
+"expected": "請把這個影片轉發給大家。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个网站的服务器经常宕机。",
+"expected": "這個網站的伺服器經常宕機。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個網站的伺服器經常當機。",
+"expected": "這個網站的伺服器經常當機。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的笔记本电脑连不上无线网络。",
+"expected": "我的筆記型電腦連不上無線網路。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我的筆記型電腦連不上無線網路。",
+"expected": "我的筆記型電腦連不上無線網路。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你可以在设置里关闭通知。",
+"expected": "你可以在設定裡關閉通知。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "你可以在設定裡關閉通知。",
+"expected": "你可以在設定裡關閉通知。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个软件需要联网才能激活。",
+"expected": "這個軟體需要聯網才能啟用。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個軟體需要連網才能啟用。",
+"expected": "這個軟體需要連網才能啟用。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们用数据库存储用户的信息。",
+"expected": "我們用資料庫儲存使用者的資訊。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們用資料庫儲存使用者的資訊。",
+"expected": "我們用資料庫儲存使用者的資訊。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个程序有一个内存泄漏的问题。",
+"expected": "這個程式有一個記憶體洩漏的問題。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個程式有一個記憶體洩漏的問題。",
+"expected": "這個程式有一個記憶體洩漏的問題。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请更新你的操作系统。",
+"expected": "請更新你的作業系統。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請更新你的作業系統。",
+"expected": "請更新你的作業系統。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "把文件复制到移动硬盘里。",
+"expected": "把文件複製到行動硬碟裡。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "把檔案複製到行動硬碟裡。",
+"expected": "把檔案複製到行動硬碟裡。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这台打印机可以双面打印。",
+"expected": "這台印表機可以雙面列印。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這台印表機可以雙面列印。",
+"expected": "這台印表機可以雙面列印。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在视频会议里听不到你的声音。",
+"expected": "我在視訊會議裡聽不到你的聲音。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我在視訊會議裡聽不到你的聲音。",
+"expected": "我在視訊會議裡聽不到你的聲音。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他发了一条信息说会晚点到。",
+"expected": "他發了一條資訊說會晚點到。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "他發了一則訊息說會晚點到。",
+"expected": "他發了一則訊息說會晚點到。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个网页加载得很慢。",
+"expected": "這個網頁載入得很慢。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個網頁載入得很慢。",
+"expected": "這個網頁載入得很慢。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我用蓝牙把照片传到电脑上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我用藍牙把照片傳到電腦上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "新版本修复了几个漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "新版本修復了幾個漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个键盘的快捷键很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個鍵盤的快捷鍵很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "屏幕截图已经保存到相册。",
+"expected": "螢幕截圖已經儲存到相簿。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "螢幕截圖已經儲存到相簿。",
+"expected": "螢幕截圖已經儲存到相簿。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个插件和浏览器不兼容。",
+"expected": "這個外掛和瀏覽器不相容。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個外掛和瀏覽器不相容。",
+"expected": "這個外掛和瀏覽器不相容。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们的网络带宽不够。",
+"expected": "我們的網路頻寬不夠。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們的網路頻寬不夠。",
+"expected": "我們的網路頻寬不夠。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请在短信里输入验证码。",
+"expected": "請在簡訊裡輸入驗證碼。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請在簡訊裡輸入驗證碼。",
+"expected": "請在簡訊裡輸入驗證碼。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "附件里是这个月的销售报告。",
+"expected": "附件裡是這個月的銷售報告。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "附件裡是這個月的銷售報告。",
+"expected": "附件裡是這個月的銷售報告。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "麻烦您确认一下会议时间。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "麻煩您確認一下會議時間。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们会尽快处理您的订单。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們會盡快處理您的訂單。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "下周三下午两点开项目会议。",
+"expected": "下週三下午兩點開專案會議。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "下週三下午兩點開專案會議。",
+"expected": "下週三下午兩點開專案會議。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请把修改后的合同发给我。",
+"expected": "請把修改後的合同發給我。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請把修改後的合約發給我。",
+"expected": "請把修改後的合約發給我。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "客户对我们的服务很满意。",
+"expected": "客戶對我們的服務很滿意。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "客戶對我們的服務很滿意。",
+"expected": "客戶對我們的服務很滿意。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个季度的营收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個季度的營收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "如果有问题请随时联系我们的客服。",
+"expected": "如果有問題請隨時聯絡我們的客服。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "如果有問題請隨時聯絡我們的客服。",
+"expected": "如果有問題請隨時聯絡我們的客服。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我下周出差，回来以后再讨论。",
+"expected": "我下週出差，回來以後再討論。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我下週出差，回來以後再討論。",
+"expected": "我下週出差，回來以後再討論。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "谢谢您的反馈，我们会认真考虑。",
+"expected": "謝謝您的反饋，我們會認真考慮。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "謝謝您的回饋，我們會認真考慮。",
+"expected": "謝謝您的回饋，我們會認真考慮。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请准时参加明天的培训。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請準時參加明天的培訓。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这份文件需要经理签字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這份文件需要經理簽字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们的团队正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們的團隊正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "会议纪录已经发到大家的邮箱。",
+"expected": "會議紀錄已經發到大家的郵箱。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "會議紀錄已經發到大家的信箱。",
+"expected": "會議紀錄已經發到大家的信箱。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "报销单请在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "報銷單請在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这个价格已经包含了运费。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這個價格已經包含了運費。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请在系统里登记你的请假时间。",
+"expected": "請在系統裡登記你的請假時間。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請在系統裡登記你的請假時間。",
+"expected": "請在系統裡登記你的請假時間。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我们和这家公司签了三年的合作协议。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "我們和這家公司簽了三年的合作協議。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "面试安排在下周一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "面試安排在下週一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "请把发票抬头写成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "請把發票抬頭寫成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "总部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "總部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "这件事我们后面再跟进。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "這件事我們後面再跟進。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "明年的预算会比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "tw",
+"mode": "full",
+"input": "明年的預算會比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "",
+"expected": ""
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "Hello, world.",
+"expected": "Hello, world."
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "Meeting at 10:30, room 3.",
+"expected": "Meeting at 10:30, room 3."
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "会議の資料を送ります。",
+"expected": "会議の資料を送ります。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这是日文：会議の資料。",
+"expected": "这是日文：会議の資料。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "회의 자료를 보내 드립니다.",
+"expected": "회의 자료를 보내 드립니다."
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我用 iPhone 录了一段 4K 视频。",
+"expected": "我用 iPhone 錄了一段 4K 影片。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "𠀀𠀁 rare",
+"expected": "𠀀𠀁 rare"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "后来\n头发\n面条",
+"expected": "後來\n頭髮\n麵條"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個軟體的界面很简洁，我把视频上傳到網站了。",
+"expected": "這個軟體的介面很簡潔，我把影片上傳到網站了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "理發 ，順便把頭發染一下",
+"expected": "理發 ，順便把頭發染一下"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我明天下午去理发，顺便把头发染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我明天下午去理髮，順便把頭髮染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "后来我们在面馆吃了一碗牛肉面。",
+"expected": "後來我們在麵館吃了一碗牛肉麵。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "後來我們在麵館吃了一碗牛肉麵。",
+"expected": "後來我們在麵館吃了一碗牛肉麵。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你先把衣服晾干，再放进柜子里。",
+"expected": "你先把衣服晾干，再放進櫃子裡。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你先把衣服晾乾，再放進櫃子裡。",
+"expected": "你先把衣服晾乾，再放進櫃子裡。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这件事你别干涉，让他自己干。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這件事你別干涉，讓他自己幹。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "皇后在后宫里发了一顿脾气。",
+"expected": "皇后在後宮裡發了一頓脾氣。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "皇后在後宮裡發了一頓脾氣。",
+"expected": "皇后在後宮裡發了一頓脾氣。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "晚上一起去夜市吃东西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "晚上一起去夜市吃東西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们周末去台北看展览。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "外面在下雨，记得带伞。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "外面在下雨，記得帶傘。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他的发型看起来很干净。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他的髮型看起來很乾淨。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "冰箱里还有一些干面条和饼干。",
+"expected": "冰箱裡還有一些乾麵條和餅乾。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "冰箱裡還有一些乾麵條和餅乾。",
+"expected": "冰箱裡還有一些乾麵條和餅乾。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我刚才在出租车上睡着了。",
+"expected": "我剛才在計程車上睡著了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我剛才在計程車上睡著了。",
+"expected": "我剛才在計程車上睡著了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个周末我想在家里看视频。",
+"expected": "這個週末我想在家裡看影片。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個週末我想在家裡看影片。",
+"expected": "這個週末我想在家裡看影片。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "她在超市买了酸奶和土豆。",
+"expected": "她在超市買了酸奶和土豆。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "她在超市買了優格和馬鈴薯。",
+"expected": "她在超市買了優格和馬鈴薯。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们坐地铁去机场吧。",
+"expected": "我們坐地鐵去機場吧。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們坐捷運去機場吧。",
+"expected": "我們坐捷運去機場吧。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你吃饭了没？我们在楼下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你吃飯了沒？我們在樓下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这家店的面包特别好吃。",
+"expected": "這家店的麵包特別好吃。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這家店的麵包特別好吃。",
+"expected": "這家店的麵包特別好吃。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "天气太干了，皮肤都发痒。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "天氣太乾了，皮膚都發癢。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他从里到外都很干净。",
+"expected": "他從裡到外都很乾淨。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他從裡到外都很乾淨。",
+"expected": "他從裡到外都很乾淨。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我先去冲个澡，等一下再聊。",
+"expected": "我先去衝個澡，等一下再聊。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我先去沖個澡，等一下再聊。",
+"expected": "我先去沖個澡，等一下再聊。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你的头发长了，该剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你的頭髮長了，該剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个台灯是在网上买的。",
+"expected": "這個檯燈是在網上買的。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個檯燈是在網路上買的。",
+"expected": "這個檯燈是在網路上買的。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们干杯，祝大家新年快乐！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們乾杯，祝大家新年快樂！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "前面那个十字路口往左转。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "前面那個十字路口往左轉。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的手机快没电了，借我充电器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的手機快沒電了，借我充電器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "先把垃圾拿出去，然后洗碗。",
+"expected": "先把垃圾拿出去，然后洗碗。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "先把垃圾拿出去，然後洗碗。",
+"expected": "先把垃圾拿出去，然後洗碗。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在微信上给你发了信息。",
+"expected": "我在微信上給你發了資訊。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在微信上給你發了訊息。",
+"expected": "我在微信上給你發了訊息。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这里的面积有多大？",
+"expected": "這裡的面積有多大？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這裡的面積有多大？",
+"expected": "這裡的面積有多大？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他们在一楼的大厅里等着。",
+"expected": "他們在一樓的大廳裡等著。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他們在一樓的大廳裡等著。",
+"expected": "他們在一樓的大廳裡等著。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把头发扎起来了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把頭髮紮起來了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他是一个很能干的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他是一個很能幹的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个包裹里面有什么？",
+"expected": "這個包裹裡面有什麼？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個包裹裡面有什麼？",
+"expected": "這個包裹裡面有什麼？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "冷静一点，别发火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "冷靜一點，別發火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请先下载最新版本的软件。",
+"expected": "請先下載最新版本的軟體。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請先下載最新版本的軟體。",
+"expected": "請先下載最新版本的軟體。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个程序在后台运行，占用很多内存。",
+"expected": "這個程式在後台執行，佔用很多記憶體。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個程式在背景執行，佔用很多記憶體。",
+"expected": "這個程式在背景執行，佔用很多記憶體。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "网络不稳定，视频一直在缓冲。",
+"expected": "網路不穩定，影片一直在緩衝。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "網路不穩定，影片一直在緩衝。",
+"expected": "網路不穩定，影片一直在緩衝。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "打印机没有连接到电脑。",
+"expected": "印表機沒有連接到電腦。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "印表機沒有連接到電腦。",
+"expected": "印表機沒有連接到電腦。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请把文件发到我的邮箱。",
+"expected": "請把文件發到我的郵箱。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請把檔案發到我的信箱。",
+"expected": "請把檔案發到我的信箱。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在服务器上部署了新的数据库。",
+"expected": "我在伺服器上部署了新的資料庫。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在伺服器上部署了新的資料庫。",
+"expected": "我在伺服器上部署了新的資料庫。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个函数的返回值是一个字符串。",
+"expected": "這個函式的返回值是一個字串。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個函式的回傳值是一個字串。",
+"expected": "這個函式的回傳值是一個字串。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你可以用鼠标右键点击这个图标。",
+"expected": "你可以用滑鼠右鍵點擊這個圖示。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你可以用滑鼠右鍵點擊這個圖示。",
+"expected": "你可以用滑鼠右鍵點擊這個圖示。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "硬盘空间不足，请删除一些文件。",
+"expected": "硬碟空間不足，請刪除一些文件。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "硬碟空間不足，請刪除一些檔案。",
+"expected": "硬碟空間不足，請刪除一些檔案。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个应用程序支持蓝牙耳机。",
+"expected": "這個應用程式支援藍牙耳機。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個應用程式支援藍牙耳機。",
+"expected": "這個應用程式支援藍牙耳機。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "打开设置，然后找到隐私选项。",
+"expected": "打開設定，然後找到隱私選項。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "打開設定，然後找到隱私選項。",
+"expected": "打開設定，然後找到隱私選項。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们需要优化一下算法的性能。",
+"expected": "我們需要最佳化一下演算法的效能。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們需要最佳化一下演算法的效能。",
+"expected": "我們需要最佳化一下演算法的效能。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "屏幕分辨率太低了。",
+"expected": "屏幕分辨率太低了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "螢幕解析度太低了。",
+"expected": "螢幕解析度太低了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他用笔记本电脑写代码。",
+"expected": "他用筆記型電腦寫代碼。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他用筆記型電腦寫程式碼。",
+"expected": "他用筆記型電腦寫程式碼。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请输入用户名和密码登录。",
+"expected": "請輸入使用者名稱和密碼登入。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請輸入使用者名稱和密碼登入。",
+"expected": "請輸入使用者名稱和密碼登入。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个接口返回的数据格式是 JSON。",
+"expected": "這個介面返回的數據格式是 JSON。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個介面回傳的資料格式是 JSON。",
+"expected": "這個介面回傳的資料格式是 JSON。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把照片保存到云端了。",
+"expected": "我把照片保存到云端了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把照片儲存到雲端了。",
+"expected": "我把照片儲存到雲端了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "系统更新以后，手机变得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "系統更新以後，手機變得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这款芯片的功耗很低。",
+"expected": "這款晶片的功耗很低。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這款晶片的功耗很低。",
+"expected": "這款晶片的功耗很低。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请检查一下网络设置。",
+"expected": "請檢查一下網路設定。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請檢查一下網路設定。",
+"expected": "請檢查一下網路設定。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在写一个脚本自动备份文件夹。",
+"expected": "我在寫一個腳本自動備份資料夾。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在寫一個腳本自動備份資料夾。",
+"expected": "我在寫一個腳本自動備份資料夾。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "光标移到文本框里面。",
+"expected": "游標移到文本框裡面。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "游標移到文字方塊裡面。",
+"expected": "游標移到文字方塊裡面。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个项目使用开源的框架。",
+"expected": "這個專案使用開源的框架。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個專案使用開源的框架。",
+"expected": "這個專案使用開源的框架。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "视频通话的时候声音有回声。",
+"expected": "視訊通話的時候聲音有回聲。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "視訊通話的時候聲音有回音。",
+"expected": "視訊通話的時候聲音有回音。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "信息安全非常重要。",
+"expected": "信息安全非常重要。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "資訊安全非常重要。",
+"expected": "資訊安全非常重要。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我收到了一条短信。",
+"expected": "我收到了一條簡訊。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我收到了一則簡訊。",
+"expected": "我收到了一則簡訊。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "内存泄漏导致程序崩溃。",
+"expected": "記憶體洩漏導致程式崩潰。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "記憶體洩漏導致程式崩潰。",
+"expected": "記憶體洩漏導致程式崩潰。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "默认的字体有点小。",
+"expected": "預設的字型有點小。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "預設的字型有點小。",
+"expected": "預設的字型有點小。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在博客上发了一篇文章。",
+"expected": "他在部落格上發了一篇文章。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在部落格上發了一篇文章。",
+"expected": "他在部落格上發了一篇文章。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把视频上传到网站了。",
+"expected": "我把影片上傳到網站了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把影片上傳到網站了。",
+"expected": "我把影片上傳到網站了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个软件的界面很简洁。",
+"expected": "這個軟體的介面很簡潔。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個軟體的介面很簡潔。",
+"expected": "這個軟體的介面很簡潔。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "您好，附件是本周的会议纪要，请查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "您好，附件是本週的會議紀要，請查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "关于下周的项目进度，我们需要开个会。",
+"expected": "關於下週的專案進度，我們需要開個會。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "關於下週的專案進度，我們需要開個會。",
+"expected": "關於下週的專案進度，我們需要開個會。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请在周五之前把报告发给我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請在週五之前把報告發給我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们的产品质量得到了客户的认可。",
+"expected": "我們的產品質量得到了客戶的認可。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們的產品品質得到了客戶的認可。",
+"expected": "我們的產品品質得到了客戶的認可。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "如有任何问题，请随时联系我。",
+"expected": "如有任何問題，請隨時聯絡我。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "如有任何問題，請隨時聯絡我。",
+"expected": "如有任何問題，請隨時聯絡我。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我已经把合同发给法务部门审核。",
+"expected": "我已經把合同發給法務部門審核。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我已經把合約發給法務部門審核。",
+"expected": "我已經把合約發給法務部門審核。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "明天上午十点在三楼会议室开会。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "明天上午十點在三樓會議室開會。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "感谢您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "感謝您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这次活动的预算还没有批下来。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這次活動的預算還沒有批下來。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请把发票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請把發票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们团队下个月要招聘两个工程师。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們團隊下個月要招聘兩個工程師。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他的发言很有说服力。",
+"expected": "他的發言很有說服力。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他的發言很有說服力。",
+"expected": "他的發言很有說服力。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "后天的航班延误了两个小时。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "後天的航班延誤了兩個小時。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请注意，系统将于今晚十二点进行维护。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請注意，系統將於今晚十二點進行維護。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个数据和上个季度相比增长了百分之二十。",
+"expected": "這個數據和上個季度相比增長了百分之二十。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個數據和上個季度相比成長了百分之二十。",
+"expected": "這個數據和上個季度相比成長了百分之二十。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在公司里负责市场营销。",
+"expected": "我在公司裡負責市場行銷。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在公司裡負責市場行銷。",
+"expected": "我在公司裡負責市場行銷。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "麻烦帮我打印两份文件。",
+"expected": "麻煩幫我列印兩份文件。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "麻煩幫我列印兩份文件。",
+"expected": "麻煩幫我列印兩份文件。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "下个星期我请假，工作交给小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "下個星期我請假，工作交給小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们的网站上线了，欢迎访问。",
+"expected": "我們的網站上線了，歡迎訪問。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們的網站上線了，歡迎造訪。",
+"expected": "我們的網站上線了，歡迎造訪。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这份简历的格式需要调整。",
+"expected": "這份簡歷的格式需要調整。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這份履歷的格式需要調整。",
+"expected": "這份履歷的格式需要調整。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们要在台中开一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們要在台中開一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "会议的录音已经上传到共享文件夹。",
+"expected": "會議的錄音已經上傳到共享資料夾。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "會議的錄音已經上傳到共用資料夾。",
+"expected": "會議的錄音已經上傳到共用資料夾。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "新的政策从下个月一号开始执行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "新的政策從下個月一號開始執行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "发货以后我会通知你。",
+"expected": "發貨以後我會通知你。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "出貨以後我會通知你。",
+"expected": "出貨以後我會通知你。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这封邮件请抄送给项目经理。",
+"expected": "這封郵件請抄送給專案經理。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這封郵件請副本給專案經理。",
+"expected": "這封郵件請副本給專案經理。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我昨天在便利店买了一瓶矿泉水。",
+"expected": "我昨天在便利店買了一瓶礦泉水。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我昨天在便利商店買了一瓶礦泉水。",
+"expected": "我昨天在便利商店買了一瓶礦泉水。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这家餐厅的菜单上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這家餐廳的菜單上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们下个月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們下個月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "她的头发又黑又长。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "她的頭髮又黑又長。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "今天的天气预报说下午会有雷阵雨。",
+"expected": "今天的天氣預報說下午會有雷陣雨。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "今天的天氣預報說下午會有雷陣雨。",
+"expected": "今天的天氣預報說下午會有雷陣雨。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我想吃一碗热腾腾的拉面。",
+"expected": "我想吃一碗熱騰騰的拉麵。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我想吃一碗熱騰騰的拉麵。",
+"expected": "我想吃一碗熱騰騰的拉麵。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在里面等了半个小时。",
+"expected": "他在裡面等了半個小時。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他在裡面等了半個小時。",
+"expected": "他在裡面等了半個小時。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "把这些衣服拿去干洗吧。",
+"expected": "把這些衣服拿去幹洗吧。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "把這些衣服拿去乾洗吧。",
+"expected": "把這些衣服拿去乾洗吧。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你最近在干什么？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你最近在幹什麼？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "周末我们一起去爬山怎么样？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "週末我們一起去爬山怎麼樣？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "孩子们在公园里放风筝。",
+"expected": "孩子們在公園裡放風箏。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "孩子們在公園裡放風箏。",
+"expected": "孩子們在公園裡放風箏。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的钱包好像丢在出租车上了。",
+"expected": "我的錢包好像丟在出租車上了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的錢包好像丟在計程車上了。",
+"expected": "我的錢包好像丟在計程車上了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个台风明天会登陆。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個颱風明天會登陸。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "晚饭以后我们去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "晚飯以後我們去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把钥匙忘在家里了。",
+"expected": "我把鑰匙忘在家裡了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我把鑰匙忘在家裡了。",
+"expected": "我把鑰匙忘在家裡了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个面包店的蛋糕很有名。",
+"expected": "這個麵包店的蛋糕很有名。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個麵包店的蛋糕很有名。",
+"expected": "這個麵包店的蛋糕很有名。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的朋友后天要结婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的朋友後天要結婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在等公交车，可能会晚到。",
+"expected": "我在等公交車，可能會晚到。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在等公車，可能會晚到。",
+"expected": "我在等公車，可能會晚到。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个周日是母亲节。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個週日是母親節。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的手机内存不够了，装不了新的应用。",
+"expected": "我的手機記憶體不夠了，裝不了新的應用。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的手機記憶體不夠了，裝不了新的應用程式。",
+"expected": "我的手機記憶體不夠了，裝不了新的應用程式。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请把这个视频转发给大家。",
+"expected": "請把這個影片轉發給大家。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請把這個影片轉發給大家。",
+"expected": "請把這個影片轉發給大家。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个网站的服务器经常宕机。",
+"expected": "這個網站的伺服器經常宕機。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個網站的伺服器經常當機。",
+"expected": "這個網站的伺服器經常當機。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的笔记本电脑连不上无线网络。",
+"expected": "我的筆記型電腦連不上無線網路。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我的筆記型電腦連不上無線網路。",
+"expected": "我的筆記型電腦連不上無線網路。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你可以在设置里关闭通知。",
+"expected": "你可以在設定裡關閉通知。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "你可以在設定裡關閉通知。",
+"expected": "你可以在設定裡關閉通知。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个软件需要联网才能激活。",
+"expected": "這個軟體需要聯網才能啟用。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個軟體需要連網才能啟用。",
+"expected": "這個軟體需要連網才能啟用。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们用数据库存储用户的信息。",
+"expected": "我們用資料庫儲存使用者的資訊。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們用資料庫儲存使用者的資訊。",
+"expected": "我們用資料庫儲存使用者的資訊。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个程序有一个内存泄漏的问题。",
+"expected": "這個程式有一個記憶體洩漏的問題。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個程式有一個記憶體洩漏的問題。",
+"expected": "這個程式有一個記憶體洩漏的問題。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请更新你的操作系统。",
+"expected": "請更新你的作業系統。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請更新你的作業系統。",
+"expected": "請更新你的作業系統。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "把文件复制到移动硬盘里。",
+"expected": "把文件複製到行動硬碟裡。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "把檔案複製到行動硬碟裡。",
+"expected": "把檔案複製到行動硬碟裡。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这台打印机可以双面打印。",
+"expected": "這台印表機可以雙面列印。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這台印表機可以雙面列印。",
+"expected": "這台印表機可以雙面列印。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在视频会议里听不到你的声音。",
+"expected": "我在視訊會議裡聽不到你的聲音。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我在視訊會議裡聽不到你的聲音。",
+"expected": "我在視訊會議裡聽不到你的聲音。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他发了一条信息说会晚点到。",
+"expected": "他發了一條資訊說會晚點到。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "他發了一則訊息說會晚點到。",
+"expected": "他發了一則訊息說會晚點到。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个网页加载得很慢。",
+"expected": "這個網頁載入得很慢。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個網頁載入得很慢。",
+"expected": "這個網頁載入得很慢。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我用蓝牙把照片传到电脑上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我用藍牙把照片傳到電腦上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "新版本修复了几个漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "新版本修復了幾個漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个键盘的快捷键很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個鍵盤的快捷鍵很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "屏幕截图已经保存到相册。",
+"expected": "螢幕截圖已經儲存到相簿。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "螢幕截圖已經儲存到相簿。",
+"expected": "螢幕截圖已經儲存到相簿。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个插件和浏览器不兼容。",
+"expected": "這個外掛和瀏覽器不相容。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個外掛和瀏覽器不相容。",
+"expected": "這個外掛和瀏覽器不相容。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们的网络带宽不够。",
+"expected": "我們的網路頻寬不夠。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們的網路頻寬不夠。",
+"expected": "我們的網路頻寬不夠。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请在短信里输入验证码。",
+"expected": "請在簡訊裡輸入驗證碼。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請在簡訊裡輸入驗證碼。",
+"expected": "請在簡訊裡輸入驗證碼。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "附件里是这个月的销售报告。",
+"expected": "附件裡是這個月的銷售報告。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "附件裡是這個月的銷售報告。",
+"expected": "附件裡是這個月的銷售報告。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "麻烦您确认一下会议时间。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "麻煩您確認一下會議時間。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们会尽快处理您的订单。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們會盡快處理您的訂單。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "下周三下午两点开项目会议。",
+"expected": "下週三下午兩點開專案會議。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "下週三下午兩點開專案會議。",
+"expected": "下週三下午兩點開專案會議。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请把修改后的合同发给我。",
+"expected": "請把修改後的合同發給我。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請把修改後的合約發給我。",
+"expected": "請把修改後的合約發給我。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "客户对我们的服务很满意。",
+"expected": "客戶對我們的服務很滿意。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "客戶對我們的服務很滿意。",
+"expected": "客戶對我們的服務很滿意。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个季度的营收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個季度的營收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "如果有问题请随时联系我们的客服。",
+"expected": "如果有問題請隨時聯絡我們的客服。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "如果有問題請隨時聯絡我們的客服。",
+"expected": "如果有問題請隨時聯絡我們的客服。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我下周出差，回来以后再讨论。",
+"expected": "我下周出差，回來以後再討論。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我下週出差，回來以後再討論。",
+"expected": "我下週出差，回來以後再討論。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "谢谢您的反馈，我们会认真考虑。",
+"expected": "謝謝您的反饋，我們會認真考慮。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "謝謝您的回饋，我們會認真考慮。",
+"expected": "謝謝您的回饋，我們會認真考慮。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请准时参加明天的培训。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請準時參加明天的培訓。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这份文件需要经理签字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這份文件需要經理簽字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们的团队正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們的團隊正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "会议纪录已经发到大家的邮箱。",
+"expected": "會議紀錄已經發到大家的郵箱。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "會議紀錄已經發到大家的信箱。",
+"expected": "會議紀錄已經發到大家的信箱。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "报销单请在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "報銷單請在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这个价格已经包含了运费。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這個價格已經包含了運費。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请在系统里登记你的请假时间。",
+"expected": "請在系統裡登記你的請假時間。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請在系統裡登記你的請假時間。",
+"expected": "請在系統裡登記你的請假時間。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我们和这家公司签了三年的合作协议。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "我們和這家公司簽了三年的合作協議。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "面试安排在下周一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "面試安排在下週一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "请把发票抬头写成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "請把發票抬頭寫成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "总部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "總部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "这件事我们后面再跟进。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "這件事我們後面再跟進。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "明年的预算会比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "tw",
+"mode": "guarded",
+"input": "明年的預算會比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "",
+"expected": ""
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "Hello, world.",
+"expected": "Hello, world."
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "Meeting at 10:30, room 3.",
+"expected": "Meeting at 10:30, room 3."
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "会議の資料を送ります。",
+"expected": "会議の資料を送ります。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这是日文：会議の資料。",
+"expected": "这是日文：会議の資料。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "회의 자료를 보내 드립니다.",
+"expected": "회의 자료를 보내 드립니다."
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我用 iPhone 录了一段 4K 视频。",
+"expected": "我用 iPhone 錄了一段 4K 視頻。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "𠀀𠀁 rare",
+"expected": "𠀀𠀁 rare"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "后来\n头发\n面条",
+"expected": "後來\n頭髮\n麪條"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個軟體的界面很简洁，我把视频上傳到網站了。",
+"expected": "這個軟體的界面很簡潔，我把視頻上傳到網站了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "理發 ，順便把頭發染一下",
+"expected": "理髮 ，順便把頭髮染一下"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我明天下午去理发，顺便把头发染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我明天下午去理髮，順便把頭髮染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "后来我们在面馆吃了一碗牛肉面。",
+"expected": "後來我們在麪館吃了一碗牛肉麪。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "後來我們在麵館吃了一碗牛肉麵。",
+"expected": "後來我們在麪館吃了一碗牛肉麪。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你先把衣服晾干，再放进柜子里。",
+"expected": "你先把衣服晾乾，再放進櫃子裏。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你先把衣服晾乾，再放進櫃子裡。",
+"expected": "你先把衣服晾乾，再放進櫃子裏。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这件事你别干涉，让他自己干。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這件事你別干涉，讓他自己幹。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "皇后在后宫里发了一顿脾气。",
+"expected": "皇后在後宮裏發了一頓脾氣。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "皇后在後宮裡發了一頓脾氣。",
+"expected": "皇后在後宮裏發了一頓脾氣。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "晚上一起去夜市吃东西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "晚上一起去夜市吃東西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们周末去台北看展览。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "外面在下雨，记得带伞。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "外面在下雨，記得帶傘。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他的发型看起来很干净。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他的髮型看起來很乾淨。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "冰箱里还有一些干面条和饼干。",
+"expected": "冰箱裏還有一些乾麪條和餅乾。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "冰箱裡還有一些乾麵條和餅乾。",
+"expected": "冰箱裏還有一些乾麪條和餅乾。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我刚才在出租车上睡着了。",
+"expected": "我剛才在出租車上睡着了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我剛才在計程車上睡著了。",
+"expected": "我剛才在計程車上睡著了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个周末我想在家里看视频。",
+"expected": "這個週末我想在家裏看視頻。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個週末我想在家裡看影片。",
+"expected": "這個週末我想在家裏看影片。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "她在超市买了酸奶和土豆。",
+"expected": "她在超市買了酸奶和土豆。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "她在超市買了優格和馬鈴薯。",
+"expected": "她在超市買了優格和馬鈴薯。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们坐地铁去机场吧。",
+"expected": "我們坐地鐵去機場吧。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們坐捷運去機場吧。",
+"expected": "我們坐捷運去機場吧。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你吃饭了没？我们在楼下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你吃飯了沒？我們在樓下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这家店的面包特别好吃。",
+"expected": "這家店的麪包特別好吃。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這家店的麵包特別好吃。",
+"expected": "這家店的麪包特別好吃。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "天气太干了，皮肤都发痒。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "天氣太乾了，皮膚都發癢。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他从里到外都很干净。",
+"expected": "他從裏到外都很乾淨。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他從裡到外都很乾淨。",
+"expected": "他從裏到外都很乾淨。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我先去冲个澡，等一下再聊。",
+"expected": "我先去衝個澡，等一下再聊。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我先去沖個澡，等一下再聊。",
+"expected": "我先去衝個澡，等一下再聊。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你的头发长了，该剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你的頭髮長了，該剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个台灯是在网上买的。",
+"expected": "這個枱燈是在網上買的。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個檯燈是在網路上買的。",
+"expected": "這個枱燈是在網路上買的。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们干杯，祝大家新年快乐！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們乾杯，祝大家新年快樂！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "前面那个十字路口往左转。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "前面那個十字路口往左轉。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的手机快没电了，借我充电器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的手機快沒電了，借我充電器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "先把垃圾拿出去，然后洗碗。",
+"expected": "先把垃圾拿出去，然後洗碗。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "先把垃圾拿出去，然後洗碗。",
+"expected": "先把垃圾拿出去，然後洗碗。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在微信上给你发了信息。",
+"expected": "我在微信上給你發了信息。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在微信上給你發了訊息。",
+"expected": "我在微信上給你發了訊息。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这里的面积有多大？",
+"expected": "這裏的面積有多大？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這裡的面積有多大？",
+"expected": "這裏的面積有多大？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他们在一楼的大厅里等着。",
+"expected": "他們在一樓的大廳裏等着。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他們在一樓的大廳裡等著。",
+"expected": "他們在一樓的大廳裏等著。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把头发扎起来了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把頭髮紮起來了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他是一个很能干的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他是一個很能幹的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个包裹里面有什么？",
+"expected": "這個包裹裏面有什麼？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個包裹裡面有什麼？",
+"expected": "這個包裹裏面有什麼？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "冷静一点，别发火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "冷靜一點，別發火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请先下载最新版本的软件。",
+"expected": "請先下載最新版本的軟件。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請先下載最新版本的軟體。",
+"expected": "請先下載最新版本的軟體。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个程序在后台运行，占用很多内存。",
+"expected": "這個程序在後台運行，佔用很多內存。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個程式在背景執行，佔用很多記憶體。",
+"expected": "這個程式在背景執行，佔用很多記憶體。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "网络不稳定，视频一直在缓冲。",
+"expected": "網絡不穩定，視頻一直在緩衝。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "網路不穩定，影片一直在緩衝。",
+"expected": "網路不穩定，影片一直在緩衝。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "打印机没有连接到电脑。",
+"expected": "打印機沒有連接到電腦。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "印表機沒有連接到電腦。",
+"expected": "印表機沒有連接到電腦。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请把文件发到我的邮箱。",
+"expected": "請把文件發到我的郵箱。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請把檔案發到我的信箱。",
+"expected": "請把檔案發到我的信箱。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在服务器上部署了新的数据库。",
+"expected": "我在服務器上部署了新的數據庫。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在伺服器上部署了新的資料庫。",
+"expected": "我在伺服器上部署了新的資料庫。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个函数的返回值是一个字符串。",
+"expected": "這個函數的返回值是一個字符串。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個函式的回傳值是一個字串。",
+"expected": "這個函式的回傳值是一個字串。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你可以用鼠标右键点击这个图标。",
+"expected": "你可以用鼠標右鍵點擊這個圖標。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你可以用滑鼠右鍵點擊這個圖示。",
+"expected": "你可以用滑鼠右鍵點擊這個圖示。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "硬盘空间不足，请删除一些文件。",
+"expected": "硬盤空間不足，請刪除一些文件。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "硬碟空間不足，請刪除一些檔案。",
+"expected": "硬碟空間不足，請刪除一些檔案。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个应用程序支持蓝牙耳机。",
+"expected": "這個應用程序支持藍牙耳機。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個應用程式支援藍牙耳機。",
+"expected": "這個應用程式支援藍牙耳機。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "打开设置，然后找到隐私选项。",
+"expected": "打開設置，然後找到隱私選項。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "打開設定，然後找到隱私選項。",
+"expected": "打開設定，然後找到隱私選項。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们需要优化一下算法的性能。",
+"expected": "我們需要優化一下算法的性能。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們需要最佳化一下演算法的效能。",
+"expected": "我們需要最佳化一下演算法的效能。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "屏幕分辨率太低了。",
+"expected": "屏幕分辨率太低了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "螢幕解析度太低了。",
+"expected": "螢幕解析度太低了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他用笔记本电脑写代码。",
+"expected": "他用筆記本電腦寫代碼。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他用筆記型電腦寫程式碼。",
+"expected": "他用筆記型電腦寫程式碼。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请输入用户名和密码登录。",
+"expected": "請輸入用户名和密碼登錄。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請輸入使用者名稱和密碼登入。",
+"expected": "請輸入使用者名稱和密碼登入。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个接口返回的数据格式是 JSON。",
+"expected": "這個接口返回的數據格式是 JSON。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個介面回傳的資料格式是 JSON。",
+"expected": "這個介面回傳的資料格式是 JSON。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把照片保存到云端了。",
+"expected": "我把照片保存到雲端了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把照片儲存到雲端了。",
+"expected": "我把照片儲存到雲端了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "系统更新以后，手机变得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "系統更新以後，手機變得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这款芯片的功耗很低。",
+"expected": "這款芯片的功耗很低。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這款晶片的功耗很低。",
+"expected": "這款晶片的功耗很低。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请检查一下网络设置。",
+"expected": "請檢查一下網絡設置。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請檢查一下網路設定。",
+"expected": "請檢查一下網路設定。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在写一个脚本自动备份文件夹。",
+"expected": "我在寫一個腳本自動備份文件夾。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在寫一個腳本自動備份資料夾。",
+"expected": "我在寫一個腳本自動備份資料夾。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "光标移到文本框里面。",
+"expected": "光標移到文本框裏面。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "游標移到文字方塊裡面。",
+"expected": "游標移到文字方塊裏面。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个项目使用开源的框架。",
+"expected": "這個項目使用開源的框架。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個專案使用開源的框架。",
+"expected": "這個專案使用開源的框架。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "视频通话的时候声音有回声。",
+"expected": "視頻通話的時候聲音有回聲。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "視訊通話的時候聲音有回音。",
+"expected": "視訊通話的時候聲音有迴音。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "信息安全非常重要。",
+"expected": "信息安全非常重要。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "資訊安全非常重要。",
+"expected": "資訊安全非常重要。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我收到了一条短信。",
+"expected": "我收到了一條短信。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我收到了一則簡訊。",
+"expected": "我收到了一則簡訊。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "内存泄漏导致程序崩溃。",
+"expected": "內存泄漏導致程序崩潰。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "記憶體洩漏導致程式崩潰。",
+"expected": "記憶體泄漏導致程式崩潰。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "默认的字体有点小。",
+"expected": "默認的字體有點小。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "預設的字型有點小。",
+"expected": "預設的字型有點小。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在博客上发了一篇文章。",
+"expected": "他在博客上發了一篇文章。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在部落格上發了一篇文章。",
+"expected": "他在部落格上發了一篇文章。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把视频上传到网站了。",
+"expected": "我把視頻上傳到網站了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把影片上傳到網站了。",
+"expected": "我把影片上傳到網站了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个软件的界面很简洁。",
+"expected": "這個軟件的界面很簡潔。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個軟體的介面很簡潔。",
+"expected": "這個軟體的介面很簡潔。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "您好，附件是本周的会议纪要，请查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "您好，附件是本週的會議紀要，請查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "关于下周的项目进度，我们需要开个会。",
+"expected": "關於下週的項目進度，我們需要開個會。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "關於下週的專案進度，我們需要開個會。",
+"expected": "關於下週的專案進度，我們需要開個會。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请在周五之前把报告发给我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請在週五之前把報告發給我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们的产品质量得到了客户的认可。",
+"expected": "我們的產品質量得到了客户的認可。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們的產品品質得到了客戶的認可。",
+"expected": "我們的產品品質得到了客户的認可。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "如有任何问题，请随时联系我。",
+"expected": "如有任何問題，請隨時聯繫我。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "如有任何問題，請隨時聯絡我。",
+"expected": "如有任何問題，請隨時聯絡我。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我已经把合同发给法务部门审核。",
+"expected": "我已經把合同發給法務部門審核。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我已經把合約發給法務部門審核。",
+"expected": "我已經把合約發給法務部門審核。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "明天上午十点在三楼会议室开会。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "明天上午十點在三樓會議室開會。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "感谢您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "感謝您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这次活动的预算还没有批下来。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這次活動的預算還沒有批下來。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请把发票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請把發票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们团队下个月要招聘两个工程师。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們團隊下個月要招聘兩個工程師。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他的发言很有说服力。",
+"expected": "他的發言很有説服力。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他的發言很有說服力。",
+"expected": "他的發言很有説服力。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "后天的航班延误了两个小时。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "後天的航班延誤了兩個小時。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请注意，系统将于今晚十二点进行维护。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請注意，系統將於今晚十二點進行維護。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个数据和上个季度相比增长了百分之二十。",
+"expected": "這個數據和上個季度相比增長了百分之二十。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個數據和上個季度相比成長了百分之二十。",
+"expected": "這個數據和上個季度相比成長了百分之二十。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在公司里负责市场营销。",
+"expected": "我在公司裏負責市場營銷。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在公司裡負責市場行銷。",
+"expected": "我在公司裏負責市場行銷。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "麻烦帮我打印两份文件。",
+"expected": "麻煩幫我打印兩份文件。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "麻煩幫我列印兩份文件。",
+"expected": "麻煩幫我列印兩份文件。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "下个星期我请假，工作交给小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "下個星期我請假，工作交給小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们的网站上线了，欢迎访问。",
+"expected": "我們的網站上線了，歡迎訪問。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們的網站上線了，歡迎造訪。",
+"expected": "我們的網站上線了，歡迎造訪。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这份简历的格式需要调整。",
+"expected": "這份簡歷的格式需要調整。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這份履歷的格式需要調整。",
+"expected": "這份履歷的格式需要調整。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们要在台中开一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們要在台中開一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "会议的录音已经上传到共享文件夹。",
+"expected": "會議的錄音已經上傳到共享文件夾。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "會議的錄音已經上傳到共用資料夾。",
+"expected": "會議的錄音已經上傳到共用資料夾。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "新的政策从下个月一号开始执行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "新的政策從下個月一號開始執行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "发货以后我会通知你。",
+"expected": "發貨以後我會通知你。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "出貨以後我會通知你。",
+"expected": "出貨以後我會通知你。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这封邮件请抄送给项目经理。",
+"expected": "這封郵件請抄送給項目經理。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這封郵件請副本給專案經理。",
+"expected": "這封郵件請副本給專案經理。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我昨天在便利店买了一瓶矿泉水。",
+"expected": "我昨天在便利店買了一瓶礦泉水。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我昨天在便利商店買了一瓶礦泉水。",
+"expected": "我昨天在便利商店買了一瓶礦泉水。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这家餐厅的菜单上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這家餐廳的菜單上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们下个月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們下個月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "她的头发又黑又长。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "她的頭髮又黑又長。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "今天的天气预报说下午会有雷阵雨。",
+"expected": "今天的天氣預報説下午會有雷陣雨。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "今天的天氣預報說下午會有雷陣雨。",
+"expected": "今天的天氣預報説下午會有雷陣雨。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我想吃一碗热腾腾的拉面。",
+"expected": "我想吃一碗熱騰騰的拉麪。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我想吃一碗熱騰騰的拉麵。",
+"expected": "我想吃一碗熱騰騰的拉麪。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在里面等了半个小时。",
+"expected": "他在裏面等了半個小時。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他在裡面等了半個小時。",
+"expected": "他在裏面等了半個小時。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "把这些衣服拿去干洗吧。",
+"expected": "把這些衣服拿去幹洗吧。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "把這些衣服拿去乾洗吧。",
+"expected": "把這些衣服拿去幹洗吧。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你最近在干什么？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你最近在幹什麼？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "周末我们一起去爬山怎么样？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "週末我們一起去爬山怎麼樣？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "孩子们在公园里放风筝。",
+"expected": "孩子們在公園裏放風箏。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "孩子們在公園裡放風箏。",
+"expected": "孩子們在公園裏放風箏。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的钱包好像丢在出租车上了。",
+"expected": "我的錢包好像丟在出租車上了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的錢包好像丟在計程車上了。",
+"expected": "我的錢包好像丟在計程車上了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个台风明天会登陆。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個颱風明天會登陸。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "晚饭以后我们去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "晚飯以後我們去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把钥匙忘在家里了。",
+"expected": "我把鑰匙忘在家裏了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我把鑰匙忘在家裡了。",
+"expected": "我把鑰匙忘在家裏了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个面包店的蛋糕很有名。",
+"expected": "這個麪包店的蛋糕很有名。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個麵包店的蛋糕很有名。",
+"expected": "這個麪包店的蛋糕很有名。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的朋友后天要结婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的朋友後天要結婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在等公交车，可能会晚到。",
+"expected": "我在等公交車，可能會晚到。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在等公車，可能會晚到。",
+"expected": "我在等公車，可能會晚到。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个周日是母亲节。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個週日是母親節。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的手机内存不够了，装不了新的应用。",
+"expected": "我的手機內存不夠了，裝不了新的應用。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的手機記憶體不夠了，裝不了新的應用程式。",
+"expected": "我的手機記憶體不夠了，裝不了新的應用程式。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请把这个视频转发给大家。",
+"expected": "請把這個視頻轉發給大家。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請把這個影片轉發給大家。",
+"expected": "請把這個影片轉發給大家。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个网站的服务器经常宕机。",
+"expected": "這個網站的服務器經常宕機。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個網站的伺服器經常當機。",
+"expected": "這個網站的伺服器經常當機。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的笔记本电脑连不上无线网络。",
+"expected": "我的筆記本電腦連不上無線網絡。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我的筆記型電腦連不上無線網路。",
+"expected": "我的筆記型電腦連不上無線網路。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你可以在设置里关闭通知。",
+"expected": "你可以在設置裏關閉通知。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "你可以在設定裡關閉通知。",
+"expected": "你可以在設定裏關閉通知。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个软件需要联网才能激活。",
+"expected": "這個軟件需要聯網才能激活。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個軟體需要連網才能啟用。",
+"expected": "這個軟體需要連網才能啓用。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们用数据库存储用户的信息。",
+"expected": "我們用數據庫存儲用户的信息。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們用資料庫儲存使用者的資訊。",
+"expected": "我們用資料庫儲存使用者的資訊。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个程序有一个内存泄漏的问题。",
+"expected": "這個程序有一個內存泄漏的問題。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個程式有一個記憶體洩漏的問題。",
+"expected": "這個程式有一個記憶體泄漏的問題。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请更新你的操作系统。",
+"expected": "請更新你的操作系統。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請更新你的作業系統。",
+"expected": "請更新你的作業系統。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "把文件复制到移动硬盘里。",
+"expected": "把文件複製到移動硬盤裏。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "把檔案複製到行動硬碟裡。",
+"expected": "把檔案複製到行動硬碟裏。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这台打印机可以双面打印。",
+"expected": "這台打印機可以雙面打印。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這台印表機可以雙面列印。",
+"expected": "這台印表機可以雙面列印。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在视频会议里听不到你的声音。",
+"expected": "我在視頻會議裏聽不到你的聲音。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我在視訊會議裡聽不到你的聲音。",
+"expected": "我在視訊會議裏聽不到你的聲音。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他发了一条信息说会晚点到。",
+"expected": "他發了一條信息説會晚點到。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "他發了一則訊息說會晚點到。",
+"expected": "他發了一則訊息説會晚點到。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个网页加载得很慢。",
+"expected": "這個網頁加載得很慢。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個網頁載入得很慢。",
+"expected": "這個網頁載入得很慢。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我用蓝牙把照片传到电脑上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我用藍牙把照片傳到電腦上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "新版本修复了几个漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "新版本修復了幾個漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个键盘的快捷键很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個鍵盤的快捷鍵很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "屏幕截图已经保存到相册。",
+"expected": "屏幕截圖已經保存到相冊。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "螢幕截圖已經儲存到相簿。",
+"expected": "螢幕截圖已經儲存到相簿。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个插件和浏览器不兼容。",
+"expected": "這個插件和瀏覽器不兼容。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個外掛和瀏覽器不相容。",
+"expected": "這個外掛和瀏覽器不相容。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们的网络带宽不够。",
+"expected": "我們的網絡帶寬不夠。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們的網路頻寬不夠。",
+"expected": "我們的網路頻寬不夠。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请在短信里输入验证码。",
+"expected": "請在短信裏輸入驗證碼。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請在簡訊裡輸入驗證碼。",
+"expected": "請在簡訊裏輸入驗證碼。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "附件里是这个月的销售报告。",
+"expected": "附件裏是這個月的銷售報告。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "附件裡是這個月的銷售報告。",
+"expected": "附件裏是這個月的銷售報告。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "麻烦您确认一下会议时间。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "麻煩您確認一下會議時間。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们会尽快处理您的订单。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們會盡快處理您的訂單。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "下周三下午两点开项目会议。",
+"expected": "下週三下午兩點開項目會議。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "下週三下午兩點開專案會議。",
+"expected": "下週三下午兩點開專案會議。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请把修改后的合同发给我。",
+"expected": "請把修改後的合同發給我。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請把修改後的合約發給我。",
+"expected": "請把修改後的合約發給我。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "客户对我们的服务很满意。",
+"expected": "客户對我們的服務很滿意。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "客戶對我們的服務很滿意。",
+"expected": "客户對我們的服務很滿意。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个季度的营收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個季度的營收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "如果有问题请随时联系我们的客服。",
+"expected": "如果有問題請隨時聯繫我們的客服。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "如果有問題請隨時聯絡我們的客服。",
+"expected": "如果有問題請隨時聯絡我們的客服。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我下周出差，回来以后再讨论。",
+"expected": "我下週出差，回來以後再討論。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我下週出差，回來以後再討論。",
+"expected": "我下週出差，回來以後再討論。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "谢谢您的反馈，我们会认真考虑。",
+"expected": "謝謝您的反饋，我們會認真考慮。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "謝謝您的回饋，我們會認真考慮。",
+"expected": "謝謝您的回饋，我們會認真考慮。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请准时参加明天的培训。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請準時參加明天的培訓。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这份文件需要经理签字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這份文件需要經理簽字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们的团队正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們的團隊正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "会议纪录已经发到大家的邮箱。",
+"expected": "會議紀錄已經發到大家的郵箱。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "會議紀錄已經發到大家的信箱。",
+"expected": "會議紀錄已經發到大家的信箱。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "报销单请在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "報銷單請在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这个价格已经包含了运费。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這個價格已經包含了運費。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请在系统里登记你的请假时间。",
+"expected": "請在系統裏登記你的請假時間。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請在系統裡登記你的請假時間。",
+"expected": "請在系統裏登記你的請假時間。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我们和这家公司签了三年的合作协议。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "我們和這家公司簽了三年的合作協議。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "面试安排在下周一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "面試安排在下週一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "请把发票抬头写成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "請把發票抬頭寫成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "总部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "總部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "这件事我们后面再跟进。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "這件事我們後面再跟進。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "明年的预算会比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "hk",
+"mode": "full",
+"input": "明年的預算會比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "",
+"expected": ""
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "Hello, world.",
+"expected": "Hello, world."
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "Meeting at 10:30, room 3.",
+"expected": "Meeting at 10:30, room 3."
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "会議の資料を送ります。",
+"expected": "会議の資料を送ります。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这是日文：会議の資料。",
+"expected": "这是日文：会議の資料。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "회의 자료를 보내 드립니다.",
+"expected": "회의 자료를 보내 드립니다."
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我用 iPhone 录了一段 4K 视频。",
+"expected": "我用 iPhone 錄了一段 4K 視頻。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "𠀀𠀁 rare",
+"expected": "𠀀𠀁 rare"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "后来\n头发\n面条",
+"expected": "後來\n頭髮\n麪條"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個軟體的界面很简洁，我把视频上傳到網站了。",
+"expected": "這個軟體的界面很簡潔，我把視頻上傳到網站了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "理發 ，順便把頭發染一下",
+"expected": "理發 ，順便把頭發染一下"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我明天下午去理发，顺便把头发染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我明天下午去理髮，順便把頭髮染一下。",
+"expected": "我明天下午去理髮，順便把頭髮染一下。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "后来我们在面馆吃了一碗牛肉面。",
+"expected": "後來我們在麪館吃了一碗牛肉麪。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "後來我們在麵館吃了一碗牛肉麵。",
+"expected": "後來我們在麵館吃了一碗牛肉麵。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你先把衣服晾干，再放进柜子里。",
+"expected": "你先把衣服晾干，再放進櫃子裏。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你先把衣服晾乾，再放進櫃子裡。",
+"expected": "你先把衣服晾乾，再放進櫃子裡。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这件事你别干涉，让他自己干。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這件事你別干涉，讓他自己幹。",
+"expected": "這件事你別干涉，讓他自己幹。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "皇后在后宫里发了一顿脾气。",
+"expected": "皇后在後宮裏發了一頓脾氣。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "皇后在後宮裡發了一頓脾氣。",
+"expected": "皇后在後宮裡發了一頓脾氣。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "晚上一起去夜市吃东西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "晚上一起去夜市吃東西吧？",
+"expected": "晚上一起去夜市吃東西吧？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们周末去台北看展览。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們週末去台北看展覽。",
+"expected": "我們週末去台北看展覽。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "外面在下雨，记得带伞。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "外面在下雨，記得帶傘。",
+"expected": "外面在下雨，記得帶傘。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他的发型看起来很干净。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他的髮型看起來很乾淨。",
+"expected": "他的髮型看起來很乾淨。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "冰箱里还有一些干面条和饼干。",
+"expected": "冰箱裏還有一些乾麪條和餅乾。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "冰箱裡還有一些乾麵條和餅乾。",
+"expected": "冰箱裡還有一些乾麵條和餅乾。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我刚才在出租车上睡着了。",
+"expected": "我剛才在出租車上睡着了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我剛才在計程車上睡著了。",
+"expected": "我剛才在計程車上睡著了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个周末我想在家里看视频。",
+"expected": "這個週末我想在家裏看視頻。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個週末我想在家裡看影片。",
+"expected": "這個週末我想在家裡看影片。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "她在超市买了酸奶和土豆。",
+"expected": "她在超市買了酸奶和土豆。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "她在超市買了優格和馬鈴薯。",
+"expected": "她在超市買了優格和馬鈴薯。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们坐地铁去机场吧。",
+"expected": "我們坐地鐵去機場吧。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們坐捷運去機場吧。",
+"expected": "我們坐捷運去機場吧。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你吃饭了没？我们在楼下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你吃飯了沒？我們在樓下等你。",
+"expected": "你吃飯了沒？我們在樓下等你。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这家店的面包特别好吃。",
+"expected": "這家店的麪包特別好吃。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這家店的麵包特別好吃。",
+"expected": "這家店的麵包特別好吃。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "天气太干了，皮肤都发痒。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "天氣太乾了，皮膚都發癢。",
+"expected": "天氣太乾了，皮膚都發癢。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他从里到外都很干净。",
+"expected": "他從裏到外都很乾淨。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他從裡到外都很乾淨。",
+"expected": "他從裡到外都很乾淨。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我先去冲个澡，等一下再聊。",
+"expected": "我先去衝個澡，等一下再聊。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我先去沖個澡，等一下再聊。",
+"expected": "我先去沖個澡，等一下再聊。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你的头发长了，该剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你的頭髮長了，該剪了。",
+"expected": "你的頭髮長了，該剪了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个台灯是在网上买的。",
+"expected": "這個枱燈是在網上買的。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個檯燈是在網路上買的。",
+"expected": "這個檯燈是在網路上買的。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们干杯，祝大家新年快乐！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們乾杯，祝大家新年快樂！",
+"expected": "我們乾杯，祝大家新年快樂！"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "前面那个十字路口往左转。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "前面那個十字路口往左轉。",
+"expected": "前面那個十字路口往左轉。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的手机快没电了，借我充电器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的手機快沒電了，借我充電器。",
+"expected": "我的手機快沒電了，借我充電器。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "先把垃圾拿出去，然后洗碗。",
+"expected": "先把垃圾拿出去，然后洗碗。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "先把垃圾拿出去，然後洗碗。",
+"expected": "先把垃圾拿出去，然後洗碗。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在微信上给你发了信息。",
+"expected": "我在微信上給你發了信息。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在微信上給你發了訊息。",
+"expected": "我在微信上給你發了訊息。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这里的面积有多大？",
+"expected": "這裏的面積有多大？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這裡的面積有多大？",
+"expected": "這裡的面積有多大？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他们在一楼的大厅里等着。",
+"expected": "他們在一樓的大廳裏等着。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他們在一樓的大廳裡等著。",
+"expected": "他們在一樓的大廳裡等著。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把头发扎起来了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把頭髮紮起來了。",
+"expected": "我把頭髮紮起來了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他是一个很能干的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他是一個很能幹的人。",
+"expected": "他是一個很能幹的人。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个包裹里面有什么？",
+"expected": "這個包裹裏面有什麼？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個包裹裡面有什麼？",
+"expected": "這個包裹裡面有什麼？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "冷静一点，别发火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "冷靜一點，別發火。",
+"expected": "冷靜一點，別發火。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请先下载最新版本的软件。",
+"expected": "請先下載最新版本的軟件。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請先下載最新版本的軟體。",
+"expected": "請先下載最新版本的軟體。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个程序在后台运行，占用很多内存。",
+"expected": "這個程序在後台運行，佔用很多內存。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個程式在背景執行，佔用很多記憶體。",
+"expected": "這個程式在背景執行，佔用很多記憶體。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "网络不稳定，视频一直在缓冲。",
+"expected": "網絡不穩定，視頻一直在緩衝。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "網路不穩定，影片一直在緩衝。",
+"expected": "網路不穩定，影片一直在緩衝。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "打印机没有连接到电脑。",
+"expected": "打印機沒有連接到電腦。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "印表機沒有連接到電腦。",
+"expected": "印表機沒有連接到電腦。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请把文件发到我的邮箱。",
+"expected": "請把文件發到我的郵箱。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請把檔案發到我的信箱。",
+"expected": "請把檔案發到我的信箱。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在服务器上部署了新的数据库。",
+"expected": "我在服務器上部署了新的數據庫。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在伺服器上部署了新的資料庫。",
+"expected": "我在伺服器上部署了新的資料庫。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个函数的返回值是一个字符串。",
+"expected": "這個函數的返回值是一個字符串。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個函式的回傳值是一個字串。",
+"expected": "這個函式的回傳值是一個字串。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你可以用鼠标右键点击这个图标。",
+"expected": "你可以用鼠標右鍵點擊這個圖標。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你可以用滑鼠右鍵點擊這個圖示。",
+"expected": "你可以用滑鼠右鍵點擊這個圖示。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "硬盘空间不足，请删除一些文件。",
+"expected": "硬盤空間不足，請刪除一些文件。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "硬碟空間不足，請刪除一些檔案。",
+"expected": "硬碟空間不足，請刪除一些檔案。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个应用程序支持蓝牙耳机。",
+"expected": "這個應用程序支持藍牙耳機。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個應用程式支援藍牙耳機。",
+"expected": "這個應用程式支援藍牙耳機。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "打开设置，然后找到隐私选项。",
+"expected": "打開設置，然後找到隱私選項。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "打開設定，然後找到隱私選項。",
+"expected": "打開設定，然後找到隱私選項。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们需要优化一下算法的性能。",
+"expected": "我們需要優化一下算法的性能。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們需要最佳化一下演算法的效能。",
+"expected": "我們需要最佳化一下演算法的效能。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "屏幕分辨率太低了。",
+"expected": "屏幕分辨率太低了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "螢幕解析度太低了。",
+"expected": "螢幕解析度太低了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他用笔记本电脑写代码。",
+"expected": "他用筆記本電腦寫代碼。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他用筆記型電腦寫程式碼。",
+"expected": "他用筆記型電腦寫程式碼。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请输入用户名和密码登录。",
+"expected": "請輸入用户名和密碼登錄。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請輸入使用者名稱和密碼登入。",
+"expected": "請輸入使用者名稱和密碼登入。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个接口返回的数据格式是 JSON。",
+"expected": "這個接口返回的數據格式是 JSON。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個介面回傳的資料格式是 JSON。",
+"expected": "這個介面回傳的資料格式是 JSON。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把照片保存到云端了。",
+"expected": "我把照片保存到云端了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把照片儲存到雲端了。",
+"expected": "我把照片儲存到雲端了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "系统更新以后，手机变得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "系統更新以後，手機變得很卡。",
+"expected": "系統更新以後，手機變得很卡。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这款芯片的功耗很低。",
+"expected": "這款芯片的功耗很低。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這款晶片的功耗很低。",
+"expected": "這款晶片的功耗很低。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请检查一下网络设置。",
+"expected": "請檢查一下網絡設置。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請檢查一下網路設定。",
+"expected": "請檢查一下網路設定。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在写一个脚本自动备份文件夹。",
+"expected": "我在寫一個腳本自動備份文件夾。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在寫一個腳本自動備份資料夾。",
+"expected": "我在寫一個腳本自動備份資料夾。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "光标移到文本框里面。",
+"expected": "光標移到文本框裏面。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "游標移到文字方塊裡面。",
+"expected": "游標移到文字方塊裡面。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个项目使用开源的框架。",
+"expected": "這個項目使用開源的框架。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個專案使用開源的框架。",
+"expected": "這個專案使用開源的框架。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "视频通话的时候声音有回声。",
+"expected": "視頻通話的時候聲音有回聲。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "視訊通話的時候聲音有回音。",
+"expected": "視訊通話的時候聲音有回音。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "信息安全非常重要。",
+"expected": "信息安全非常重要。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "資訊安全非常重要。",
+"expected": "資訊安全非常重要。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我收到了一条短信。",
+"expected": "我收到了一條短信。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我收到了一則簡訊。",
+"expected": "我收到了一則簡訊。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "内存泄漏导致程序崩溃。",
+"expected": "內存泄漏導致程序崩潰。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "記憶體洩漏導致程式崩潰。",
+"expected": "記憶體洩漏導致程式崩潰。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "默认的字体有点小。",
+"expected": "默認的字體有點小。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "預設的字型有點小。",
+"expected": "預設的字型有點小。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在博客上发了一篇文章。",
+"expected": "他在博客上發了一篇文章。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在部落格上發了一篇文章。",
+"expected": "他在部落格上發了一篇文章。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把视频上传到网站了。",
+"expected": "我把視頻上傳到網站了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把影片上傳到網站了。",
+"expected": "我把影片上傳到網站了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个软件的界面很简洁。",
+"expected": "這個軟件的界面很簡潔。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個軟體的介面很簡潔。",
+"expected": "這個軟體的介面很簡潔。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "您好，附件是本周的会议纪要，请查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "您好，附件是本週的會議紀要，請查收。",
+"expected": "您好，附件是本週的會議紀要，請查收。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "关于下周的项目进度，我们需要开个会。",
+"expected": "關於下週的項目進度，我們需要開個會。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "關於下週的專案進度，我們需要開個會。",
+"expected": "關於下週的專案進度，我們需要開個會。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请在周五之前把报告发给我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請在週五之前把報告發給我。",
+"expected": "請在週五之前把報告發給我。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们的产品质量得到了客户的认可。",
+"expected": "我們的產品質量得到了客户的認可。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們的產品品質得到了客戶的認可。",
+"expected": "我們的產品品質得到了客戶的認可。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "如有任何问题，请随时联系我。",
+"expected": "如有任何問題，請隨時聯繫我。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "如有任何問題，請隨時聯絡我。",
+"expected": "如有任何問題，請隨時聯絡我。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個方案的成本太高了。",
+"expected": "這個方案的成本太高了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我已经把合同发给法务部门审核。",
+"expected": "我已經把合同發給法務部門審核。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我已經把合約發給法務部門審核。",
+"expected": "我已經把合約發給法務部門審核。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "明天上午十点在三楼会议室开会。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "明天上午十點在三樓會議室開會。",
+"expected": "明天上午十點在三樓會議室開會。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "感谢您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "感謝您的耐心等待。",
+"expected": "感謝您的耐心等待。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这次活动的预算还没有批下来。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這次活動的預算還沒有批下來。",
+"expected": "這次活動的預算還沒有批下來。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请把发票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請把發票寄到公司地址。",
+"expected": "請把發票寄到公司地址。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们团队下个月要招聘两个工程师。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們團隊下個月要招聘兩個工程師。",
+"expected": "我們團隊下個月要招聘兩個工程師。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他的发言很有说服力。",
+"expected": "他的發言很有説服力。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他的發言很有說服力。",
+"expected": "他的發言很有說服力。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "后天的航班延误了两个小时。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "後天的航班延誤了兩個小時。",
+"expected": "後天的航班延誤了兩個小時。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请注意，系统将于今晚十二点进行维护。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請注意，系統將於今晚十二點進行維護。",
+"expected": "請注意，系統將於今晚十二點進行維護。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个数据和上个季度相比增长了百分之二十。",
+"expected": "這個數據和上個季度相比增長了百分之二十。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個數據和上個季度相比成長了百分之二十。",
+"expected": "這個數據和上個季度相比成長了百分之二十。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在公司里负责市场营销。",
+"expected": "我在公司裏負責市場營銷。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在公司裡負責市場行銷。",
+"expected": "我在公司裡負責市場行銷。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "麻烦帮我打印两份文件。",
+"expected": "麻煩幫我打印兩份文件。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "麻煩幫我列印兩份文件。",
+"expected": "麻煩幫我列印兩份文件。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "下个星期我请假，工作交给小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "下個星期我請假，工作交給小王。",
+"expected": "下個星期我請假，工作交給小王。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们的网站上线了，欢迎访问。",
+"expected": "我們的網站上線了，歡迎訪問。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們的網站上線了，歡迎造訪。",
+"expected": "我們的網站上線了，歡迎造訪。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这份简历的格式需要调整。",
+"expected": "這份簡歷的格式需要調整。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這份履歷的格式需要調整。",
+"expected": "這份履歷的格式需要調整。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们要在台中开一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們要在台中開一家新的分店。",
+"expected": "我們要在台中開一家新的分店。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "会议的录音已经上传到共享文件夹。",
+"expected": "會議的錄音已經上傳到共享文件夾。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "會議的錄音已經上傳到共用資料夾。",
+"expected": "會議的錄音已經上傳到共用資料夾。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "新的政策从下个月一号开始执行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "新的政策從下個月一號開始執行。",
+"expected": "新的政策從下個月一號開始執行。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "发货以后我会通知你。",
+"expected": "發貨以後我會通知你。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "出貨以後我會通知你。",
+"expected": "出貨以後我會通知你。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这封邮件请抄送给项目经理。",
+"expected": "這封郵件請抄送給項目經理。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這封郵件請副本給專案經理。",
+"expected": "這封郵件請副本給專案經理。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我昨天在便利店买了一瓶矿泉水。",
+"expected": "我昨天在便利店買了一瓶礦泉水。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我昨天在便利商店買了一瓶礦泉水。",
+"expected": "我昨天在便利商店買了一瓶礦泉水。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这家餐厅的菜单上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這家餐廳的菜單上有很多素食。",
+"expected": "這家餐廳的菜單上有很多素食。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们下个月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們下個月要搬到新的公寓。",
+"expected": "我們下個月要搬到新的公寓。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "她的头发又黑又长。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "她的頭髮又黑又長。",
+"expected": "她的頭髮又黑又長。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "今天的天气预报说下午会有雷阵雨。",
+"expected": "今天的天氣預報説下午會有雷陣雨。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "今天的天氣預報說下午會有雷陣雨。",
+"expected": "今天的天氣預報說下午會有雷陣雨。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我想吃一碗热腾腾的拉面。",
+"expected": "我想吃一碗熱騰騰的拉麪。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我想吃一碗熱騰騰的拉麵。",
+"expected": "我想吃一碗熱騰騰的拉麵。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在里面等了半个小时。",
+"expected": "他在裏面等了半個小時。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他在裡面等了半個小時。",
+"expected": "他在裡面等了半個小時。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "把这些衣服拿去干洗吧。",
+"expected": "把這些衣服拿去幹洗吧。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "把這些衣服拿去乾洗吧。",
+"expected": "把這些衣服拿去乾洗吧。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你最近在干什么？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你最近在幹什麼？",
+"expected": "你最近在幹什麼？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "周末我们一起去爬山怎么样？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "週末我們一起去爬山怎麼樣？",
+"expected": "週末我們一起去爬山怎麼樣？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "孩子们在公园里放风筝。",
+"expected": "孩子們在公園裏放風箏。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "孩子們在公園裡放風箏。",
+"expected": "孩子們在公園裡放風箏。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的钱包好像丢在出租车上了。",
+"expected": "我的錢包好像丟在出租車上了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的錢包好像丟在計程車上了。",
+"expected": "我的錢包好像丟在計程車上了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个台风明天会登陆。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個颱風明天會登陸。",
+"expected": "這個颱風明天會登陸。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "晚饭以后我们去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "晚飯以後我們去散步。",
+"expected": "晚飯以後我們去散步。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把钥匙忘在家里了。",
+"expected": "我把鑰匙忘在家裏了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我把鑰匙忘在家裡了。",
+"expected": "我把鑰匙忘在家裡了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个面包店的蛋糕很有名。",
+"expected": "這個麪包店的蛋糕很有名。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個麵包店的蛋糕很有名。",
+"expected": "這個麵包店的蛋糕很有名。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的朋友后天要结婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的朋友後天要結婚了。",
+"expected": "我的朋友後天要結婚了。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在等公交车，可能会晚到。",
+"expected": "我在等公交車，可能會晚到。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在等公車，可能會晚到。",
+"expected": "我在等公車，可能會晚到。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个周日是母亲节。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個週日是母親節。",
+"expected": "這個週日是母親節。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的手机内存不够了，装不了新的应用。",
+"expected": "我的手機內存不夠了，裝不了新的應用。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的手機記憶體不夠了，裝不了新的應用程式。",
+"expected": "我的手機記憶體不夠了，裝不了新的應用程式。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请把这个视频转发给大家。",
+"expected": "請把這個視頻轉發給大家。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請把這個影片轉發給大家。",
+"expected": "請把這個影片轉發給大家。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个网站的服务器经常宕机。",
+"expected": "這個網站的服務器經常宕機。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個網站的伺服器經常當機。",
+"expected": "這個網站的伺服器經常當機。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的笔记本电脑连不上无线网络。",
+"expected": "我的筆記本電腦連不上無線網絡。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我的筆記型電腦連不上無線網路。",
+"expected": "我的筆記型電腦連不上無線網路。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你可以在设置里关闭通知。",
+"expected": "你可以在設置裏關閉通知。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "你可以在設定裡關閉通知。",
+"expected": "你可以在設定裡關閉通知。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个软件需要联网才能激活。",
+"expected": "這個軟件需要聯網才能激活。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個軟體需要連網才能啟用。",
+"expected": "這個軟體需要連網才能啟用。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们用数据库存储用户的信息。",
+"expected": "我們用數據庫存儲用户的信息。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們用資料庫儲存使用者的資訊。",
+"expected": "我們用資料庫儲存使用者的資訊。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个程序有一个内存泄漏的问题。",
+"expected": "這個程序有一個內存泄漏的問題。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個程式有一個記憶體洩漏的問題。",
+"expected": "這個程式有一個記憶體洩漏的問題。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请更新你的操作系统。",
+"expected": "請更新你的操作系統。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請更新你的作業系統。",
+"expected": "請更新你的作業系統。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "把文件复制到移动硬盘里。",
+"expected": "把文件複製到移動硬盤裏。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "把檔案複製到行動硬碟裡。",
+"expected": "把檔案複製到行動硬碟裡。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这台打印机可以双面打印。",
+"expected": "這台打印機可以雙面打印。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這台印表機可以雙面列印。",
+"expected": "這台印表機可以雙面列印。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在视频会议里听不到你的声音。",
+"expected": "我在視頻會議裏聽不到你的聲音。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我在視訊會議裡聽不到你的聲音。",
+"expected": "我在視訊會議裡聽不到你的聲音。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他发了一条信息说会晚点到。",
+"expected": "他發了一條信息説會晚點到。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "他發了一則訊息說會晚點到。",
+"expected": "他發了一則訊息說會晚點到。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个网页加载得很慢。",
+"expected": "這個網頁加載得很慢。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個網頁載入得很慢。",
+"expected": "這個網頁載入得很慢。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我用蓝牙把照片传到电脑上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我用藍牙把照片傳到電腦上。",
+"expected": "我用藍牙把照片傳到電腦上。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "新版本修复了几个漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "新版本修復了幾個漏洞。",
+"expected": "新版本修復了幾個漏洞。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个键盘的快捷键很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個鍵盤的快捷鍵很好用。",
+"expected": "這個鍵盤的快捷鍵很好用。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "屏幕截图已经保存到相册。",
+"expected": "屏幕截圖已經保存到相冊。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "螢幕截圖已經儲存到相簿。",
+"expected": "螢幕截圖已經儲存到相簿。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个插件和浏览器不兼容。",
+"expected": "這個插件和瀏覽器不兼容。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個外掛和瀏覽器不相容。",
+"expected": "這個外掛和瀏覽器不相容。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们的网络带宽不够。",
+"expected": "我們的網絡帶寬不夠。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們的網路頻寬不夠。",
+"expected": "我們的網路頻寬不夠。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请在短信里输入验证码。",
+"expected": "請在短信裏輸入驗證碼。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請在簡訊裡輸入驗證碼。",
+"expected": "請在簡訊裡輸入驗證碼。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "附件里是这个月的销售报告。",
+"expected": "附件裏是這個月的銷售報告。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "附件裡是這個月的銷售報告。",
+"expected": "附件裡是這個月的銷售報告。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "麻烦您确认一下会议时间。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "麻煩您確認一下會議時間。",
+"expected": "麻煩您確認一下會議時間。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们会尽快处理您的订单。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們會盡快處理您的訂單。",
+"expected": "我們會盡快處理您的訂單。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "下周三下午两点开项目会议。",
+"expected": "下週三下午兩點開項目會議。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "下週三下午兩點開專案會議。",
+"expected": "下週三下午兩點開專案會議。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请把修改后的合同发给我。",
+"expected": "請把修改後的合同發給我。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請把修改後的合約發給我。",
+"expected": "請把修改後的合約發給我。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "客户对我们的服务很满意。",
+"expected": "客户對我們的服務很滿意。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "客戶對我們的服務很滿意。",
+"expected": "客戶對我們的服務很滿意。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个季度的营收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個季度的營收比去年高。",
+"expected": "這個季度的營收比去年高。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "如果有问题请随时联系我们的客服。",
+"expected": "如果有問題請隨時聯繫我們的客服。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "如果有問題請隨時聯絡我們的客服。",
+"expected": "如果有問題請隨時聯絡我們的客服。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我下周出差，回来以后再讨论。",
+"expected": "我下周出差，回來以後再討論。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我下週出差，回來以後再討論。",
+"expected": "我下週出差，回來以後再討論。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "谢谢您的反馈，我们会认真考虑。",
+"expected": "謝謝您的反饋，我們會認真考慮。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "謝謝您的回饋，我們會認真考慮。",
+"expected": "謝謝您的回饋，我們會認真考慮。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请准时参加明天的培训。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請準時參加明天的培訓。",
+"expected": "請準時參加明天的培訓。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这份文件需要经理签字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這份文件需要經理簽字。",
+"expected": "這份文件需要經理簽字。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们的团队正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們的團隊正在招人。",
+"expected": "我們的團隊正在招人。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "会议纪录已经发到大家的邮箱。",
+"expected": "會議紀錄已經發到大家的郵箱。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "會議紀錄已經發到大家的信箱。",
+"expected": "會議紀錄已經發到大家的信箱。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "报销单请在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "報銷單請在月底前提交。",
+"expected": "報銷單請在月底前提交。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这个价格已经包含了运费。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這個價格已經包含了運費。",
+"expected": "這個價格已經包含了運費。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请在系统里登记你的请假时间。",
+"expected": "請在系統裏登記你的請假時間。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請在系統裡登記你的請假時間。",
+"expected": "請在系統裡登記你的請假時間。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我们和这家公司签了三年的合作协议。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "我們和這家公司簽了三年的合作協議。",
+"expected": "我們和這家公司簽了三年的合作協議。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "面试安排在下周一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "面試安排在下週一上午。",
+"expected": "面試安排在下週一上午。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "请把发票抬头写成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "請把發票抬頭寫成公司的名字。",
+"expected": "請把發票抬頭寫成公司的名字。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "总部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "總部在台北，分公司在高雄。",
+"expected": "總部在台北，分公司在高雄。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "这件事我们后面再跟进。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "這件事我們後面再跟進。",
+"expected": "這件事我們後面再跟進。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "明年的预算会比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "hk",
+"mode": "guarded",
+"input": "明年的預算會比今年少一些。",
+"expected": "明年的預算會比今年少一些。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "",
+"expected": ""
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "Hello, world.",
+"expected": "Hello, world."
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "Meeting at 10:30, room 3.",
+"expected": "Meeting at 10:30, room 3."
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "会議の資料を送ります。",
+"expected": "会議の資料を送ります。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这是日文：会議の資料。",
+"expected": "这是日文：会議の資料。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "회의 자료를 보내 드립니다.",
+"expected": "회의 자료를 보내 드립니다."
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我用 iPhone 录了一段 4K 视频。",
+"expected": "我用 iPhone 录了一段 4K 视频。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "𠀀𠀁 rare",
+"expected": "𠀀𠀁 rare"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "后来\n头发\n面条",
+"expected": "后来\n头发\n面条"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個軟體的界面很简洁，我把视频上傳到網站了。",
+"expected": "这个软体的界面很简洁，我把视频上传到网站了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們週末去台北看展覽。",
+"expected": "我们周末去台北看展览。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "理發 ，順便把頭發染一下",
+"expected": "理发 ，顺便把头发染一下"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我明天下午去理发，顺便把头发染一下。",
+"expected": "我明天下午去理发，顺便把头发染一下。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我明天下午去理髮，順便把頭髮染一下。",
+"expected": "我明天下午去理发，顺便把头发染一下。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "后来我们在面馆吃了一碗牛肉面。",
+"expected": "后来我们在面馆吃了一碗牛肉面。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "後來我們在麵館吃了一碗牛肉麵。",
+"expected": "后来我们在面馆吃了一碗牛肉面。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你先把衣服晾干，再放进柜子里。",
+"expected": "你先把衣服晾干，再放进柜子里。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你先把衣服晾乾，再放進櫃子裡。",
+"expected": "你先把衣服晾干，再放进柜子里。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这件事你别干涉，让他自己干。",
+"expected": "这件事你别干涉，让他自己干。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這件事你別干涉，讓他自己幹。",
+"expected": "这件事你别干涉，让他自己干。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "皇后在后宫里发了一顿脾气。",
+"expected": "皇后在后宫里发了一顿脾气。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "皇后在後宮裡發了一頓脾氣。",
+"expected": "皇后在后宫里发了一顿脾气。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "晚上一起去夜市吃东西吧？",
+"expected": "晚上一起去夜市吃东西吧？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "晚上一起去夜市吃東西吧？",
+"expected": "晚上一起去夜市吃东西吧？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们周末去台北看展览。",
+"expected": "我们周末去台北看展览。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們週末去台北看展覽。",
+"expected": "我们周末去台北看展览。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "外面在下雨，记得带伞。",
+"expected": "外面在下雨，记得带伞。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "外面在下雨，記得帶傘。",
+"expected": "外面在下雨，记得带伞。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他的发型看起来很干净。",
+"expected": "他的发型看起来很干净。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他的髮型看起來很乾淨。",
+"expected": "他的发型看起来很干净。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "冰箱里还有一些干面条和饼干。",
+"expected": "冰箱里还有一些干面条和饼干。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "冰箱裡還有一些乾麵條和餅乾。",
+"expected": "冰箱里还有一些干面条和饼干。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我刚才在出租车上睡着了。",
+"expected": "我刚才在出租车上睡着了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我剛才在計程車上睡著了。",
+"expected": "我刚才在计程车上睡著了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个周末我想在家里看视频。",
+"expected": "这个周末我想在家里看视频。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個週末我想在家裡看影片。",
+"expected": "这个周末我想在家里看影片。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "她在超市买了酸奶和土豆。",
+"expected": "她在超市买了酸奶和土豆。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "她在超市買了優格和馬鈴薯。",
+"expected": "她在超市买了优格和马铃薯。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们坐地铁去机场吧。",
+"expected": "我们坐地铁去机场吧。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們坐捷運去機場吧。",
+"expected": "我们坐捷运去机场吧。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你吃饭了没？我们在楼下等你。",
+"expected": "你吃饭了没？我们在楼下等你。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你吃飯了沒？我們在樓下等你。",
+"expected": "你吃饭了没？我们在楼下等你。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这家店的面包特别好吃。",
+"expected": "这家店的面包特别好吃。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這家店的麵包特別好吃。",
+"expected": "这家店的面包特别好吃。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "天气太干了，皮肤都发痒。",
+"expected": "天气太干了，皮肤都发痒。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "天氣太乾了，皮膚都發癢。",
+"expected": "天气太干了，皮肤都发痒。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他从里到外都很干净。",
+"expected": "他从里到外都很干净。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他從裡到外都很乾淨。",
+"expected": "他从里到外都很干净。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我先去冲个澡，等一下再聊。",
+"expected": "我先去冲个澡，等一下再聊。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我先去沖個澡，等一下再聊。",
+"expected": "我先去冲个澡，等一下再聊。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你的头发长了，该剪了。",
+"expected": "你的头发长了，该剪了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你的頭髮長了，該剪了。",
+"expected": "你的头发长了，该剪了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个台灯是在网上买的。",
+"expected": "这个台灯是在网上买的。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個檯燈是在網路上買的。",
+"expected": "这个台灯是在网路上买的。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们干杯，祝大家新年快乐！",
+"expected": "我们干杯，祝大家新年快乐！"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們乾杯，祝大家新年快樂！",
+"expected": "我们干杯，祝大家新年快乐！"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "前面那个十字路口往左转。",
+"expected": "前面那个十字路口往左转。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "前面那個十字路口往左轉。",
+"expected": "前面那个十字路口往左转。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的手机快没电了，借我充电器。",
+"expected": "我的手机快没电了，借我充电器。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的手機快沒電了，借我充電器。",
+"expected": "我的手机快没电了，借我充电器。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "先把垃圾拿出去，然后洗碗。",
+"expected": "先把垃圾拿出去，然后洗碗。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "先把垃圾拿出去，然後洗碗。",
+"expected": "先把垃圾拿出去，然后洗碗。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在微信上给你发了信息。",
+"expected": "我在微信上给你发了信息。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在微信上給你發了訊息。",
+"expected": "我在微信上给你发了讯息。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这里的面积有多大？",
+"expected": "这里的面积有多大？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這裡的面積有多大？",
+"expected": "这里的面积有多大？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他们在一楼的大厅里等着。",
+"expected": "他们在一楼的大厅里等着。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他們在一樓的大廳裡等著。",
+"expected": "他们在一楼的大厅里等著。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把头发扎起来了。",
+"expected": "我把头发扎起来了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把頭髮紮起來了。",
+"expected": "我把头发扎起来了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他是一个很能干的人。",
+"expected": "他是一个很能干的人。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他是一個很能幹的人。",
+"expected": "他是一个很能干的人。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个包裹里面有什么？",
+"expected": "这个包裹里面有什么？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個包裹裡面有什麼？",
+"expected": "这个包裹里面有什么？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "冷静一点，别发火。",
+"expected": "冷静一点，别发火。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "冷靜一點，別發火。",
+"expected": "冷静一点，别发火。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请先下载最新版本的软件。",
+"expected": "请先下载最新版本的软件。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請先下載最新版本的軟體。",
+"expected": "请先下载最新版本的软体。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个程序在后台运行，占用很多内存。",
+"expected": "这个程序在后台运行，占用很多内存。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個程式在背景執行，佔用很多記憶體。",
+"expected": "这个程式在背景执行，占用很多记忆体。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "网络不稳定，视频一直在缓冲。",
+"expected": "网络不稳定，视频一直在缓冲。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "網路不穩定，影片一直在緩衝。",
+"expected": "网路不稳定，影片一直在缓冲。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "打印机没有连接到电脑。",
+"expected": "打印机没有连接到电脑。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "印表機沒有連接到電腦。",
+"expected": "印表机没有连接到电脑。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请把文件发到我的邮箱。",
+"expected": "请把文件发到我的邮箱。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請把檔案發到我的信箱。",
+"expected": "请把档案发到我的信箱。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在服务器上部署了新的数据库。",
+"expected": "我在服务器上部署了新的数据库。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在伺服器上部署了新的資料庫。",
+"expected": "我在伺服器上部署了新的资料库。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个函数的返回值是一个字符串。",
+"expected": "这个函数的返回值是一个字符串。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個函式的回傳值是一個字串。",
+"expected": "这个函式的回传值是一个字串。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你可以用鼠标右键点击这个图标。",
+"expected": "你可以用鼠标右键点击这个图标。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你可以用滑鼠右鍵點擊這個圖示。",
+"expected": "你可以用滑鼠右键点击这个图示。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "硬盘空间不足，请删除一些文件。",
+"expected": "硬盘空间不足，请删除一些文件。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "硬碟空間不足，請刪除一些檔案。",
+"expected": "硬碟空间不足，请删除一些档案。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个应用程序支持蓝牙耳机。",
+"expected": "这个应用程序支持蓝牙耳机。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個應用程式支援藍牙耳機。",
+"expected": "这个应用程式支援蓝牙耳机。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "打开设置，然后找到隐私选项。",
+"expected": "打开设置，然后找到隐私选项。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "打開設定，然後找到隱私選項。",
+"expected": "打开设定，然后找到隐私选项。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们需要优化一下算法的性能。",
+"expected": "我们需要优化一下算法的性能。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們需要最佳化一下演算法的效能。",
+"expected": "我们需要最佳化一下演算法的效能。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "屏幕分辨率太低了。",
+"expected": "屏幕分辨率太低了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "螢幕解析度太低了。",
+"expected": "萤幕解析度太低了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他用笔记本电脑写代码。",
+"expected": "他用笔记本电脑写代码。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他用筆記型電腦寫程式碼。",
+"expected": "他用笔记型电脑写程式码。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请输入用户名和密码登录。",
+"expected": "请输入用户名和密码登录。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請輸入使用者名稱和密碼登入。",
+"expected": "请输入使用者名称和密码登入。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个接口返回的数据格式是 JSON。",
+"expected": "这个接口返回的数据格式是 JSON。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個介面回傳的資料格式是 JSON。",
+"expected": "这个介面回传的资料格式是 JSON。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把照片保存到云端了。",
+"expected": "我把照片保存到云端了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把照片儲存到雲端了。",
+"expected": "我把照片储存到云端了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "系统更新以后，手机变得很卡。",
+"expected": "系统更新以后，手机变得很卡。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "系統更新以後，手機變得很卡。",
+"expected": "系统更新以后，手机变得很卡。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这款芯片的功耗很低。",
+"expected": "这款芯片的功耗很低。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這款晶片的功耗很低。",
+"expected": "这款晶片的功耗很低。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请检查一下网络设置。",
+"expected": "请检查一下网络设置。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請檢查一下網路設定。",
+"expected": "请检查一下网路设定。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在写一个脚本自动备份文件夹。",
+"expected": "我在写一个脚本自动备份文件夹。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在寫一個腳本自動備份資料夾。",
+"expected": "我在写一个脚本自动备份资料夹。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "光标移到文本框里面。",
+"expected": "光标移到文本框里面。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "游標移到文字方塊裡面。",
+"expected": "游标移到文字方块里面。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个项目使用开源的框架。",
+"expected": "这个项目使用开源的框架。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個專案使用開源的框架。",
+"expected": "这个专案使用开源的框架。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "视频通话的时候声音有回声。",
+"expected": "视频通话的时候声音有回声。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "視訊通話的時候聲音有回音。",
+"expected": "视讯通话的时候声音有回音。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "信息安全非常重要。",
+"expected": "信息安全非常重要。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "資訊安全非常重要。",
+"expected": "资讯安全非常重要。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我收到了一条短信。",
+"expected": "我收到了一条短信。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我收到了一則簡訊。",
+"expected": "我收到了一则简讯。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "内存泄漏导致程序崩溃。",
+"expected": "内存泄漏导致程序崩溃。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "記憶體洩漏導致程式崩潰。",
+"expected": "记忆体泄漏导致程式崩溃。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "默认的字体有点小。",
+"expected": "默认的字体有点小。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "預設的字型有點小。",
+"expected": "预设的字型有点小。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在博客上发了一篇文章。",
+"expected": "他在博客上发了一篇文章。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在部落格上發了一篇文章。",
+"expected": "他在部落格上发了一篇文章。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把视频上传到网站了。",
+"expected": "我把视频上传到网站了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把影片上傳到網站了。",
+"expected": "我把影片上传到网站了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个软件的界面很简洁。",
+"expected": "这个软件的界面很简洁。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個軟體的介面很簡潔。",
+"expected": "这个软体的介面很简洁。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "您好，附件是本周的会议纪要，请查收。",
+"expected": "您好，附件是本周的会议纪要，请查收。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "您好，附件是本週的會議紀要，請查收。",
+"expected": "您好，附件是本周的会议纪要，请查收。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "关于下周的项目进度，我们需要开个会。",
+"expected": "关于下周的项目进度，我们需要开个会。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "關於下週的專案進度，我們需要開個會。",
+"expected": "关于下周的专案进度，我们需要开个会。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请在周五之前把报告发给我。",
+"expected": "请在周五之前把报告发给我。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請在週五之前把報告發給我。",
+"expected": "请在周五之前把报告发给我。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们的产品质量得到了客户的认可。",
+"expected": "我们的产品质量得到了客户的认可。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們的產品品質得到了客戶的認可。",
+"expected": "我们的产品品质得到了客户的认可。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "如有任何问题，请随时联系我。",
+"expected": "如有任何问题，请随时联系我。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "如有任何問題，請隨時聯絡我。",
+"expected": "如有任何问题，请随时联络我。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个方案的成本太高了。",
+"expected": "这个方案的成本太高了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個方案的成本太高了。",
+"expected": "这个方案的成本太高了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我已经把合同发给法务部门审核。",
+"expected": "我已经把合同发给法务部门审核。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我已經把合約發給法務部門審核。",
+"expected": "我已经把合约发给法务部门审核。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "明天上午十点在三楼会议室开会。",
+"expected": "明天上午十点在三楼会议室开会。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "明天上午十點在三樓會議室開會。",
+"expected": "明天上午十点在三楼会议室开会。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "感谢您的耐心等待。",
+"expected": "感谢您的耐心等待。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "感謝您的耐心等待。",
+"expected": "感谢您的耐心等待。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这次活动的预算还没有批下来。",
+"expected": "这次活动的预算还没有批下来。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這次活動的預算還沒有批下來。",
+"expected": "这次活动的预算还没有批下来。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请把发票寄到公司地址。",
+"expected": "请把发票寄到公司地址。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請把發票寄到公司地址。",
+"expected": "请把发票寄到公司地址。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们团队下个月要招聘两个工程师。",
+"expected": "我们团队下个月要招聘两个工程师。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們團隊下個月要招聘兩個工程師。",
+"expected": "我们团队下个月要招聘两个工程师。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他的发言很有说服力。",
+"expected": "他的发言很有说服力。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他的發言很有說服力。",
+"expected": "他的发言很有说服力。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "后天的航班延误了两个小时。",
+"expected": "后天的航班延误了两个小时。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "後天的航班延誤了兩個小時。",
+"expected": "后天的航班延误了两个小时。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请注意，系统将于今晚十二点进行维护。",
+"expected": "请注意，系统将于今晚十二点进行维护。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請注意，系統將於今晚十二點進行維護。",
+"expected": "请注意，系统将于今晚十二点进行维护。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个数据和上个季度相比增长了百分之二十。",
+"expected": "这个数据和上个季度相比增长了百分之二十。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個數據和上個季度相比成長了百分之二十。",
+"expected": "这个数据和上个季度相比成长了百分之二十。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在公司里负责市场营销。",
+"expected": "我在公司里负责市场营销。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在公司裡負責市場行銷。",
+"expected": "我在公司里负责市场行销。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "麻烦帮我打印两份文件。",
+"expected": "麻烦帮我打印两份文件。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "麻煩幫我列印兩份文件。",
+"expected": "麻烦帮我列印两份文件。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "下个星期我请假，工作交给小王。",
+"expected": "下个星期我请假，工作交给小王。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "下個星期我請假，工作交給小王。",
+"expected": "下个星期我请假，工作交给小王。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们的网站上线了，欢迎访问。",
+"expected": "我们的网站上线了，欢迎访问。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們的網站上線了，歡迎造訪。",
+"expected": "我们的网站上线了，欢迎造访。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这份简历的格式需要调整。",
+"expected": "这份简历的格式需要调整。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這份履歷的格式需要調整。",
+"expected": "这份履历的格式需要调整。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们要在台中开一家新的分店。",
+"expected": "我们要在台中开一家新的分店。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們要在台中開一家新的分店。",
+"expected": "我们要在台中开一家新的分店。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "会议的录音已经上传到共享文件夹。",
+"expected": "会议的录音已经上传到共享文件夹。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "會議的錄音已經上傳到共用資料夾。",
+"expected": "会议的录音已经上传到共用资料夹。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "新的政策从下个月一号开始执行。",
+"expected": "新的政策从下个月一号开始执行。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "新的政策從下個月一號開始執行。",
+"expected": "新的政策从下个月一号开始执行。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "发货以后我会通知你。",
+"expected": "发货以后我会通知你。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "出貨以後我會通知你。",
+"expected": "出货以后我会通知你。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这封邮件请抄送给项目经理。",
+"expected": "这封邮件请抄送给项目经理。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這封郵件請副本給專案經理。",
+"expected": "这封邮件请副本给专案经理。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我昨天在便利店买了一瓶矿泉水。",
+"expected": "我昨天在便利店买了一瓶矿泉水。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我昨天在便利商店買了一瓶礦泉水。",
+"expected": "我昨天在便利商店买了一瓶矿泉水。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这家餐厅的菜单上有很多素食。",
+"expected": "这家餐厅的菜单上有很多素食。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這家餐廳的菜單上有很多素食。",
+"expected": "这家餐厅的菜单上有很多素食。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们下个月要搬到新的公寓。",
+"expected": "我们下个月要搬到新的公寓。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們下個月要搬到新的公寓。",
+"expected": "我们下个月要搬到新的公寓。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "她的头发又黑又长。",
+"expected": "她的头发又黑又长。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "她的頭髮又黑又長。",
+"expected": "她的头发又黑又长。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "今天的天气预报说下午会有雷阵雨。",
+"expected": "今天的天气预报说下午会有雷阵雨。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "今天的天氣預報說下午會有雷陣雨。",
+"expected": "今天的天气预报说下午会有雷阵雨。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我想吃一碗热腾腾的拉面。",
+"expected": "我想吃一碗热腾腾的拉面。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我想吃一碗熱騰騰的拉麵。",
+"expected": "我想吃一碗热腾腾的拉面。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在里面等了半个小时。",
+"expected": "他在里面等了半个小时。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他在裡面等了半個小時。",
+"expected": "他在里面等了半个小时。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "把这些衣服拿去干洗吧。",
+"expected": "把这些衣服拿去干洗吧。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "把這些衣服拿去乾洗吧。",
+"expected": "把这些衣服拿去干洗吧。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你最近在干什么？",
+"expected": "你最近在干什么？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你最近在幹什麼？",
+"expected": "你最近在干什么？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "周末我们一起去爬山怎么样？",
+"expected": "周末我们一起去爬山怎么样？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "週末我們一起去爬山怎麼樣？",
+"expected": "周末我们一起去爬山怎么样？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "孩子们在公园里放风筝。",
+"expected": "孩子们在公园里放风筝。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "孩子們在公園裡放風箏。",
+"expected": "孩子们在公园里放风筝。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的钱包好像丢在出租车上了。",
+"expected": "我的钱包好像丢在出租车上了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的錢包好像丟在計程車上了。",
+"expected": "我的钱包好像丢在计程车上了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个台风明天会登陆。",
+"expected": "这个台风明天会登陆。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個颱風明天會登陸。",
+"expected": "这个台风明天会登陆。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "晚饭以后我们去散步。",
+"expected": "晚饭以后我们去散步。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "晚飯以後我們去散步。",
+"expected": "晚饭以后我们去散步。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把钥匙忘在家里了。",
+"expected": "我把钥匙忘在家里了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我把鑰匙忘在家裡了。",
+"expected": "我把钥匙忘在家里了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个面包店的蛋糕很有名。",
+"expected": "这个面包店的蛋糕很有名。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個麵包店的蛋糕很有名。",
+"expected": "这个面包店的蛋糕很有名。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的朋友后天要结婚了。",
+"expected": "我的朋友后天要结婚了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的朋友後天要結婚了。",
+"expected": "我的朋友后天要结婚了。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在等公交车，可能会晚到。",
+"expected": "我在等公交车，可能会晚到。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在等公車，可能會晚到。",
+"expected": "我在等公车，可能会晚到。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个周日是母亲节。",
+"expected": "这个周日是母亲节。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個週日是母親節。",
+"expected": "这个周日是母亲节。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的手机内存不够了，装不了新的应用。",
+"expected": "我的手机内存不够了，装不了新的应用。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的手機記憶體不夠了，裝不了新的應用程式。",
+"expected": "我的手机记忆体不够了，装不了新的应用程式。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请把这个视频转发给大家。",
+"expected": "请把这个视频转发给大家。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請把這個影片轉發給大家。",
+"expected": "请把这个影片转发给大家。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个网站的服务器经常宕机。",
+"expected": "这个网站的服务器经常宕机。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個網站的伺服器經常當機。",
+"expected": "这个网站的伺服器经常当机。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的笔记本电脑连不上无线网络。",
+"expected": "我的笔记本电脑连不上无线网络。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我的筆記型電腦連不上無線網路。",
+"expected": "我的笔记型电脑连不上无线网路。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你可以在设置里关闭通知。",
+"expected": "你可以在设置里关闭通知。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "你可以在設定裡關閉通知。",
+"expected": "你可以在设定里关闭通知。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个软件需要联网才能激活。",
+"expected": "这个软件需要联网才能激活。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個軟體需要連網才能啟用。",
+"expected": "这个软体需要连网才能启用。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们用数据库存储用户的信息。",
+"expected": "我们用数据库存储用户的信息。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們用資料庫儲存使用者的資訊。",
+"expected": "我们用资料库储存使用者的资讯。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个程序有一个内存泄漏的问题。",
+"expected": "这个程序有一个内存泄漏的问题。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個程式有一個記憶體洩漏的問題。",
+"expected": "这个程式有一个记忆体泄漏的问题。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请更新你的操作系统。",
+"expected": "请更新你的操作系统。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請更新你的作業系統。",
+"expected": "请更新你的作业系统。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "把文件复制到移动硬盘里。",
+"expected": "把文件复制到移动硬盘里。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "把檔案複製到行動硬碟裡。",
+"expected": "把档案复制到行动硬碟里。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这台打印机可以双面打印。",
+"expected": "这台打印机可以双面打印。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這台印表機可以雙面列印。",
+"expected": "这台印表机可以双面列印。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在视频会议里听不到你的声音。",
+"expected": "我在视频会议里听不到你的声音。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我在視訊會議裡聽不到你的聲音。",
+"expected": "我在视讯会议里听不到你的声音。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他发了一条信息说会晚点到。",
+"expected": "他发了一条信息说会晚点到。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "他發了一則訊息說會晚點到。",
+"expected": "他发了一则讯息说会晚点到。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个网页加载得很慢。",
+"expected": "这个网页加载得很慢。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個網頁載入得很慢。",
+"expected": "这个网页载入得很慢。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我用蓝牙把照片传到电脑上。",
+"expected": "我用蓝牙把照片传到电脑上。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我用藍牙把照片傳到電腦上。",
+"expected": "我用蓝牙把照片传到电脑上。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "新版本修复了几个漏洞。",
+"expected": "新版本修复了几个漏洞。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "新版本修復了幾個漏洞。",
+"expected": "新版本修复了几个漏洞。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个键盘的快捷键很好用。",
+"expected": "这个键盘的快捷键很好用。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個鍵盤的快捷鍵很好用。",
+"expected": "这个键盘的快捷键很好用。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "屏幕截图已经保存到相册。",
+"expected": "屏幕截图已经保存到相册。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "螢幕截圖已經儲存到相簿。",
+"expected": "萤幕截图已经储存到相簿。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个插件和浏览器不兼容。",
+"expected": "这个插件和浏览器不兼容。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個外掛和瀏覽器不相容。",
+"expected": "这个外挂和浏览器不相容。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们的网络带宽不够。",
+"expected": "我们的网络带宽不够。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們的網路頻寬不夠。",
+"expected": "我们的网路频宽不够。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请在短信里输入验证码。",
+"expected": "请在短信里输入验证码。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請在簡訊裡輸入驗證碼。",
+"expected": "请在简讯里输入验证码。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "附件里是这个月的销售报告。",
+"expected": "附件里是这个月的销售报告。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "附件裡是這個月的銷售報告。",
+"expected": "附件里是这个月的销售报告。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "麻烦您确认一下会议时间。",
+"expected": "麻烦您确认一下会议时间。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "麻煩您確認一下會議時間。",
+"expected": "麻烦您确认一下会议时间。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们会尽快处理您的订单。",
+"expected": "我们会尽快处理您的订单。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們會盡快處理您的訂單。",
+"expected": "我们会尽快处理您的订单。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "下周三下午两点开项目会议。",
+"expected": "下周三下午两点开项目会议。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "下週三下午兩點開專案會議。",
+"expected": "下周三下午两点开专案会议。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请把修改后的合同发给我。",
+"expected": "请把修改后的合同发给我。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請把修改後的合約發給我。",
+"expected": "请把修改后的合约发给我。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "客户对我们的服务很满意。",
+"expected": "客户对我们的服务很满意。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "客戶對我們的服務很滿意。",
+"expected": "客户对我们的服务很满意。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个季度的营收比去年高。",
+"expected": "这个季度的营收比去年高。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個季度的營收比去年高。",
+"expected": "这个季度的营收比去年高。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "如果有问题请随时联系我们的客服。",
+"expected": "如果有问题请随时联系我们的客服。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "如果有問題請隨時聯絡我們的客服。",
+"expected": "如果有问题请随时联络我们的客服。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我下周出差，回来以后再讨论。",
+"expected": "我下周出差，回来以后再讨论。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我下週出差，回來以後再討論。",
+"expected": "我下周出差，回来以后再讨论。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "谢谢您的反馈，我们会认真考虑。",
+"expected": "谢谢您的反馈，我们会认真考虑。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "謝謝您的回饋，我們會認真考慮。",
+"expected": "谢谢您的回馈，我们会认真考虑。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请准时参加明天的培训。",
+"expected": "请准时参加明天的培训。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請準時參加明天的培訓。",
+"expected": "请准时参加明天的培训。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这份文件需要经理签字。",
+"expected": "这份文件需要经理签字。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這份文件需要經理簽字。",
+"expected": "这份文件需要经理签字。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们的团队正在招人。",
+"expected": "我们的团队正在招人。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們的團隊正在招人。",
+"expected": "我们的团队正在招人。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "会议纪录已经发到大家的邮箱。",
+"expected": "会议纪录已经发到大家的邮箱。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "會議紀錄已經發到大家的信箱。",
+"expected": "会议纪录已经发到大家的信箱。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "报销单请在月底前提交。",
+"expected": "报销单请在月底前提交。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "報銷單請在月底前提交。",
+"expected": "报销单请在月底前提交。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这个价格已经包含了运费。",
+"expected": "这个价格已经包含了运费。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這個價格已經包含了運費。",
+"expected": "这个价格已经包含了运费。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请在系统里登记你的请假时间。",
+"expected": "请在系统里登记你的请假时间。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請在系統裡登記你的請假時間。",
+"expected": "请在系统里登记你的请假时间。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我们和这家公司签了三年的合作协议。",
+"expected": "我们和这家公司签了三年的合作协议。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "我們和這家公司簽了三年的合作協議。",
+"expected": "我们和这家公司签了三年的合作协议。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "面试安排在下周一上午。",
+"expected": "面试安排在下周一上午。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "面試安排在下週一上午。",
+"expected": "面试安排在下周一上午。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "请把发票抬头写成公司的名字。",
+"expected": "请把发票抬头写成公司的名字。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "請把發票抬頭寫成公司的名字。",
+"expected": "请把发票抬头写成公司的名字。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "总部在台北，分公司在高雄。",
+"expected": "总部在台北，分公司在高雄。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "總部在台北，分公司在高雄。",
+"expected": "总部在台北，分公司在高雄。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "这件事我们后面再跟进。",
+"expected": "这件事我们后面再跟进。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "這件事我們後面再跟進。",
+"expected": "这件事我们后面再跟进。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "明年的预算会比今年少一些。",
+"expected": "明年的预算会比今年少一些。"
+},
+{
+"target": "hans",
+"mode": "full",
+"input": "明年的預算會比今年少一些。",
+"expected": "明年的预算会比今年少一些。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "",
+"expected": ""
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "Hello, world.",
+"expected": "Hello, world."
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "Meeting at 10:30, room 3.",
+"expected": "Meeting at 10:30, room 3."
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "会議の資料を送ります。",
+"expected": "会議の資料を送ります。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这是日文：会議の資料。",
+"expected": "这是日文：会議の資料。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "회의 자료를 보내 드립니다.",
+"expected": "회의 자료를 보내 드립니다."
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我用 iPhone 录了一段 4K 视频。",
+"expected": "我用 iPhone 录了一段 4K 视频。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "𠀀𠀁 rare",
+"expected": "𠀀𠀁 rare"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "后来\n头发\n面条",
+"expected": "后来\n头发\n面条"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個軟體的界面很简洁，我把视频上傳到網站了。",
+"expected": "这个软体的界面很简洁，我把视频上传到网站了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們週末去台北看展覽。",
+"expected": "我们周末去台北看展览。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "理發 ，順便把頭發染一下",
+"expected": "理发 ，顺便把头发染一下"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我明天下午去理发，顺便把头发染一下。",
+"expected": "我明天下午去理发，顺便把头发染一下。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我明天下午去理髮，順便把頭髮染一下。",
+"expected": "我明天下午去理发，顺便把头发染一下。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "后来我们在面馆吃了一碗牛肉面。",
+"expected": "后来我们在面馆吃了一碗牛肉面。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "後來我們在麵館吃了一碗牛肉麵。",
+"expected": "后来我们在面馆吃了一碗牛肉面。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你先把衣服晾干，再放进柜子里。",
+"expected": "你先把衣服晾干，再放进柜子里。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你先把衣服晾乾，再放進櫃子裡。",
+"expected": "你先把衣服晾乾，再放进柜子里。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这件事你别干涉，让他自己干。",
+"expected": "这件事你别干涉，让他自己干。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這件事你別干涉，讓他自己幹。",
+"expected": "这件事你别干涉，让他自己干。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "皇后在后宫里发了一顿脾气。",
+"expected": "皇后在后宫里发了一顿脾气。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "皇后在後宮裡發了一頓脾氣。",
+"expected": "皇后在后宫里发了一顿脾气。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "晚上一起去夜市吃东西吧？",
+"expected": "晚上一起去夜市吃东西吧？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "晚上一起去夜市吃東西吧？",
+"expected": "晚上一起去夜市吃东西吧？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们周末去台北看展览。",
+"expected": "我们周末去台北看展览。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們週末去台北看展覽。",
+"expected": "我们周末去台北看展览。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "外面在下雨，记得带伞。",
+"expected": "外面在下雨，记得带伞。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "外面在下雨，記得帶傘。",
+"expected": "外面在下雨，记得带伞。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他的发型看起来很干净。",
+"expected": "他的发型看起来很干净。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他的髮型看起來很乾淨。",
+"expected": "他的发型看起来很干净。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "冰箱里还有一些干面条和饼干。",
+"expected": "冰箱里还有一些干面条和饼干。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "冰箱裡還有一些乾麵條和餅乾。",
+"expected": "冰箱里还有一些干面条和饼干。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我刚才在出租车上睡着了。",
+"expected": "我刚才在出租车上睡着了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我剛才在計程車上睡著了。",
+"expected": "我刚才在计程车上睡著了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个周末我想在家里看视频。",
+"expected": "这个周末我想在家里看视频。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個週末我想在家裡看影片。",
+"expected": "这个周末我想在家里看影片。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "她在超市买了酸奶和土豆。",
+"expected": "她在超市买了酸奶和土豆。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "她在超市買了優格和馬鈴薯。",
+"expected": "她在超市买了优格和马铃薯。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们坐地铁去机场吧。",
+"expected": "我们坐地铁去机场吧。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們坐捷運去機場吧。",
+"expected": "我们坐捷运去机场吧。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你吃饭了没？我们在楼下等你。",
+"expected": "你吃饭了没？我们在楼下等你。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你吃飯了沒？我們在樓下等你。",
+"expected": "你吃饭了没？我们在楼下等你。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这家店的面包特别好吃。",
+"expected": "这家店的面包特别好吃。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這家店的麵包特別好吃。",
+"expected": "这家店的面包特别好吃。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "天气太干了，皮肤都发痒。",
+"expected": "天气太干了，皮肤都发痒。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "天氣太乾了，皮膚都發癢。",
+"expected": "天气太干了，皮肤都发痒。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他从里到外都很干净。",
+"expected": "他从里到外都很干净。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他從裡到外都很乾淨。",
+"expected": "他从里到外都很干净。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我先去冲个澡，等一下再聊。",
+"expected": "我先去冲个澡，等一下再聊。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我先去沖個澡，等一下再聊。",
+"expected": "我先去冲个澡，等一下再聊。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你的头发长了，该剪了。",
+"expected": "你的头发长了，该剪了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你的頭髮長了，該剪了。",
+"expected": "你的头发长了，该剪了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个台灯是在网上买的。",
+"expected": "这个台灯是在网上买的。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個檯燈是在網路上買的。",
+"expected": "这个台灯是在网路上买的。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在舞台上表演得很好。",
+"expected": "他在舞台上表演得很好。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们干杯，祝大家新年快乐！",
+"expected": "我们干杯，祝大家新年快乐！"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們乾杯，祝大家新年快樂！",
+"expected": "我们干杯，祝大家新年快乐！"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "前面那个十字路口往左转。",
+"expected": "前面那个十字路口往左转。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "前面那個十字路口往左轉。",
+"expected": "前面那个十字路口往左转。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在一百里外的地方工作。",
+"expected": "他在一百里外的地方工作。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的手机快没电了，借我充电器。",
+"expected": "我的手机快没电了，借我充电器。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的手機快沒電了，借我充電器。",
+"expected": "我的手机快没电了，借我充电器。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "先把垃圾拿出去，然后洗碗。",
+"expected": "先把垃圾拿出去，然后洗碗。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "先把垃圾拿出去，然後洗碗。",
+"expected": "先把垃圾拿出去，然后洗碗。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在微信上给你发了信息。",
+"expected": "我在微信上给你发了信息。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在微信上給你發了訊息。",
+"expected": "我在微信上给你发了讯息。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这里的面积有多大？",
+"expected": "这里的面积有多大？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這裡的面積有多大？",
+"expected": "这里的面积有多大？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他们在一楼的大厅里等着。",
+"expected": "他们在一楼的大厅里等着。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他們在一樓的大廳裡等著。",
+"expected": "他们在一楼的大厅里等著。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把头发扎起来了。",
+"expected": "我把头发扎起来了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把頭髮紮起來了。",
+"expected": "我把头发扎起来了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他是一个很能干的人。",
+"expected": "他是一个很能干的人。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他是一個很能幹的人。",
+"expected": "他是一个很能干的人。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个包裹里面有什么？",
+"expected": "这个包裹里面有什么？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個包裹裡面有什麼？",
+"expected": "这个包裹里面有什么？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "冷静一点，别发火。",
+"expected": "冷静一点，别发火。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "冷靜一點，別發火。",
+"expected": "冷静一点，别发火。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请先下载最新版本的软件。",
+"expected": "请先下载最新版本的软件。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請先下載最新版本的軟體。",
+"expected": "请先下载最新版本的软体。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个程序在后台运行，占用很多内存。",
+"expected": "这个程序在后台运行，占用很多内存。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個程式在背景執行，佔用很多記憶體。",
+"expected": "这个程式在背景执行，占用很多记忆体。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "网络不稳定，视频一直在缓冲。",
+"expected": "网络不稳定，视频一直在缓冲。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "網路不穩定，影片一直在緩衝。",
+"expected": "网路不稳定，影片一直在缓冲。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "打印机没有连接到电脑。",
+"expected": "打印机没有连接到电脑。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "印表機沒有連接到電腦。",
+"expected": "印表机没有连接到电脑。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请把文件发到我的邮箱。",
+"expected": "请把文件发到我的邮箱。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請把檔案發到我的信箱。",
+"expected": "请把档案发到我的信箱。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在服务器上部署了新的数据库。",
+"expected": "我在服务器上部署了新的数据库。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在伺服器上部署了新的資料庫。",
+"expected": "我在伺服器上部署了新的资料库。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个函数的返回值是一个字符串。",
+"expected": "这个函数的返回值是一个字符串。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個函式的回傳值是一個字串。",
+"expected": "这个函式的回传值是一个字串。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你可以用鼠标右键点击这个图标。",
+"expected": "你可以用鼠标右键点击这个图标。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你可以用滑鼠右鍵點擊這個圖示。",
+"expected": "你可以用滑鼠右键点击这个图示。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "硬盘空间不足，请删除一些文件。",
+"expected": "硬盘空间不足，请删除一些文件。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "硬碟空間不足，請刪除一些檔案。",
+"expected": "硬碟空间不足，请删除一些档案。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个应用程序支持蓝牙耳机。",
+"expected": "这个应用程序支持蓝牙耳机。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個應用程式支援藍牙耳機。",
+"expected": "这个应用程式支援蓝牙耳机。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "打开设置，然后找到隐私选项。",
+"expected": "打开设置，然后找到隐私选项。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "打開設定，然後找到隱私選項。",
+"expected": "打开设定，然后找到隐私选项。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们需要优化一下算法的性能。",
+"expected": "我们需要优化一下算法的性能。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們需要最佳化一下演算法的效能。",
+"expected": "我们需要最佳化一下演算法的效能。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "屏幕分辨率太低了。",
+"expected": "屏幕分辨率太低了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "螢幕解析度太低了。",
+"expected": "萤幕解析度太低了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他用笔记本电脑写代码。",
+"expected": "他用笔记本电脑写代码。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他用筆記型電腦寫程式碼。",
+"expected": "他用笔记型电脑写程式码。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请输入用户名和密码登录。",
+"expected": "请输入用户名和密码登录。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請輸入使用者名稱和密碼登入。",
+"expected": "请输入使用者名称和密码登入。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个接口返回的数据格式是 JSON。",
+"expected": "这个接口返回的数据格式是 JSON。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個介面回傳的資料格式是 JSON。",
+"expected": "这个介面回传的资料格式是 JSON。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把照片保存到云端了。",
+"expected": "我把照片保存到云端了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把照片儲存到雲端了。",
+"expected": "我把照片储存到云端了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "系统更新以后，手机变得很卡。",
+"expected": "系统更新以后，手机变得很卡。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "系統更新以後，手機變得很卡。",
+"expected": "系统更新以后，手机变得很卡。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这款芯片的功耗很低。",
+"expected": "这款芯片的功耗很低。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這款晶片的功耗很低。",
+"expected": "这款晶片的功耗很低。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请检查一下网络设置。",
+"expected": "请检查一下网络设置。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請檢查一下網路設定。",
+"expected": "请检查一下网路设定。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在写一个脚本自动备份文件夹。",
+"expected": "我在写一个脚本自动备份文件夹。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在寫一個腳本自動備份資料夾。",
+"expected": "我在写一个脚本自动备份资料夹。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "光标移到文本框里面。",
+"expected": "光标移到文本框里面。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "游標移到文字方塊裡面。",
+"expected": "游标移到文字方块里面。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个项目使用开源的框架。",
+"expected": "这个项目使用开源的框架。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個專案使用開源的框架。",
+"expected": "这个专案使用开源的框架。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "视频通话的时候声音有回声。",
+"expected": "视频通话的时候声音有回声。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "視訊通話的時候聲音有回音。",
+"expected": "视讯通话的时候声音有回音。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "信息安全非常重要。",
+"expected": "信息安全非常重要。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "資訊安全非常重要。",
+"expected": "资讯安全非常重要。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我收到了一条短信。",
+"expected": "我收到了一条短信。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我收到了一則簡訊。",
+"expected": "我收到了一则简讯。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "内存泄漏导致程序崩溃。",
+"expected": "内存泄漏导致程序崩溃。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "記憶體洩漏導致程式崩潰。",
+"expected": "记忆体泄漏导致程式崩溃。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "默认的字体有点小。",
+"expected": "默认的字体有点小。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "預設的字型有點小。",
+"expected": "预设的字型有点小。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在博客上发了一篇文章。",
+"expected": "他在博客上发了一篇文章。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在部落格上發了一篇文章。",
+"expected": "他在部落格上发了一篇文章。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把视频上传到网站了。",
+"expected": "我把视频上传到网站了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把影片上傳到網站了。",
+"expected": "我把影片上传到网站了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个软件的界面很简洁。",
+"expected": "这个软件的界面很简洁。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個軟體的介面很簡潔。",
+"expected": "这个软体的介面很简洁。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "您好，附件是本周的会议纪要，请查收。",
+"expected": "您好，附件是本周的会议纪要，请查收。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "您好，附件是本週的會議紀要，請查收。",
+"expected": "您好，附件是本周的会议纪要，请查收。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "关于下周的项目进度，我们需要开个会。",
+"expected": "关于下周的项目进度，我们需要开个会。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "關於下週的專案進度，我們需要開個會。",
+"expected": "关于下周的专案进度，我们需要开个会。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请在周五之前把报告发给我。",
+"expected": "请在周五之前把报告发给我。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請在週五之前把報告發給我。",
+"expected": "请在周五之前把报告发给我。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们的产品质量得到了客户的认可。",
+"expected": "我们的产品质量得到了客户的认可。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們的產品品質得到了客戶的認可。",
+"expected": "我们的产品品质得到了客户的认可。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "如有任何问题，请随时联系我。",
+"expected": "如有任何问题，请随时联系我。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "如有任何問題，請隨時聯絡我。",
+"expected": "如有任何问题，请随时联络我。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个方案的成本太高了。",
+"expected": "这个方案的成本太高了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個方案的成本太高了。",
+"expected": "这个方案的成本太高了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我已经把合同发给法务部门审核。",
+"expected": "我已经把合同发给法务部门审核。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我已經把合約發給法務部門審核。",
+"expected": "我已经把合约发给法务部门审核。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "明天上午十点在三楼会议室开会。",
+"expected": "明天上午十点在三楼会议室开会。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "明天上午十點在三樓會議室開會。",
+"expected": "明天上午十点在三楼会议室开会。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "感谢您的耐心等待。",
+"expected": "感谢您的耐心等待。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "感謝您的耐心等待。",
+"expected": "感谢您的耐心等待。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这次活动的预算还没有批下来。",
+"expected": "这次活动的预算还没有批下来。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這次活動的預算還沒有批下來。",
+"expected": "这次活动的预算还没有批下来。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请把发票寄到公司地址。",
+"expected": "请把发票寄到公司地址。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請把發票寄到公司地址。",
+"expected": "请把发票寄到公司地址。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们团队下个月要招聘两个工程师。",
+"expected": "我们团队下个月要招聘两个工程师。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們團隊下個月要招聘兩個工程師。",
+"expected": "我们团队下个月要招聘两个工程师。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他的发言很有说服力。",
+"expected": "他的发言很有说服力。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他的發言很有說服力。",
+"expected": "他的发言很有说服力。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "后天的航班延误了两个小时。",
+"expected": "后天的航班延误了两个小时。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "後天的航班延誤了兩個小時。",
+"expected": "后天的航班延误了两个小时。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请注意，系统将于今晚十二点进行维护。",
+"expected": "请注意，系统将于今晚十二点进行维护。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請注意，系統將於今晚十二點進行維護。",
+"expected": "请注意，系统将于今晚十二点进行维护。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个数据和上个季度相比增长了百分之二十。",
+"expected": "这个数据和上个季度相比增长了百分之二十。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個數據和上個季度相比成長了百分之二十。",
+"expected": "这个数据和上个季度相比成长了百分之二十。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在公司里负责市场营销。",
+"expected": "我在公司里负责市场营销。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在公司裡負責市場行銷。",
+"expected": "我在公司里负责市场行销。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "麻烦帮我打印两份文件。",
+"expected": "麻烦帮我打印两份文件。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "麻煩幫我列印兩份文件。",
+"expected": "麻烦帮我列印两份文件。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "下个星期我请假，工作交给小王。",
+"expected": "下个星期我请假，工作交给小王。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "下個星期我請假，工作交給小王。",
+"expected": "下个星期我请假，工作交给小王。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们的网站上线了，欢迎访问。",
+"expected": "我们的网站上线了，欢迎访问。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們的網站上線了，歡迎造訪。",
+"expected": "我们的网站上线了，欢迎造访。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这份简历的格式需要调整。",
+"expected": "这份简历的格式需要调整。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這份履歷的格式需要調整。",
+"expected": "这份履历的格式需要调整。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们要在台中开一家新的分店。",
+"expected": "我们要在台中开一家新的分店。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們要在台中開一家新的分店。",
+"expected": "我们要在台中开一家新的分店。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "会议的录音已经上传到共享文件夹。",
+"expected": "会议的录音已经上传到共享文件夹。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "會議的錄音已經上傳到共用資料夾。",
+"expected": "会议的录音已经上传到共用资料夹。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "新的政策从下个月一号开始执行。",
+"expected": "新的政策从下个月一号开始执行。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "新的政策從下個月一號開始執行。",
+"expected": "新的政策从下个月一号开始执行。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "发货以后我会通知你。",
+"expected": "发货以后我会通知你。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "出貨以後我會通知你。",
+"expected": "出货以后我会通知你。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这封邮件请抄送给项目经理。",
+"expected": "这封邮件请抄送给项目经理。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這封郵件請副本給專案經理。",
+"expected": "这封邮件请副本给专案经理。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我昨天在便利店买了一瓶矿泉水。",
+"expected": "我昨天在便利店买了一瓶矿泉水。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我昨天在便利商店買了一瓶礦泉水。",
+"expected": "我昨天在便利商店买了一瓶矿泉水。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这家餐厅的菜单上有很多素食。",
+"expected": "这家餐厅的菜单上有很多素食。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這家餐廳的菜單上有很多素食。",
+"expected": "这家餐厅的菜单上有很多素食。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们下个月要搬到新的公寓。",
+"expected": "我们下个月要搬到新的公寓。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們下個月要搬到新的公寓。",
+"expected": "我们下个月要搬到新的公寓。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "她的头发又黑又长。",
+"expected": "她的头发又黑又长。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "她的頭髮又黑又長。",
+"expected": "她的头发又黑又长。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "今天的天气预报说下午会有雷阵雨。",
+"expected": "今天的天气预报说下午会有雷阵雨。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "今天的天氣預報說下午會有雷陣雨。",
+"expected": "今天的天气预报说下午会有雷阵雨。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我想吃一碗热腾腾的拉面。",
+"expected": "我想吃一碗热腾腾的拉面。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我想吃一碗熱騰騰的拉麵。",
+"expected": "我想吃一碗热腾腾的拉面。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在里面等了半个小时。",
+"expected": "他在里面等了半个小时。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他在裡面等了半個小時。",
+"expected": "他在里面等了半个小时。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "把这些衣服拿去干洗吧。",
+"expected": "把这些衣服拿去干洗吧。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "把這些衣服拿去乾洗吧。",
+"expected": "把这些衣服拿去干洗吧。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你最近在干什么？",
+"expected": "你最近在干什么？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你最近在幹什麼？",
+"expected": "你最近在干什么？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "周末我们一起去爬山怎么样？",
+"expected": "周末我们一起去爬山怎么样？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "週末我們一起去爬山怎麼樣？",
+"expected": "周末我们一起去爬山怎么样？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "孩子们在公园里放风筝。",
+"expected": "孩子们在公园里放风筝。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "孩子們在公園裡放風箏。",
+"expected": "孩子们在公园里放风筝。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的钱包好像丢在出租车上了。",
+"expected": "我的钱包好像丢在出租车上了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的錢包好像丟在計程車上了。",
+"expected": "我的钱包好像丢在计程车上了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个台风明天会登陆。",
+"expected": "这个台风明天会登陆。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個颱風明天會登陸。",
+"expected": "这个台风明天会登陆。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "晚饭以后我们去散步。",
+"expected": "晚饭以后我们去散步。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "晚飯以後我們去散步。",
+"expected": "晚饭以后我们去散步。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你要不要喝杯咖啡？",
+"expected": "你要不要喝杯咖啡？"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把钥匙忘在家里了。",
+"expected": "我把钥匙忘在家里了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我把鑰匙忘在家裡了。",
+"expected": "我把钥匙忘在家里了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "她每天早上都去游泳。",
+"expected": "她每天早上都去游泳。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个面包店的蛋糕很有名。",
+"expected": "这个面包店的蛋糕很有名。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個麵包店的蛋糕很有名。",
+"expected": "这个面包店的蛋糕很有名。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的朋友后天要结婚了。",
+"expected": "我的朋友后天要结婚了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的朋友後天要結婚了。",
+"expected": "我的朋友后天要结婚了。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在等公交车，可能会晚到。",
+"expected": "我在等公交车，可能会晚到。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在等公車，可能會晚到。",
+"expected": "我在等公车，可能会晚到。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个周日是母亲节。",
+"expected": "这个周日是母亲节。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個週日是母親節。",
+"expected": "这个周日是母亲节。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的手机内存不够了，装不了新的应用。",
+"expected": "我的手机内存不够了，装不了新的应用。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的手機記憶體不夠了，裝不了新的應用程式。",
+"expected": "我的手机记忆体不够了，装不了新的应用程式。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请把这个视频转发给大家。",
+"expected": "请把这个视频转发给大家。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請把這個影片轉發給大家。",
+"expected": "请把这个影片转发给大家。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个网站的服务器经常宕机。",
+"expected": "这个网站的服务器经常宕机。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個網站的伺服器經常當機。",
+"expected": "这个网站的伺服器经常当机。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的笔记本电脑连不上无线网络。",
+"expected": "我的笔记本电脑连不上无线网络。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我的筆記型電腦連不上無線網路。",
+"expected": "我的笔记型电脑连不上无线网路。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你可以在设置里关闭通知。",
+"expected": "你可以在设置里关闭通知。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "你可以在設定裡關閉通知。",
+"expected": "你可以在设定里关闭通知。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个软件需要联网才能激活。",
+"expected": "这个软件需要联网才能激活。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個軟體需要連網才能啟用。",
+"expected": "这个软体需要连网才能启用。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们用数据库存储用户的信息。",
+"expected": "我们用数据库存储用户的信息。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們用資料庫儲存使用者的資訊。",
+"expected": "我们用资料库储存使用者的资讯。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个程序有一个内存泄漏的问题。",
+"expected": "这个程序有一个内存泄漏的问题。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個程式有一個記憶體洩漏的問題。",
+"expected": "这个程式有一个记忆体泄漏的问题。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请更新你的操作系统。",
+"expected": "请更新你的操作系统。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請更新你的作業系統。",
+"expected": "请更新你的作业系统。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "把文件复制到移动硬盘里。",
+"expected": "把文件复制到移动硬盘里。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "把檔案複製到行動硬碟裡。",
+"expected": "把档案复制到行动硬碟里。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这台打印机可以双面打印。",
+"expected": "这台打印机可以双面打印。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這台印表機可以雙面列印。",
+"expected": "这台印表机可以双面列印。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在视频会议里听不到你的声音。",
+"expected": "我在视频会议里听不到你的声音。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我在視訊會議裡聽不到你的聲音。",
+"expected": "我在视讯会议里听不到你的声音。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他发了一条信息说会晚点到。",
+"expected": "他发了一条信息说会晚点到。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "他發了一則訊息說會晚點到。",
+"expected": "他发了一则讯息说会晚点到。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个网页加载得很慢。",
+"expected": "这个网页加载得很慢。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個網頁載入得很慢。",
+"expected": "这个网页载入得很慢。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我用蓝牙把照片传到电脑上。",
+"expected": "我用蓝牙把照片传到电脑上。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我用藍牙把照片傳到電腦上。",
+"expected": "我用蓝牙把照片传到电脑上。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "新版本修复了几个漏洞。",
+"expected": "新版本修复了几个漏洞。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "新版本修復了幾個漏洞。",
+"expected": "新版本修复了几个漏洞。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个键盘的快捷键很好用。",
+"expected": "这个键盘的快捷键很好用。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個鍵盤的快捷鍵很好用。",
+"expected": "这个键盘的快捷键很好用。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "屏幕截图已经保存到相册。",
+"expected": "屏幕截图已经保存到相册。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "螢幕截圖已經儲存到相簿。",
+"expected": "萤幕截图已经储存到相簿。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个插件和浏览器不兼容。",
+"expected": "这个插件和浏览器不兼容。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個外掛和瀏覽器不相容。",
+"expected": "这个外挂和浏览器不相容。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们的网络带宽不够。",
+"expected": "我们的网络带宽不够。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們的網路頻寬不夠。",
+"expected": "我们的网路频宽不够。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请在短信里输入验证码。",
+"expected": "请在短信里输入验证码。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請在簡訊裡輸入驗證碼。",
+"expected": "请在简讯里输入验证码。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "附件里是这个月的销售报告。",
+"expected": "附件里是这个月的销售报告。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "附件裡是這個月的銷售報告。",
+"expected": "附件里是这个月的销售报告。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "麻烦您确认一下会议时间。",
+"expected": "麻烦您确认一下会议时间。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "麻煩您確認一下會議時間。",
+"expected": "麻烦您确认一下会议时间。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们会尽快处理您的订单。",
+"expected": "我们会尽快处理您的订单。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們會盡快處理您的訂單。",
+"expected": "我们会尽快处理您的订单。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "下周三下午两点开项目会议。",
+"expected": "下周三下午两点开项目会议。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "下週三下午兩點開專案會議。",
+"expected": "下周三下午两点开专案会议。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请把修改后的合同发给我。",
+"expected": "请把修改后的合同发给我。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請把修改後的合約發給我。",
+"expected": "请把修改后的合约发给我。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "客户对我们的服务很满意。",
+"expected": "客户对我们的服务很满意。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "客戶對我們的服務很滿意。",
+"expected": "客户对我们的服务很满意。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个季度的营收比去年高。",
+"expected": "这个季度的营收比去年高。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個季度的營收比去年高。",
+"expected": "这个季度的营收比去年高。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "如果有问题请随时联系我们的客服。",
+"expected": "如果有问题请随时联系我们的客服。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "如果有問題請隨時聯絡我們的客服。",
+"expected": "如果有问题请随时联络我们的客服。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我下周出差，回来以后再讨论。",
+"expected": "我下周出差，回来以后再讨论。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我下週出差，回來以後再討論。",
+"expected": "我下周出差，回来以后再讨论。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "谢谢您的反馈，我们会认真考虑。",
+"expected": "谢谢您的反馈，我们会认真考虑。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "謝謝您的回饋，我們會認真考慮。",
+"expected": "谢谢您的回馈，我们会认真考虑。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请准时参加明天的培训。",
+"expected": "请准时参加明天的培训。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請準時參加明天的培訓。",
+"expected": "请准时参加明天的培训。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这份文件需要经理签字。",
+"expected": "这份文件需要经理签字。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這份文件需要經理簽字。",
+"expected": "这份文件需要经理签字。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们的团队正在招人。",
+"expected": "我们的团队正在招人。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們的團隊正在招人。",
+"expected": "我们的团队正在招人。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "会议纪录已经发到大家的邮箱。",
+"expected": "会议纪录已经发到大家的邮箱。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "會議紀錄已經發到大家的信箱。",
+"expected": "会议纪录已经发到大家的信箱。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "报销单请在月底前提交。",
+"expected": "报销单请在月底前提交。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "報銷單請在月底前提交。",
+"expected": "报销单请在月底前提交。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这个价格已经包含了运费。",
+"expected": "这个价格已经包含了运费。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這個價格已經包含了運費。",
+"expected": "这个价格已经包含了运费。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请在系统里登记你的请假时间。",
+"expected": "请在系统里登记你的请假时间。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請在系統裡登記你的請假時間。",
+"expected": "请在系统里登记你的请假时间。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我们和这家公司签了三年的合作协议。",
+"expected": "我们和这家公司签了三年的合作协议。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "我們和這家公司簽了三年的合作協議。",
+"expected": "我们和这家公司签了三年的合作协议。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "面试安排在下周一上午。",
+"expected": "面试安排在下周一上午。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "面試安排在下週一上午。",
+"expected": "面试安排在下周一上午。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "请把发票抬头写成公司的名字。",
+"expected": "请把发票抬头写成公司的名字。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "請把發票抬頭寫成公司的名字。",
+"expected": "请把发票抬头写成公司的名字。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "总部在台北，分公司在高雄。",
+"expected": "总部在台北，分公司在高雄。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "總部在台北，分公司在高雄。",
+"expected": "总部在台北，分公司在高雄。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "这件事我们后面再跟进。",
+"expected": "这件事我们后面再跟进。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "這件事我們後面再跟進。",
+"expected": "这件事我们后面再跟进。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "明年的预算会比今年少一些。",
+"expected": "明年的预算会比今年少一些。"
+},
+{
+"target": "hans",
+"mode": "guarded",
+"input": "明年的預算會比今年少一些。",
+"expected": "明年的预算会比今年少一些。"
+}
+]
+}

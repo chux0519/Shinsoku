@@ -34,4 +34,5 @@ flutter:
   assets:
     - assets/app-icon.png
     - assets/smoke-ldc93s1.wav
+    - assets/zh_hant/
   uses-material-design: true
