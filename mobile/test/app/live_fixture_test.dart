@@ -74,4 +74,45 @@ void main() {
     await expectLater(pipeline.stop(_profile), throwsA(anything));
     await pipeline.dispose();
   });
+
+  // zh-hant-01 Z5: the tier-B scene's app part (ChineseOutputSceneTests) replays bailian_zh_scene with Chinese output
+  // set; the live words and the text follow test/fixtures/zh_hant/scene.json (the same strings the scene asserts).
+  final scene =
+      jsonDecode(File('test/fixtures/zh_hant/scene.json').readAsStringSync())
+          as Map<String, dynamic>;
+  test('bailian_zh_scene is the scene\'s events', () {
+    final fixture = LiveFixture.named('bailian_zh_scene')!;
+    expect(fixture.json['expected_final'], scene['spoken']);
+    final texts = [
+      for (final m in [...fixture.list('during'), ...fixture.list('on_finish')])
+        if ((m as Map)['payload']?['output']?['sentence'] != null)
+          m['payload']['output']['sentence']['text'] as String,
+    ];
+    expect(texts, [
+      for (final e in scene['events'] as List) (e as Map)['words'] as String,
+    ]);
+  });
+  for (final target in ['tw', 'hk']) {
+    test('bailian_zh_scene with Chinese output $target: live words and text '
+        'follow scene.json', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final expected = (scene['targets'] as Map)[target] as Map;
+      final pipeline = LiveFixturePipeline(
+        LiveFixture.named('bailian_zh_scene')!,
+        interval: const Duration(milliseconds: 1),
+        chineseOutput: target,
+      );
+      final shown = <String>[];
+      pipeline.live.addListener(() => shown.add(pipeline.live.value.text));
+      await pipeline.start();
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      final result = await pipeline.stop(_profile);
+      for (final s in (expected['steps'] as List).cast<Map>()) {
+        expect(shown, contains('${s['shown_committed']}${s['shown_pending']}'));
+      }
+      expect(shown.where((t) => RegExp('[这软视频头发觉]').hasMatch(t)), isEmpty);
+      expect(result.text, expected['final']);
+      await pipeline.dispose();
+    });
+  }
 }

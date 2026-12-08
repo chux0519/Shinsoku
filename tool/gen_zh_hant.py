@@ -243,6 +243,30 @@ def live_cases(ref, texts):
     return cases
 
 
+# zh-hant-01 Z5 tier-B scene: what the fake recognizer "hears" (keyboard `KeyboardSceneFake.zhEvents`, app streaming
+# fixture `bailian_zh_scene.json`), as provider events in order: ('partial', words) = the open sentence,
+# ('final', words) = a finished sentence appended to the committed text.
+SCENE_EVENTS = [('partial', '这个软件'), ('partial', '这个软件可以剪'), ('final', '这个软件可以剪视频。'),
+                ('partial', '我昨天去剪了头发，感觉'), ('final', '我昨天去剪了头发，感觉很好。')]
+
+
+def scene_case(ref):
+    raw = ''.join(w for k, w in SCENE_EVENTS if k == 'final')
+    out = {'events': [{'kind': k, 'words': w} for k, w in SCENE_EVENTS], 'spoken': raw, 'targets': {}}
+    for target in ['tw', 'hk']:
+        m, committed, steps = LiveMapper(ref, target), '', []
+        for kind, words in SCENE_EVENTS:
+            pending = words if kind == 'partial' else ''
+            if kind == 'final':
+                committed += words
+            c, p = m.map(committed, pending)
+            steps.append({'shown_committed': c, 'shown_pending': p})
+        c, p = m.map(committed, '')
+        assert c + p == ref.full(raw, target), target
+        out['targets'][target] = {'steps': steps, 'final': c + p}
+    return out
+
+
 def fixture_texts():
     texts = []
     for name in ['tw_cases.json', 'held_out.json']:
@@ -309,6 +333,12 @@ def main():
                                'a recording delivers (app and keyboard alike). Generated; do not edit.',
                 'cases': live_cases(ref, texts)}
         outputs[FIXTURES / 'live.json'] = json.dumps(live, ensure_ascii=False, indent=0) + '\n'
+        scene = {'description': 'Tier-B scene (zh-hant-01 Z5, KeyboardSceneTests/ChineseOutputSceneTests): the fake '
+                                 'recognizer\'s events (keyboard KeyboardSceneFake, app streaming fixture '
+                                 'bailian_zh_scene) and the converted live preview / delivered text per target, from '
+                                 'the reference LiveMapper. Generated; do not edit.',
+                  **scene_case(ref)}
+        outputs[FIXTURES / 'scene.json'] = json.dumps(scene, ensure_ascii=False, indent=1) + '\n'
         changed = [p for p, body in outputs.items() if not p.exists() or p.read_text(encoding='utf-8') != body]
         if args.check:
             for p in changed:

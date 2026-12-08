@@ -498,7 +498,12 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     final factory = widget.pipelineFactory;
     if (factory != null) return factory();
     final fixture = _liveFixture;
-    if (kDebugMode && fixture != null) return LiveFixturePipeline(fixture);
+    if (kDebugMode && fixture != null) {
+      return LiveFixturePipeline(
+        fixture,
+        chineseOutput: _providerSettings.chineseOutput,
+      );
+    }
     return MicrophonePipeline(
       settings: _providerSettings,
       recorder: _audioRecorder,

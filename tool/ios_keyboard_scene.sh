@@ -41,6 +41,8 @@ read -r -a SIGN_ARGS <<<"${SCENE_SIGN_ARGS:-$DEFAULT_SIGN_ARGS}"
 # SCENE_TEST=KeyboardSceneTests/InlineDictationSceneTests
 # polish-01 P4 (retired post-processing model: keyboard status, the flag, Settings warning, Browse):
 # SCENE_TEST=KeyboardSceneTests/PolishModelSceneTests
+# zh-hant-01 Z5 (Chinese output: keyboard live pane + insert in Taiwan and Hong Kong, the app's Record screen):
+# SCENE_TEST=KeyboardSceneTests/ChineseOutputSceneTests
 # (TEST_RUNNER_STORE_LOCALES limits the locales).
 SCENE_TEST=${SCENE_TEST:-KeyboardSceneTests/KeyboardSceneTests}
 # SCENE_STATUS_BAR=clean: 9:41, full bars, charged battery for the run (simctl status_bar override, cleared on exit).

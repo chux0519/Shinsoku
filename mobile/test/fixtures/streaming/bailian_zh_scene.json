@@ -1,0 +1,131 @@
+{
+ "description": "zh-hant-01 Z5 scene: Simplified words (软件 / 视频 / 头发) as Fun-ASR realtime events, same as test/fixtures/zh_hant/scene.json events; the last sentence ends after finish-task. expected_final = as recognized.",
+ "on_start": [
+  {
+   "header": {
+    "task_id": "example-task",
+    "event": "task-started",
+    "attributes": {}
+   },
+   "payload": {}
+  }
+ ],
+ "during": [
+  {
+   "header": {
+    "task_id": "example-task",
+    "event": "result-generated",
+    "attributes": {}
+   },
+   "payload": {
+    "output": {
+     "sentence": {
+      "begin_time": 1000,
+      "end_time": null,
+      "text": "这个软件",
+      "words": [],
+      "sentence_id": 1,
+      "sentence_end": false
+     }
+    },
+    "usage": null
+   }
+  },
+  {
+   "header": {
+    "task_id": "example-task",
+    "event": "result-generated",
+    "attributes": {}
+   },
+   "payload": {
+    "output": {
+     "sentence": {
+      "begin_time": 1000,
+      "end_time": null,
+      "text": "这个软件可以剪",
+      "words": [],
+      "sentence_id": 1,
+      "sentence_end": false
+     }
+    },
+    "usage": null
+   }
+  },
+  {
+   "header": {
+    "task_id": "example-task",
+    "event": "result-generated",
+    "attributes": {}
+   },
+   "payload": {
+    "output": {
+     "sentence": {
+      "begin_time": 1000,
+      "end_time": 1900,
+      "text": "这个软件可以剪视频。",
+      "words": [],
+      "sentence_id": 1,
+      "sentence_end": true
+     }
+    },
+    "usage": null
+   }
+  },
+  {
+   "header": {
+    "task_id": "example-task",
+    "event": "result-generated",
+    "attributes": {}
+   },
+   "payload": {
+    "output": {
+     "sentence": {
+      "begin_time": 2000,
+      "end_time": null,
+      "text": "我昨天去剪了头发，感觉",
+      "words": [],
+      "sentence_id": 2,
+      "sentence_end": false
+     }
+    },
+    "usage": null
+   }
+  }
+ ],
+ "on_finish": [
+  {
+   "header": {
+    "task_id": "example-task",
+    "event": "result-generated",
+    "attributes": {}
+   },
+   "payload": {
+    "output": {
+     "sentence": {
+      "begin_time": 2000,
+      "end_time": 2900,
+      "text": "我昨天去剪了头发，感觉很好。",
+      "words": [],
+      "sentence_id": 2,
+      "sentence_end": true
+     }
+    },
+    "usage": null
+   }
+  },
+  {
+   "header": {
+    "task_id": "example-task",
+    "event": "task-finished",
+    "attributes": {}
+   },
+   "payload": {
+    "output": {},
+    "usage": {
+     "duration": 3
+    }
+   }
+  }
+ ],
+ "expected_final": "这个软件可以剪视频。我昨天去剪了头发，感觉很好。"
+}
