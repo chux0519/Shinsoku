@@ -73,3 +73,14 @@ truncations, 0 globe problems), review_lint (R13 new), flutter analyze, test_dif
 2. LiveSceneTests: `SCENE runner: next keyboard via 'kb.globe'` and no "still selected" failure.
 3. ProfileKeyboardSceneTests: `SCENE profile names: …` with the Duo's names; `SCENE SKIP set-chat-automation`.
 4. ProfileIntentSceneTests: `SCENE SKIP profile-intent`, test skipped.
+
+## Round 2 (after tier B @ 96ed384)
+
+Tier B: product globe confirmed (Duo `shown=true … 466x678`, iPhone 17 `shown=false … 402x874`). Two harness fixes:
+1. `nextKeyboardButton` searched `buttons`; our globe is a `KeyboardKey` (XCUI type **Key**, `kb.globe`). Now
+   `descendants(matching: .any)` in the app and SpringBoard.
+2. ProfileKeyboard step 7 on Duo: with step 6 skipped, `leaveAddressBar` found no "Cancel" (Duo's editing bar has a
+   ✕ Close and covers the page with the start page), so the textarea went stale and `switchToShinsoku` tapped a
+   missing element. Now: Cancel / Close (en, zh); if the textarea is still not hittable, the scene page is reopened.
+   `switchToShinsoku` falls back to a fresh `field()` when the passed element is gone.
+Checks: scene `--build-only` (Xcode 27.2), review_lint.

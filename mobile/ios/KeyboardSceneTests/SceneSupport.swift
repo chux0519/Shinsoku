@@ -430,8 +430,11 @@ class SceneTestCase: XCTestCase {
             let globe = globeButton()
             if globe.exists {
                 globe.tap()
-            } else {
+            } else if target.exists {
                 target.tap()
+            } else if field().exists {
+                // duo-110: the element the caller passed can go stale (Safari rebuilt the page's tree).
+                field().tap()
             }
         }
         require(recordKey(), step, timeout: 3)
@@ -486,9 +489,10 @@ class SceneTestCase: XCTestCase {
     func nextKeyboardButton(in app: XCUIApplication) -> XCUIElement {
         let predicate = NSPredicate(format: "identifier == 'kb.globe' OR label IN[c] %@ OR identifier IN[c] %@",
                                     L.nextKeyboard, L.nextKeyboard)
-        let inApp = app.buttons.matching(predicate).firstMatch
+        // Our globe is a KeyboardKey (XCUI type Key, not Button): search every element type.
+        let inApp = app.descendants(matching: .any).matching(predicate).firstMatch
         if inApp.exists { return inApp }
-        let inSpringBoard = springboard.buttons.matching(predicate).firstMatch
+        let inSpringBoard = springboard.descendants(matching: .any).matching(predicate).firstMatch
         return inSpringBoard.exists ? inSpringBoard : inApp
     }
 

@@ -49,7 +49,7 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
     private static let fieldRulesURL = appURL("settings/field-rules")
     private static let noRule = "None"
     private static let lockedStatus = "Turn on Full Access to switch profiles"
-    private static let cancel = ["Cancel", "取消"]
+    private static let cancel = ["Cancel", "取消", "Close", "关闭"]
 
     func testProfileKeyboardScene() throws {
         // 0. Keyboard added, Full Access on (idempotent).
@@ -269,12 +269,18 @@ final class ProfileKeyboardSceneTests: SceneTestCase {
         (element.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
     }
 
-    /// Ends address-bar editing (Cancel), so the page's textarea is reachable again.
+    /// Ends address-bar editing (Cancel, or the ✕ Close button iOS 27 shows on iPhone Duo), so the page's textarea
+    /// is reachable again. duo-110: on the Duo the editing bar covers the page with Safari's start page and has no
+    /// "Cancel"; if the textarea is still not hittable, the scene page is opened again.
     private func leaveAddressBar() {
         let cancel = safari.buttons.matching(labelEquals: Self.cancel).firstMatch
         if cancel.waitForExistence(timeout: 2) {
             cancel.tap()
         }
+        if waitUntil(timeout: 2, { self.field().exists && self.field().isHittable }) { return }
+        print("SCENE leave-address-bar: textarea not hittable after Cancel/Close, reopening the scene page")
+        safari.open(URL(string: Self.pageURLString)!)
+        _ = waitUntil(timeout: 10) { self.field().exists && self.field().isHittable }
     }
 
     // MARK: Elements
