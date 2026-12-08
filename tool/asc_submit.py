@@ -32,7 +32,10 @@ Why Full Access (RequestsOpenAccess):
    (getUserMedia) under the Shinsoku app's microphone permission. The page is a local HTML string, every other
    navigation is cancelled, and it loads nothing from the internet.
 2. Network. While the user dictates, the keyboard sends the audio straight to the speech provider the user set
-   up (Soniox or Bailian, with the user's own key) and the recognized text to the user's text-polishing service.
+   up (Soniox or Bailian, with the user's own key) and the recognized text to the
+   text post-processing service the user set up (Settings > Post-processing: any OpenAI-compatible service, with the user's own
+   key; Bailian by default). The keyboard never reaches a server on the local network; local network access is only for the Desktop feature or a post-processing server the user
+   sets up in the app (Settings > Post-processing), never used otherwise.
    Alternatively, iOS on-device recognition (no network) is used; it is also the automatic offline path.
    Nothing is sent to us: there is no Shinsoku server, no account and no analytics. Nothing is sent when the
    user is not dictating.

@@ -40,6 +40,8 @@ description: |
   Los idiomas que se reconocen dependen del proveedor. Soniox reconoce decenas de idiomas, entre ellos español, inglés, chino, japonés, coreano, alemán, francés, portugués e italiano.
 whats_new: |
   Dicta directamente en el teclado, sin cambiar a la app.
+  Elige tu propio proveedor y modelo de posprocesado (cualquier API compatible con OpenAI).
+  Un diseño de teclado más ligero.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
   record-live: "Tus palabras aparecen en directo"
