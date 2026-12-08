@@ -2,66 +2,66 @@
   "sourceLanguage" : "en",
   "strings" : {
     "NSLocalNetworkUsageDescription" : {
-      "comment" : "Permission prompt: local network (Nearby desktop)",
+      "comment" : "Permission prompt: local network (Nearby desktop, a post-processing server on the LAN such as Ollama)",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku verwendet dein lokales Netzwerk, um deinen Shinsoku-Computer zu finden und sich mit ihm zu verbinden."
+            "value" : "Shinsoku verwendet dein lokales Netzwerk, um deinen Shinsoku-Computer zu finden und sich mit ihm zu verbinden, und um einen Nachbearbeitungsserver in deinem Netzwerk zu erreichen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku uses your local network to find and connect to your Shinsoku desktop."
+            "value" : "Shinsoku uses your local network to find and connect to your Shinsoku desktop, and to reach a post-processing server you set up on your network."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku usa tu red local para encontrar tu ordenador con Shinsoku y conectarse a él."
+            "value" : "Shinsoku usa tu red local para encontrar tu ordenador con Shinsoku y conectarse a él, y para llegar a un servidor de posprocesado que configures en tu red."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku utilise votre réseau local pour trouver votre ordinateur Shinsoku et s’y connecter."
+            "value" : "Shinsoku utilise votre réseau local pour trouver votre ordinateur Shinsoku et s’y connecter, et pour joindre un serveur de post-traitement configuré sur votre réseau."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku usa la rete locale per trovare il tuo computer con Shinsoku e connettersi."
+            "value" : "Shinsoku usa la rete locale per trovare il tuo computer con Shinsoku e connettersi, e per raggiungere un server di post-elaborazione configurato nella tua rete."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsokuはローカルネットワークを使って、お使いのShinsokuデスクトップを探して接続します。"
+            "value" : "Shinsokuはローカルネットワークを使って、お使いのShinsokuデスクトップを探して接続し、ネットワーク上に設定した後処理サーバーに接続します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku는 로컬 네트워크를 사용해 Shinsoku 데스크톱을 찾고 연결해요."
+            "value" : "Shinsoku는 로컬 네트워크를 사용해 Shinsoku 데스크톱을 찾고 연결하며, 네트워크에 설정한 후처리 서버에 연결해요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Shinsoku usa sua rede local para encontrar e se conectar ao seu computador com Shinsoku."
+            "value" : "O Shinsoku usa sua rede local para encontrar e se conectar ao seu computador com Shinsoku e para acessar um servidor de pós-processamento configurado na sua rede."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 使用本地网络查找并连接你的 Shinsoku 电脑。"
+            "value" : "Shinsoku 使用本地网络查找并连接你的 Shinsoku 电脑，以及连接你在网络中设置的后处理服务器。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 會使用區域網路尋找並連線到你的 Shinsoku 電腦。"
+            "value" : "Shinsoku 會使用區域網路尋找並連線到你的 Shinsoku 電腦，以及你在網路上設定的後處理伺服器。"
           }
         }
       }
@@ -72,61 +72,61 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku nimmt deine Stimme beim Diktieren auf und sendet sie an den gewählten Spracherkennungsdienst oder an deinen gekoppelten Computer."
+            "value" : "Shinsoku nimmt deine Stimme beim Diktieren auf und sendet sie an den gewählten Spracherkennungsdienst oder an deinen gekoppelten Computer oder erkennt sie auf diesem iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku records your voice while you dictate and sends it to the speech provider you chose, or to your paired computer."
+            "value" : "Shinsoku records your voice while you dictate and sends it to the speech provider you chose or to your paired computer, or recognizes it on this iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku graba tu voz mientras dictas y la envía al proveedor de voz que elegiste o a tu ordenador vinculado."
+            "value" : "Shinsoku graba tu voz mientras dictas y la envía al proveedor de voz que elegiste o a tu ordenador vinculado, o la reconoce en este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku enregistre votre voix pendant la dictée et l’envoie au service de reconnaissance vocale choisi ou à votre ordinateur jumelé."
+            "value" : "Shinsoku enregistre votre voix pendant la dictée et l’envoie au service de reconnaissance vocale choisi ou à votre ordinateur jumelé, ou la reconnaît sur cet iPhone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku registra la tua voce mentre detti e la invia al servizio vocale scelto o al tuo computer abbinato."
+            "value" : "Shinsoku registra la tua voce mentre detti e la invia al servizio vocale scelto o al tuo computer abbinato, oppure la riconosce su questo iPhone."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "音声入力の間、Shinsokuはマイクで録音し、選んだ音声認識サービスまたはペアリングしたデスクトップに送ります。"
+            "value" : "音声入力の間、Shinsokuはマイクで録音し、選んだ音声認識サービスまたはペアリングしたデスクトップに送るか、このiPhone上で認識します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku는 받아쓰는 동안 음성을 녹음해 선택한 음성 인식 서비스나 페어링한 데스크톱으로 보내요."
+            "value" : "Shinsoku는 받아쓰는 동안 음성을 녹음해 선택한 음성 인식 서비스나 페어링한 데스크톱으로 보내거나, 이 iPhone에서 인식해요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Shinsoku grava sua voz enquanto você dita e a envia ao provedor de voz escolhido ou ao seu computador pareado."
+            "value" : "O Shinsoku grava sua voz enquanto você dita e a envia ao provedor de voz escolhido ou ao seu computador pareado, ou a reconhece neste iPhone."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 在你听写时录音，并发送到你选择的语音识别服务或已配对的电脑。"
+            "value" : "Shinsoku 在你听写时录音，并发送到你选择的语音识别服务或已配对的电脑，或直接在这台 iPhone 上识别。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shinsoku 會在你聽寫時錄音，並傳送到你選擇的語音辨識服務或已配對的電腦。"
+            "value" : "Shinsoku 會在你聽寫時錄音，並傳送到你選擇的語音辨識服務或已配對的電腦，或直接在這支 iPhone 上辨識。"
           }
         }
       }

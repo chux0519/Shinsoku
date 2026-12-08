@@ -1,3 +1,4 @@
+import AVFoundation
 import Flutter
 import OSLog
 import Security
@@ -116,7 +117,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
   /// user's own pasting. The keyboard never reads the clipboard (iOS paste privacy redacts it there).
   /// Logs never contain the text, only its length.
   static func publishLatestText(_ text: String) {
-    guard let shared = UserDefaults(suiteName: appGroup) else {
+    guard let shared = ProfileGroup.defaults else {
       log.error("publish: UserDefaults(suiteName: \(appGroup, privacy: .public)) is nil")
       return
     }
@@ -154,7 +155,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       scene args: count=\(arguments.count) reset=\(reset ?? "nil", privacy: .public) \
       seedLength=\(seed?.count ?? -1)
       """)
-    if reset == "YES", let shared = UserDefaults(suiteName: appGroup) {
+    if reset == "YES", let shared = ProfileGroup.defaults {
       for key in ["latestText", "latestId", "latestAt", "lastInsertedId"] {
         shared.removeObject(forKey: key)
       }
@@ -169,6 +170,86 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     if value(after: "-ShinsokuSceneResetProfiles") == "YES" {
       resetStoredProfiles()
     }
+    applySceneKeyboardArguments(
+      fake: value(after: "-ShinsokuSceneKeyboardFake"),
+      recordInKeyboard: value(after: "-ShinsokuSceneRecordInKeyboard")
+    )
+    applyScenePolishArguments(
+      fakePolish: value(after: "-ShinsokuSceneKeyboardFakePolish"),
+      model: value(after: "-ShinsokuScenePolishModel")
+    )
+  }
+
+  /// kb-inline-01 K7s scene hooks: `-ShinsokuSceneKeyboardFake on|off` sets / removes the App Group bool
+  /// `scene.keyboardFake`; the Debug keyboard then records with a fake microphone and a scripted backend
+  /// (`KeyboardSceneFake`, compiled only with SHINSOKU_SCENE_HOOKS). `-ShinsokuSceneRecordInKeyboard YES|NO|reset`
+  /// writes the kill switch `kb.recordInKeyboard` (reset = removed = on), as Settings › Keyboard would.
+  private static func applySceneKeyboardArguments(fake: String?, recordInKeyboard: String?) {
+    guard fake != nil || recordInKeyboard != nil else { return }
+    guard let shared = ProfileGroup.defaults else {
+      log.error("scene keyboard args: App Group unavailable")
+      return
+    }
+    switch fake {
+    case "on": shared.set(true, forKey: "scene.keyboardFake")
+    case "off": shared.removeObject(forKey: "scene.keyboardFake")
+    default: break
+    }
+    switch recordInKeyboard {
+    case "YES": shared.set(true, forKey: recordInKeyboardKey)
+    case "NO": shared.set(false, forKey: recordInKeyboardKey)
+    case "reset": shared.removeObject(forKey: recordInKeyboardKey)
+    default: break
+    }
+    let synced = shared.synchronize()
+    log.notice(
+      "scene keyboard: fake=\(fake ?? "-", privacy: .public) recordInKeyboard=\(recordInKeyboard ?? "-", privacy: .public) synchronize=\(synced)"
+    )
+  }
+
+  /// polish-01 P4 scene hooks: `-ShinsokuSceneKeyboardFakePolish model_unavailable|reset` sets / removes the App
+  /// Group string `scene.keyboardFakePolish` (the Debug keyboard's fake polish then fails as a retired model);
+  /// `-ShinsokuScenePolishModel <id>|reset` writes the post-processing model `provider_settings.polishModel` into the
+  /// shared keychain group (pinned, M14) as Settings would, or removes it together with the keyboard's flag
+  /// `provider_settings.polishModelUnavailable`. Never touches a key.
+  private static func applyScenePolishArguments(fakePolish: String?, model: String?) {
+    if let fakePolish, let shared = ProfileGroup.defaults {
+      if fakePolish == "reset" {
+        shared.removeObject(forKey: "scene.keyboardFakePolish")
+      } else {
+        shared.set(fakePolish, forKey: "scene.keyboardFakePolish")
+      }
+      log.notice("scene fake polish: \(fakePolish, privacy: .public) synchronize=\(shared.synchronize())")
+    }
+    guard let model else { return }
+    guard let group = KeychainGroupChannel.groups()?["shared"] else {
+      log.error("scene polish model: no shared keychain group in this build")
+      return
+    }
+    func item(_ account: String) -> [CFString: Any] {
+      [
+        kSecClass: kSecClassGenericPassword,
+        kSecAttrService: "flutter_secure_storage_service",
+        kSecAttrAccount: account,
+        kSecAttrAccessGroup: group,
+      ]
+    }
+    if model == "reset" {
+      let a = SecItemDelete(item("provider_settings.polishModel") as CFDictionary)
+      let b = SecItemDelete(item("provider_settings.polishModelUnavailable") as CFDictionary)
+      log.notice("scene polish model reset: status=\(a) flag=\(b)")
+      return
+    }
+    let data = Data(model.utf8)
+    var status = SecItemUpdate(item("provider_settings.polishModel") as CFDictionary,
+                               [kSecValueData: data] as CFDictionary)
+    if status == errSecItemNotFound {
+      var add = item("provider_settings.polishModel")
+      add[kSecValueData] = data
+      add[kSecAttrAccessible] = kSecAttrAccessibleWhenUnlocked
+      status = SecItemAdd(add as CFDictionary, nil)
+    }
+    log.notice("scene polish model: \(model, privacy: .public) status=\(status)")
   }
 
   /// release-01 R3 scene hook: `-ShinsokuSceneResetProfiles YES` deletes Dart's stored profile list
@@ -209,6 +290,12 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     // pricing-01: Shinsoku Pro. The transaction listener starts at launch so no update is missed, and the
     // App Group mirror `pro.v1` is reconciled for the keyboard and the intents (E1–E4).
     ProStore.shared.start()
+    // kb-inline-01 K5b: the keyboard's KB1 gate reads whether the app may use the mic (`kb.micDenied`). Written at
+    // launch and whenever the app becomes active (a permission prompt or a change in Settings ends that way).
+    MicPermissionMirror.write()
+    NotificationCenter.default.addObserver(
+      forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+    ) { _ in MicPermissionMirror.write() }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -216,6 +303,9 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerChannels(engineBridge.pluginRegistry)
   }
+
+  /// App Group key of "Record inside the keyboard" (`KeyboardRecordSettings.recordInKeyboardKey` in the keyboard).
+  static let recordInKeyboardKey = "kb.recordInKeyboard"
 
   /// The one place where Shinsoku's own platform channels are registered: keyboard bridge, profiles
   /// (profile-01), store (pricing-01), deep links, division regions (U4). Add new channels here.
@@ -247,6 +337,18 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
         }
         AppDelegate.publishLatestText(text)
         result(nil)
+      case "recordInKeyboard":
+        // kb-inline-01 K5a kill switch; the keyboard reads the same App Group key (KeyboardRecordSettings).
+        result(ProfileGroup.defaults?.object(forKey: AppDelegate.recordInKeyboardKey) as? Bool)
+      case "setRecordInKeyboard":
+        guard let value = (call.arguments as? [String: Any])?["value"] as? Bool, let shared = ProfileGroup.defaults
+        else {
+          result(FlutterError(code: "invalid-arguments", message: "Missing value or App Group.", details: nil))
+          return
+        }
+        shared.set(value, forKey: AppDelegate.recordInKeyboardKey)
+        Self.log.notice("recordInKeyboard=\(value, privacy: .public)")
+        result(nil)
 #if DEBUG
       case "sceneLiveFixture":
         // live-01 T3 scene hook (Debug builds only): `-ShinsokuSceneLiveFixture <name>` makes recordings
@@ -269,7 +371,11 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     }
 
     ProfileGroupChannel.register(messenger: messenger)
+    // kb-inline-01 K4: the keyboard's recovery journals (Record screen's "Recovered" card).
+    RecoveryJournalChannel.register(messenger: messenger)
+    OnDeviceSpeechChannel.register(messenger: messenger)
     ProStore.shared.register(messenger: messenger)
+    KeychainGroupChannel.register(messenger: messenger)
 
     let router = DeepLinkRouter(messenger: messenger)
     registrar.addSceneDelegate(router)
@@ -320,12 +426,13 @@ final class DivisionRegionHook: NSObject, FlutterSceneLifeCycleDelegate {
   }
 }
 
-/// `shinsoku://` links → Dart over `net.potafree.shinsoku/deep_link`, same protocol as before the scene
-/// migration: Dart calls `consumeInitialURL` for the launch link; the host also invokes `openURL` (after
+/// App links (`<scheme>://`, scheme per flavor: `ProfileGroup.urlScheme`) → Dart over `net.potafree.shinsoku/deep_link`,
+/// same protocol as before the scene migration: Dart calls `consumeInitialURL` for the launch link and `scheme`
+/// for the expected scheme; the host also invokes `openURL` (after
 /// 0.4 s on a cold launch; immediately plus one retry after 0.4 s while running, until Dart consumed it).
 /// Returning true keeps Flutter's own deep-link routing out of these links, as before.
 final class DeepLinkRouter: NSObject, FlutterSceneLifeCycleDelegate {
-  private static let scheme = "shinsoku"
+  private static let scheme = ProfileGroup.urlScheme
   private let channel: FlutterMethodChannel
   private var pendingDeepLink: String?
 
@@ -337,6 +444,8 @@ final class DeepLinkRouter: NSObject, FlutterSceneLifeCycleDelegate {
       case "consumeInitialURL":
         result(self?.pendingDeepLink)
         self?.pendingDeepLink = nil
+      case "scheme":
+        result(Self.scheme.isEmpty ? nil : Self.scheme)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -378,7 +487,7 @@ final class DeepLinkRouter: NSObject, FlutterSceneLifeCycleDelegate {
   }
 
   private static func shinsokuURL(in contexts: Set<UIOpenURLContext>) -> URL? {
-    contexts.first { $0.url.scheme == scheme }?.url
+    contexts.first { !scheme.isEmpty && $0.url.scheme == scheme }?.url
   }
 }
 
@@ -441,5 +550,94 @@ enum ProfileGroupChannel {
         result(FlutterMethodNotImplemented)
       }
     }
+  }
+}
+
+/// kb-inline-01 K2: the full keychain access-group names for Dart (`shared_keychain.dart`), from Info.plist
+/// (`$(AppIdentifierPrefix)` expanded at build time). `shared` is listed by the app and the keyboard; `legacy` is
+/// the app's own group, where items without a group were written before K2 (`<team>.<bundle id>`); per flavor,
+/// shared = legacy + `.shared` (mobile/ios/Flavor.xcconfig). Returns nil when a name was not expanded or the two
+/// disagree, so Dart leaves every item where it is.
+enum KeychainGroupChannel {
+  static let channelName = "net.potafree.shinsoku/keychain"
+
+  static func groups(_ info: [String: Any]? = Bundle.main.infoDictionary) -> [String: String]? {
+    guard
+      let shared = info?["ShinsokuKeychainGroup"] as? String,
+      let legacy = info?["ShinsokuKeychainLegacyGroup"] as? String,
+      isTeamPrefixed(legacy), shared == legacy + ".shared"
+    else { return nil }
+    return ["shared": shared, "legacy": legacy]
+  }
+
+  /// `<10-character team id>.<bundle id>` with the team prefix expanded (both flavors: Flavor.xcconfig).
+  static func isTeamPrefixed(_ group: String) -> Bool {
+    group.range(of: #"^[A-Z0-9]{10}\.[A-Za-z0-9][A-Za-z0-9.-]*$"#, options: .regularExpression) != nil
+  }
+
+  static func register(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "groups":
+        #if DEBUG
+          // K2 upgrade check on one dev install: launched with `-ShinsokuKeychainPreK2` the app behaves as before
+          // K2 (no groups → Dart reads and writes ungrouped); the next normal launch migrates.
+          if ProcessInfo.processInfo.arguments.contains("-ShinsokuKeychainPreK2") {
+            result(nil)
+            return
+          }
+        #endif
+        result(groups())
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+}
+
+/// kb-inline-01 K5b: mirrors the app's microphone permission into the App Group for the keyboard's KB1 gate
+/// (`KeyboardRecordSettings.micDeniedKey`): denied → true (the Record key shows "Open Shinsoku · to allow the mic"),
+/// granted → false, not asked yet → removed (unknown counts as allowed; the page then reports `NotAllowedError`).
+enum MicPermissionMirror {
+  static let key = "kb.micDenied"
+  private static let log = Logger(subsystem: "net.potafree.shinsoku.app", category: "keyboard")
+
+  enum Permission { case granted, denied, undetermined }
+
+  /// The App Group value for a permission; nil = remove the key.
+  static func value(_ permission: Permission) -> Bool? {
+    switch permission {
+    case .granted: return false
+    case .denied: return true
+    case .undetermined: return nil
+    }
+  }
+
+  static var current: Permission {
+    if #available(iOS 17.0, *) {
+      switch AVAudioApplication.shared.recordPermission {
+      case .granted: return .granted
+      case .denied: return .denied
+      default: return .undetermined
+      }
+    }
+    switch AVAudioSession.sharedInstance().recordPermission {
+    case .granted: return .granted
+    case .denied: return .denied
+    default: return .undetermined
+    }
+  }
+
+  static func write(_ permission: Permission = current, to shared: UserDefaults? = ProfileGroup.defaults) {
+    guard let shared else { return }
+    if let denied = value(permission) {
+      guard shared.object(forKey: key) as? Bool != denied else { return }
+      shared.set(denied, forKey: key)
+    } else {
+      guard shared.object(forKey: key) != nil else { return }
+      shared.removeObject(forKey: key)
+    }
+    log.notice("micDenied=\(value(permission).map(String.init) ?? "unknown", privacy: .public)")
   }
 }

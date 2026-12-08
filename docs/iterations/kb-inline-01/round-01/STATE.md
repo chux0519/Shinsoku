@@ -34,3 +34,12 @@
   ProfileIntentSceneTests — all light + dark, no keyboard crash reports. Evidence: build/ui-review/kb-inline-01/round-01/sim-final/.
   #86 merged into int. No workers, no extra worktrees, no simulator booted.
 - Remaining: K7 on a physical iPhone (user, deferred; list above), then merge int → main with the user's OK.
+- 2026-12-06 21:54: TestFlight 1.1.0 (24) uploaded from kb-tf-24 (= kb-inline-01-int + main, 0952a2e), M06 clean, delivery 2425aecd-0994-4b59-a527-af171fd7b3f3. Installing it over the App Store 1.0.0 runs the K2 key migration on the user's phone (= K2 upgrade check).
+- 2026-12-07 14:56: TestFlight 1.1.0 (25) uploaded from kb-tf-25 (= kb-inline-01-int @ 709d6a8 + version bump), M06 clean, delivery 8c6cc498-8e3e-4beb-a3d8-cf1c71effa4c. Adds kb-visual-01 (direction A) and polish-01.
+- 2026-12-08: user asked to submit 1.1.0 for review (and OK'd all translations as written). Tier C on int @ 9dfdeda:
+  iPhone 17 iOS 27.2 — Keyboard, InlineDictation, Live, ProfileKeyboard, ProfileIntent, PolishModel scenes all pass
+  (light + dark). iPhone Duo iOS 27.1 (unfolded) — Keyboard, InlineDictation, PolishModel pass after the Duo
+  Settings-scroll fix (#109); Live / ProfileKeyboard / ProfileIntent fail in the harness or the simulator
+  environment (no Shortcuts app), product correct in screenshots → #110. Duo folded = RenderChecks (tier A).
+  Evidence: build/ui-review/kb-inline-01/round-02/tierc{,-r2}/ (main checkout). Release text #108, site #11 merged.
+  Next: int → main, store metadata push, site deploy (user runs, tool refused), submit build 25.

@@ -2,7 +2,7 @@
 name: "Shinsoku"
 subtitle: "AI 語音輸入鍵盤，說完就成文字"
 promotional_text: |
-  在任何 App 裡快速、準確地用語音打字。使用你自己的 Soniox 或 Bailian API 金鑰，依用量直接付費給服務商；Pro 一次買斷，沒有訂閱。
+  在任何 App 裡，直接在鍵盤上語音輸入。使用你自己的 Soniox 或 Bailian API 金鑰，依用量直接付費給服務商；Pro 一次買斷，沒有訂閱。
 keywords: "聽寫,語音轉文字,轉錄,打字,錄音轉文字,翻譯,潤飾,筆記,輸入法,口述,速記"
 description: |
   開口說話，Shinsoku 就把你的聲音變成整齊的文字，直接用在你正在輸入的 App 裡。
@@ -14,7 +14,7 @@ description: |
 
   免費功能
   • 邊說邊出字，說完可直接在原處修改
-  • 適用於所有 App 的鍵盤：點一下「錄音」，說話，然後插入文字
+  • 適用於所有 App 的鍵盤：直接在鍵盤裡語音輸入，不必切換到 Shinsoku
   • 內建模式的 AI 後處理：聽寫、聊天、檢查，以及翻譯成英文
   • 在 App 裡或直接在鍵盤上切換模式
   • 草稿：每次錄音都會保留，隨時可編輯或拷貝
@@ -30,7 +30,7 @@ description: |
   • 不需帳號，沒有廣告，沒有數據分析
   • 音訊和文字從你的 iPhone 直接傳送到你選擇的服務商，使用的是你的金鑰
   • API 金鑰只儲存在你的裝置上（iOS 鑰匙圈）
-  • 鍵盤不會透過網路傳送任何內容；「完整取用」只用來讀取你在 Shinsoku 裡說出的文字
+  • 在鍵盤裡直接語音輸入需要「完整取用」。只在你說話時，音訊直接傳送到你選擇的語音辨識服務，文字直接傳送到你選擇的 AI 服務（在 iPhone 上辨識則不連網）；不會傳送給 Potafree。沒說完的內容會保留在你的 iPhone 上，直到你插入或放棄。可以在設定中關閉，關閉後鍵盤會改為開啟 App
 
   開始使用
   1. 在 Soniox 或 Bailian 建立 API 金鑰，並在 Shinsoku 的設定中加入。
@@ -39,7 +39,9 @@ description: |
 
   能辨識哪些語言取決於你的服務商。Soniox 支援數十種語言，包括中文、英文、日文、韓文、德文、法文、西班牙文、葡萄牙文和義大利文。
 whats_new: |
-  Shinsoku 的第一個 iPhone 版本。
+  可直接在鍵盤裡語音輸入，不必切換到 App。
+  可自選後處理服務商和模型（任何相容 OpenAI 的 API）。
+  鍵盤外觀更輕盈。
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
   record-live: "邊說邊出字"

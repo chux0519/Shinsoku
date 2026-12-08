@@ -44,20 +44,33 @@
 			<string>net.potafree.shinsoku</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>shinsoku</string>
+				<string>$(SHINSOKU_URL_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
+	<key>ShinsokuAppGroup</key>
+	<string>$(SHINSOKU_APP_GROUP)</string>
+	<key>ShinsokuKeychainGroup</key>
+	<string>$(SHINSOKU_KEYCHAIN_GROUP)</string>
+	<key>ShinsokuURLScheme</key>
+	<string>$(SHINSOKU_URL_SCHEME)</string>
+	<key>ShinsokuKeychainLegacyGroup</key>
+	<string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Shinsoku records your voice while you dictate and sends it to the speech provider you chose, or to your paired computer.</string>
+	<string>Shinsoku records your voice while you dictate and sends it to the speech provider you chose or to your paired computer, or recognizes it on this iPhone.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Shinsoku uses your local network to find and connect to your Shinsoku desktop.</string>
+	<string>Shinsoku uses your local network to find and connect to your Shinsoku desktop, and to reach a post-processing server you set up on your network.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_shinsoku-mic._tcp</string>
 	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UILaunchStoryboardName</key>

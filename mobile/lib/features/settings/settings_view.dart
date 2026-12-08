@@ -1,14 +1,21 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
+import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
+import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
+import 'package:shinsoku_mobile/features/settings/record_in_keyboard_row.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
+import 'package:shinsoku_mobile/services/polish_models.dart';
 import 'package:shinsoku_mobile/services/pro_entitlement.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
+import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
@@ -31,6 +38,12 @@ class SettingsView extends StatefulWidget {
     this.fieldRules = const FieldRules(),
     this.onFieldRulesChanged,
     this.onOpenShortcuts,
+    this.recordInKeyboardPreview,
+    this.onDevicePreview,
+    this.polishModelCache,
+    this.polishModelsLoader,
+    this.polishFlaggedModel,
+    this.revealPostProcessing,
     super.key,
   });
 
@@ -56,12 +69,33 @@ class SettingsView extends StatefulWidget {
   final Future<void> Function(FieldRules rules)? onFieldRulesChanged;
   final Future<bool> Function()? onOpenShortcuts;
 
+  /// Host renders / tests: show this value for "Record inside the keyboard"
+  /// instead of loading it from the App Group.
+  final bool? recordInKeyboardPreview;
+
+  /// Host renders / tests: the "On this iPhone" state instead of asking iOS.
+  final OnDeviceState? onDevicePreview;
+
+  /// Host renders / tests: post-processing model list cache, loader, and the
+  /// flagged (unavailable) model instead of the stored flag.
+  final PolishModelCache? polishModelCache;
+  final PolishModelsLoader? polishModelsLoader;
+  final String? polishFlaggedModel;
+
+  /// Each change scrolls the page to the post-processing card (deep link
+  /// `settings/post-processing`).
+  final ValueListenable<int>? revealPostProcessing;
+
   @override
   State<SettingsView> createState() => _SettingsViewState();
 }
 
 class _SettingsViewState extends State<SettingsView> {
   late String _speechProvider;
+
+  /// The cloud provider the segmented control shows (K8: kept while
+  /// "On this iPhone" is on, restored when it is turned off).
+  late String _cloudProvider;
   late String _bailianAsrMode;
   late bool _textTransformEnabled;
   bool _showBailianKey = false;
@@ -69,7 +103,9 @@ class _SettingsViewState extends State<SettingsView> {
 
   late final TextEditingController _bailianBaseController;
   late final TextEditingController _bailianKeyController;
-  late final TextEditingController _bailianTextModelController;
+  final _polish = PolishForm();
+  final _scroll = ScrollController();
+  final _polishKey = GlobalKey();
   late final TextEditingController _bailianAsrModelController;
   late final TextEditingController bailianRealtimeUrlController;
   late final TextEditingController bailianRealtimeModelController;
@@ -81,8 +117,11 @@ class _SettingsViewState extends State<SettingsView> {
     super.initState();
     _bailianBaseController = TextEditingController();
     _bailianKeyController = TextEditingController();
-    _bailianTextModelController = TextEditingController();
-    _bailianTextModelController.addListener(_refreshPostProcessingModelLabel);
+    _polish.addListener(_refreshPostProcessingModelLabel);
+    widget.revealPostProcessing?.addListener(_reveal);
+    if ((widget.revealPostProcessing?.value ?? 0) > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
+    }
     _bailianAsrModelController = TextEditingController();
     bailianRealtimeUrlController = TextEditingController();
     bailianRealtimeModelController = TextEditingController();
@@ -101,18 +140,36 @@ class _SettingsViewState extends State<SettingsView> {
 
   @override
   void dispose() {
-    _bailianTextModelController.removeListener(
-      _refreshPostProcessingModelLabel,
-    );
+    _polish.removeListener(_refreshPostProcessingModelLabel);
+    widget.revealPostProcessing?.removeListener(_reveal);
+    _scroll.dispose();
+    _polish.dispose();
     _bailianBaseController.dispose();
     _bailianKeyController.dispose();
-    _bailianTextModelController.dispose();
     _bailianAsrModelController.dispose();
     bailianRealtimeUrlController.dispose();
     bailianRealtimeModelController.dispose();
     _sonioxKeyController.dispose();
     _sonioxModelController.dispose();
     super.dispose();
+  }
+
+  /// Scrolls until the (lazily built) card exists, then brings it to the top.
+  Future<void> _reveal() async {
+    for (var i = 0; i < 30 && mounted; i++) {
+      final target = _polishKey.currentContext;
+      if (target != null && target.mounted) {
+        await Scrollable.ensureVisible(target, alignment: 0.02);
+        return;
+      }
+      if (_scroll.hasClients) {
+        final p = _scroll.position;
+        _scroll.jumpTo(
+          (p.pixels + p.viewportDimension * 0.6).clamp(0, p.maxScrollExtent),
+        );
+      }
+      await WidgetsBinding.instance.endOfFrame;
+    }
   }
 
   void _refreshPostProcessingModelLabel() {
@@ -123,6 +180,11 @@ class _SettingsViewState extends State<SettingsView> {
 
   void _applySettings(ProviderSettings settings) {
     _speechProvider = settings.speechProvider;
+    _cloudProvider = settings.speechProvider == speechProviderOnDevice
+        ? (settings.sonioxApiKey.trim().isNotEmpty
+              ? speechProviderSoniox
+              : speechProviderBailian)
+        : settings.speechProvider;
     _bailianAsrMode =
         {
           bailianAsrModeRealtime,
@@ -133,7 +195,8 @@ class _SettingsViewState extends State<SettingsView> {
     _textTransformEnabled = settings.textTransformEnabled;
     _bailianBaseController.text = settings.bailianApiBase;
     _bailianKeyController.text = settings.bailianApiKey;
-    _bailianTextModelController.text = settings.bailianTextModel;
+    // polish-01: post-processing has its own card (migrated values).
+    _polish.apply(settings);
     _bailianAsrModelController.text = settings.bailianAsrModel;
     bailianRealtimeUrlController.text = settings.bailianRealtimeUrl;
     bailianRealtimeModelController.text = settings.bailianRealtimeModel;
@@ -142,21 +205,24 @@ class _SettingsViewState extends State<SettingsView> {
   }
 
   Future<void> _save() async {
-    final settings = ProviderSettings(
-      speechProvider: _speechProvider,
-      textTransformEnabled: _textTransformEnabled,
-      bailianAsrMode: _bailianAsrMode,
-      bailianApiBase: _bailianBaseController.text.trim(),
-      bailianApiKey: _bailianKeyController.text.trim(),
-      bailianTextModel: _bailianTextModelController.text.trim(),
-      bailianAsrModel: _bailianAsrModelController.text.trim(),
-      bailianRealtimeUrl: bailianRealtimeUrlController.text.trim(),
-      bailianRealtimeModel: bailianRealtimeModelController.text.trim(),
-      sonioxApiKey: _sonioxKeyController.text.trim(),
-      sonioxModel: _sonioxModelController.text.trim(),
-      // Not edited here (I3): keep what first launch or the user stored.
-      sonioxLanguageHints: widget.providerSettings.sonioxLanguageHints,
-      bailianLanguageHint: widget.providerSettings.bailianLanguageHint,
+    final settings = _polish.applyTo(
+      ProviderSettings(
+        speechProvider: _speechProvider,
+        textTransformEnabled: _textTransformEnabled,
+        bailianAsrMode: _bailianAsrMode,
+        bailianApiBase: _bailianBaseController.text.trim(),
+        bailianApiKey: _bailianKeyController.text.trim(),
+        // Legacy field, kept as stored (the polish model below replaces it).
+        bailianTextModel: widget.providerSettings.bailianTextModel,
+        bailianAsrModel: _bailianAsrModelController.text.trim(),
+        bailianRealtimeUrl: bailianRealtimeUrlController.text.trim(),
+        bailianRealtimeModel: bailianRealtimeModelController.text.trim(),
+        sonioxApiKey: _sonioxKeyController.text.trim(),
+        sonioxModel: _sonioxModelController.text.trim(),
+        // Not edited here (I3): keep what first launch or the user stored.
+        sonioxLanguageHints: widget.providerSettings.sonioxLanguageHints,
+        bailianLanguageHint: widget.providerSettings.bailianLanguageHint,
+      ),
     );
 
     try {
@@ -190,13 +256,14 @@ class _SettingsViewState extends State<SettingsView> {
       'soniox' => _sonioxKeyController.text.trim().isNotEmpty,
       _ => _bailianKeyController.text.trim().isNotEmpty,
     };
-    final textModel = _bailianTextModelController.text.trim().isEmpty
-        ? 'qwen-flash'
-        : _bailianTextModelController.text.trim();
+    final textModel = _polish.model.text.trim().isEmpty
+        ? polishPresetLabel(l, _polish.presetInfo)
+        : _polish.model.text.trim();
     const gap = SizedBox(height: SkSpace.xl);
     const fieldGap = SizedBox(height: SkSpace.m);
 
     return SkPage(
+      controller: _scroll,
       title: l.settingsTitle,
       children: [
         // pricing-01: first, so Restore Purchases is easy to find.
@@ -221,9 +288,31 @@ class _SettingsViewState extends State<SettingsView> {
                   SkSegment(value: 'bailian', label: 'Bailian'),
                   SkSegment(value: 'soniox', label: 'Soniox'),
                 ],
-                selected: _speechProvider,
-                onChanged: (value) => setState(() => _speechProvider = value),
+                selected: _cloudProvider,
+                onChanged: (value) => setState(() {
+                  _cloudProvider = value;
+                  _speechProvider = value;
+                }),
               ),
+            ),
+            OnDeviceRow(
+              selected: _speechProvider == speechProviderOnDevice,
+              onChanged: (on) => setState(
+                () => _speechProvider = on
+                    ? speechProviderOnDevice
+                    : _cloudProvider,
+              ),
+              localeId: onDeviceLocaleId(
+                widget.providerSettings.copyWith(
+                  speechProvider: _speechProvider,
+                ),
+                deviceLocaleIds(),
+              ),
+              polishKeyPresent: _polish
+                  .target(_bailianKeyController.text)
+                  .apiKey
+                  .isNotEmpty,
+              preview: widget.onDevicePreview,
             ),
             SkListRow.toggle(
               leading: Icons.translate_rounded,
@@ -310,12 +399,6 @@ class _SettingsViewState extends State<SettingsView> {
                         ),
                         fieldGap,
                         SkTextArea.field(
-                          controller: _bailianTextModelController,
-                          label: l.settingsPostProcessingModel,
-                          helper: l.settingsPostProcessingModelHelper,
-                        ),
-                        fieldGap,
-                        SkTextArea.field(
                           controller: _bailianBaseController,
                           label: l.settingsBaseUrl,
                           keyboardType: TextInputType.url,
@@ -330,6 +413,15 @@ class _SettingsViewState extends State<SettingsView> {
                     ),
             ),
           ],
+        ),
+        gap,
+        PostProcessingSection(
+          key: _polishKey,
+          form: _polish,
+          recognitionKey: () => _bailianKeyController.text,
+          cache: widget.polishModelCache,
+          loadModels: widget.polishModelsLoader,
+          flaggedModel: widget.polishFlaggedModel,
         ),
         const SizedBox(height: SkSpace.l),
         SkButton(
@@ -350,21 +442,8 @@ class _SettingsViewState extends State<SettingsView> {
           onOpenShortcuts: widget.onOpenShortcuts,
         ),
         gap,
-        SkSection(
-          label: l.settingsSectionKeyboard,
-          children: [
-            SkListRow(
-              leading: Icons.keyboard_alt_outlined,
-              title: l.settingsKeyboardSetup,
-              subtitle: l.settingsKeyboardSetupSubtitle,
-              chevron: true,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (context) => const KeyboardSetupView(),
-                ),
-              ),
-            ),
-          ],
+        SettingsKeyboardSection(
+          recordInKeyboardPreview: widget.recordInKeyboardPreview,
         ),
       ],
     );
@@ -544,6 +623,37 @@ class SettingsProfilesSection extends StatelessWidget {
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Settings › Keyboard: the setup guide and "Record inside the keyboard"
+/// (kb-inline-01 K5a).
+class SettingsKeyboardSection extends StatelessWidget {
+  const SettingsKeyboardSection({this.recordInKeyboardPreview, super.key});
+
+  /// See [SettingsView.recordInKeyboardPreview].
+  final bool? recordInKeyboardPreview;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SkSection(
+      label: l.settingsSectionKeyboard,
+      children: [
+        SkListRow(
+          leading: Icons.keyboard_alt_outlined,
+          title: l.settingsKeyboardSetup,
+          subtitle: l.settingsKeyboardSetupSubtitle,
+          chevron: true,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => const KeyboardSetupView(),
+            ),
+          ),
+        ),
+        RecordInKeyboardRow(initialValue: recordInKeyboardPreview),
       ],
     );
   }

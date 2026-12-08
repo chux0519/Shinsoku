@@ -2,7 +2,7 @@
 name: "Shinsoku"
 subtitle: "Sprache zu Text, in jeder App"
 promotional_text: |
-  Schnell und genau per Stimme schreiben, in jeder App. Mit deinem eigenen Soniox- oder Bailian-Schlüssel zahlst du nur, was du nutzt. Pro kaufst du einmal. Kein Abo.
+  Diktiere direkt in der Tastatur, in jeder App. Mit deinem eigenen Soniox- oder Bailian-Schlüssel zahlst du nur, was du nutzt. Pro kaufst du einmal. Kein Abo.
 keywords: "diktieren,diktat,spracheingabe,tastatur,transkribieren,transkription,KI,schreiben,übersetzen"
 description: |
   Sprich einfach – Shinsoku macht aus deiner Stimme sauberen Text, direkt für die App, in der du gerade schreibst.
@@ -14,7 +14,7 @@ description: |
 
   KOSTENLOS
   • Live-Text beim Sprechen, danach direkt an Ort und Stelle bearbeiten
-  • Eine Tastatur für jede App: auf „Aufnahme“ tippen, sprechen, Text einfügen
+  • Eine Tastatur für jede App: direkt darin diktieren, ohne in die Shinsoku-App zu wechseln
   • KI-Nachbearbeitung mit fertigen Profilen: Diktat, Chat, Prüfen und Übersetzung ins Englische
   • Profile in der App oder direkt in der Tastatur wechseln
   • Entwürfe: Jede Aufnahme bleibt erhalten, zum Bearbeiten oder Kopieren
@@ -30,7 +30,7 @@ description: |
   • Kein Konto, keine Werbung, keine Analyse
   • Audio und Text gehen mit deinem Schlüssel direkt vom iPhone zum gewählten Anbieter
   • Deine API-Schlüssel bleiben auf deinem Gerät, im iOS-Schlüsselbund
-  • Die Tastatur sendet nichts übers Netzwerk. Voller Zugriff dient nur dazu, den in Shinsoku diktierten Text zu übernehmen
+  • Diktieren in der Tastatur braucht Vollen Zugriff. Das Audio geht nur während des Diktats direkt an den gewählten Spracherkennungsanbieter und der Text an den gewählten KI-Dienst, oder die Erkennung läuft ohne Netzwerk auf dem iPhone. Nichts geht an Potafree. Ein unfertiges Diktat bleibt auf deinem iPhone, bis du es einfügst oder verwirfst. In den Einstellungen lässt sich das ausschalten; dann öffnet die Tastatur stattdessen die App
 
   SO GEHT’S LOS
   1. Erstelle einen API-Schlüssel bei Soniox oder Bailian und füge ihn in den Shinsoku-Einstellungen hinzu.
@@ -39,7 +39,9 @@ description: |
 
   Welche Sprachen erkannt werden, hängt vom Anbieter ab. Soniox erkennt Dutzende Sprachen, darunter Deutsch, Englisch, Chinesisch, Japanisch, Koreanisch, Französisch, Spanisch, Portugiesisch und Italienisch.
 whats_new: |
-  Die erste Version von Shinsoku für das iPhone.
+  Diktiere direkt in der Tastatur, ohne in die App zu wechseln.
+  Wähle deinen eigenen Nachbearbeitungsanbieter und dein Modell (jede OpenAI-kompatible API).
+  Ein schlankeres Tastaturdesign.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
   record-live: "Deine Worte erscheinen live"

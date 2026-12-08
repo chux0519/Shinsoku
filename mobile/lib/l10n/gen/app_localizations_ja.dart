@@ -227,13 +227,140 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR一括モデル';
 
   @override
-  String get settingsPostProcessingModel => '後処理用OpenAIモデル';
-
-  @override
-  String get settingsPostProcessingModelHelper => 'テキストの後処理がオンのときだけ使います';
-
-  @override
   String get settingsBaseUrl => 'OpenAI互換のベースURL';
+
+  @override
+  String get settingsSectionPostProcessing => '後処理';
+
+  @override
+  String get settingsPolishProvider => 'サービス';
+
+  @override
+  String get settingsPolishProviderCustom => 'カスタム（OpenAI互換）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '後処理のサービス';
+
+  @override
+  String get settingsPolishSameKey => '音声認識と同じキー';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '上のBailianのAPIキーを使います';
+
+  @override
+  String get settingsPolishModel => 'モデル';
+
+  @override
+  String get settingsPolishBrowse => 'モデルを見る';
+
+  @override
+  String get settingsPolishTest => 'テスト';
+
+  @override
+  String get settingsPolishTesting => 'テスト中…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '「$model」が応答しました。後処理は使えます。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => 'テストに失敗しました';
+
+  @override
+  String get settingsPolishBaseInvalid => 'https:// で始まるアドレスを入力してください';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      '暗号化なしのhttpはローカルネットワーク上のサーバーにしか使えません。httpsを使ってください。';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      'アドレスにバージョン（/v1 など）がありません。ほとんどのサービスで必要です。';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      'ローカルサーバー：アプリでは使えます。キーボードからは接続できず、話したままのテキストを挿入します。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return 'キーと音声入力したテキストは $host に送られます。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '「$model」はこのサービスの一覧にありません。別のモデルを選んでください。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近の音声入力で「$model」が使えませんでした。別のモデルを選んでください。';
+  }
+
+  @override
+  String get polishModelsTitle => 'モデル';
+
+  @override
+  String get polishModelsSearch => '検索、またはモデルIDを入力';
+
+  @override
+  String polishModelsUse(String id) {
+    return '「$id」を使う';
+  }
+
+  @override
+  String get polishModelsShowAll => 'すべてのモデルを表示';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件を非表示：音声・画像・埋め込み',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '更新';
+
+  @override
+  String get polishModelsLoading => 'モデルを読み込み中…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString時点の一覧';
+  }
+
+  @override
+  String get polishModelsEmpty => '一致するモデルはありません。入力したIDはそのまま使えます。';
+
+  @override
+  String get polishModelsErrKey => 'キーがサービスに受け付けられませんでした。確認してから更新してください。';
+
+  @override
+  String get polishModelsErrNoList => 'このサービスにはモデル一覧がありません。モデルIDを入力してください。';
+
+  @override
+  String get polishModelsErrTimeout => 'モデル一覧の取得に時間がかかりすぎました。もう一度お試しください。';
+
+  @override
+  String get polishModelsErrNetwork => 'サービスに接続できません。接続を確認してください。';
+
+  @override
+  String get polishModelsErrOther =>
+      'モデル一覧を読み込めませんでした。モデルIDを入力するか、もう一度お試しください。';
+
+  @override
+  String get polishModelsReasoning => '推論';
+
+  @override
+  String polishModelsContext(int k) {
+    return 'コンテキスト ${k}K';
+  }
 
   @override
   String get settingsRealtimeUrl => 'リアルタイムWebSocket URL';
@@ -280,6 +407,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsKeyboardSetupSubtitle => 'Shinsokuを追加してフルアクセスを許可';
 
   @override
+  String get settingsRecordInKeyboard => 'キーボード内で録音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'オフにすると、キーボードはShinsokuを開いて録音します。';
+
+  @override
   String get settingsApiKey => 'APIキー';
 
   @override
@@ -302,7 +436,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Shinsokuをタップして「フルアクセスを許可」をオンにします。これで最新のテキストを挿入できます。';
+      'Shinsokuをタップして「フルアクセスを許可」をオンにします。これでキーボードが録音してテキストを挿入できます。';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'なぜフルアクセス？ キーボードの中でそのまま音声入力できるよう、Shinsokuは、Appに許可したマイクの権限で録音します。話している間だけ、音声は選んだ音声認識サービスへ、テキストはAIサービスへ直接送られます（このiPhone上で認識する場合はネットワークを使いません）。Potafreeには何も送られません。未完了の音声入力は、挿入または破棄するまでこのiPhoneに残ります。設定で「キーボード内で録音」をオフにすると、キーボードはAppを開いて録音します。';
 
   @override
   String get useInAppsSummary =>
@@ -536,6 +674,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get failureKeyInvalid => 'APIキーがサービスに受け付けられませんでした。設定で確認してください。';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return 'モデル「$model」は利用できなくなりました。設定で別のモデルを選んでください。';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      '後処理サーバーでこのアドレスが見つかりませんでした。設定でベースURLを確認してください。';
 
   @override
   String get failureQuota => '利用枠の上限に達したか、リクエストが多すぎます。アカウントを確認してください。';
@@ -845,4 +992,107 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Proを入手';
+
+  @override
+  String get recoveredTitle => '復元された音声入力';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ほか$count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      '文字起こしの前にキーボードが終了しました。挿入または破棄するまで、音声はこのiPhoneに保存されます。';
+
+  @override
+  String get recoveredInsert => '挿入';
+
+  @override
+  String get recoveredDiscard => '破棄';
+
+  @override
+  String get recoveredTranscribing => '文字起こし中…';
+
+  @override
+  String get recoveredFailed => '文字起こしできませんでした。';
+
+  @override
+  String get recoveredTryAgain => '再試行';
+
+  @override
+  String get recoveredInserted => '下書きに追加しました。キーボードから挿入できます。';
+
+  @override
+  String get recoveredCopied => 'コピーしました。';
+
+  @override
+  String get recoveredPartialInserted => '接続が切れました · 一部はすでに挿入済みです';
+
+  @override
+  String get recoveredPartialLatest => '接続が切れました · 一部はすでに最新の音声入力です';
+
+  @override
+  String get recoveredAbout => '復元された音声入力について';
+
+  @override
+  String recoveredRow(String duration) {
+    return '復元された音声入力 · $duration';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => 'このiPhoneで';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'キー不要 · $language はこのiPhoneにあります';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language は初回のみダウンロードが必要です';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'ダウンロード';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '$language をダウンロード中… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'ダウンロードに失敗しました — 接続を確認してもう一度お試しください';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'iOS 26 以降が必要です';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'このiPhoneでは利用できません';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language はこのiPhoneでは利用できません';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => 'Bailian キーがないため、整形せず話したとおりの文字になります';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      '一度だけダウンロードされ iOS が保持します。キーボードでも使えます';
+
+  @override
+  String get recordOfflineOnDevice => 'オフライン · このiPhoneで認識、整形なし';
 }

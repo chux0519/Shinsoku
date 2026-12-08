@@ -14,6 +14,9 @@ import 'dart:ui' show Locale;
 const speechProviderBailian = 'bailian';
 const speechProviderSoniox = 'soniox';
 
+/// kb-inline-01 K8: iOS on-device recognition ("On this iPhone", iOS 26+).
+const speechProviderOnDevice = 'ondevice';
+
 /// `fun-asr-realtime` language_hints values (Model Studio, run-task).
 const funAsrRealtimeLanguages = {
   'zh', 'en', 'ja', 'ko', 'vi', 'th', 'id', 'ms', 'tl', 'hi', //

@@ -227,13 +227,139 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR 일괄 모델';
 
   @override
-  String get settingsPostProcessingModel => '후처리 OpenAI 모델';
-
-  @override
-  String get settingsPostProcessingModelHelper => '텍스트 후처리가 켜져 있을 때만 사용';
-
-  @override
   String get settingsBaseUrl => 'OpenAI 호환 기본 URL';
+
+  @override
+  String get settingsSectionPostProcessing => '후처리';
+
+  @override
+  String get settingsPolishProvider => '서비스';
+
+  @override
+  String get settingsPolishProviderCustom => '사용자 지정(OpenAI 호환)';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '후처리 서비스';
+
+  @override
+  String get settingsPolishSameKey => '음성 인식과 같은 키';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '위의 Bailian API 키를 사용해요';
+
+  @override
+  String get settingsPolishModel => '모델';
+
+  @override
+  String get settingsPolishBrowse => '모델 둘러보기';
+
+  @override
+  String get settingsPolishTest => '테스트';
+
+  @override
+  String get settingsPolishTesting => '테스트하는 중…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '\'$model\'이(가) 응답했어요. 후처리가 작동해요.';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '테스트 실패';
+
+  @override
+  String get settingsPolishBaseInvalid => 'https://로 시작하는 주소를 입력하세요';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      '암호화되지 않은 http는 로컬 네트워크의 서버에서만 작동해요. https를 사용하세요.';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      '주소에 버전(/v1 등)이 없어요. 대부분의 서비스에 필요해요.';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      '로컬 서버: 앱에서는 작동해요. 키보드에서는 연결할 수 없어 말한 그대로 삽입해요.';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '키와 받아쓴 텍스트는 $host(으)로 전송돼요.';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '\'$model\'이(가) 이 서비스의 목록에 없어요. 다른 모델을 선택하세요.';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '최근 받아쓰기에서 \'$model\'을(를) 사용할 수 없었어요. 다른 모델을 선택하세요.';
+  }
+
+  @override
+  String get polishModelsTitle => '모델';
+
+  @override
+  String get polishModelsSearch => '검색하거나 모델 ID 입력';
+
+  @override
+  String polishModelsUse(String id) {
+    return '\'$id\' 사용';
+  }
+
+  @override
+  String get polishModelsShowAll => '모든 모델 보기';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 숨김: 음성, 이미지, 임베딩',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '새로 고침';
+
+  @override
+  String get polishModelsLoading => '모델을 불러오는 중…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 기준 목록';
+  }
+
+  @override
+  String get polishModelsEmpty => '일치하는 모델이 없어요. 입력한 ID는 그대로 사용할 수 있어요.';
+
+  @override
+  String get polishModelsErrKey => '서비스가 키를 받아들이지 않았어요. 확인한 뒤 새로 고침하세요.';
+
+  @override
+  String get polishModelsErrNoList => '이 서비스에는 모델 목록이 없어요. 모델 ID를 입력하세요.';
+
+  @override
+  String get polishModelsErrTimeout => '모델 목록을 불러오는 데 너무 오래 걸렸어요. 다시 시도하세요.';
+
+  @override
+  String get polishModelsErrNetwork => '서비스에 연결할 수 없어요. 연결을 확인하세요.';
+
+  @override
+  String get polishModelsErrOther => '모델 목록을 불러오지 못했어요. 모델 ID를 입력하거나 다시 시도하세요.';
+
+  @override
+  String get polishModelsReasoning => '추론';
+
+  @override
+  String polishModelsContext(int k) {
+    return '컨텍스트 ${k}K';
+  }
 
   @override
   String get settingsRealtimeUrl => '실시간 WebSocket URL';
@@ -280,6 +406,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsKeyboardSetupSubtitle => 'Shinsoku 추가 및 전체 접근 허용';
 
   @override
+  String get settingsRecordInKeyboard => '키보드에서 녹음';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '끄면 키보드가 Shinsoku를 열어 녹음합니다.';
+
+  @override
   String get settingsApiKey => 'API 키';
 
   @override
@@ -302,7 +434,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Shinsoku를 탭하고 \'전체 접근 허용\'을 켜세요. 그래야 키보드가 최신 텍스트를 삽입할 수 있어요.';
+      'Shinsoku를 탭하고 \'전체 접근 허용\'을 켜세요. 그래야 키보드가 녹음하고 텍스트를 삽입할 수 있어요.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '왜 전체 접근이 필요한가요? 키보드에서 바로 음성 입력할 수 있도록, Shinsoku는 앱에 허용한 마이크 권한으로 녹음해요. 말하는 동안에만 오디오는 선택한 음성 인식 서비스로, 텍스트는 AI 서비스로 바로 전송돼요(이 iPhone에서 인식하면 네트워크를 쓰지 않아요). Potafree로는 아무것도 가지 않아요. 끝내지 못한 음성 입력은 삽입하거나 버릴 때까지 이 iPhone에 남아요. 설정에서 \'키보드에서 녹음\'을 끄면 키보드가 앱을 열어 녹음해요.';
 
   @override
   String get useInAppsSummary =>
@@ -535,6 +671,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get failureKeyInvalid => '서비스가 API 키를 받아들이지 않았어요. 설정에서 확인하세요.';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return '모델 \'$model\'을(를) 더 이상 사용할 수 없어요. 설정에서 다른 모델을 선택하세요.';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      '후처리 서버에서 이 주소를 찾지 못했어요. 설정에서 기본 URL을 확인하세요.';
 
   @override
   String get failureQuota => '사용량이 남아 있지 않거나 요청이 너무 많다고 해요. 계정을 확인하세요.';
@@ -843,4 +988,106 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Pro 받기';
+
+  @override
+  String get recoveredTitle => '복구된 받아쓰기';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '외 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      '받아쓰기가 끝나기 전에 키보드가 종료되었습니다. 삽입하거나 삭제할 때까지 오디오는 이 iPhone에 보관됩니다.';
+
+  @override
+  String get recoveredInsert => '삽입';
+
+  @override
+  String get recoveredDiscard => '삭제';
+
+  @override
+  String get recoveredTranscribing => '받아쓰는 중…';
+
+  @override
+  String get recoveredFailed => '받아쓰지 못했습니다.';
+
+  @override
+  String get recoveredTryAgain => '다시 시도';
+
+  @override
+  String get recoveredInserted => '임시 저장에 추가했습니다. 키보드에서 삽입하세요.';
+
+  @override
+  String get recoveredCopied => '복사했습니다.';
+
+  @override
+  String get recoveredPartialInserted => '연결 끊김 · 일부는 이미 삽입됨';
+
+  @override
+  String get recoveredPartialLatest => '연결 끊김 · 일부는 이미 최근 받아쓰기임';
+
+  @override
+  String get recoveredAbout => '복구된 받아쓰기 정보';
+
+  @override
+  String recoveredRow(String duration) {
+    return '복구된 받아쓰기 · $duration';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => '이 iPhone에서';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '키 필요 없음 · $language이(가) 이 iPhone에 있음';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language은(는) 한 번 다운로드해야 합니다';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '다운로드';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '$language 다운로드 중… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '다운로드 실패 — 연결을 확인하고 다시 시도하세요';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'iOS 26 필요';
+
+  @override
+  String get settingsOnDeviceUnavailable => '이 iPhone에서는 사용할 수 없음';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '이 iPhone에서는 $language을(를) 사용할 수 없음';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => 'Bailian 키 없음: 다듬지 않고 말한 그대로 입력됩니다';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      '한 번만 다운로드하면 iOS가 보관하며 키보드에서도 사용됩니다';
+
+  @override
+  String get recordOfflineOnDevice => '오프라인 · 이 iPhone에서 인식, 다듬기 없음';
 }

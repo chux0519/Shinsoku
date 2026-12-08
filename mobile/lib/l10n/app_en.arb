@@ -301,17 +301,195 @@
   "@settingsBatchModel": {
     "description": "Field label for the batch recognition model name."
   },
-  "settingsPostProcessingModel": "Post-processing OpenAI model",
-  "@settingsPostProcessingModel": {
-    "description": "Field label for the text model used for post-processing."
-  },
-  "settingsPostProcessingModelHelper": "Used only when Text post-processing is on",
-  "@settingsPostProcessingModelHelper": {
-    "description": "Helper text under the post-processing model field."
-  },
   "settingsBaseUrl": "OpenAI-compatible base URL",
   "@settingsBaseUrl": {
     "description": "Field label for the API address."
+  },
+  "settingsSectionPostProcessing": "Post-processing",
+  "@settingsSectionPostProcessing": {
+    "description": "Settings section label: post-processing (polishing) of the transcript with a language model."
+  },
+  "settingsPolishProvider": "Provider",
+  "@settingsPolishProvider": {
+    "description": "Settings row title: which service post-processes the text."
+  },
+  "settingsPolishProviderCustom": "Custom (OpenAI-compatible)",
+  "@settingsPolishProviderCustom": {
+    "description": "Post-processing provider option: any server that speaks the OpenAI chat API."
+  },
+  "settingsPolishProviderSheetTitle": "Post-processing provider",
+  "@settingsPolishProviderSheetTitle": {
+    "description": "Title of the sheet that lists post-processing providers."
+  },
+  "settingsPolishSameKey": "Same key as recognition",
+  "@settingsPolishSameKey": {
+    "description": "Toggle: post-processing uses the same Bailian API key as recognition."
+  },
+  "settingsPolishSameKeySubtitle": "Uses the Bailian API key above",
+  "@settingsPolishSameKeySubtitle": {
+    "description": "Subtitle of the same-key toggle."
+  },
+  "settingsPolishModel": "Model",
+  "@settingsPolishModel": {
+    "description": "Field label: the post-processing model id."
+  },
+  "settingsPolishBrowse": "Browse models",
+  "@settingsPolishBrowse": {
+    "description": "Button: open the list of models from the provider."
+  },
+  "settingsPolishTest": "Test",
+  "@settingsPolishTest": {
+    "description": "Button: send one short request with the chosen model to check it works."
+  },
+  "settingsPolishTesting": "Testing…",
+  "@settingsPolishTesting": {
+    "description": "Status while the post-processing test runs."
+  },
+  "settingsPolishTestOk": "“{model}” answered. Post-processing works.",
+  "@settingsPolishTestOk": {
+    "description": "Status after a successful post-processing test. {model} is the model id.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen-flash"
+      }
+    }
+  },
+  "settingsPolishTestFailed": "Test failed",
+  "@settingsPolishTestFailed": {
+    "description": "Status title after a failed post-processing test; the reason follows as detail."
+  },
+  "settingsPolishBaseInvalid": "Enter an address that starts with https://",
+  "@settingsPolishBaseInvalid": {
+    "description": "Warning under the post-processing base URL: not a web address."
+  },
+  "settingsPolishBaseInsecure": "Plain http works only for a server on your local network. Use https.",
+  "@settingsPolishBaseInsecure": {
+    "description": "Warning under the base URL: plain http to a public server is blocked."
+  },
+  "settingsPolishBaseNoVersion": "No version in the address (like /v1). Most providers need it.",
+  "@settingsPolishBaseNoVersion": {
+    "description": "Warning under the base URL: the path has no API version segment such as /v1."
+  },
+  "settingsPolishBaseLocal": "Local server: works in the app. The keyboard can't reach it and inserts your words as said.",
+  "@settingsPolishBaseLocal": {
+    "description": "Note under the base URL: a server on the local network works in the app only."
+  },
+  "settingsPolishCustomHost": "Your key and dictated text go to {host}.",
+  "@settingsPolishCustomHost": {
+    "description": "Note for a custom post-processing server. {host} is the server's host name.",
+    "placeholders": {
+      "host": {
+        "type": "String",
+        "example": "api.example.com"
+      }
+    }
+  },
+  "settingsPolishModelMissing": "“{model}” isn't in this provider's list. Choose another model.",
+  "@settingsPolishModelMissing": {
+    "description": "Warning under the model field: the saved model id is not in the provider's latest list. {model} is the id.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen3.5-flash"
+      }
+    }
+  },
+  "settingsPolishModelFlagged": "“{model}” was unavailable in a recent dictation. Choose another model.",
+  "@settingsPolishModelFlagged": {
+    "description": "Warning under the model field: the provider rejected this model during a recent dictation. {model} is the id.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen3.5-flash"
+      }
+    }
+  },
+  "polishModelsTitle": "Models",
+  "@polishModelsTitle": {
+    "description": "Title of the model browser sheet."
+  },
+  "polishModelsSearch": "Search or type a model id",
+  "@polishModelsSearch": {
+    "description": "Search field in the model browser; the text can also be used as a model id."
+  },
+  "polishModelsUse": "Use “{id}”",
+  "@polishModelsUse": {
+    "description": "Row in the model browser: use the typed text as the model id. {id} is the typed id.",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "my-model"
+      }
+    }
+  },
+  "polishModelsShowAll": "Show all models",
+  "@polishModelsShowAll": {
+    "description": "Toggle in the model browser: also show models that look like speech, image or embedding models."
+  },
+  "polishModelsShowAllSubtitle": "{count, plural, =1{1 hidden: speech, image or embedding} other{{count} hidden: speech, image or embedding}}",
+  "@polishModelsShowAllSubtitle": {
+    "description": "Subtitle of the show-all toggle.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "polishModelsRefresh": "Refresh",
+  "@polishModelsRefresh": {
+    "description": "Button: fetch the model list again."
+  },
+  "polishModelsLoading": "Loading models…",
+  "@polishModelsLoading": {
+    "description": "Status while the model list loads."
+  },
+  "polishModelsListFrom": "List from {date}",
+  "@polishModelsListFrom": {
+    "description": "Caption: when the shown model list was fetched.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "polishModelsEmpty": "No models match. You can still use the id you typed.",
+  "@polishModelsEmpty": {
+    "description": "Model browser: nothing matches the search."
+  },
+  "polishModelsErrKey": "The provider did not accept the key. Check it, then refresh.",
+  "@polishModelsErrKey": {
+    "description": "Model browser error: the provider rejected the API key."
+  },
+  "polishModelsErrNoList": "This provider has no model list. Type the model id.",
+  "@polishModelsErrNoList": {
+    "description": "Model browser error: the provider has no model list endpoint."
+  },
+  "polishModelsErrTimeout": "The model list took too long. Try again.",
+  "@polishModelsErrTimeout": {
+    "description": "Model browser error: the list took too long."
+  },
+  "polishModelsErrNetwork": "Can't reach the provider. Check your connection.",
+  "@polishModelsErrNetwork": {
+    "description": "Model browser error: no connection to the provider."
+  },
+  "polishModelsErrOther": "Couldn't load the model list. Type the model id or try again.",
+  "@polishModelsErrOther": {
+    "description": "Model browser error: any other failure."
+  },
+  "polishModelsReasoning": "Reasoning",
+  "@polishModelsReasoning": {
+    "description": "Badge on a model that reasons before answering (slower)."
+  },
+  "polishModelsContext": "{k}K context",
+  "@polishModelsContext": {
+    "description": "Badge: the model's context window in thousands of tokens.",
+    "placeholders": {
+      "k": {
+        "type": "int"
+      }
+    }
   },
   "settingsRealtimeUrl": "Realtime WebSocket URL",
   "@settingsRealtimeUrl": {
@@ -374,6 +552,14 @@
   "@settingsKeyboardSetupSubtitle": {
     "description": "Subtitle of the keyboard setup row."
   },
+  "settingsRecordInKeyboard": "Record inside the keyboard",
+  "@settingsRecordInKeyboard": {
+    "description": "Switch row in Settings › Keyboard (kb-inline-01 kill switch). Exact name: the keyboard setup text and the App Review notes refer to it."
+  },
+  "settingsRecordInKeyboardSubtitle": "When off, the keyboard opens Shinsoku to record.",
+  "@settingsRecordInKeyboardSubtitle": {
+    "description": "Subtitle of the Record inside the keyboard switch: what happens when it is off."
+  },
   "settingsApiKey": "API key",
   "@settingsApiKey": {
     "description": "Field label for the provider API key."
@@ -402,9 +588,13 @@
   "@keyboardStep2": {
     "description": "Step 2. Use the exact iOS button name of this language."
   },
-  "keyboardStep3": "Tap Shinsoku and turn on Allow Full Access, so the keyboard can insert your latest text.",
+  "keyboardStep3": "Tap Shinsoku and turn on Allow Full Access, so the keyboard can record and insert your text.",
   "@keyboardStep3": {
     "description": "Step 3. Use the exact iOS switch name of this language."
+  },
+  "keyboardFullAccessWhy": "Why Full Access? To let you dictate right in the keyboard, Shinsoku records with the microphone permission you gave the app. Only while you dictate, the audio goes straight to the speech provider you chose and the text to your AI service, or recognition runs on this iPhone with no network. Nothing goes to Potafree. A dictation that is not finished stays on this iPhone until you insert or discard it. Turn off “Record inside the keyboard” in Settings and the keyboard opens the app to record instead.",
+  "@keyboardFullAccessWhy": {
+    "description": "Paragraph under the keyboard setup steps: why Full Access is needed, what is sent where, the kill switch. “Record inside the keyboard” is the Settings row name."
   },
   "useInAppsSummary": "Shinsoku can switch profile by itself when you open an app. Shortcuts watches for the app; Shinsoku sets the profile.",
   "@useInAppsSummary": {
@@ -701,6 +891,20 @@
   "failureKeyInvalid": "The provider did not accept your API key. Check it in Settings.",
   "@failureKeyInvalid": {
     "description": "Friendly error: key rejected."
+  },
+  "failureModelUnavailable": "Model “{model}” is no longer available. Choose another in Settings.",
+  "@failureModelUnavailable": {
+    "description": "Friendly error: the post-processing model was removed or is not available to this key. The recording's text is kept. {model} is the model id, e.g. qwen-flash.",
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "qwen-flash"
+      }
+    }
+  },
+  "failurePolishEndpointNotFound": "The post-processing server did not find this address. Check the base URL in Settings.",
+  "@failurePolishEndpointNotFound": {
+    "description": "Friendly error: the post-processing server answered 404 for the chat address (usually a base URL without /v1). The recording's text is kept."
   },
   "failureQuota": "The provider reports no quota left or too many requests. Check your account.",
   "@failureQuota": {
@@ -1085,5 +1289,159 @@
   "proUnlockShort": "Get Pro",
   "@proUnlockShort": {
     "description": "Short button next to Cancel in the profile editor without Pro: opens the Shinsoku Pro sheet."
+  },
+  "recoveredTitle": "Recovered dictation",
+  "@recoveredTitle": {
+    "description": "Title of the Record screen card for a keyboard dictation that stopped before its text was delivered (kb-inline-01 K4)."
+  },
+  "recoveredMeta": "{time} · {duration}",
+  "@recoveredMeta": {
+    "description": "Recovered card metadata: when the dictation started and how long its audio is (m:ss).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveredMore": "{count, plural, =1{1 more} other{{count} more}}",
+  "@recoveredMore": {
+    "description": "Recovered card metadata: more recovered dictations waiting behind this one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveredBody": "The keyboard stopped before this was transcribed. The audio stays on this iPhone until you insert or discard it.",
+  "@recoveredBody": {
+    "description": "Recovered card body before it is transcribed."
+  },
+  "recoveredInsert": "Insert",
+  "@recoveredInsert": {
+    "description": "Recovered card button: transcribe the audio and make it the latest dictation (keyboard Insert key, Drafts, clipboard)."
+  },
+  "recoveredDiscard": "Discard",
+  "@recoveredDiscard": {
+    "description": "Recovered card button: delete the recovered audio."
+  },
+  "recoveredTranscribing": "Transcribing…",
+  "@recoveredTranscribing": {
+    "description": "Recovered card while the audio is being transcribed."
+  },
+  "recoveredFailed": "Couldn't transcribe.",
+  "@recoveredFailed": {
+    "description": "Recovered card: transcription failed; followed by the reason."
+  },
+  "recoveredTryAgain": "Try again",
+  "@recoveredTryAgain": {
+    "description": "Recovered card button after a failed transcription."
+  },
+  "recoveredInserted": "Added to Drafts. Insert it from the keyboard.",
+  "@recoveredInserted": {
+    "description": "Snack bar after Insert on the Recovered card."
+  },
+  "recoveredCopied": "Copied.",
+  "@recoveredCopied": {
+    "description": "Snack bar after Copy on the Recovered card."
+  },
+  "recoveredPartialInserted": "Connection lost · part of this was already inserted",
+  "@recoveredPartialInserted": {
+    "description": "Recovered card: the network dropped and the words heard until then were already inserted; Try again transcribes the whole audio."
+  },
+  "recoveredPartialLatest": "Connection lost · part of this is already your latest dictation",
+  "@recoveredPartialLatest": {
+    "description": "Recovered card: the network dropped and the words heard until then were kept as the latest dictation."
+  },
+  "recoveredAbout": "About recovered dictations",
+  "@recoveredAbout": {
+    "description": "Recovered card: tooltip / label of the info button that shows or hides the explanation."
+  },
+  "recoveredRow": "Recovered dictation · {duration}",
+  "@recoveredRow": {
+    "description": "Recovered card in its one-row form (little space): tap opens the full card. duration is m:ss.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsOnDeviceTitle": "On this iPhone",
+  "@settingsOnDeviceTitle": {
+    "description": "Settings row (Recognition): use iOS on-device speech recognition instead of a cloud provider. No key needed."
+  },
+  "settingsOnDeviceReady": "No key needed · {language} is on this iPhone",
+  "@settingsOnDeviceReady": {
+    "description": "Subtitle of the On this iPhone row when the language model is installed. {language} is a language name like English (US).",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      }
+    }
+  },
+  "settingsOnDeviceNeedsDownload": "{language} needs a one-time download",
+  "@settingsOnDeviceNeedsDownload": {
+    "description": "On this iPhone: the language model is not on the phone yet. {language} is a language name like English (US).",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      }
+    }
+  },
+  "settingsOnDeviceDownload": "Download",
+  "@settingsOnDeviceDownload": {
+    "description": "Action that downloads the on-device language model."
+  },
+  "settingsOnDeviceDownloading": "Downloading {language}… {percent}%",
+  "@settingsOnDeviceDownloading": {
+    "description": "On this iPhone: download in progress. {language} is a language name, {percent} 0–100.",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      },
+      "percent": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "settingsOnDeviceDownloadFailed": "Download failed — check the connection and try again",
+  "@settingsOnDeviceDownloadFailed": {
+    "description": "On this iPhone: the language model download failed."
+  },
+  "settingsOnDeviceNeedsIos26": "Needs iOS 26",
+  "@settingsOnDeviceNeedsIos26": {
+    "description": "Subtitle of the disabled On this iPhone row on iOS versions before 26."
+  },
+  "settingsOnDeviceUnavailable": "Not available on this iPhone",
+  "@settingsOnDeviceUnavailable": {
+    "description": "Subtitle of the disabled On this iPhone row: the hardware has no on-device recognizer."
+  },
+  "settingsOnDeviceUnsupported": "{language} isn't available on this iPhone",
+  "@settingsOnDeviceUnsupported": {
+    "description": "On this iPhone: the selected language has no on-device model. {language} is a language name like English (US).",
+    "placeholders": {
+      "language": {
+        "type": "String",
+        "example": "English (US)"
+      }
+    }
+  },
+  "settingsOnDeviceNoPolish": "No Bailian key: text stays as spoken, without polishing",
+  "@settingsOnDeviceNoPolish": {
+    "description": "On this iPhone is on but no Bailian key is saved, so polishing is skipped."
+  },
+  "settingsOnDeviceDownloadHint": "Downloaded once and kept by iOS; the keyboard uses it too",
+  "@settingsOnDeviceDownloadHint": {
+    "description": "On this iPhone: hint above the Download action. The model is downloaded once; the keyboard can then record on the device too."
+  },
+  "recordOfflineOnDevice": "Offline · on this iPhone, no polish",
+  "@recordOfflineOnDevice": {
+    "description": "Record screen status detail while listening: no network, so this recording uses iOS on-device recognition and is not polished (same wording as the keyboard)."
   }
 }

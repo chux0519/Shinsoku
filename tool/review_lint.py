@@ -157,6 +157,122 @@ def store_metadata():
     return [line for line in out.stdout.splitlines() if line.startswith('FAIL')] or [out.stderr.strip()]
 
 
+# Built from parts so this file does not match itself.
+R09_GROUP = re.compile(r'group\.net\.potafree\.shinsoku|net\.potafree\.shinsoku(?:\.dev)?\.shared')
+# An app link written out (the scheme is per flavor: Info.plist ShinsokuURLScheme). `<scheme>://` in docs is fine.
+R09_LINK = re.compile(r'\bshinsoku(?:-dev)?' + '://')
+R09_ALLOWED = {'mobile/ios/Flavor.xcconfig', 'tool/review_lint.py'}
+# Tests and fixtures may spell links out (they check exact URLs).
+R09_TEST_PATHS = re.compile(r'^(mobile/test/|mobile/ios/(KeyboardSceneTests|RunnerTests)/|'
+                            r'mobile/ios/ShinsokuKeyboard/\w+Checks/)|/fixtures/')
+
+
+@rule('R09', 'No hardcoded App Group / keychain group id or app link (shinsoku://) outside '
+             'mobile/ios/Flavor.xcconfig; links allowed in tests/fixtures (M15)')
+def no_hardcoded_groups():
+    problems = []
+    for f in tracked('mobile/**', 'tool/**'):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel in R09_ALLOWED or not f.is_file():
+            continue
+        is_test = R09_TEST_PATHS.search(rel) is not None
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            if R09_GROUP.search(line) or (not is_test and R09_LINK.search(line)):
+                problems.append(f'{rel}:{n}: {line.strip()}')
+    return problems
+
+
+# Scene-test hooks: Runner launch arguments (`-ShinsokuScene…`) and the keyboard's scene fake.
+R10_HOOK = re.compile(r'-ShinsokuScene|scene\.keyboardFake|KeyboardScene(?:Fake|Recorder)|SHINSOKU_SCENE_HOOKS')
+R10_GUARDS = {'DEBUG', 'SHINSOKU_SCENE_HOOKS'}
+R10_SETTING = re.compile(r'^SWIFT_ACTIVE_COMPILATION_CONDITIONS\[config=Debug\]\s*=\s*\$\(inherited\)'
+                         r'(\s+\w+)*\s+SHINSOKU_SCENE_HOOKS(\s+\w+)*\s*$')
+
+
+@rule('R10', 'Scene hooks (fake recorder/backend, -ShinsokuScene launch arguments) exist in Debug builds only: '
+             'inside #if DEBUG / #if SHINSOKU_SCENE_HOOKS, flag set only for [config=Debug] (M17)')
+def scene_hooks_debug_only():
+    problems = []
+    for f in tracked('mobile/ios/Runner/*.swift', 'mobile/ios/ShinsokuKeyboard/*.swift'):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(ROOT).as_posix()
+        stack = []  # (condition, in_else)
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            s = line.strip()
+            m = re.match(r'#if\s+(.+)', s)
+            if m:
+                stack.append((m.group(1).strip(), False))
+                continue
+            if s.startswith('#else') or s.startswith('#elseif'):
+                if stack:
+                    stack[-1] = (stack[-1][0], True)
+                continue
+            if s.startswith('#endif'):
+                if stack:
+                    stack.pop()
+                continue
+            if s.startswith('//') or not R10_HOOK.search(s):
+                continue
+            if not any(cond in R10_GUARDS and not in_else for cond, in_else in stack):
+                problems.append(f'{rel}:{n}: outside #if DEBUG / SHINSOKU_SCENE_HOOKS: {s}')
+    for f in tracked('mobile/ios/**/*.xcconfig', 'mobile/ios/**/*.pbxproj'):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(ROOT).as_posix()
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            s = line.strip()
+            if 'SHINSOKU_SCENE_HOOKS' not in s or s.startswith('//'):
+                continue
+            if not (rel.endswith('.xcconfig') and R10_SETTING.match(s)):
+                problems.append(f'{rel}:{n}: SHINSOKU_SCENE_HOOKS only as '
+                                f'SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug] in an xcconfig: {s}')
+    return problems
+
+
+@rule('R11', 'No direct .documentIdentifier read in iOS Swift: it can be nil and the UUID bridge traps; use '
+             'KeyboardDocumentId.read (M18)')
+def no_direct_document_identifier():
+    problems = []
+    for f in tracked('mobile/ios/**/*.swift'):
+        rel = f.relative_to(ROOT).as_posix()
+        # DocumentIdChecks reproduces the trap on purpose.
+        if not f.is_file() or '/DocumentIdChecks/' in rel:
+            continue
+        for n, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            s = line.strip()
+            if s.startswith('//'):
+                continue
+            if re.search(r'\.documentIdentifier\b', s):
+                problems.append(f'{rel}:{n}: {s}')
+    return problems
+
+
+# R12: keyboard statuses that had no RenderChecks scene when the rule came in (polish-01). Shrink it, never grow it.
+R12_NO_SCENE_YET = {
+    'latestReady', 'noLatest', 'needsFullAccess', 'insertedAgain', 'opening', 'openFailed', 'profileLocked',
+    'finishing', 'insertedInterrupted', 'swappedToPolished', 'cancelledKept', 'keptForInsert', 'nothingHeard',
+    'needsKey', 'micDenied', 'lowMemoryHere', 'offlineOnDevice', 'listeningNote', 'redoFailed', 'redoNotReplaced',
+    'held', 'stillOffline', 'recordingGone',
+}
+
+
+@rule('R12', 'Every keyboard status (KeyboardViewController.Status case) is set by a RenderChecks scene '
+             '(renderScene names it), so tier A renders it with its chip in every language')
+def keyboard_status_scenes():
+    f = ROOT / 'mobile/ios/ShinsokuKeyboard/KeyboardViewController.swift'
+    s = f.read_text()
+    if 'enum Status' not in s or 'func renderScene' not in s:
+        return [f'{f.relative_to(ROOT)}: Status enum or renderScene not found']
+    enum = s[s.index('enum Status'):]
+    enum = enum[:enum.index('var symbol')]
+    cases = re.findall(r'^\s*case (\w+)', enum, re.M)
+    start = s.index('func renderScene')
+    region = s[start:s.index('#endif', start)]
+    return [f'Status .{c} has no RenderChecks scene (add one in renderScene + RenderChecks/main.swift)'
+            for c in cases if c not in R12_NO_SCENE_YET and not re.search(r'\.' + c + r'\b', region)]
+
+
 def main(argv):
     selected = argv or sorted(RULES)
     failed = False

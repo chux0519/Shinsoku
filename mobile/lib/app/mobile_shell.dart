@@ -14,6 +14,7 @@ import 'package:shinsoku_mobile/app/shell_scaffold.dart';
 import 'package:shinsoku_mobile/features/drafts/draft_editor_page.dart';
 import 'package:shinsoku_mobile/features/drafts/drafts_view.dart';
 import 'package:shinsoku_mobile/features/record/record_view.dart';
+import 'package:shinsoku_mobile/features/record/recovered_card.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
@@ -23,13 +24,16 @@ import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/active_profile.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/services/profile_reason.dart';
+import 'package:shinsoku_mobile/services/recovered_dictations.dart';
 import 'package:shinsoku_mobile/services/shortcuts.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults_store.dart';
+import 'package:shinsoku_mobile/services/shared_keychain.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
@@ -46,6 +50,7 @@ class MobileShell extends StatefulWidget {
     this.initialTabIndex = 0,
     this.debugCapture,
     this.pipelineFactory,
+    this.recoverySource,
     super.key,
   });
 
@@ -59,6 +64,11 @@ class MobileShell extends StatefulWidget {
   /// (model tests drive live words through it).
   @visibleForTesting
   final RecordingPipeline Function()? pipelineFactory;
+
+  /// The keyboard's recovery journals (kb-inline-01 K4); defaults to the
+  /// native App Group channel.
+  @visibleForTesting
+  final RecoveryJournalSource? recoverySource;
 
   @override
   State<MobileShell> createState() => _MobileShellState();
@@ -124,7 +134,13 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   /// Completes once the launch profile load (and field-rules sync) is done.
   Future<void> _profilesLoaded = Future<void>.value();
 
-  /// The Settings sub-page a `shinsoku://settings/<page>` link pushed and that is still open.
+  /// Completes once the launch provider settings load is done.
+  Future<void> _providerSettingsReady = Future<void>.value();
+
+  /// kb-inline-01 K4 (KB3): dictations the keyboard left undelivered.
+  late final RecoveredDictations _recovered;
+
+  /// The Settings sub-page a `<scheme>://settings/<page>` link pushed and that is still open.
   String? _linkedSettingsPage;
 
   int get _selectedProfileIndex {
@@ -149,15 +165,87 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     } else if (SmokeTestConfig.mode == 'bailian') {
       unawaited(_runBailianSmokeTest());
     }
-    // i18n-01 I3: a fresh install gets its region defaults written before
+    // kb-inline-01 K2: move provider settings and profiles into the keychain
+    // group shared with the keyboard first (KB6; never throws, idempotent).
+    // i18n-01 I3: then a fresh install gets its region defaults written before
     // anything reads the settings (R1–R3); never throws.
-    final regionReady = const RegionDefaultsStore().applyOnce(
-      locales: WidgetsBinding.instance.platformDispatcher.locales,
-    );
-    unawaited(regionReady.then((_) => _loadProviderSettings()));
+    final locales = WidgetsBinding.instance.platformDispatcher.locales;
+    final regionReady = SharedKeychain.instance
+        .migrate()
+        .then((report) => debugPrint('SHINSOKU_KEYCHAIN $report'))
+        .then((_) => const RegionDefaultsStore().applyOnce(locales: locales));
+    _providerSettingsReady = regionReady.then((_) => _loadProviderSettings());
     _profilesLoaded = regionReady.then((_) => _loadVoiceProfiles());
     unawaited(_refreshMicrophonePermission());
     if (kDebugMode) unawaited(_loadLiveFixture());
+    _recovered = RecoveredDictations(
+      source: widget.recoverySource ?? const RecoveryJournalChannel(),
+      transcribe: _transcribeRecovered,
+      makeLatest: _insertRecovered,
+      copy: _copyRecovered,
+    );
+    _recovered.addListener(_recoveredChanged);
+    unawaited(_profilesLoaded.then((_) => _recovered.refresh()));
+  }
+
+  /// The card comes and goes with the first journal.
+  bool _hadRecovered = false;
+  void _recoveredChanged() {
+    final has = _recovered.current != null;
+    if (has != _hadRecovered && mounted) setState(() => _hadRecovered = has);
+  }
+
+  /// A recovered journal's profile when it still exists, else the active one.
+  VoiceProfile _recoveredProfile(RecoveredDictation d) => _profiles.firstWhere(
+    (p) => p.id == d.profileId,
+    orElse: () => _activeProfile,
+  );
+
+  /// The current provider settings and the profile's polishing (the same
+  /// batch path as a finished WAV recording).
+  Future<String> _transcribeRecovered(
+    Uint8List wav,
+    RecoveredDictation d,
+  ) async {
+    await _providerSettingsReady;
+    final service = RealTranscriptionService(settings: _providerSettings)
+      ..onModelUnavailable = flagPolishModelUnavailable;
+    try {
+      final result = await service.transcribe(
+        wavBytes: wav,
+        profile: _recoveredProfile(d),
+      );
+      return result.text;
+    } finally {
+      service.dispose();
+    }
+  }
+
+  /// Insert: a draft, published as the keyboard's latest and the clipboard.
+  Future<void> _insertRecovered(String text, RecoveredDictation d) async {
+    final profile = _recoveredProfile(d);
+    final draft = DraftEntry(
+      text: text.trim(),
+      profileName: profile.name,
+      createdAt: DateTime.now(),
+      commitSuffix: profile.commitSuffix,
+    );
+    if (!mounted) return;
+    setState(() => _drafts.insert(0, draft));
+    // Throws when publishing fails: the journal is then kept (KB3).
+    await KeyboardBridge.publishText(draft.publishText);
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.recoveredInserted)));
+  }
+
+  Future<void> _copyRecovered(String text) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.recoveredCopied)));
   }
 
   Future<void> _loadLiveFixture() async {
@@ -171,6 +259,8 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     DeepLinkBridge.channel.setMethodCallHandler(null);
+    _recovered.removeListener(_recoveredChanged);
+    _recovered.dispose();
     _pipeline?.live.removeListener(_onPipelineLive);
     unawaited(_pipeline?.dispose());
     _live.dispose();
@@ -183,6 +273,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       unawaited(_refreshActiveProfile());
       unawaited(_consumeInitialDeepLink());
+      unawaited(_recovered.refresh());
     }
   }
 
@@ -207,21 +298,35 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
 
   Future<void> _handleDeepLink(String value) async {
     final uri = Uri.tryParse(value);
-    if (uri == null || uri.scheme != 'shinsoku') {
+    if (uri == null || !await DeepLinkBridge.isAppLink(uri)) {
       return;
     }
     if (uri.host == 'dictation' || uri.pathSegments.contains('dictation')) {
       // PR1: the keyboard passes the profile it showed.
       await _handleKeyboardRecordRequest(uri.queryParameters['profile']);
+    } else if (uri.host == 'settings' &&
+        uri.pathSegments.length == 1 &&
+        uri.pathSegments.single == 'post-processing') {
+      if (!mounted) return;
+      if (_linkedSettingsPage != null) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+        _linkedSettingsPage = null;
+      }
+      _selectTab(3);
+      _revealPostProcessing.value++;
     } else if (uri.host == 'settings' && uri.pathSegments.length == 1) {
       await _openSettingsPage(uri.pathSegments.single);
     }
   }
 
-  /// Sub-pages reachable by `shinsoku://settings/<page>`. Unknown pages are ignored.
+  /// Sub-pages reachable by `<scheme>://settings/<page>` (scheme per flavor). Unknown pages are ignored.
   static const settingsLinkPages = {'field-rules', 'use-in-apps'};
 
-  /// `shinsoku://settings/field-rules` and `shinsoku://settings/use-in-apps`: select the Settings tab and push
+  /// polish-01: `<scheme>://settings/post-processing` selects Settings and
+  /// scrolls to the post-processing card (a removed model's warning).
+  final _revealPostProcessing = ValueNotifier<int>(0);
+
+  /// `<scheme>://settings/field-rules` and `<scheme>://settings/use-in-apps`: select the Settings tab and push
   /// the page, as tapping its row does. The host can deliver one link more than once (openURL, its retry,
   /// consumeInitialURL), so a link for the page already open is ignored.
   Future<void> _openSettingsPage(String page) async {
@@ -462,7 +567,16 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       return;
     }
     if (mounted && !_simulatedCapture) {
-      setState(() => _microphoneAllowed = true);
+      setState(() {
+        _microphoneAllowed = true;
+        // K8: offline with a cloud provider → on this iPhone, no polish.
+        if (pipeline is MicrophonePipeline && pipeline.offlineOnDevice) {
+          _smokeTestStatus = SmokeTestStatus(
+            label: context.l10n.recordStatusListening,
+            detail: context.l10n.recordOfflineOnDevice,
+          );
+        }
+      });
     }
   }
 
@@ -499,7 +613,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       return false;
     }
 
-    if (!_providerSettings.activeProviderConfigured) {
+    if (!await OnDeviceSpeech.instance.canStart(_providerSettings)) {
       if (!mounted) return false;
       setState(() {
         _microphoneAllowed = true;
@@ -1086,6 +1200,14 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
           _activeProfile.name,
           resolveActive(_activeProfileStore.selection, _profiles).source,
         ),
+        // Only while there is something to recover (the slot keeps its
+        // plain layout otherwise).
+        recovered: _recovered.current == null
+            ? null
+            : RecoveredCard(
+                recovered: _recovered,
+                enabled: _captureState == CaptureState.idle,
+              ),
       ),
       DraftsView(
         drafts: _drafts,
@@ -1134,6 +1256,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         fieldRules: _fieldRules,
         onFieldRulesChanged: _saveFieldRules,
         onOpenShortcuts: openShortcutsApp,
+        revealPostProcessing: _revealPostProcessing,
       ),
     ];
 

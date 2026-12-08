@@ -536,23 +536,221 @@ abstract class AppLocalizations {
   /// **'Qwen-ASR batch model'**
   String get settingsBatchModel;
 
-  /// Field label for the text model used for post-processing.
-  ///
-  /// In en, this message translates to:
-  /// **'Post-processing OpenAI model'**
-  String get settingsPostProcessingModel;
-
-  /// Helper text under the post-processing model field.
-  ///
-  /// In en, this message translates to:
-  /// **'Used only when Text post-processing is on'**
-  String get settingsPostProcessingModelHelper;
-
   /// Field label for the API address.
   ///
   /// In en, this message translates to:
   /// **'OpenAI-compatible base URL'**
   String get settingsBaseUrl;
+
+  /// Settings section label: post-processing (polishing) of the transcript with a language model.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-processing'**
+  String get settingsSectionPostProcessing;
+
+  /// Settings row title: which service post-processes the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get settingsPolishProvider;
+
+  /// Post-processing provider option: any server that speaks the OpenAI chat API.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom (OpenAI-compatible)'**
+  String get settingsPolishProviderCustom;
+
+  /// Title of the sheet that lists post-processing providers.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-processing provider'**
+  String get settingsPolishProviderSheetTitle;
+
+  /// Toggle: post-processing uses the same Bailian API key as recognition.
+  ///
+  /// In en, this message translates to:
+  /// **'Same key as recognition'**
+  String get settingsPolishSameKey;
+
+  /// Subtitle of the same-key toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the Bailian API key above'**
+  String get settingsPolishSameKeySubtitle;
+
+  /// Field label: the post-processing model id.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get settingsPolishModel;
+
+  /// Button: open the list of models from the provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse models'**
+  String get settingsPolishBrowse;
+
+  /// Button: send one short request with the chosen model to check it works.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get settingsPolishTest;
+
+  /// Status while the post-processing test runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get settingsPolishTesting;
+
+  /// Status after a successful post-processing test. {model} is the model id.
+  ///
+  /// In en, this message translates to:
+  /// **'“{model}” answered. Post-processing works.'**
+  String settingsPolishTestOk(String model);
+
+  /// Status title after a failed post-processing test; the reason follows as detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed'**
+  String get settingsPolishTestFailed;
+
+  /// Warning under the post-processing base URL: not a web address.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address that starts with https://'**
+  String get settingsPolishBaseInvalid;
+
+  /// Warning under the base URL: plain http to a public server is blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain http works only for a server on your local network. Use https.'**
+  String get settingsPolishBaseInsecure;
+
+  /// Warning under the base URL: the path has no API version segment such as /v1.
+  ///
+  /// In en, this message translates to:
+  /// **'No version in the address (like /v1). Most providers need it.'**
+  String get settingsPolishBaseNoVersion;
+
+  /// Note under the base URL: a server on the local network works in the app only.
+  ///
+  /// In en, this message translates to:
+  /// **'Local server: works in the app. The keyboard can\'t reach it and inserts your words as said.'**
+  String get settingsPolishBaseLocal;
+
+  /// Note for a custom post-processing server. {host} is the server's host name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your key and dictated text go to {host}.'**
+  String settingsPolishCustomHost(String host);
+
+  /// Warning under the model field: the saved model id is not in the provider's latest list. {model} is the id.
+  ///
+  /// In en, this message translates to:
+  /// **'“{model}” isn\'t in this provider\'s list. Choose another model.'**
+  String settingsPolishModelMissing(String model);
+
+  /// Warning under the model field: the provider rejected this model during a recent dictation. {model} is the id.
+  ///
+  /// In en, this message translates to:
+  /// **'“{model}” was unavailable in a recent dictation. Choose another model.'**
+  String settingsPolishModelFlagged(String model);
+
+  /// Title of the model browser sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get polishModelsTitle;
+
+  /// Search field in the model browser; the text can also be used as a model id.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or type a model id'**
+  String get polishModelsSearch;
+
+  /// Row in the model browser: use the typed text as the model id. {id} is the typed id.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “{id}”'**
+  String polishModelsUse(String id);
+
+  /// Toggle in the model browser: also show models that look like speech, image or embedding models.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all models'**
+  String get polishModelsShowAll;
+
+  /// Subtitle of the show-all toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hidden: speech, image or embedding} other{{count} hidden: speech, image or embedding}}'**
+  String polishModelsShowAllSubtitle(int count);
+
+  /// Button: fetch the model list again.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get polishModelsRefresh;
+
+  /// Status while the model list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading models…'**
+  String get polishModelsLoading;
+
+  /// Caption: when the shown model list was fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'List from {date}'**
+  String polishModelsListFrom(DateTime date);
+
+  /// Model browser: nothing matches the search.
+  ///
+  /// In en, this message translates to:
+  /// **'No models match. You can still use the id you typed.'**
+  String get polishModelsEmpty;
+
+  /// Model browser error: the provider rejected the API key.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider did not accept the key. Check it, then refresh.'**
+  String get polishModelsErrKey;
+
+  /// Model browser error: the provider has no model list endpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'This provider has no model list. Type the model id.'**
+  String get polishModelsErrNoList;
+
+  /// Model browser error: the list took too long.
+  ///
+  /// In en, this message translates to:
+  /// **'The model list took too long. Try again.'**
+  String get polishModelsErrTimeout;
+
+  /// Model browser error: no connection to the provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the provider. Check your connection.'**
+  String get polishModelsErrNetwork;
+
+  /// Model browser error: any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the model list. Type the model id or try again.'**
+  String get polishModelsErrOther;
+
+  /// Badge on a model that reasons before answering (slower).
+  ///
+  /// In en, this message translates to:
+  /// **'Reasoning'**
+  String get polishModelsReasoning;
+
+  /// Badge: the model's context window in thousands of tokens.
+  ///
+  /// In en, this message translates to:
+  /// **'{k}K context'**
+  String polishModelsContext(int k);
 
   /// Field label for the real-time WebSocket address.
   ///
@@ -638,6 +836,18 @@ abstract class AppLocalizations {
   /// **'Add Shinsoku and allow Full Access'**
   String get settingsKeyboardSetupSubtitle;
 
+  /// Switch row in Settings › Keyboard (kb-inline-01 kill switch). Exact name: the keyboard setup text and the App Review notes refer to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Record inside the keyboard'**
+  String get settingsRecordInKeyboard;
+
+  /// Subtitle of the Record inside the keyboard switch: what happens when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, the keyboard opens Shinsoku to record.'**
+  String get settingsRecordInKeyboardSubtitle;
+
   /// Field label for the provider API key.
   ///
   /// In en, this message translates to:
@@ -683,8 +893,14 @@ abstract class AppLocalizations {
   /// Step 3. Use the exact iOS switch name of this language.
   ///
   /// In en, this message translates to:
-  /// **'Tap Shinsoku and turn on Allow Full Access, so the keyboard can insert your latest text.'**
+  /// **'Tap Shinsoku and turn on Allow Full Access, so the keyboard can record and insert your text.'**
   String get keyboardStep3;
+
+  /// Paragraph under the keyboard setup steps: why Full Access is needed, what is sent where, the kill switch. “Record inside the keyboard” is the Settings row name.
+  ///
+  /// In en, this message translates to:
+  /// **'Why Full Access? To let you dictate right in the keyboard, Shinsoku records with the microphone permission you gave the app. Only while you dictate, the audio goes straight to the speech provider you chose and the text to your AI service, or recognition runs on this iPhone with no network. Nothing goes to Potafree. A dictation that is not finished stays on this iPhone until you insert or discard it. Turn off “Record inside the keyboard” in Settings and the keyboard opens the app to record instead.'**
+  String get keyboardFullAccessWhy;
 
   /// Intro of the Use in apps page. Shortcuts is the iOS app name.
   ///
@@ -1099,6 +1315,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The provider did not accept your API key. Check it in Settings.'**
   String get failureKeyInvalid;
+
+  /// Friendly error: the post-processing model was removed or is not available to this key. The recording's text is kept. {model} is the model id, e.g. qwen-flash.
+  ///
+  /// In en, this message translates to:
+  /// **'Model “{model}” is no longer available. Choose another in Settings.'**
+  String failureModelUnavailable(String model);
+
+  /// Friendly error: the post-processing server answered 404 for the chat address (usually a base URL without /v1). The recording's text is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'The post-processing server did not find this address. Check the base URL in Settings.'**
+  String get failurePolishEndpointNotFound;
 
   /// Friendly error: quota or rate limit.
   ///
@@ -1633,6 +1861,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get Pro'**
   String get proUnlockShort;
+
+  /// Title of the Record screen card for a keyboard dictation that stopped before its text was delivered (kb-inline-01 K4).
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered dictation'**
+  String get recoveredTitle;
+
+  /// Recovered card metadata: when the dictation started and how long its audio is (m:ss).
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {duration}'**
+  String recoveredMeta(String time, String duration);
+
+  /// Recovered card metadata: more recovered dictations waiting behind this one.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more} other{{count} more}}'**
+  String recoveredMore(int count);
+
+  /// Recovered card body before it is transcribed.
+  ///
+  /// In en, this message translates to:
+  /// **'The keyboard stopped before this was transcribed. The audio stays on this iPhone until you insert or discard it.'**
+  String get recoveredBody;
+
+  /// Recovered card button: transcribe the audio and make it the latest dictation (keyboard Insert key, Drafts, clipboard).
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get recoveredInsert;
+
+  /// Recovered card button: delete the recovered audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get recoveredDiscard;
+
+  /// Recovered card while the audio is being transcribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribing…'**
+  String get recoveredTranscribing;
+
+  /// Recovered card: transcription failed; followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t transcribe.'**
+  String get recoveredFailed;
+
+  /// Recovered card button after a failed transcription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get recoveredTryAgain;
+
+  /// Snack bar after Insert on the Recovered card.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Drafts. Insert it from the keyboard.'**
+  String get recoveredInserted;
+
+  /// Snack bar after Copy on the Recovered card.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get recoveredCopied;
+
+  /// Recovered card: the network dropped and the words heard until then were already inserted; Try again transcribes the whole audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost · part of this was already inserted'**
+  String get recoveredPartialInserted;
+
+  /// Recovered card: the network dropped and the words heard until then were kept as the latest dictation.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost · part of this is already your latest dictation'**
+  String get recoveredPartialLatest;
+
+  /// Recovered card: tooltip / label of the info button that shows or hides the explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'About recovered dictations'**
+  String get recoveredAbout;
+
+  /// Recovered card in its one-row form (little space): tap opens the full card. duration is m:ss.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered dictation · {duration}'**
+  String recoveredRow(String duration);
+
+  /// Settings row (Recognition): use iOS on-device speech recognition instead of a cloud provider. No key needed.
+  ///
+  /// In en, this message translates to:
+  /// **'On this iPhone'**
+  String get settingsOnDeviceTitle;
+
+  /// Subtitle of the On this iPhone row when the language model is installed. {language} is a language name like English (US).
+  ///
+  /// In en, this message translates to:
+  /// **'No key needed · {language} is on this iPhone'**
+  String settingsOnDeviceReady(String language);
+
+  /// On this iPhone: the language model is not on the phone yet. {language} is a language name like English (US).
+  ///
+  /// In en, this message translates to:
+  /// **'{language} needs a one-time download'**
+  String settingsOnDeviceNeedsDownload(String language);
+
+  /// Action that downloads the on-device language model.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get settingsOnDeviceDownload;
+
+  /// On this iPhone: download in progress. {language} is a language name, {percent} 0–100.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {language}… {percent}%'**
+  String settingsOnDeviceDownloading(String language, int percent);
+
+  /// On this iPhone: the language model download failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed — check the connection and try again'**
+  String get settingsOnDeviceDownloadFailed;
+
+  /// Subtitle of the disabled On this iPhone row on iOS versions before 26.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs iOS 26'**
+  String get settingsOnDeviceNeedsIos26;
+
+  /// Subtitle of the disabled On this iPhone row: the hardware has no on-device recognizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this iPhone'**
+  String get settingsOnDeviceUnavailable;
+
+  /// On this iPhone: the selected language has no on-device model. {language} is a language name like English (US).
+  ///
+  /// In en, this message translates to:
+  /// **'{language} isn\'t available on this iPhone'**
+  String settingsOnDeviceUnsupported(String language);
+
+  /// On this iPhone is on but no Bailian key is saved, so polishing is skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'No Bailian key: text stays as spoken, without polishing'**
+  String get settingsOnDeviceNoPolish;
+
+  /// On this iPhone: hint above the Download action. The model is downloaded once; the keyboard can then record on the device too.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded once and kept by iOS; the keyboard uses it too'**
+  String get settingsOnDeviceDownloadHint;
+
+  /// Record screen status detail while listening: no network, so this recording uses iOS on-device recognition and is not polished (same wording as the keyboard).
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · on this iPhone, no polish'**
+  String get recordOfflineOnDevice;
 }
 
 class _AppLocalizationsDelegate

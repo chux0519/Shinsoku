@@ -9,7 +9,7 @@ enum KeyboardTheme {
     static let textSecondary = dynamic(dark: 0xAEB9BB, light: 0x4A5659)
     static let textTertiary = dynamic(dark: 0x848E90, light: 0x5F6A6D)
     static let hairline = UIColor { trait in
-        trait.userInterfaceStyle == .dark
+        isDark(trait)
             ? rgb(0xE3E9EA, alpha: 0.08)
             : rgb(0x1C2426, alpha: 0.12)
     }
@@ -30,12 +30,20 @@ enum KeyboardTheme {
         blend(accent.resolvedColor(with: trait), canvas.resolvedColor(with: trait), 0.18)
     }
 
+    /// Pressed state for the danger key (K5a Stop): danger blended 18 % towards canvas.
+    static let dangerPressed = UIColor { trait in
+        blend(danger.resolvedColor(with: trait), canvas.resolvedColor(with: trait), 0.18)
+    }
+
     static let controlRadius: CGFloat = 10
     static let spacing: CGFloat = 8
     static let margin: CGFloat = 8
     static let statusRowHeight: CGFloat = 28
     static let minKeyHeight: CGFloat = 44
     static let minRecordHeight: CGFloat = 56
+    /// kb-visual-01 A: the Record capsule's height and the round icon keys' diameter.
+    static let recordHeight: CGFloat = 52
+    static let roundKeySize: CGFloat = 48
 
     static let statusFont = UIFont.systemFont(ofSize: 13, weight: .regular)
     static let keyFont = UIFont.systemFont(ofSize: 15, weight: .regular)
@@ -44,9 +52,19 @@ enum KeyboardTheme {
 
     private static func dynamic(dark: UInt32, light: UInt32) -> UIColor {
         UIColor { trait in
-            trait.userInterfaceStyle == .dark ? rgb(dark) : rgb(light)
+            isDark(trait) ? rgb(dark) : rgb(light)
         }
     }
+
+    #if SHINSOKU_HOST_RENDER
+    /// RenderChecks only (Mac Catalyst without a window, where views keep a stale trait collection).
+    nonisolated(unsafe) static var forcedStyle: UIUserInterfaceStyle?
+    private static func isDark(_ trait: UITraitCollection) -> Bool {
+        (forcedStyle ?? trait.userInterfaceStyle) == .dark
+    }
+    #else
+    private static func isDark(_ trait: UITraitCollection) -> Bool { trait.userInterfaceStyle == .dark }
+    #endif
 
     private static func rgb(_ hex: UInt32, alpha: CGFloat = 1) -> UIColor {
         UIColor(

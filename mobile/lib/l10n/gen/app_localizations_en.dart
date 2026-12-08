@@ -233,14 +233,147 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR batch model';
 
   @override
-  String get settingsPostProcessingModel => 'Post-processing OpenAI model';
-
-  @override
-  String get settingsPostProcessingModelHelper =>
-      'Used only when Text post-processing is on';
-
-  @override
   String get settingsBaseUrl => 'OpenAI-compatible base URL';
+
+  @override
+  String get settingsSectionPostProcessing => 'Post-processing';
+
+  @override
+  String get settingsPolishProvider => 'Provider';
+
+  @override
+  String get settingsPolishProviderCustom => 'Custom (OpenAI-compatible)';
+
+  @override
+  String get settingsPolishProviderSheetTitle => 'Post-processing provider';
+
+  @override
+  String get settingsPolishSameKey => 'Same key as recognition';
+
+  @override
+  String get settingsPolishSameKeySubtitle => 'Uses the Bailian API key above';
+
+  @override
+  String get settingsPolishModel => 'Model';
+
+  @override
+  String get settingsPolishBrowse => 'Browse models';
+
+  @override
+  String get settingsPolishTest => 'Test';
+
+  @override
+  String get settingsPolishTesting => 'Testing…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '“$model” answered. Post-processing works.';
+  }
+
+  @override
+  String get settingsPolishTestFailed => 'Test failed';
+
+  @override
+  String get settingsPolishBaseInvalid =>
+      'Enter an address that starts with https://';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      'Plain http works only for a server on your local network. Use https.';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      'No version in the address (like /v1). Most providers need it.';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      'Local server: works in the app. The keyboard can\'t reach it and inserts your words as said.';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return 'Your key and dictated text go to $host.';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '“$model” isn\'t in this provider\'s list. Choose another model.';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '“$model” was unavailable in a recent dictation. Choose another model.';
+  }
+
+  @override
+  String get polishModelsTitle => 'Models';
+
+  @override
+  String get polishModelsSearch => 'Search or type a model id';
+
+  @override
+  String polishModelsUse(String id) {
+    return 'Use “$id”';
+  }
+
+  @override
+  String get polishModelsShowAll => 'Show all models';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hidden: speech, image or embedding',
+      one: '1 hidden: speech, image or embedding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => 'Refresh';
+
+  @override
+  String get polishModelsLoading => 'Loading models…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'List from $dateString';
+  }
+
+  @override
+  String get polishModelsEmpty =>
+      'No models match. You can still use the id you typed.';
+
+  @override
+  String get polishModelsErrKey =>
+      'The provider did not accept the key. Check it, then refresh.';
+
+  @override
+  String get polishModelsErrNoList =>
+      'This provider has no model list. Type the model id.';
+
+  @override
+  String get polishModelsErrTimeout =>
+      'The model list took too long. Try again.';
+
+  @override
+  String get polishModelsErrNetwork =>
+      'Can\'t reach the provider. Check your connection.';
+
+  @override
+  String get polishModelsErrOther =>
+      'Couldn\'t load the model list. Type the model id or try again.';
+
+  @override
+  String get polishModelsReasoning => 'Reasoning';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K context';
+  }
 
   @override
   String get settingsRealtimeUrl => 'Realtime WebSocket URL';
@@ -289,6 +422,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add Shinsoku and allow Full Access';
 
   @override
+  String get settingsRecordInKeyboard => 'Record inside the keyboard';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'When off, the keyboard opens Shinsoku to record.';
+
+  @override
   String get settingsApiKey => 'API key';
 
   @override
@@ -311,7 +451,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Tap Shinsoku and turn on Allow Full Access, so the keyboard can insert your latest text.';
+      'Tap Shinsoku and turn on Allow Full Access, so the keyboard can record and insert your text.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Why Full Access? To let you dictate right in the keyboard, Shinsoku records with the microphone permission you gave the app. Only while you dictate, the audio goes straight to the speech provider you chose and the text to your AI service, or recognition runs on this iPhone with no network. Nothing goes to Potafree. A dictation that is not finished stays on this iPhone until you insert or discard it. Turn off “Record inside the keyboard” in Settings and the keyboard opens the app to record instead.';
 
   @override
   String get useInAppsSummary =>
@@ -550,6 +694,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failureKeyInvalid =>
       'The provider did not accept your API key. Check it in Settings.';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return 'Model “$model” is no longer available. Choose another in Settings.';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      'The post-processing server did not find this address. Check the base URL in Settings.';
 
   @override
   String get failureQuota =>
@@ -880,6 +1033,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Get Pro';
+
+  @override
+  String get recoveredTitle => 'Recovered dictation';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more',
+      one: '1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'The keyboard stopped before this was transcribed. The audio stays on this iPhone until you insert or discard it.';
+
+  @override
+  String get recoveredInsert => 'Insert';
+
+  @override
+  String get recoveredDiscard => 'Discard';
+
+  @override
+  String get recoveredTranscribing => 'Transcribing…';
+
+  @override
+  String get recoveredFailed => 'Couldn\'t transcribe.';
+
+  @override
+  String get recoveredTryAgain => 'Try again';
+
+  @override
+  String get recoveredInserted =>
+      'Added to Drafts. Insert it from the keyboard.';
+
+  @override
+  String get recoveredCopied => 'Copied.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Connection lost · part of this was already inserted';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Connection lost · part of this is already your latest dictation';
+
+  @override
+  String get recoveredAbout => 'About recovered dictations';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Recovered dictation · $duration';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => 'On this iPhone';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'No key needed · $language is on this iPhone';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language needs a one-time download';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'Download';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return 'Downloading $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'Download failed — check the connection and try again';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'Needs iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'Not available on this iPhone';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language isn\'t available on this iPhone';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      'No Bailian key: text stays as spoken, without polishing';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Downloaded once and kept by iOS; the keyboard uses it too';
+
+  @override
+  String get recordOfflineOnDevice => 'Offline · on this iPhone, no polish';
 }
 
 /// The translations for English (`en_XA`).
@@ -1118,15 +1379,150 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get settingsBatchModel => '[Qwéñ-ÀŠR bàţçh möđél lörém î]';
 
   @override
-  String get settingsPostProcessingModel =>
-      '[Pöšţ-pröçéššîñĝ ÖpéñÀÎ möđél lörém îpšü]';
-
-  @override
-  String get settingsPostProcessingModelHelper =>
-      '[Üšéđ öñlý whéñ Ţéxţ pöšţ-pröçéššîñĝ îš öñ lörém îpšüm đöl]';
-
-  @override
   String get settingsBaseUrl => '[ÖpéñÀÎ-çömpàţîblé bàšé ÜRL lörém îpš]';
+
+  @override
+  String get settingsSectionPostProcessing => '[Pöšţ-pröçéššîñĝ lörém]';
+
+  @override
+  String get settingsPolishProvider => '[Prövîđér lö]';
+
+  @override
+  String get settingsPolishProviderCustom =>
+      '[Çüšţöm (ÖpéñÀÎ-çömpàţîblé) lörém îpš]';
+
+  @override
+  String get settingsPolishProviderSheetTitle =>
+      '[Pöšţ-pröçéššîñĝ prövîđér lörém îpš]';
+
+  @override
+  String get settingsPolishSameKey => '[Šàmé kéý àš réçöĝñîţîöñ lörém îp]';
+
+  @override
+  String get settingsPolishSameKeySubtitle =>
+      '[Üšéš ţhé Bàîlîàñ ÀPÎ kéý àbövé lörém îpšüm]';
+
+  @override
+  String get settingsPolishModel => '[Möđél lö]';
+
+  @override
+  String get settingsPolishBrowse => '[Bröwšé möđélš löré]';
+
+  @override
+  String get settingsPolishTest => '[Ţéšţ lö]';
+
+  @override
+  String get settingsPolishTesting => '[Ţéšţîñĝ… lö]';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '[“ lö$model” àñšwéréđ. Pöšţ-pröçéššîñĝ wörkš. lörém îpšüm đ]';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '[Ţéšţ fàîléđ lör]';
+
+  @override
+  String get settingsPolishBaseInvalid =>
+      '[Éñţér àñ àđđréšš ţhàţ šţàrţš wîţh hţţpš:// lörém îpšüm đölö]';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      '[Plàîñ hţţp wörkš öñlý för à šérvér öñ ýöür löçàl ñéţwörk. Üšé hţţpš. lörém îpšüm đölör šîţ àméţ]';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      '[Ñö véršîöñ îñ ţhé àđđréšš (lîké /v1). Möšţ prövîđérš ñééđ îţ. lörém îpšüm đölör šîţ à]';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      '[Löçàl šérvér: wörkš îñ ţhé àpp. Ţhé kéýböàrđ çàñ\'ţ réàçh îţ àñđ îñšérţš ýöür wörđš àš šàîđ. lörém îpšüm đölör šîţ àméţ çöñšéçţé]';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '[Ýöür kéý àñđ đîçţàţéđ ţéxţ ĝö ţö  lörém îpšüm$host. lö]';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '[“ lö$model” îšñ\'ţ îñ ţhîš prövîđér\'š lîšţ. Çhööšé àñöţhér möđél. lörém îpšüm đölör šîţ]';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '[“ lö$model” wàš üñàvàîlàblé îñ à réçéñţ đîçţàţîöñ. Çhööšé àñöţhér möđél. lörém îpšüm đölör šîţ àm]';
+  }
+
+  @override
+  String get polishModelsTitle => '[Möđélš lö]';
+
+  @override
+  String get polishModelsSearch => '[Šéàrçh ör ţýpé à möđél îđ lörém îpš]';
+
+  @override
+  String polishModelsUse(String id) {
+    return '[Üšé “ lö$id” lö]';
+  }
+
+  @override
+  String get polishModelsShowAll => '[Šhöw àll möđélš lörém]';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hîđđéñ: špééçh, îmàĝé ör émbéđđîñĝ lörém îpšüm đ',
+      one: '1 hîđđéñ: špééçh, îmàĝé ör émbéđđîñĝ lörém îpšüm đ',
+    );
+    return '[$_temp0]';
+  }
+
+  @override
+  String get polishModelsRefresh => '[Réfréšh lö]';
+
+  @override
+  String get polishModelsLoading => '[Löàđîñĝ möđélš… lörém]';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '[Lîšţ fröm  lör$dateString]';
+  }
+
+  @override
+  String get polishModelsEmpty =>
+      '[Ñö möđélš màţçh. Ýöü çàñ šţîll üšé ţhé îđ ýöü ţýpéđ. lörém îpšüm đölör šî]';
+
+  @override
+  String get polishModelsErrKey =>
+      '[Ţhé prövîđér đîđ ñöţ àççépţ ţhé kéý. Çhéçk îţ, ţhéñ réfréšh. lörém îpšüm đölör šîţ à]';
+
+  @override
+  String get polishModelsErrNoList =>
+      '[Ţhîš prövîđér hàš ñö möđél lîšţ. Ţýpé ţhé möđél îđ. lörém îpšüm đölör š]';
+
+  @override
+  String get polishModelsErrTimeout =>
+      '[Ţhé möđél lîšţ ţöök ţöö löñĝ. Ţrý àĝàîñ. lörém îpšüm đöl]';
+
+  @override
+  String get polishModelsErrNetwork =>
+      '[Çàñ\'ţ réàçh ţhé prövîđér. Çhéçk ýöür çöññéçţîöñ. lörém îpšüm đölör]';
+
+  @override
+  String get polishModelsErrOther =>
+      '[Çöülđñ\'ţ löàđ ţhé möđél lîšţ. Ţýpé ţhé möđél îđ ör ţrý àĝàîñ. lörém îpšüm đölör šîţ à]';
+
+  @override
+  String get polishModelsReasoning => '[Réàšöñîñĝ lör]';
+
+  @override
+  String polishModelsContext(int k) {
+    return '[${k}K çöñţéxţ lör]';
+  }
 
   @override
   String get settingsRealtimeUrl => '[Réàlţîmé WébŠöçkéţ ÜRL lörém îp]';
@@ -1176,6 +1572,14 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '[Àđđ Šhîñšökü àñđ àllöw Füll Àççéšš lörém îpšüm đ]';
 
   @override
+  String get settingsRecordInKeyboard =>
+      '[Réçörđ îñšîđé ţhé kéýböàrđ lörém îpš]';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      '[Whéñ öff, ţhé kéýböàrđ öpéñš Šhîñšökü ţö réçörđ. lörém îpšüm đölör]';
+
+  @override
   String get settingsApiKey => '[ÀPÎ kéý lö]';
 
   @override
@@ -1201,7 +1605,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get keyboardStep3 =>
-      '[Ţàp Šhîñšökü àñđ ţürñ öñ Àllöw Füll Àççéšš, šö ţhé kéýböàrđ çàñ îñšérţ ýöür làţéšţ ţéxţ. lörém îpšüm đölör šîţ àméţ çöñšéçţ]';
+      '[Ţàp Šhîñšökü àñđ ţürñ öñ Àllöw Füll Àççéšš, šö ţhé kéýböàrđ çàñ réçörđ àñđ îñšérţ ýöür ţéxţ. lörém îpšüm đölör šîţ àméţ çöñšéçţéţ]';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '[Whý Füll Àççéšš? Ţö léţ ýöü đîçţàţé rîĝhţ îñ ţhé kéýböàrđ, Šhîñšökü réçörđš wîţh ţhé mîçröphöñé pérmîššîöñ ýöü ĝàvé ţhé àpp. Öñlý whîlé ýöü đîçţàţé, ţhé àüđîö ĝöéš šţràîĝhţ ţö ţhé špééçh prövîđér ýöü çhöšé àñđ ţhé ţéxţ ţö ýöür ÀÎ šérvîçé, ör réçöĝñîţîöñ rüñš öñ ţhîš îPhöñé wîţh ñö ñéţwörk. Ñöţhîñĝ ĝöéš ţö Pöţàfréé. À đîçţàţîöñ ţhàţ îš ñöţ fîñîšhéđ šţàýš öñ ţhîš îPhöñé üñţîl ýöü îñšérţ ör đîšçàrđ îţ. Ţürñ öff “Réçörđ îñšîđé ţhé kéýböàrđ” îñ Šéţţîñĝš àñđ ţhé kéýböàrđ öpéñš ţhé àpp ţö réçörđ îñšţéàđ. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñĝ élîţ šéđ đö]';
 
   @override
   String get useInAppsSummary =>
@@ -1449,6 +1857,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get failureKeyInvalid =>
       '[Ţhé prövîđér đîđ ñöţ àççépţ ýöür ÀPÎ kéý. Çhéçk îţ îñ Šéţţîñĝš. lörém îpšüm đölör šîţ àm]';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return '[Möđél “ lö$model” îš ñö löñĝér àvàîlàblé. Çhööšé àñöţhér îñ Šéţţîñĝš. lörém îpšüm đölör šî]';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      '[Ţhé pöšţ-pröçéššîñĝ šérvér đîđ ñöţ fîñđ ţhîš àđđréšš. Çhéçk ţhé bàšé ÜRL îñ Šéţţîñĝš. lörém îpšüm đölör šîţ àméţ çöñšéç]';
 
   @override
   String get failureQuota =>
@@ -1789,4 +2206,114 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get proUnlockShort => '[Ĝéţ Prö lö]';
+
+  @override
+  String get recoveredTitle => '[Réçövéréđ đîçţàţîöñ lörém î]';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '[$time ·  lö$duration]';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count möré lö',
+      one: '1 möré lö',
+    );
+    return '[$_temp0]';
+  }
+
+  @override
+  String get recoveredBody =>
+      '[Ţhé kéýböàrđ šţöppéđ béföré ţhîš wàš ţràñšçrîbéđ. Ţhé àüđîö šţàýš öñ ţhîš îPhöñé üñţîl ýöü îñšérţ ör đîšçàrđ îţ. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpî]';
+
+  @override
+  String get recoveredInsert => '[Îñšérţ lö]';
+
+  @override
+  String get recoveredDiscard => '[Đîšçàrđ lö]';
+
+  @override
+  String get recoveredTranscribing => '[Ţràñšçrîbîñĝ… löré]';
+
+  @override
+  String get recoveredFailed => '[Çöülđñ\'ţ ţràñšçrîbé. lörém î]';
+
+  @override
+  String get recoveredTryAgain => '[Ţrý àĝàîñ lör]';
+
+  @override
+  String get recoveredInserted =>
+      '[Àđđéđ ţö Đràfţš. Îñšérţ îţ fröm ţhé kéýböàrđ. lörém îpšüm đölör]';
+
+  @override
+  String get recoveredCopied => '[Çöpîéđ. lö]';
+
+  @override
+  String get recoveredPartialInserted =>
+      '[Çöññéçţîöñ löšţ · pàrţ öf ţhîš wàš àlréàđý îñšérţéđ lörém îpšüm đölör š]';
+
+  @override
+  String get recoveredPartialLatest =>
+      '[Çöññéçţîöñ löšţ · pàrţ öf ţhîš îš àlréàđý ýöür làţéšţ đîçţàţîöñ lörém îpšüm đölör šîţ àm]';
+
+  @override
+  String get recoveredAbout => '[Àböüţ réçövéréđ đîçţàţîöñš lörém îpš]';
+
+  @override
+  String recoveredRow(String duration) {
+    return '[Réçövéréđ đîçţàţîöñ ·  lörém îp$duration]';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => '[Öñ ţhîš îPhöñé lörém]';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '[Ñö kéý ñééđéđ ·  lörém$language îš öñ ţhîš îPhöñé lörém]';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '[$language ñééđš à öñé-ţîmé đöwñlöàđ lörém îpš]';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '[Đöwñlöàđ lö]';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '[Đöwñlöàđîñĝ  löré$language…  lö$percent% lö]';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      '[Đöwñlöàđ fàîléđ — çhéçk ţhé çöññéçţîöñ àñđ ţrý àĝàîñ lörém îpšüm đölör šî]';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '[Ñééđš îÖŠ 26 löré]';
+
+  @override
+  String get settingsOnDeviceUnavailable =>
+      '[Ñöţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšü]';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '[$language îšñ\'ţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšüm]';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      '[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      '[Đöwñlöàđéđ öñçé àñđ képţ bý îÖŠ; ţhé kéýböàrđ üšéš îţ ţöö lörém îpšüm đölör šîţ]';
+
+  @override
+  String get recordOfflineOnDevice =>
+      '[Öfflîñé · öñ ţhîš îPhöñé, ñö pölîšh lörém îpšüm đ]';
 }

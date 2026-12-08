@@ -7,5 +7,6 @@ kb=$(cd "$here/.." && pwd)
 out=$(mktemp -d)
 trap 'rm -rf "${out:?}"' EXIT
 xcrun swiftc -O -o "$out/checks" "$here/main.swift" "$kb/KeyboardDictationSession.swift" \
-  "$kb/KeyboardRecordGate.swift" "$kb/KeyboardMemory.swift" "$kb/PCMResampler.swift"
+  "$kb/KeyboardRecordGate.swift" "$kb/KeyboardMemory.swift" "$kb/PCMResampler.swift" \
+  "$kb/KeyboardInsertFlow.swift" "$kb/KeyboardDictationPlan.swift" "$kb/KeyboardDictationBackend.swift" "$kb/KeyboardProviderConfig.swift" "$kb/KeychainKeys.swift"
 "$out/checks"

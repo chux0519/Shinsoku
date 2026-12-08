@@ -225,13 +225,136 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR 批量模型';
 
   @override
-  String get settingsPostProcessingModel => '后处理 OpenAI 模型';
-
-  @override
-  String get settingsPostProcessingModelHelper => '仅在开启文本后处理时使用';
-
-  @override
   String get settingsBaseUrl => 'OpenAI 兼容的 Base URL';
+
+  @override
+  String get settingsSectionPostProcessing => '后处理';
+
+  @override
+  String get settingsPolishProvider => '服务商';
+
+  @override
+  String get settingsPolishProviderCustom => '自定义（兼容 OpenAI）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '后处理服务商';
+
+  @override
+  String get settingsPolishSameKey => '与语音识别使用同一密钥';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '使用上方的 Bailian API 密钥';
+
+  @override
+  String get settingsPolishModel => '模型';
+
+  @override
+  String get settingsPolishBrowse => '浏览模型';
+
+  @override
+  String get settingsPolishTest => '测试';
+
+  @override
+  String get settingsPolishTesting => '正在测试…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '“$model”已回应。后处理可以使用。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '测试失败';
+
+  @override
+  String get settingsPolishBaseInvalid => '请输入以 https:// 开头的地址';
+
+  @override
+  String get settingsPolishBaseInsecure => '未加密的 http 只能用于本地网络中的服务器。请使用 https。';
+
+  @override
+  String get settingsPolishBaseNoVersion => '地址中没有版本（如 /v1）。大多数服务商都需要。';
+
+  @override
+  String get settingsPolishBaseLocal => '本地服务器：可在 App 中使用。键盘无法连接，会按原话插入。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '你的密钥和听写文本会发送到 $host。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '“$model”不在此服务商的列表中。请选择其他模型。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近一次听写时“$model”不可用。请选择其他模型。';
+  }
+
+  @override
+  String get polishModelsTitle => '模型';
+
+  @override
+  String get polishModelsSearch => '搜索或输入模型 ID';
+
+  @override
+  String polishModelsUse(String id) {
+    return '使用“$id”';
+  }
+
+  @override
+  String get polishModelsShowAll => '显示全部模型';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已隐藏 $count 个：语音、图像或嵌入模型',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '刷新';
+
+  @override
+  String get polishModelsLoading => '正在加载模型…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的列表';
+  }
+
+  @override
+  String get polishModelsEmpty => '没有匹配的模型。仍可使用你输入的 ID。';
+
+  @override
+  String get polishModelsErrKey => '服务商未接受该密钥。请检查后刷新。';
+
+  @override
+  String get polishModelsErrNoList => '此服务商没有模型列表。请输入模型 ID。';
+
+  @override
+  String get polishModelsErrTimeout => '加载模型列表超时。请重试。';
+
+  @override
+  String get polishModelsErrNetwork => '无法连接服务商。请检查网络连接。';
+
+  @override
+  String get polishModelsErrOther => '无法加载模型列表。请输入模型 ID 或重试。';
+
+  @override
+  String get polishModelsReasoning => '推理';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K 上下文';
+  }
 
   @override
   String get settingsRealtimeUrl => '实时 WebSocket URL';
@@ -278,6 +401,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsKeyboardSetupSubtitle => '添加 Shinsoku 并允许完全访问';
 
   @override
+  String get settingsRecordInKeyboard => '在键盘内录音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '关闭后，键盘会打开 Shinsoku 来录音。';
+
+  @override
   String get settingsApiKey => 'API 密钥';
 
   @override
@@ -299,7 +428,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keyboardStep2 => '轻点“添加新键盘”，然后选择 Shinsoku。';
 
   @override
-  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能插入你最新的文本。';
+  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能录音并插入你的文本。';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '为什么需要“完全访问”？为了让你直接在键盘里语音输入，Shinsoku 使用你授予 App 的麦克风权限录音。只在你说话时，音频直接发送到你选择的语音识别服务，文字直接发送到你的 AI 服务（在这台 iPhone 上识别则不联网）。不会发送给 Potafree。没说完的内容会保留在这台 iPhone 上，直到你插入或放弃。在设置中关闭“在键盘内录音”后，键盘会改为打开 App 来录音。';
 
   @override
   String get useInAppsSummary =>
@@ -528,6 +661,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get failureKeyInvalid => '服务未接受你的 API 密钥。请在设置中检查。';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return '模型“$model”已不可用。请在设置中选择其他模型。';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound => '后处理服务器找不到这个地址。请在设置中检查基础 URL。';
 
   @override
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
@@ -828,6 +969,106 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proUnlockShort => '获取 Pro';
+
+  @override
+  String get recoveredTitle => '已恢复的听写';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 条',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody => '键盘在转写完成前停止了。音频会保留在这台 iPhone 上，直到你插入或丢弃。';
+
+  @override
+  String get recoveredInsert => '插入';
+
+  @override
+  String get recoveredDiscard => '丢弃';
+
+  @override
+  String get recoveredTranscribing => '正在转写…';
+
+  @override
+  String get recoveredFailed => '转写失败。';
+
+  @override
+  String get recoveredTryAgain => '重试';
+
+  @override
+  String get recoveredInserted => '已加入草稿。可从键盘插入。';
+
+  @override
+  String get recoveredCopied => '已拷贝。';
+
+  @override
+  String get recoveredPartialInserted => '连接中断 · 部分内容已插入';
+
+  @override
+  String get recoveredPartialLatest => '连接中断 · 部分内容已是最近一次听写';
+
+  @override
+  String get recoveredAbout => '关于已恢复的听写';
+
+  @override
+  String recoveredRow(String duration) {
+    return '已恢复的听写 · $duration';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => '在这台 iPhone 上';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '无需 key · $language 已在这台 iPhone 上';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language 需要下载一次';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '下载';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '正在下载 $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '下载失败 — 请检查网络后重试';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '需要 iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => '这台 iPhone 不支持';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '这台 iPhone 不支持 $language';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => '没有百炼 key：保持原话，不做润色';
+
+  @override
+  String get settingsOnDeviceDownloadHint => '只需下载一次，由 iOS 保存；键盘也能使用';
+
+  @override
+  String get recordOfflineOnDevice => '离线 · 在这台 iPhone 上识别，不润色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1051,13 +1292,136 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsBatchModel => 'Qwen-ASR 批量模型';
 
   @override
-  String get settingsPostProcessingModel => '后处理 OpenAI 模型';
-
-  @override
-  String get settingsPostProcessingModelHelper => '仅在开启文本后处理时使用';
-
-  @override
   String get settingsBaseUrl => 'OpenAI 兼容的 Base URL';
+
+  @override
+  String get settingsSectionPostProcessing => '后处理';
+
+  @override
+  String get settingsPolishProvider => '服务商';
+
+  @override
+  String get settingsPolishProviderCustom => '自定义（兼容 OpenAI）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '后处理服务商';
+
+  @override
+  String get settingsPolishSameKey => '与语音识别使用同一密钥';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '使用上方的 Bailian API 密钥';
+
+  @override
+  String get settingsPolishModel => '模型';
+
+  @override
+  String get settingsPolishBrowse => '浏览模型';
+
+  @override
+  String get settingsPolishTest => '测试';
+
+  @override
+  String get settingsPolishTesting => '正在测试…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '“$model”已回应。后处理可以使用。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '测试失败';
+
+  @override
+  String get settingsPolishBaseInvalid => '请输入以 https:// 开头的地址';
+
+  @override
+  String get settingsPolishBaseInsecure => '未加密的 http 只能用于本地网络中的服务器。请使用 https。';
+
+  @override
+  String get settingsPolishBaseNoVersion => '地址中没有版本（如 /v1）。大多数服务商都需要。';
+
+  @override
+  String get settingsPolishBaseLocal => '本地服务器：可在 App 中使用。键盘无法连接，会按原话插入。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '你的密钥和听写文本会发送到 $host。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '“$model”不在此服务商的列表中。请选择其他模型。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近一次听写时“$model”不可用。请选择其他模型。';
+  }
+
+  @override
+  String get polishModelsTitle => '模型';
+
+  @override
+  String get polishModelsSearch => '搜索或输入模型 ID';
+
+  @override
+  String polishModelsUse(String id) {
+    return '使用“$id”';
+  }
+
+  @override
+  String get polishModelsShowAll => '显示全部模型';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已隐藏 $count 个：语音、图像或嵌入模型',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '刷新';
+
+  @override
+  String get polishModelsLoading => '正在加载模型…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的列表';
+  }
+
+  @override
+  String get polishModelsEmpty => '没有匹配的模型。仍可使用你输入的 ID。';
+
+  @override
+  String get polishModelsErrKey => '服务商未接受该密钥。请检查后刷新。';
+
+  @override
+  String get polishModelsErrNoList => '此服务商没有模型列表。请输入模型 ID。';
+
+  @override
+  String get polishModelsErrTimeout => '加载模型列表超时。请重试。';
+
+  @override
+  String get polishModelsErrNetwork => '无法连接服务商。请检查网络连接。';
+
+  @override
+  String get polishModelsErrOther => '无法加载模型列表。请输入模型 ID 或重试。';
+
+  @override
+  String get polishModelsReasoning => '推理';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K 上下文';
+  }
 
   @override
   String get settingsRealtimeUrl => '实时 WebSocket URL';
@@ -1104,6 +1468,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsKeyboardSetupSubtitle => '添加 Shinsoku 并允许完全访问';
 
   @override
+  String get settingsRecordInKeyboard => '在键盘内录音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '关闭后，键盘会打开 Shinsoku 来录音。';
+
+  @override
   String get settingsApiKey => 'API 密钥';
 
   @override
@@ -1125,7 +1495,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get keyboardStep2 => '轻点“添加新键盘”，然后选择 Shinsoku。';
 
   @override
-  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能插入你最新的文本。';
+  String get keyboardStep3 => '轻点 Shinsoku，打开“允许完全访问”，键盘才能录音并插入你的文本。';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '为什么需要“完全访问”？为了让你直接在键盘里语音输入，Shinsoku 使用你授予 App 的麦克风权限录音。只在你说话时，音频直接发送到你选择的语音识别服务，文字直接发送到你的 AI 服务（在这台 iPhone 上识别则不联网）。不会发送给 Potafree。没说完的内容会保留在这台 iPhone 上，直到你插入或放弃。在设置中关闭“在键盘内录音”后，键盘会改为打开 App 来录音。';
 
   @override
   String get useInAppsSummary =>
@@ -1354,6 +1728,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get failureKeyInvalid => '服务未接受你的 API 密钥。请在设置中检查。';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return '模型“$model”已不可用。请在设置中选择其他模型。';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound => '后处理服务器找不到这个地址。请在设置中检查基础 URL。';
 
   @override
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
@@ -1654,6 +2036,106 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get proUnlockShort => '获取 Pro';
+
+  @override
+  String get recoveredTitle => '已恢复的听写';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 条',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody => '键盘在转写完成前停止了。音频会保留在这台 iPhone 上，直到你插入或丢弃。';
+
+  @override
+  String get recoveredInsert => '插入';
+
+  @override
+  String get recoveredDiscard => '丢弃';
+
+  @override
+  String get recoveredTranscribing => '正在转写…';
+
+  @override
+  String get recoveredFailed => '转写失败。';
+
+  @override
+  String get recoveredTryAgain => '重试';
+
+  @override
+  String get recoveredInserted => '已加入草稿。可从键盘插入。';
+
+  @override
+  String get recoveredCopied => '已拷贝。';
+
+  @override
+  String get recoveredPartialInserted => '连接中断 · 部分内容已插入';
+
+  @override
+  String get recoveredPartialLatest => '连接中断 · 部分内容已是最近一次听写';
+
+  @override
+  String get recoveredAbout => '关于已恢复的听写';
+
+  @override
+  String recoveredRow(String duration) {
+    return '已恢复的听写 · $duration';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => '在这台 iPhone 上';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '无需 key · $language 已在这台 iPhone 上';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language 需要下载一次';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '下载';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '正在下载 $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '下载失败 — 请检查网络后重试';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '需要 iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => '这台 iPhone 不支持';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '这台 iPhone 不支持 $language';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => '没有百炼 key：保持原话，不做润色';
+
+  @override
+  String get settingsOnDeviceDownloadHint => '只需下载一次，由 iOS 保存；键盘也能使用';
+
+  @override
+  String get recordOfflineOnDevice => '离线 · 在这台 iPhone 上识别，不润色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1877,13 +2359,136 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsBatchModel => 'Qwen-ASR 批次模型';
 
   @override
-  String get settingsPostProcessingModel => '後處理 OpenAI 模型';
-
-  @override
-  String get settingsPostProcessingModelHelper => '僅在開啟文字後處理時使用';
-
-  @override
   String get settingsBaseUrl => 'OpenAI 相容的 Base URL';
+
+  @override
+  String get settingsSectionPostProcessing => '後處理';
+
+  @override
+  String get settingsPolishProvider => '服務商';
+
+  @override
+  String get settingsPolishProviderCustom => '自訂（相容 OpenAI）';
+
+  @override
+  String get settingsPolishProviderSheetTitle => '後處理服務商';
+
+  @override
+  String get settingsPolishSameKey => '與語音辨識使用同一金鑰';
+
+  @override
+  String get settingsPolishSameKeySubtitle => '使用上方的 Bailian API 金鑰';
+
+  @override
+  String get settingsPolishModel => '模型';
+
+  @override
+  String get settingsPolishBrowse => '瀏覽模型';
+
+  @override
+  String get settingsPolishTest => '測試';
+
+  @override
+  String get settingsPolishTesting => '正在測試…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '「$model」已回應。後處理可以使用。';
+  }
+
+  @override
+  String get settingsPolishTestFailed => '測試失敗';
+
+  @override
+  String get settingsPolishBaseInvalid => '請輸入以 https:// 開頭的位址';
+
+  @override
+  String get settingsPolishBaseInsecure => '未加密的 http 只能用於區域網路中的伺服器。請使用 https。';
+
+  @override
+  String get settingsPolishBaseNoVersion => '位址中沒有版本（如 /v1）。大多數服務商都需要。';
+
+  @override
+  String get settingsPolishBaseLocal => '本地伺服器：可在 App 中使用。鍵盤無法連線，會按原話插入。';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return '你的金鑰和聽寫文字會傳送到 $host。';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '「$model」不在此服務商的列表中。請選擇其他模型。';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '最近一次聽寫時「$model」無法使用。請選擇其他模型。';
+  }
+
+  @override
+  String get polishModelsTitle => '模型';
+
+  @override
+  String get polishModelsSearch => '搜尋或輸入模型 ID';
+
+  @override
+  String polishModelsUse(String id) {
+    return '使用「$id」';
+  }
+
+  @override
+  String get polishModelsShowAll => '顯示全部模型';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已隱藏 $count 個：語音、影像或嵌入模型',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => '重新整理';
+
+  @override
+  String get polishModelsLoading => '正在載入模型…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的列表';
+  }
+
+  @override
+  String get polishModelsEmpty => '沒有符合的模型。仍可使用你輸入的 ID。';
+
+  @override
+  String get polishModelsErrKey => '服務商不接受此金鑰。請檢查後重新整理。';
+
+  @override
+  String get polishModelsErrNoList => '此服務商沒有模型列表。請輸入模型 ID。';
+
+  @override
+  String get polishModelsErrTimeout => '載入模型列表逾時。請再試一次。';
+
+  @override
+  String get polishModelsErrNetwork => '無法連線到服務商。請檢查網路連線。';
+
+  @override
+  String get polishModelsErrOther => '無法載入模型列表。請輸入模型 ID 或再試一次。';
+
+  @override
+  String get polishModelsReasoning => '推理';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K 上下文';
+  }
 
   @override
   String get settingsRealtimeUrl => '即時 WebSocket URL';
@@ -1930,6 +2535,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsKeyboardSetupSubtitle => '加入 Shinsoku 並允許完整取用';
 
   @override
+  String get settingsRecordInKeyboard => '在鍵盤內錄音';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle => '關閉後，鍵盤會打開 Shinsoku 來錄音。';
+
+  @override
   String get settingsApiKey => 'API 金鑰';
 
   @override
@@ -1951,7 +2562,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get keyboardStep2 => '點一下「新增鍵盤」，然後選擇 Shinsoku。';
 
   @override
-  String get keyboardStep3 => '點一下 Shinsoku，開啟「允許完整取用」，鍵盤才能插入你最新的文字。';
+  String get keyboardStep3 => '點一下 Shinsoku，開啟「允許完整取用」，鍵盤才能錄音並插入你的文字。';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      '為什麼需要「完整取用」？為了讓你直接在鍵盤裡語音輸入，Shinsoku 使用你授予 App 的麥克風權限錄音。只在你說話時，音訊直接傳送到你選擇的語音辨識服務，文字直接傳送到你的 AI 服務（在這支 iPhone 上辨識則不連網）。不會傳送給 Potafree。沒說完的內容會保留在這支 iPhone 上，直到你插入或放棄。在設定中關閉「在鍵盤內錄音」後，鍵盤會改為開啟 App 來錄音。';
 
   @override
   String get useInAppsSummary =>
@@ -2181,6 +2796,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get failureKeyInvalid => '服務不接受你的 API 金鑰。請在設定中檢查。';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return '模型「$model」已無法使用。請在設定中選擇其他模型。';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound => '後處理伺服器找不到這個位址。請在設定中檢查基礎 URL。';
 
   @override
   String get failureQuota => '服務表示額度已用完或請求過多。請檢查你的帳號。';
@@ -2481,4 +3104,104 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get proUnlockShort => '取得 Pro';
+
+  @override
+  String get recoveredTitle => '已復原的聽寫';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 則',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody => '鍵盤在轉寫完成前停止了。音訊會保留在這部 iPhone 上，直到你插入或捨棄。';
+
+  @override
+  String get recoveredInsert => '插入';
+
+  @override
+  String get recoveredDiscard => '捨棄';
+
+  @override
+  String get recoveredTranscribing => '正在轉寫…';
+
+  @override
+  String get recoveredFailed => '無法轉寫。';
+
+  @override
+  String get recoveredTryAgain => '再試一次';
+
+  @override
+  String get recoveredInserted => '已加入草稿。可從鍵盤插入。';
+
+  @override
+  String get recoveredCopied => '已拷貝。';
+
+  @override
+  String get recoveredPartialInserted => '連線中斷 · 部分內容已插入';
+
+  @override
+  String get recoveredPartialLatest => '連線中斷 · 部分內容已是最近一次聽寫';
+
+  @override
+  String get recoveredAbout => '關於已復原的聽寫';
+
+  @override
+  String recoveredRow(String duration) {
+    return '已復原的聽寫 · $duration';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => '在這支 iPhone 上';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return '不需要 key · $language 已在這支 iPhone 上';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language 需要下載一次';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => '下載';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '正在下載 $language… $percent%';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed => '下載失敗 — 請檢查網路後再試一次';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => '需要 iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => '這支 iPhone 不支援';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '這支 iPhone 不支援 $language';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish => '沒有百煉 key：保持原話，不做潤飾';
+
+  @override
+  String get settingsOnDeviceDownloadHint => '只需下載一次，由 iOS 保存；鍵盤也能使用';
+
+  @override
+  String get recordOfflineOnDevice => '離線 · 在這支 iPhone 上辨識，不潤飾';
 }

@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' as ui;
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
+import 'package:shinsoku_mobile/services/shared_keychain.dart';
 
 class VoiceProfile {
   const VoiceProfile({
@@ -182,10 +182,12 @@ String profileListDescription(AppLocalizations l, VoiceProfile profile) {
 }
 
 class VoiceProfileStore {
-  static const _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
-  static const _key = 'voice_profiles.v1';
+  VoiceProfileStore({SharedKeychain? keychain})
+    : _keychain = keychain ?? SharedKeychain.instance;
+
+  /// K2: in the keychain group shared with the keyboard (KB6).
+  final SharedKeychain _keychain;
+  static const _key = voiceProfilesKey;
 
   /// Storage key of the profile list (first-launch region defaults check it).
   static const storageKey = _key;
@@ -195,7 +197,7 @@ class VoiceProfileStore {
   /// profile for the device language, saved right away. Normally
   /// `RegionDefaultsStore` has already written them on first launch.
   Future<List<VoiceProfile>> load({AppLocalizations? l10n}) async {
-    final raw = await _storage.read(key: _key);
+    final raw = await _keychain.read(_key);
     if (raw == null || raw.trim().isEmpty) {
       final created = localizedDefaultProfiles(
         l10n ?? await systemAppLocalizations(),
@@ -231,6 +233,6 @@ class VoiceProfileStore {
     final payload = jsonEncode(
       profiles.map((profile) => profile.toJson()).toList(),
     );
-    return _storage.write(key: _key, value: payload);
+    return _keychain.write(_key, payload);
   }
 }

@@ -1,0 +1,123 @@
+import UIKit
+
+// kb-inline-01 K5a: host-rendered evidence of the keyboard UI (tier A). Builds the real KeyboardViewController for Mac
+// Catalyst with SHINSOKU_HOST_RENDER, puts it into each K5a scene and writes PNGs (no simulator, no host app, no
+// recorder or provider). Not part of any Xcode target. Run: mobile/ios/ShinsokuKeyboard/RenderChecks/run.sh <out dir>
+
+// K5b: SHINSOKU_RENDER_LANG=<lang> renders with that language's strings (run.sh writes <lang>.lproj next to the
+// binary from Localizable.xcstrings). Must be set before the first localized lookup.
+let renderLang = ProcessInfo.processInfo.environment["SHINSOKU_RENDER_LANG"] ?? "en"
+UserDefaults.standard.set([renderLang], forKey: "AppleLanguages")
+
+/// K5b: one-line labels whose text does not fit (UILabel would draw "…"), after any font shrinking they allow.
+func truncatedLabels(_ root: UIView) -> [String] {
+    var found: [String] = []
+    func visible(_ v: UIView) -> Bool {
+        var view: UIView? = v
+        while let current = view {
+            if current.isHidden || current.alpha < 0.01 { return false }
+            view = current.superview
+        }
+        return true
+    }
+    func walk(_ v: UIView) {
+        if let label = v as? UILabel, label.numberOfLines == 1, let text = label.text, !text.isEmpty, visible(label),
+           label.bounds.width > 0 {
+            let font = label.font ?? UIFont.systemFont(ofSize: 15)
+            var needed = (text as NSString).size(withAttributes: [.font: font]).width
+            if label.adjustsFontSizeToFitWidth { needed *= label.minimumScaleFactor }
+            if needed > label.bounds.width + 1 {
+                found.append("\"\(text)\" needs \(Int(needed)) pt, has \(Int(label.bounds.width))")
+            }
+        }
+        v.subviews.forEach(walk)
+    }
+    walk(root)
+    return found
+}
+var truncations: [String] = []
+
+/// polish-01: the status text hidden to make room for the chip (`fitStatusText`) — the user sees only the chip. Counts
+/// like a truncation: every status must fit next to the chip it gets (review rule R12).
+func hiddenStatus(_ root: UIView) -> String? {
+    func find(_ v: UIView) -> UILabel? {
+        if let label = v as? UILabel, label.accessibilityIdentifier == "kb.status" { return label }
+        for sub in v.subviews { if let hit = find(sub) { return hit } }
+        return nil
+    }
+    guard let label = find(root), let text = label.text, !text.isEmpty, label.alpha < 0.01 else { return nil }
+    var view = label.superview
+    while let current = view { if current.isHidden || current.alpha < 0.01 { return nil }; view = current.superview }
+    return "status \"\(text)\" hidden behind the chip (\(Int(label.bounds.width)) pt)"
+}
+
+/// SHINSOKU_RENDER_SCENES=a,b renders only those scenes.
+let only = Set((ProcessInfo.processInfo.environment["SHINSOKU_RENDER_SCENES"] ?? "").split(separator: ",").map(String.init))
+let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/k5a-render")
+try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+let scenes = ["idle", "listening", "listening-long", "polishing", "inserted", "as-said", "polish-failed", "polish-model-unavailable", "polish-not-here",
+              "polish-endpoint", "undone",
+              "review",
+              // K5b
+              "tray-pick", "tray-rule", "tray-many", "tray-redo", "redoing", "replaced", "path-no-key",
+              "path-kill-switch", "path-offline-ondevice", "path-offline-saves", "listening-ondevice",
+              "held-connection", "held-key", "held-offline", "retrying"]
+    .filter { only.isEmpty || only.contains($0) }
+// iPhone 17 portrait (402 pt, 226 keyboard), iPhone landscape (874 − 2 × 62 safe area, 176), iPhone Duo folded
+// outer (466 pt wide, 226).
+let canvases: [(name: String, size: CGSize)] = [
+    ("iphone", CGSize(width: 402, height: 226)),
+    ("iphone-landscape", CGSize(width: 750, height: 176)),
+    ("duo-outer", CGSize(width: 466, height: 226)),
+    // K5b: iPhone Duo unfolded, portrait (669 pt) and landscape (951 pt, 176).
+    ("duo-inner", CGSize(width: 669, height: 226)),
+    ("duo-inner-landscape", CGSize(width: 951, height: 176)),
+]
+var written = 0
+for style in [UIUserInterfaceStyle.dark, .light] {
+    let traits = UITraitCollection(traitsFrom: [
+        UITraitCollection(userInterfaceStyle: style),
+        UITraitCollection(verticalSizeClass: .regular),
+        UITraitCollection(displayScale: 2),
+    ])
+    KeyboardTheme.forcedStyle = style
+    traits.performAsCurrent {
+        for canvas in canvases {
+            for scene in scenes {
+                let vc = KeyboardViewController()
+                vc.overrideUserInterfaceStyle = style
+                vc.view.overrideUserInterfaceStyle = style
+                vc.view.frame = CGRect(origin: .zero, size: canvas.size)
+                vc.sceneCompact = canvas.size.height < 200 // landscape: compact height
+                vc.renderScene(scene)
+                vc.view.setNeedsLayout()
+                vc.view.layoutIfNeeded()
+                vc.renderScene(scene) // again after layout: the pane fits its text to the laid-out size
+                vc.view.layoutIfNeeded()
+                // Without a window UIKit doesn't deliver trait changes: let every view re-resolve its colours.
+                func retrait(_ v: UIView) {
+                    v.overrideUserInterfaceStyle = style
+                    v.traitCollectionDidChange(nil)
+                    v.subviews.forEach(retrait)
+                }
+                retrait(vc.view)
+                let format = UIGraphicsImageRendererFormat()
+                format.scale = 2
+                let image = UIGraphicsImageRenderer(bounds: vc.view.bounds, format: format).image { ctx in
+                    vc.view.layer.render(in: ctx.cgContext)
+                }
+                // As said / review / replaced: the chip ("Back to …", "What I said") says what the status says; the
+                // status may yield to it. Any other status (a warning above all) must stay readable.
+                let hidden = ["as-said", "review", "replaced"].contains(scene) ? nil : hiddenStatus(vc.view)
+                for t in truncatedLabels(vc.view) + [hidden].compactMap({ $0 }) {
+                    truncations.append("\(renderLang) \(canvas.name) \(scene) \(style == .dark ? "dark" : "light"): \(t)")
+                }
+                let file = out.appendingPathComponent("\(canvas.name)-\(scene)-\(style == .dark ? "dark" : "light").png")
+                try! image.pngData()!.write(to: file)
+                written += 1
+            }
+        }
+    }
+}
+print("RenderChecks [\(renderLang)]: wrote \(written) images to \(out.path); \(truncations.count) truncated label(s)")
+truncations.forEach { print("  TRUNCATED \($0)") }

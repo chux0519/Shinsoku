@@ -44,6 +44,11 @@ class KeyboardSetupView extends StatelessWidget {
                           _StepRow(number: i + 1, text: steps[i]),
                       ],
                     ),
+                    const SizedBox(height: SkSpace.l),
+                    Text(
+                      l.keyboardFullAccessWhy,
+                      style: SkType.secondary.copyWith(color: c.textSecondary),
+                    ),
                   ],
                 ),
               ),

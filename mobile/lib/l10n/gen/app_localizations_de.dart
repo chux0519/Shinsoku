@@ -236,14 +236,150 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsBatchModel => 'Qwen-ASR-Batchmodell';
 
   @override
-  String get settingsPostProcessingModel => 'OpenAI-Modell für Nachbearbeitung';
-
-  @override
-  String get settingsPostProcessingModelHelper =>
-      'Nur bei aktiver Text-Nachbearbeitung verwendet';
-
-  @override
   String get settingsBaseUrl => 'OpenAI-kompatible Basis-URL';
+
+  @override
+  String get settingsSectionPostProcessing => 'Nachbearbeitung';
+
+  @override
+  String get settingsPolishProvider => 'Dienst';
+
+  @override
+  String get settingsPolishProviderCustom => 'Eigener (OpenAI-kompatibel)';
+
+  @override
+  String get settingsPolishProviderSheetTitle =>
+      'Dienst für die Nachbearbeitung';
+
+  @override
+  String get settingsPolishSameKey =>
+      'Gleicher Schlüssel wie bei der Erkennung';
+
+  @override
+  String get settingsPolishSameKeySubtitle =>
+      'Verwendet den Bailian-API-Schlüssel oben';
+
+  @override
+  String get settingsPolishModel => 'Modell';
+
+  @override
+  String get settingsPolishBrowse => 'Modelle ansehen';
+
+  @override
+  String get settingsPolishTest => 'Testen';
+
+  @override
+  String get settingsPolishTesting => 'Wird getestet…';
+
+  @override
+  String settingsPolishTestOk(String model) {
+    return '„$model“ hat geantwortet. Die Nachbearbeitung funktioniert.';
+  }
+
+  @override
+  String get settingsPolishTestFailed => 'Test fehlgeschlagen';
+
+  @override
+  String get settingsPolishBaseInvalid =>
+      'Gib eine Adresse ein, die mit https:// beginnt';
+
+  @override
+  String get settingsPolishBaseInsecure =>
+      'Einfaches http funktioniert nur für einen Server im lokalen Netzwerk. Verwende https.';
+
+  @override
+  String get settingsPolishBaseNoVersion =>
+      'Keine Version in der Adresse (z. B. /v1). Die meisten Dienste brauchen sie.';
+
+  @override
+  String get settingsPolishBaseLocal =>
+      'Lokaler Server: funktioniert in der App. Die Tastatur erreicht ihn nicht und fügt deine Worte wie gesagt ein.';
+
+  @override
+  String settingsPolishCustomHost(String host) {
+    return 'Dein Schlüssel und dein diktierter Text gehen an $host.';
+  }
+
+  @override
+  String settingsPolishModelMissing(String model) {
+    return '„$model“ steht nicht in der Liste dieses Dienstes. Wähle ein anderes Modell.';
+  }
+
+  @override
+  String settingsPolishModelFlagged(String model) {
+    return '„$model“ war bei einem letzten Diktat nicht verfügbar. Wähle ein anderes Modell.';
+  }
+
+  @override
+  String get polishModelsTitle => 'Modelle';
+
+  @override
+  String get polishModelsSearch => 'Suchen oder Modell-ID eingeben';
+
+  @override
+  String polishModelsUse(String id) {
+    return '„$id“ verwenden';
+  }
+
+  @override
+  String get polishModelsShowAll => 'Alle Modelle zeigen';
+
+  @override
+  String polishModelsShowAllSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ausgeblendet: Sprache, Bild oder Embedding',
+      one: '1 ausgeblendet: Sprache, Bild oder Embedding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polishModelsRefresh => 'Aktualisieren';
+
+  @override
+  String get polishModelsLoading => 'Modelle werden geladen…';
+
+  @override
+  String polishModelsListFrom(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Liste vom $dateString';
+  }
+
+  @override
+  String get polishModelsEmpty =>
+      'Keine passenden Modelle. Du kannst die eingegebene ID trotzdem verwenden.';
+
+  @override
+  String get polishModelsErrKey =>
+      'Der Dienst hat den Schlüssel nicht akzeptiert. Prüfe ihn und aktualisiere dann.';
+
+  @override
+  String get polishModelsErrNoList =>
+      'Dieser Dienst hat keine Modellliste. Gib die Modell-ID ein.';
+
+  @override
+  String get polishModelsErrTimeout =>
+      'Die Modellliste hat zu lange gedauert. Versuche es erneut.';
+
+  @override
+  String get polishModelsErrNetwork =>
+      'Der Dienst ist nicht erreichbar. Prüfe deine Verbindung.';
+
+  @override
+  String get polishModelsErrOther =>
+      'Die Modellliste konnte nicht geladen werden. Gib die Modell-ID ein oder versuche es erneut.';
+
+  @override
+  String get polishModelsReasoning => 'Denkend';
+
+  @override
+  String polishModelsContext(int k) {
+    return '${k}K Kontext';
+  }
 
   @override
   String get settingsRealtimeUrl => 'Echtzeit-WebSocket-URL';
@@ -293,6 +429,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Shinsoku hinzufügen und vollen Zugriff erlauben';
 
   @override
+  String get settingsRecordInKeyboard => 'In der Tastatur aufnehmen';
+
+  @override
+  String get settingsRecordInKeyboardSubtitle =>
+      'Wenn aus, öffnet die Tastatur Shinsoku zum Aufnehmen.';
+
+  @override
   String get settingsApiKey => 'API-Schlüssel';
 
   @override
@@ -317,7 +460,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get keyboardStep3 =>
-      'Tippe auf Shinsoku und aktiviere „Vollen Zugriff erlauben“, damit die Tastatur deinen neuesten Text einfügen kann.';
+      'Tippe auf Shinsoku und aktiviere „Vollen Zugriff erlauben“, damit die Tastatur aufnehmen und deinen Text einfügen kann.';
+
+  @override
+  String get keyboardFullAccessWhy =>
+      'Warum Voller Zugriff? Damit du direkt in der Tastatur diktieren kannst, nimmt Shinsoku mit der Mikrofonberechtigung der App auf. Nur während des Diktats geht das Audio direkt an den gewählten Spracherkennungsanbieter und der Text an deinen KI-Dienst, oder die Erkennung läuft ohne Netzwerk auf diesem iPhone. Nichts geht an Potafree. Ein unfertiges Diktat bleibt auf diesem iPhone, bis du es einfügst oder verwirfst. Schaltest du „In der Tastatur aufnehmen“ in den Einstellungen aus, öffnet die Tastatur zum Aufnehmen stattdessen die App.';
 
   @override
   String get useInAppsSummary =>
@@ -561,6 +708,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get failureKeyInvalid =>
       'Der Dienst hat deinen API-Schlüssel nicht akzeptiert. Prüfe ihn in den Einstellungen.';
+
+  @override
+  String failureModelUnavailable(String model) {
+    return 'Das Modell „$model“ ist nicht mehr verfügbar. Wähle in den Einstellungen ein anderes.';
+  }
+
+  @override
+  String get failurePolishEndpointNotFound =>
+      'Der Nachbearbeitungsserver hat diese Adresse nicht gefunden. Prüfe die Basis-URL in den Einstellungen.';
 
   @override
   String get failureQuota =>
@@ -894,4 +1050,113 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get proUnlockShort => 'Pro holen';
+
+  @override
+  String get recoveredTitle => 'Wiederhergestelltes Diktat';
+
+  @override
+  String recoveredMeta(String time, String duration) {
+    return '$time · $duration';
+  }
+
+  @override
+  String recoveredMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere',
+      one: '1 weiteres',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveredBody =>
+      'Die Tastatur wurde beendet, bevor dies transkribiert war. Die Aufnahme bleibt auf diesem iPhone, bis du sie einfügst oder verwirfst.';
+
+  @override
+  String get recoveredInsert => 'Einfügen';
+
+  @override
+  String get recoveredDiscard => 'Verwerfen';
+
+  @override
+  String get recoveredTranscribing => 'Wird transkribiert …';
+
+  @override
+  String get recoveredFailed => 'Transkription fehlgeschlagen.';
+
+  @override
+  String get recoveredTryAgain => 'Erneut versuchen';
+
+  @override
+  String get recoveredInserted =>
+      'Zu Entwürfen hinzugefügt. Füge es über die Tastatur ein.';
+
+  @override
+  String get recoveredCopied => 'Kopiert.';
+
+  @override
+  String get recoveredPartialInserted =>
+      'Verbindung unterbrochen · ein Teil wurde bereits eingefügt';
+
+  @override
+  String get recoveredPartialLatest =>
+      'Verbindung unterbrochen · ein Teil ist bereits dein letztes Diktat';
+
+  @override
+  String get recoveredAbout => 'Über wiederhergestellte Diktate';
+
+  @override
+  String recoveredRow(String duration) {
+    return 'Wiederhergestelltes Diktat · $duration';
+  }
+
+  @override
+  String get settingsOnDeviceTitle => 'Auf diesem iPhone';
+
+  @override
+  String settingsOnDeviceReady(String language) {
+    return 'Kein Schlüssel nötig · $language ist auf diesem iPhone';
+  }
+
+  @override
+  String settingsOnDeviceNeedsDownload(String language) {
+    return '$language muss einmalig geladen werden';
+  }
+
+  @override
+  String get settingsOnDeviceDownload => 'Laden';
+
+  @override
+  String settingsOnDeviceDownloading(String language, int percent) {
+    return '$language wird geladen … $percent %';
+  }
+
+  @override
+  String get settingsOnDeviceDownloadFailed =>
+      'Laden fehlgeschlagen – Verbindung prüfen und erneut versuchen';
+
+  @override
+  String get settingsOnDeviceNeedsIos26 => 'Erfordert iOS 26';
+
+  @override
+  String get settingsOnDeviceUnavailable => 'Auf diesem iPhone nicht verfügbar';
+
+  @override
+  String settingsOnDeviceUnsupported(String language) {
+    return '$language ist auf diesem iPhone nicht verfügbar';
+  }
+
+  @override
+  String get settingsOnDeviceNoPolish =>
+      'Kein Bailian-Schlüssel: Text bleibt wie gesprochen, ohne Überarbeitung';
+
+  @override
+  String get settingsOnDeviceDownloadHint =>
+      'Wird einmal geladen und von iOS behalten; die Tastatur nutzt es auch';
+
+  @override
+  String get recordOfflineOnDevice =>
+      'Offline · auf diesem iPhone, ohne Überarbeitung';
 }

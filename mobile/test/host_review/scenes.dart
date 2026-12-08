@@ -1,5 +1,8 @@
 // Scenes for the tier-A host review (see host_review_test.dart). Each scene
 // builds a real screen with fake data: no network, no plugins.
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shinsoku_mobile/app/shell_scaffold.dart';
@@ -7,8 +10,12 @@ import 'package:shinsoku_mobile/features/drafts/draft_editor_page.dart';
 import 'package:shinsoku_mobile/features/drafts/drafts_view.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/features/record/record_view.dart';
+import 'package:shinsoku_mobile/features/record/recovered_card.dart';
+import 'package:shinsoku_mobile/services/recovered_dictations.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
+import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
+import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
@@ -18,6 +25,9 @@ import 'package:shinsoku_mobile/nearby/nearby_models.dart';
 import 'package:shinsoku_mobile/nearby/nearby_tab.dart';
 import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
+import 'package:shinsoku_mobile/services/polish_models.dart';
+import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
@@ -92,6 +102,7 @@ Widget _recordView({
   bool microphoneAllowed = true,
   _StatusOf? status,
   LiveTranscript? live,
+  RecoveredDictations? recovered,
 }) => Builder(
   builder: (context) => RecordView(
     transcript: live == null ? null : ValueNotifier(live),
@@ -111,6 +122,7 @@ Widget _recordView({
       'Dictation',
       ProfileSource.byDefault,
     ),
+    recovered: recovered == null ? null : RecoveredCard(recovered: recovered),
   ),
 );
 
@@ -119,6 +131,7 @@ Widget _record({
   bool microphoneAllowed = true,
   _StatusOf? status,
   LiveTranscript? live,
+  RecoveredDictations? recovered,
 }) => _tab(
   0,
   record: _recordView(
@@ -126,8 +139,53 @@ Widget _record({
     microphoneAllowed: microphoneAllowed,
     status: status,
     live: live,
+    recovered: recovered,
   ),
 );
+
+/// kb-inline-01 K4: the keyboard left undelivered dictations (no disk, no
+/// network: the card's state is set directly).
+class _NoJournals implements RecoveryJournalSource {
+  const _NoJournals();
+  @override
+  Future<List<RecoveredDictation>> list() async => const [];
+  @override
+  Future<void> remove(String id) async {}
+  @override
+  Future<Uint8List> audio(RecoveredDictation d) async => Uint8List(0);
+}
+
+RecoveredDictations _recovered(
+  RecoveredPhase phase, {
+  int count = 1,
+  String? text,
+  Object? error,
+  RecoveredPartial? partial,
+}) {
+  final now = DateTime.now();
+  return RecoveredDictations(
+    source: const _NoJournals(),
+    transcribe: (_, _) async => '',
+    makeLatest: (_, _) async {},
+    copy: (_) async {},
+  )..debugShow(
+    [
+      for (var i = 0; i < count; i++)
+        RecoveredDictation(
+          id: 'example-$i',
+          startedAt: DateTime(now.year, now.month, now.day, 10, 42 - i),
+          seconds: 35.0 + 60 * i,
+          provider: 'soniox',
+          profileId: 'dictation',
+          paths: const ['/example/a-0.wav'],
+          partial: partial,
+        ),
+    ],
+    phase: phase,
+    text: text,
+    error: error,
+  );
+}
 
 /// Live words as a streaming provider sends them: committed sentences, then
 /// the interim words still being recognised.
@@ -165,6 +223,7 @@ Widget _settingsView() => SettingsView(
   profiles: defaultVoiceProfiles,
   onProfileAdded: () {},
   onProfileOpened: (_) {},
+  onDevicePreview: OnDeviceState.installed,
 );
 
 Widget _settings() => _tab(3);
@@ -343,7 +402,105 @@ final scenes = <String, SceneBuilder>{
   'use-in-apps-locked': () =>
       _pro(UseInAppsView(onOpenShortcuts: () async => true), owned: false),
   'nearby-locked': () => _pro(_tab(2), owned: false),
+  // kb-inline-01 K5a: Settings › Keyboard with the kill switch on / off.
+  'settings-keyboard': () => _keyboardSection(true),
+  'settings-keyboard-off': () => _keyboardSection(false),
+  // kb-inline-01 K8: "On this iPhone" — chosen without a Bailian key, chosen
+  // before the download, and disabled below iOS 26.
+  'settings-ondevice': _onDeviceRows,
+  // polish-01 P2: Settings › Post-processing and the model browser.
+  'settings-polish': () => _polishSection(_polishBailian()),
+  'settings-polish-custom': () =>
+      _polishSection(_polishCustom(), flagged: 'example-retired-model'),
+  'settings-polish-lan': () => _polishSection(_polishLan(), cached: false),
+  'polish-models': () => _sheetOver(
+    _polishSection(_polishBailian()),
+    _modelSheet(cached: _polishModelList()),
+  ),
+  'polish-models-search': () => _sheetOver(
+    _polishSection(_polishBailian()),
+    _modelSheet(cached: _polishModelList(), query: 'example-own'),
+  ),
+  'polish-models-error': () => _sheetOver(
+    _polishSection(_polishBailian()),
+    _modelSheet(
+      error: const PolishModelsFailure(PolishModelsFailureKind.noList, 'x'),
+    ),
+  ),
+  // kb-inline-01 K4: the keyboard stopped before a dictation was delivered.
+  'record-recovered': () =>
+      _record(recovered: _recovered(RecoveredPhase.ready, count: 2)),
+  'record-recovered-working': () =>
+      _record(recovered: _recovered(RecoveredPhase.working)),
+  'record-recovered-copied': () => _record(
+    recovered: _recovered(RecoveredPhase.transcribed, text: sampleTranscript),
+  ),
+  // A drop: the first words were already inserted; Try again comes first.
+  'record-recovered-partial': () => _record(
+    recovered: _recovered(
+      RecoveredPhase.ready,
+      partial: RecoveredPartial.inserted,
+    ),
+  ),
+  'record-recovered-failed': () => _record(
+    recovered: _recovered(
+      RecoveredPhase.failed,
+      error: const SocketException('example'),
+    ),
+  ),
 };
+
+Widget _onDeviceRows() {
+  Widget row(
+    OnDeviceState state, {
+    required bool selected,
+    String locale = 'en-US',
+  }) => OnDeviceRow(
+    selected: selected,
+    onChanged: (_) {},
+    localeId: locale,
+    polishKeyPresent: false,
+    preview: state,
+    previewName: locale == 'zh-CN'
+        ? 'Chinese (China mainland)'
+        : 'English (US)',
+  );
+  return Scaffold(
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(SkSpace.l),
+        children: [
+          SkSection(
+            label: 'Ready, no key',
+            children: [row(OnDeviceState.installed, selected: true)],
+          ),
+          const SizedBox(height: SkSpace.xl),
+          SkSection(
+            label: 'Needs the download',
+            children: [
+              row(OnDeviceState.notInstalled, selected: true, locale: 'zh-CN'),
+            ],
+          ),
+          const SizedBox(height: SkSpace.xl),
+          SkSection(
+            label: 'Older iOS',
+            children: [row(OnDeviceState.needsIos26, selected: false)],
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The Keyboard section as Settings shows it (the real widget), on a page.
+Widget _keyboardSection(bool on) => Scaffold(
+  body: SafeArea(
+    child: ListView(
+      padding: const EdgeInsets.all(SkSpace.l),
+      children: [SettingsKeyboardSection(recordInKeyboardPreview: on)],
+    ),
+  ),
+);
 
 Widget _fieldRules() => FieldRulesView(
   profiles: defaultVoiceProfiles,
@@ -360,7 +517,34 @@ const _nearbyProfiles = [
 ];
 
 /// Scenes also rendered at the Dynamic Type review size.
-const largeTextScenes = {'record-idle', 'settings'};
+const largeTextScenes = {
+  'record-idle',
+  'settings',
+  'settings-ondevice',
+  ..._recoveredScenes,
+  ..._polishScenes,
+};
+
+/// polish-01 P2: the post-processing card and the model browser, also at
+/// 200 % text.
+const _polishScenes = {
+  'settings-polish',
+  'settings-polish-custom',
+  'settings-polish-lan',
+  'polish-models',
+  'polish-models-search',
+  'polish-models-error',
+};
+
+/// kb-inline-01 K4: the Recovered card must leave the picker and the record
+/// button on screen in every posture and at 200 % text.
+const _recoveredScenes = {
+  'record-recovered',
+  'record-recovered-working',
+  'record-recovered-copied',
+  'record-recovered-partial',
+  'record-recovered-failed',
+};
 
 /// Scenes also rendered on the inner display with a fake fold.
 const foldScenes = {
@@ -369,6 +553,7 @@ const foldScenes = {
   'record-listening-live',
   'record-result',
   'record-editing',
+  ..._recoveredScenes,
   'drafts-list',
   'settings',
 };
@@ -430,3 +615,88 @@ final sceneSetups =
         await t.pumpAndSettle();
       },
     };
+
+// polish-01 P2 fixtures (example-* hosts only).
+class _MemoryModelCache extends PolishModelCache {
+  _MemoryModelCache(this.list);
+
+  final PolishModelList? list;
+
+  @override
+  Future<PolishModelList?> read(String preset, String base) async => list;
+
+  @override
+  Future<void> write(String preset, String base, PolishModelList list) async {}
+}
+
+PolishModelList _polishModelList() => PolishModelList([
+  const PolishModelInfo('example-chat-large', contextLength: 131072),
+  const PolishModelInfo('example-chat-small', contextLength: 32768),
+  const PolishModelInfo('example-reasoner-v2', reasoning: true),
+  const PolishModelInfo('qwen-flash', contextLength: 1000000),
+  const PolishModelInfo('qwen-plus'),
+  const PolishModelInfo('example-asr-realtime'),
+  const PolishModelInfo('example-text-embedding-v4'),
+], DateTime(2026, 12, 7, 9, 30));
+
+PolishForm _polishBailian() => PolishForm()
+  ..apply(ProviderSettings.defaults().copyWith(bailianApiKey: 'example-key'));
+
+PolishForm _polishCustom() => PolishForm()
+  ..apply(
+    ProviderSettings.defaults().copyWith(
+      polishPreset: polishPresetCustom,
+      polishApiBase: 'https://llm.example-provider.invalid',
+      polishApiKey: 'example-own-key',
+      polishModel: 'example-retired-model',
+    ),
+  );
+
+PolishForm _polishLan() => PolishForm()
+  ..apply(
+    ProviderSettings.defaults().copyWith(
+      polishPreset: polishPresetCustom,
+      polishApiBase: 'http://192.168.1.20:11434/v1',
+      polishModel: 'example-local-model',
+    ),
+  );
+
+Widget _polishSection(
+  PolishForm form, {
+  String flagged = '',
+  bool cached = true,
+}) => Scaffold(
+  body: SafeArea(
+    child: ListView(
+      padding: const EdgeInsets.all(SkSpace.l),
+      children: [
+        PostProcessingSection(
+          form: form,
+          recognitionKey: () => 'example-key',
+          cache: _MemoryModelCache(cached ? _polishModelList() : null),
+          loadModels: (_) async => _polishModelList().models,
+          flaggedModel: flagged,
+        ),
+      ],
+    ),
+  ),
+);
+
+Widget _modelSheet({
+  PolishModelList? cached,
+  PolishModelsFailure? error,
+  String query = '',
+}) => PolishModelSheet(
+  target: const PolishTarget(
+    preset: polishPresetBailianCn,
+    base: 'https://example-provider.invalid/v1',
+    apiKey: 'example-key',
+    model: 'qwen-flash',
+  ),
+  cached: cached == null
+      ? null
+      : PolishModelList(cached.models, DateTime.now()),
+  current: 'qwen-flash',
+  initialQuery: query,
+  load: (_) async => error == null ? _polishModelList().models : throw error,
+);

@@ -102,10 +102,22 @@ enum KeyboardProfileResolver {
         return profiles[(index + 1) % profiles.count]
     }
 
-    /// `shinsoku://dictation?profile=<id>` (PR1: the app records with the profile the keyboard shows).
-    static func dictationURL(profileId: String?) -> URL? {
+    /// K5b: `<scheme>://open` — opens Shinsoku without starting a recording (the app ignores the unknown host): a
+    /// held failure's "Open app" (the recovered recording and the settings are there) and the tray's "All profiles".
+    static func appURL(scheme: String = ProfileGroup.urlScheme) -> URL? {
+        guard !scheme.isEmpty else { return nil }
         var components = URLComponents()
-        components.scheme = "shinsoku"
+        components.scheme = scheme
+        components.host = "open"
+        return components.url
+    }
+
+    /// `<scheme>://dictation?profile=<id>` (PR1: the app records with the profile the keyboard shows). The scheme is
+    /// this flavor's (`ProfileGroup.urlScheme`); nil when it is unknown.
+    static func dictationURL(profileId: String?, scheme: String = ProfileGroup.urlScheme) -> URL? {
+        var components = URLComponents()
+        guard !scheme.isEmpty else { return nil }
+        components.scheme = scheme
         components.host = "dictation"
         if let profileId, !profileId.isEmpty {
             components.queryItems = [URLQueryItem(name: "profile", value: profileId)]
