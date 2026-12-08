@@ -43,3 +43,4 @@
   environment (no Shortcuts app), product correct in screenshots → #110. Duo folded = RenderChecks (tier A).
   Evidence: build/ui-review/kb-inline-01/round-02/tierc{,-r2}/ (main checkout). Release text #108, site #11 merged.
   Next: int → main, store metadata push, site deploy (user runs, tool refused), submit build 25.
+- 2026-12-08 22:xx: **1.1.0 (25) submitted for App Review** (submission c8280406-9635-4c67-b77e-011f0767cc4b), release after approval (user). Store text + 7 new screenshots ×10 locales (#114) uploaded; potafree.net deployed (privacy effective Dec 8, /shinphony 301 OK). Open: #110 (Duo scene harness), remote branch cleanup (needs user OK).
