@@ -12,6 +12,7 @@ import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/wav.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
+import 'package:shinsoku_mobile/services/zh_script_converter.dart';
 
 class RealTranscriptionResult {
   const RealTranscriptionResult({
@@ -452,6 +453,24 @@ class RealTranscriptionService {
   /// Live text of the current recording. One service instance serves one recording at a time.
   ValueListenable<LiveTranscript> get live => _live;
 
+  /// zh-hant-01: Chinese output conversion for this recording (null = As recognized, or the data failed to
+  /// load). One mapper per recording ([_beginScript]); the live preview follows Z1.
+  ZhScriptConverter? _zh;
+  ZhLiveMapper? _mapper;
+
+  /// Loads the converter when [ProviderSettings.chineseScript] is set and starts a fresh live mapper.
+  Future<void> _beginScript() async {
+    final script = settings.chineseScript;
+    if (script == null) return;
+    try {
+      _zh ??= await ZhScriptConverter.load();
+    } catch (error) {
+      debugPrint('Chinese conversion data failed to load: $error');
+      return;
+    }
+    _mapper = ZhLiveMapper(_zh!, script);
+  }
+
   /// Whether the selected provider shows words while the user speaks.
   bool get streamsLive =>
       offlineOnDevice ||
@@ -474,10 +493,16 @@ class RealTranscriptionService {
 
   void dispose() => _live.dispose();
 
-  void _forward(LiveTranscript update) {
+  void _forward(LiveTranscript raw) {
     final current = _live.value.phase;
     if (current == LivePhase.processing || current == LivePhase.done) {
       return;
+    }
+    final mapper = _mapper;
+    var update = raw;
+    if (mapper != null) {
+      final (committed, pending) = mapper.map(raw.committed, raw.pending);
+      update = raw.copyWith(committed: committed, pending: pending);
     }
     final pinned = _pinnedPhase;
     _live.value = pinned != null && update.phase != LivePhase.failed
@@ -498,6 +523,7 @@ class RealTranscriptionService {
   /// Streaming providers: opens the provider session; feed it PCM while recording, then call
   /// [finishLiveSession].
   Future<LiveAsrSession> startLiveSession() async {
+    await _beginScript();
     reset();
     if (!offlineOnDevice && !settings.activeProviderConfigured) {
       final error = StateError(
@@ -536,6 +562,7 @@ class RealTranscriptionService {
     required VoiceProfile profile,
   }) async {
     final wallWatch = Stopwatch()..start();
+    if (_mapper == null) await _beginScript();
     session.onUpdate = _forward;
     _forward(session.current);
     final rawWatch = Stopwatch()..start();
@@ -567,6 +594,7 @@ class RealTranscriptionService {
     required VoiceProfile profile,
   }) async {
     final wallWatch = Stopwatch()..start();
+    await _beginScript();
     _pinnedPhase = LivePhase.finishing;
     _live.value = const LiveTranscript(phase: LivePhase.finishing);
     try {
@@ -610,6 +638,9 @@ class RealTranscriptionService {
     if (text.isEmpty) {
       throw StateError('${raw.provider} returned no transcript.');
     }
+    // zh-hant-01: the converted text is what processing shows, what a failed polish keeps, and the polish input.
+    final script = settings.chineseScript;
+    text = _mapper?.finalText(text) ?? text;
 
     var detail = raw.detail;
     var postProcessTimedOut = false;
@@ -622,6 +653,8 @@ class RealTranscriptionService {
       final postProcessed = await _postProcess(text, profile);
       postWatch.stop();
       text = postProcessed.text;
+      final zh = _zh;
+      if (script != null && zh != null) text = zh.guarded(text, script);
       postProcessTimedOut = postProcessed.timedOut;
       detail =
           '$detail postProcess=${postWatch.elapsedMilliseconds}ms'
@@ -785,6 +818,10 @@ class RealTranscriptionService {
         settings.polishTarget,
         intent: profile.intent,
         transcript: transcript,
+        scriptLine: switch (settings.chineseScript) {
+          final script? => zhPromptLine(script),
+          null => '',
+        },
         post: (url, headers, body) async {
           final response = await client
               .post(url, headers: headers, body: body)

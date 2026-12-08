@@ -254,17 +254,24 @@ class PolishTarget {
 const polishOptionalFields = ['enable_thinking', 'temperature'];
 
 /// `/chat/completions` body for [target], without the fields in [drop].
+/// [scriptLine] (zh-hant-01, `zhPromptLine`) goes between the intent and the closing line; empty = none.
 Map<String, Object?> polishRequestBody(
   PolishTarget target, {
   required String intent,
   required String transcript,
   Set<String> drop = const {},
+  String scriptLine = '',
 }) {
   final quirks = target.presetInfo.quirks;
   return {
     'model': target.model,
     'messages': [
-      {'role': 'system', 'content': '$intent\nReturn only the final text.'},
+      {
+        'role': 'system',
+        'content': scriptLine.isEmpty
+            ? '$intent\nReturn only the final text.'
+            : '$intent\n$scriptLine\nReturn only the final text.',
+      },
       {'role': 'user', 'content': transcript},
     ],
     if (quirks.enableThinkingFalse && !drop.contains('enable_thinking'))
@@ -395,6 +402,7 @@ Future<String> runPolish(
   required String intent,
   required String transcript,
   required PolishPost post,
+  String scriptLine = '',
 }) async {
   final drop = <String>{};
   for (var attempt = 0; ; attempt++) {
@@ -403,6 +411,7 @@ Future<String> runPolish(
       intent: intent,
       transcript: transcript,
       drop: drop,
+      scriptLine: scriptLine,
     );
     final (status, decoded) = await post(
       target.endpoint('/chat/completions'),

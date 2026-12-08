@@ -4,15 +4,17 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/zh_script_converter.dart';
 
 ZhScriptConverter _converter() => ZhScriptConverter.fromFiles({
-      for (final name in ZhScriptConverter.fileNames)
-        name: File('assets/zh_hant/$name').readAsStringSync(),
-    });
+  for (final name in ZhScriptConverter.fileNames)
+    name: File('assets/zh_hant/$name').readAsStringSync(),
+});
 
 List<Map<String, dynamic>> _cases(String name) =>
-    (jsonDecode(File('test/fixtures/zh_hant/$name').readAsStringSync())['cases'] as List)
+    (jsonDecode(File('test/fixtures/zh_hant/$name').readAsStringSync())['cases']
+            as List)
         .cast<Map<String, dynamic>>();
 
 ZhScript _script(String v) => ZhScript.values.byName(v);
@@ -52,8 +54,13 @@ void main() {
   test('stage output equals OpenCC on every parity case', () {
     final failures = <String>[];
     for (final k in _cases('parity.json')) {
-      final got = c.stage(k['input'] as String, _script(k['variant'] as String));
-      if (got != k['expected']) failures.add('${k['variant']} ${k['input']} → $got ≠ ${k['expected']}');
+      final got = c.stage(
+        k['input'] as String,
+        _script(k['variant'] as String),
+      );
+      if (got != k['expected']) {
+        failures.add('${k['variant']} ${k['input']} → $got ≠ ${k['expected']}');
+      }
     }
     expect(failures, isEmpty, reason: failures.take(10).join('\n'));
   });
@@ -64,15 +71,22 @@ void main() {
       final t = _script(k['target'] as String);
       final input = k['input'] as String;
       final got = k['mode'] == 'full' ? c.full(input, t) : c.guarded(input, t);
-      if (got != k['expected']) failures.add('${k['target']} ${k['mode']} $input → $got ≠ ${k['expected']}');
+      if (got != k['expected']) {
+        failures.add(
+          '${k['target']} ${k['mode']} $input → $got ≠ ${k['expected']}',
+        );
+      }
     }
     expect(failures, isEmpty, reason: failures.take(10).join('\n'));
   });
 
-  test('Taiwan quality: CER ≤ 3.0 % on tw_cases, ≤ 4.0 % on the held-out set', () {
-    expect(_cer(c, 'tw_cases.json'), lessThanOrEqualTo(0.030));
-    expect(_cer(c, 'held_out.json'), lessThanOrEqualTo(0.040));
-  });
+  test(
+    'Taiwan quality: CER ≤ 3.0 % on tw_cases, ≤ 4.0 % on the held-out set',
+    () {
+      expect(_cer(c, 'tw_cases.json'), lessThanOrEqualTo(0.030));
+      expect(_cer(c, 'held_out.json'), lessThanOrEqualTo(0.040));
+    },
+  );
 
   test('guarded pass leaves every Taiwan gold sentence unchanged', () {
     for (final f in ['tw_cases.json', 'held_out.json']) {
@@ -94,19 +108,87 @@ void main() {
     expect(isChineseText('会議の'), isFalse);
   });
 
-  test('full() is clause-local: converting a prefix of whole clauses never changes later (live preview, Z1)', () {
-    for (final f in ['tw_cases.json', 'held_out.json']) {
-      for (final k in _cases(f)) {
-        final text = k['zh_hans'] as String;
-        final whole = c.full(text, ZhScript.tw);
-        for (var i = 0; i < text.length; i++) {
-          if (!zhClauseSeparators.contains(text[i])) continue;
-          final head = text.substring(0, i + 1);
-          expect(whole.startsWith(c.full(head, ZhScript.tw)), isTrue, reason: '$f ${k['id']} at $i');
+  test(
+    'full() is clause-local: converting a prefix of whole clauses never changes later (live preview, Z1)',
+    () {
+      for (final f in ['tw_cases.json', 'held_out.json']) {
+        for (final k in _cases(f)) {
+          final text = k['zh_hans'] as String;
+          final whole = c.full(text, ZhScript.tw);
+          for (var i = 0; i < text.length; i++) {
+            if (!zhClauseSeparators.contains(text[i])) continue;
+            final head = text.substring(0, i + 1);
+            expect(
+              whole.startsWith(c.full(head, ZhScript.tw)),
+              isTrue,
+              reason: '$f ${k['id']} at $i',
+            );
+          }
         }
       }
+    },
+  );
+
+  test(
+    'live preview equals the reference mapper; shown committed only grows (Z1, L1)',
+    () {
+      for (final k in _cases('live.json')) {
+        final m = ZhLiveMapper(c, _script(k['target'] as String));
+        var previous = '';
+        for (final s in (k['steps'] as List).cast<Map<String, dynamic>>()) {
+          final (shown, pending) = m.map(
+            s['committed'] as String,
+            s['pending'] as String,
+          );
+          expect(
+            (shown, pending),
+            (s['shown_committed'], s['shown_pending']),
+            reason: '${s['committed']}',
+          );
+          expect(shown.startsWith(previous), isTrue);
+          previous = shown;
+        }
+        final last = (k['steps'] as List).last as Map<String, dynamic>;
+        expect(m.finalText(last['committed'] as String), k['final']);
+      }
+    },
+  );
+
+  test('prompt lines match the shared fixture', () {
+    final lines =
+        (jsonDecode(
+              File(
+                'test/fixtures/zh_hant/prompt_lines.json',
+              ).readAsStringSync(),
+            )['lines']
+            as Map<String, dynamic>);
+    for (final t in ZhScript.values) {
+      expect(zhPromptLine(t), lines[t.name]);
+      expect(zhScriptFromSetting(t.name), t);
     }
+    expect(zhScriptFromSetting(''), isNull);
+    expect(zhScriptFromSetting('unknown'), isNull);
   });
+
+  test(
+    'on-device locale follows the Chinese output setting (shared fixture)',
+    () {
+      final cases =
+          jsonDecode(
+                File(
+                  'test/fixtures/zh_hant/ondevice_locale.json',
+                ).readAsStringSync(),
+              )['cases']
+              as List;
+      for (final k in cases.cast<List<dynamic>>()) {
+        expect(
+          zhOnDeviceLocale(k[0] as String, zhScriptFromSetting(k[1] as String)),
+          k[2],
+          reason: '$k',
+        );
+      }
+    },
+  );
 
   test('issue vocabulary converts to Taiwan words', () {
     expect(c.full('软件 视频 信息 网络 打印', ZhScript.tw), '軟體 影片 資訊 網路 列印');

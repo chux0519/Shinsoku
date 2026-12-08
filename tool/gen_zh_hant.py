@@ -201,6 +201,48 @@ class Reference:
         return self._clauses(text, lambda s: self._clause(s, target) if any(c in wrong for c in s) else s)
 
 
+class LiveMapper:
+    """Live preview (Z1): finished clauses of the committed text are converted once and only appended to (L1); the
+    open clause and the provider's pending words are shown converted as pending. Mirrored in Dart (`ZhLiveMapper`)
+    and Swift (`ZhLiveMapper`)."""
+
+    def __init__(self, ref, target):
+        self.ref, self.target, self.raw_head, self.shown_head = ref, target, '', ''
+
+    def map(self, committed, pending):
+        k = max((i for i, ch in enumerate(committed) if ch in CLAUSE_SEPARATORS), default=-1)
+        head, tail = committed[:k + 1], committed[k + 1:]
+        if head != self.raw_head:
+            if head.startswith(self.raw_head):
+                self.shown_head += self.ref.full(head[len(self.raw_head):], self.target)
+            else:  # not an extension (a new recording): start over
+                self.shown_head = self.ref.full(head, self.target)
+            self.raw_head = head
+        return self.shown_head, self.ref.full(tail + pending, self.target)
+
+
+def live_cases(ref, texts):
+    rng = random.Random(1117)
+    cases = []
+    extra = ['我用 iPhone 录了一段视频，后来发给你。会議の資料を送ります。', '理發 ，順便把頭發染一下，好吗？',
+             '头发', '后来，我们去吃面。然后呢', '你好\n后来的事\n面条']
+    for i, text in enumerate(texts[:60] + extra):
+        target = ['tw', 'hk', 'hans'][i % 3] if i % 5 == 0 else 'tw'
+        cuts = sorted(rng.sample(range(1, len(text)), min(len(text) - 1, rng.randint(1, 6)))) if len(text) > 1 else []
+        chunks = [text[a:b] for a, b in zip([0] + cuts, cuts + [len(text)])]
+        m = LiveMapper(ref, target)
+        committed, steps = '', []
+        for ch in chunks:
+            for pend in ([ch[:len(ch) // 2]] if len(ch) > 1 else []) + ['']:
+                if pend == '':
+                    committed += ch
+                c, p = m.map(committed, pend)
+                steps.append({'committed': committed, 'pending': pend, 'shown_committed': c, 'shown_pending': p})
+        c, p = m.map(committed, '')
+        cases.append({'target': target, 'steps': steps, 'final': c + p})
+    return cases
+
+
 def fixture_texts():
     texts = []
     for name in ['tw_cases.json', 'held_out.json']:
@@ -261,6 +303,12 @@ def main():
         outputs = {ASSETS / n: body for n, body in files.items()}
         outputs[FIXTURES / 'parity.json'] = json.dumps(parity, ensure_ascii=False, indent=0) + '\n'
         outputs[FIXTURES / 'pipeline.json'] = json.dumps(pipeline, ensure_ascii=False, indent=0) + '\n'
+        live = {'description': 'Live preview (state invariant Z1): provider states (committed, pending) in order and '
+                               'the converted preview (shown_committed, shown_pending) from the reference LiveMapper in '
+                               'tool/gen_zh_hant.py; `final` = shown committed + pending after map(all committed, \'\'): the text '
+                               'a recording delivers (app and keyboard alike). Generated; do not edit.',
+                'cases': live_cases(ref, texts)}
+        outputs[FIXTURES / 'live.json'] = json.dumps(live, ensure_ascii=False, indent=0) + '\n'
         changed = [p for p, body in outputs.items() if not p.exists() or p.read_text(encoding='utf-8') != body]
         if args.check:
             for p in changed:
