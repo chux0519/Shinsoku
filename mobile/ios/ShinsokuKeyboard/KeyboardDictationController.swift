@@ -416,13 +416,26 @@ enum KeyboardSceneFake {
     nonisolated static let modelUnavailable = "model_unavailable"
     nonisolated static let retiredModel = "example-retired-model"
 
+    /// zh-hant-01 Z5: App Group string `scene.keyboardFakeScript`; `zh` makes the fake "hear" `zhEvents` (Simplified,
+    /// one every 0.8 s; the last final arrives at Stop) and its polish return the text unchanged, so what is inserted
+    /// is the Chinese output conversion alone. Same events as `mobile/test/fixtures/zh_hant/scene.json` (a Dart test
+    /// checks this file against it).
+    static let scriptKey = "scene.keyboardFakeScript"
+    nonisolated static let zhScript = "zh"
+    nonisolated static let zhEvents: [KeyboardRecognitionEvent] = [
+        .partial("这个软件"), .partial("这个软件可以剪"), .final("这个软件可以剪视频。"),
+        .partial("我昨天去剪了头发，感觉"), .final("我昨天去剪了头发，感觉很好。"),
+    ]
+
     /// Read at each keyboard appearance (`refresh`), so a relaunched app can switch it between scenes.
     private(set) static var active = false
     private(set) static var polishMode = ""
+    private(set) static var script = ""
 
     static func refresh(_ defaults: UserDefaults? = ProfileGroup.defaults) {
         active = defaults?.bool(forKey: defaultsKey) ?? false
         polishMode = defaults?.string(forKey: polishModeKey) ?? ""
+        script = defaults?.string(forKey: scriptKey) ?? ""
     }
 }
 
@@ -485,13 +498,27 @@ final class KeyboardSceneRecorder: KeyboardAudioCapture {
 }
 
 /// Scripted recognition + polish: a partial after 0.5 s, the final words after 1 s, `.done` once the audio ends;
-/// polish returns `KeyboardSceneFake.polished` after 0.3 s. No network, no key.
+/// polish returns `KeyboardSceneFake.polished` after 0.3 s. No network, no key. With the `zh` script
+/// (`KeyboardSceneFake.zhEvents`): one event every 0.8 s from 0.5 s, except the last final, which arrives at Stop
+/// (like a provider's last sentence); polish returns its input.
 final class KeyboardSceneFakeBackend: KeyboardDictationBackend {
     private var onEvent: ((KeyboardRecognitionEvent) -> Void)?
     private var finalSent = false
+    private let zh: Bool
+    private var zhNext = 0
+
+    init(script: String) { zh = script == KeyboardSceneFake.zhScript }
 
     func startRecognition(onEvent: @escaping (KeyboardRecognitionEvent) -> Void) {
         self.onEvent = onEvent
+        if zh {
+            for i in 0..<(KeyboardSceneFake.zhEvents.count - 1) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5 + 0.8 * Double(i)) { [weak self] in
+                    self?.sendZh(upTo: i + 1, partials: true)
+                }
+            }
+            return
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             self?.onEvent?(.partial(KeyboardSceneFake.partial))
         }
@@ -503,17 +530,34 @@ final class KeyboardSceneFakeBackend: KeyboardDictationBackend {
     func finishRecognition() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
             guard let self else { return }
-            self.sendFinal()
+            if self.zh {
+                self.sendZh(upTo: KeyboardSceneFake.zhEvents.count, partials: false)
+            } else {
+                self.sendFinal()
+            }
             let callback = self.onEvent
             self.onEvent = nil
             callback?(.done)
         }
     }
 
+    /// Sends the `zh` events before `end` not sent yet; at Stop (`partials` false) only the finals.
+    private func sendZh(upTo end: Int, partials: Bool) {
+        guard let onEvent else { return }
+        while zhNext < end {
+            let event = KeyboardSceneFake.zhEvents[zhNext]
+            zhNext += 1
+            if case .partial = event, !partials { continue }
+            onEvent(event)
+        }
+    }
+
     func cancelRecognition() { onEvent = nil }
 
     func polish(_ text: String, completion: @escaping (Result<String, Error>) -> Void) {
+        let zh = self.zh
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            if zh { return completion(.success(text)) }
             let mode = MainActor.assumeIsolated { KeyboardSceneFake.polishMode }
             guard mode == KeyboardSceneFake.modelUnavailable else {
                 return completion(.success(KeyboardSceneFake.polished))

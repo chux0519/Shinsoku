@@ -54,11 +54,13 @@ class LiveFixture {
 /// [RealTranscriptionService] (same session, trackers and phases as a real
 /// provider) instead of the microphone and the network. `during` messages
 /// arrive one every [interval] (800 ms: slow enough for the tier-B scene to see the text grow); Stop sends whatever is left, then
-/// `on_finish`.
+/// `on_finish`. [chineseOutput] is the stored setting (zh-hant-01 Z5 scene: the live words and the text are converted
+/// as in a real recording).
 class LiveFixturePipeline implements RecordingPipeline {
   LiveFixturePipeline(
     this.fixture, {
     this.interval = const Duration(milliseconds: 800),
+    String chineseOutput = '',
   }) : _socket = _ReplaySocket(fixture, interval) {
     service = RealTranscriptionService(
       settings: ProviderSettings.defaults().copyWith(
@@ -68,6 +70,7 @@ class LiveFixturePipeline implements RecordingPipeline {
         bailianApiKey: 'example-key',
         sonioxApiKey: 'example-key',
         bailianRealtimeUrl: 'wss://example-provider.invalid/ws',
+        chineseOutput: chineseOutput,
       ),
       connect: _socket.connect,
     );

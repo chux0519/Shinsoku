@@ -642,7 +642,12 @@ final class KeyboardViewController: UIInputViewController {
         let path = KeyboardRecordPath.decide(conditions, streams: true, offline: false, route: .cloud)
         Self.dictationLog.notice("scene fake: path=\(String(describing: path), privacy: .public)")
         let plan = RecordPlan(conditions: conditions, config: config, profile: profile, route: .cloud, path: path)
-        return (plan, makeBackend ? KeyboardSceneFakeBackend() : nil)
+        // zh-hant-01 Z5: wrapped like the real backends (KeyboardBackendFactory), so the scene sees the conversion.
+        let backend = makeBackend
+            ? ZhScriptBackend.wrap(KeyboardSceneFakeBackend(script: KeyboardSceneFake.script),
+                                   chineseOutput: config.chineseOutput)
+            : nil
+        return (plan, backend)
     }
     #endif
 

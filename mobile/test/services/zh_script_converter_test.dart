@@ -194,4 +194,40 @@ void main() {
     expect(c.full('软件 视频 信息 网络 打印', ZhScript.tw), '軟體 影片 資訊 網路 列印');
     expect(c.full('我们周末去台北', ZhScript.tw), '我們週末去台北');
   });
+
+  // zh-hant-01 Z5: the tier-B scene (KeyboardSceneTests/ChineseOutputSceneTests) and the Debug keyboard fake carry
+  // scene.json's strings; this keeps them in step (regenerate: tool/gen_zh_hant.py).
+  test('scene strings in Swift match scene.json', () {
+    final scene =
+        jsonDecode(File('test/fixtures/zh_hant/scene.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final fake = File(
+      'ios/ShinsokuKeyboard/KeyboardDictationController.swift',
+    ).readAsStringSync();
+    final events = [
+      for (final e in (scene['events'] as List).cast<Map>())
+        '.${e['kind']}("${e['words']}")',
+    ].join(', ');
+    expect(fake.replaceAll(RegExp(r',\s+'), ', '), contains(events));
+    final test = File(
+      'ios/KeyboardSceneTests/KeyboardSceneTests.swift',
+    ).readAsStringSync();
+    final targets = scene['targets'] as Map;
+    final tw = targets['tw'] as Map;
+    final hk = targets['hk'] as Map;
+    String step(Map t, int i) {
+      final s = (t['steps'] as List)[i] as Map;
+      return '${s['shown_committed']}${s['shown_pending']}';
+    }
+
+    for (final s in [
+      step(tw, 2),
+      step(tw, 3),
+      tw['final'],
+      step(hk, 2),
+      hk['final'],
+    ]) {
+      expect(test, contains('"$s"'));
+    }
+  });
 }

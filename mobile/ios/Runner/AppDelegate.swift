@@ -178,6 +178,51 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       fakePolish: value(after: "-ShinsokuSceneKeyboardFakePolish"),
       model: value(after: "-ShinsokuScenePolishModel")
     )
+    applySceneKeyboardScript(value(after: "-ShinsokuSceneKeyboardFakeScript"))
+    applySceneChineseOutput(value(after: "-ShinsokuSceneChineseOutput"))
+  }
+
+  /// zh-hant-01 Z5 scene hook: `-ShinsokuSceneKeyboardFakeScript zh|reset` sets / removes the App Group string
+  /// `scene.keyboardFakeScript`; with `zh` the Debug keyboard's fake recognizer "hears" the Simplified words of
+  /// `mobile/test/fixtures/zh_hant/scene.json` and its fake polish returns the text unchanged.
+  private static func applySceneKeyboardScript(_ script: String?) {
+    guard let script, let shared = ProfileGroup.defaults else { return }
+    if script == "reset" {
+      shared.removeObject(forKey: "scene.keyboardFakeScript")
+    } else {
+      shared.set(script, forKey: "scene.keyboardFakeScript")
+    }
+    log.notice("scene fake script: \(script, privacy: .public) synchronize=\(shared.synchronize())")
+  }
+
+  /// zh-hant-01 Z5 scene hook: `-ShinsokuSceneChineseOutput tw|hk|hans|reset` writes the Chinese output setting
+  /// `provider_settings.chineseOutput` into the shared keychain group as Settings › Chinese output + Save would
+  /// (reset = removed = As recognized). Dart reads it at launch; the keyboard at each Record. Never touches a key.
+  private static func applySceneChineseOutput(_ value: String?) {
+    guard let value else { return }
+    guard let group = KeychainGroupChannel.groups()?["shared"] else {
+      log.error("scene chinese output: no shared keychain group in this build")
+      return
+    }
+    let item: [CFString: Any] = [
+      kSecClass: kSecClassGenericPassword,
+      kSecAttrService: "flutter_secure_storage_service",
+      kSecAttrAccount: "provider_settings.chineseOutput",
+      kSecAttrAccessGroup: group,
+    ]
+    if value == "reset" {
+      log.notice("scene chinese output reset: status=\(SecItemDelete(item as CFDictionary))")
+      return
+    }
+    let data = Data(value.utf8)
+    var status = SecItemUpdate(item as CFDictionary, [kSecValueData: data] as CFDictionary)
+    if status == errSecItemNotFound {
+      var add = item
+      add[kSecValueData] = data
+      add[kSecAttrAccessible] = kSecAttrAccessibleWhenUnlocked
+      status = SecItemAdd(add as CFDictionary, nil)
+    }
+    log.notice("scene chinese output: \(value, privacy: .public) status=\(status)")
   }
 
   /// kb-inline-01 K7s scene hooks: `-ShinsokuSceneKeyboardFake on|off` sets / removes the App Group bool

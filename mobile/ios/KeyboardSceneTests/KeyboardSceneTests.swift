@@ -366,3 +366,161 @@ final class PolishModelSceneTests: SceneTestCase {
     }
 }
 
+
+/// Tier-B scene for Chinese output (zh-hant-01 Z5, state invariants Z1–Z3).
+///
+/// Run by the coordinator only: `SCENE_TEST=KeyboardSceneTests/ChineseOutputSceneTests tool/ios_keyboard_scene.sh
+/// <UDID> <out-dir>`. Lives in this file so the test target needs no new project entry.
+///
+/// No microphone, no key. Debug-only hooks (R10): `-ShinsokuSceneChineseOutput tw|hk|reset` writes the setting as
+/// Settings › Chinese output + Save would (shared keychain); `-ShinsokuSceneKeyboardFake on` +
+/// `-ShinsokuSceneKeyboardFakeScript zh` make the Debug keyboard "hear" Simplified words (软件 / 视频 / 头发, one event
+/// every 0.8 s, the last sentence at Stop) through the real `ZhScriptBackend`, with a polish that returns its input;
+/// the app replays `bailian_zh_scene` (`-ShinsokuSceneLiveFixture`). All strings below are
+/// `mobile/test/fixtures/zh_hant/scene.json` (`tool/gen_zh_hant.py`; `live_fixture_test.dart` and
+/// `zh_script_converter_test.dart` check them against this file).
+///
+/// Checks: keyboard, Taiwan: the live pane shows the finished clause converted (PHASE), then the open sentence
+/// converted as pending (PHASE), never a Simplified character; Stop → the Taiwan text + the suffix is inserted
+/// (PHASE). Keyboard, Hong Kong, once: the converted clause live, then the Hong Kong text inserted. App Record screen,
+/// Taiwan: the converted clause live (PHASE), Stop → exactly the Taiwan text (PHASE).
+final class ChineseOutputSceneTests: SceneTestCase {
+    /// `scene.json` `targets.<t>.steps[2].shown_committed`, `steps[3]` (committed + pending) and `final`.
+    private enum Taiwan {
+        static let clause = "這個軟體可以剪影片。"
+        static let pending = "這個軟體可以剪影片。我昨天去剪了頭髮，感覺"
+        static let final = "這個軟體可以剪影片。我昨天去剪了頭髮，感覺很好。"
+    }
+
+    private enum HongKong {
+        static let clause = "這個軟件可以剪視頻。"
+        static let final = "這個軟件可以剪視頻。我昨天去剪了頭髮，感覺很好。"
+    }
+
+    /// Simplified-only characters of the spoken words: none may be shown or inserted.
+    private static let simplified = Set("这软视频头发觉")
+    /// Dictation (the default profile after the selection reset): suffix a space.
+    private static let suffix = " "
+
+    func testChineseOutputScene() throws {
+        ensureKeyboardAdded()
+        setFullAccess(true)
+        shot("full-access-on")
+        addTeardownBlock { [unowned self] in
+            self.launchRunner(["-ShinsokuSceneKeyboardFake", "off", "-ShinsokuSceneKeyboardFakeScript", "reset",
+                               "-ShinsokuSceneChineseOutput", "reset", "-ShinsokuSceneRecordInKeyboard", "reset"],
+                              shotName: "runner-reset")
+            self.runner.terminate()
+            self.restoreSystemKeyboard()
+        }
+
+        // 1. Keyboard, Traditional (Taiwan).
+        launchRunner(["-ShinsokuSceneKeyboardFake", "on", "-ShinsokuSceneKeyboardFakeScript", "zh",
+                      "-ShinsokuSceneChineseOutput", "tw", "-ShinsokuSceneRecordInKeyboard", "reset",
+                      "-ShinsokuSceneResetSelection", "YES", "-ShinsokuSceneResetLatest", "YES"],
+                     shotName: "runner-taiwan")
+        runner.terminate()
+        focusFieldWithShinsoku()
+        kb("kb.delete").press(forDuration: 2.0)
+        expectRecordKey("Record", step: "record-key-here")
+        tap(recordKey(), "tw-record-tap")
+        require(kb("kb.stop"), "tw-stop-key", timeout: 5)
+        paneShows(Taiwan.clause, step: "tw-pane-clause")
+        shot("kb-tw-live-clause")
+        paneShows(Taiwan.pending, step: "tw-pane-pending")
+        shot("kb-tw-live-pending")
+        tap(kb("kb.stop"), "tw-stop-tap")
+        inserted(Taiwan.final, step: "tw-inserted")
+        shot("kb-tw-inserted")
+
+        // 2. Keyboard, Traditional (Hong Kong), once.
+        launchRunner(["-ShinsokuSceneChineseOutput", "hk"], shotName: "runner-hong-kong")
+        runner.terminate()
+        focusFieldWithShinsoku()
+        kb("kb.delete").press(forDuration: 2.0)
+        expectRecordKey("Record", step: "hk-record-key")
+        tap(recordKey(), "hk-record-tap")
+        require(kb("kb.stop"), "hk-stop-key", timeout: 5)
+        paneShows(HongKong.clause, step: "hk-pane-clause")
+        shot("kb-hk-live-clause")
+        tap(kb("kb.stop"), "hk-stop-tap")
+        inserted(HongKong.final, step: "hk-inserted")
+        shot("kb-hk-inserted")
+
+        // 3. The app's Record screen, Traditional (Taiwan): the streaming fixture through the real service.
+        launchRunner(["-ShinsokuSceneLiveFixture", "bailian_zh_scene", "-ShinsokuSceneChineseOutput", "tw",
+                      "-ShinsokuSceneResetSelection", "YES"], shotName: "runner-record-taiwan")
+        require(runnerText("Ready to record"), "app-idle", timeout: 15)
+        Thread.sleep(forTimeInterval: 1) // the stored settings are read at launch
+        tap(runner.buttons.matching(labelEquals: ["Start recording"]).firstMatch, "app-record-start")
+        let area = runner.descendants(matching: .any).matching(identifier: "transcript-area").firstMatch
+        require(area, "transcript-area")
+        areaShows(area, Taiwan.clause, step: "app-live-clause")
+        shot("app-tw-live-clause")
+        tap(runner.buttons.matching(labelEquals: ["Stop recording"]).firstMatch, "app-record-stop")
+        require(runnerText("Recording transcribed"), "app-transcribed", timeout: 20)
+        let final = areaShows(area, Taiwan.final, step: "app-final")
+        check(final == Taiwan.final, "app-final-exact", "app text '\(final)'")
+        shot("app-tw-done")
+        runner.terminate()
+    }
+
+    // MARK: Helpers
+
+    private func paneValue() -> String {
+        let pane = kb("kb.pane")
+        return pane.exists ? (pane.value as? String) ?? "" : ""
+    }
+
+    /// Waits for the live pane to contain `part`; no Simplified character may show on the way.
+    private func paneShows(_ part: String, step: String) {
+        var seenSimplified = ""
+        let ok = waitUntil(timeout: 8) {
+            let v = self.paneValue()
+            if v.contains(where: { Self.simplified.contains($0) }) { seenSimplified = v }
+            return v.contains(part)
+        }
+        print("SCENE \(step): pane '\(paneValue())'")
+        check(ok, step, "\(step): '\(part)' not in pane '\(paneValue())'")
+        check(seenSimplified.isEmpty, "\(step)-converted", "Simplified shown in the pane: '\(seenSimplified)'")
+    }
+
+    /// The field ends with exactly `text` + the suffix, and holds no Simplified character.
+    private func inserted(_ text: String, step: String) {
+        let ok = waitUntil(timeout: 8) { self.fieldValue().hasSuffix(text + Self.suffix) }
+        let field = fieldValue()
+        print("SCENE \(step): field '\(field)' status '\(statusLine())'")
+        check(ok, step, "\(step): field '\(field)' should end with '\(text + Self.suffix)'")
+        check(!field.contains(where: { Self.simplified.contains($0) }), "\(step)-converted", "field '\(field)'")
+    }
+
+    private func runnerText(_ text: String) -> XCUIElement {
+        runner.descendants(matching: .any).matching(labelContainsAny: [text]).firstMatch
+    }
+
+    /// The Record area's text (read-only it is the container's value; else an inner text view / field).
+    private func areaValue(_ area: XCUIElement) -> String {
+        guard area.exists else { return "" }
+        let own = (area.value as? String) ?? ""
+        if !own.isEmpty { return own }
+        let inner = area.descendants(matching: .any).matching(NSPredicate(format: "elementType IN %@", [
+            XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue,
+        ])).firstMatch
+        return inner.exists ? (inner.value as? String) ?? "" : ""
+    }
+
+    @discardableResult
+    private func areaShows(_ area: XCUIElement, _ part: String, step: String) -> String {
+        var seenSimplified = ""
+        let ok = waitUntil(timeout: 15) {
+            let v = self.areaValue(area)
+            if v.contains(where: { Self.simplified.contains($0) }) { seenSimplified = v }
+            return v.contains(part)
+        }
+        let value = areaValue(area)
+        print("SCENE \(step): area '\(value)'")
+        check(ok, step, "\(step): '\(part)' not in '\(value)'")
+        check(seenSimplified.isEmpty, "\(step)-converted", "Simplified shown in the Record area: '\(seenSimplified)'")
+        return value
+    }
+}
