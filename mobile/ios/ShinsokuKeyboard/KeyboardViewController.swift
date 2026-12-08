@@ -1544,6 +1544,41 @@ final class KeyboardViewController: UIInputViewController {
     /// Catalyst has no App Group and no Full Access: the scenes show the profile control as a person with Full
     /// Access and three profiles sees it.
     override var hasFullAccess: Bool { true }
+    /// Store scenes (S1): on Face ID iPhones the system draws the globe below the keyboard, so the key is hidden.
+    var sceneHidesGlobe = false
+    override var needsInputModeSwitchKey: Bool { sceneHidesGlobe ? false : super.needsInputModeSwitchKey }
+
+    /// App Store screenshots (store-110 S1, RenderChecks SHINSOKU_RENDER_STORE): the keyboard in the store locale,
+    /// with that locale's built-in profile names and dictated words. `listening` = live words in the pane;
+    /// `tray` = the profile tray open (pick mode), the first profile selected.
+    func renderStoreScene(_ name: String, profileNames: [String], committed: String, pending: String, seconds: Int) {
+        loadViewIfNeeded()
+        sceneHidesGlobe = true
+        profiles = profileNames.enumerated().map { ProfileGroup.Profile(id: "store-\($0.offset)", name: $0.element) }
+        shownProfile = profiles.first
+        shownSource = "manual"
+        dictationProfileName = profileNames.first ?? ""
+        sceneSnapshot = nil
+        record = nil
+        held = nil
+        replay = nil
+        recordPath = .here(.normal)
+        updateRecordKey()
+        updateProfileButton()
+        switch name {
+        case "listening":
+            renderPanel(Panel(phase: .recording, committed: committed, pending: pending))
+            setStatus(.listening(seconds: seconds), announce: false)
+        case "tray":
+            setStatus(.ready, announce: false)
+            renderPanel(Panel(phase: .idle, committed: "", pending: ""))
+            trayMode = nil
+            openTray()
+        default:
+            break
+        }
+        updateTakeBack()
+    }
 
     func renderScene(_ name: String) {
         loadViewIfNeeded()
