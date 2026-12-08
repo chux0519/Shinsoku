@@ -10,8 +10,8 @@ support_url: "https://potafree.net/shinsoku/support/"
 marketing_url: "https://potafree.net/products/shinsoku"
 # No third-party content (the app shows only what the user dictates).
 content_rights: "DOES_NOT_USE_THIRD_PARTY_CONTENT"
-# Manual release after approval (release-01 plan, R5).
-release_type: "MANUAL"
+# Release automatically after approval (user, 2026-12-08, 1.1.0).
+release_type: "AFTER_APPROVAL"
 # Age rating questionnaire: every answer "none" / no. Not made for kids (no kidsAgeBand).
 age_rating:
   alcoholTobaccoOrDrugUseOrReferences: "NONE"
