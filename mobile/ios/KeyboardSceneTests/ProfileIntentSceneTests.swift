@@ -15,9 +15,14 @@ import XCTest
 ///
 /// The App Shortcuts tiles are found without creating a shortcut, so the scene is idempotent and leaves nothing
 /// behind in the user's library. System labels are matched in English and Chinese (the shared simulators run in
-/// Chinese; Shortcuts is launched with English launch arguments).
+/// Chinese; Shortcuts is launched with English launch arguments). Without Shortcuts on the simulator (iPhone Duo
+/// iOS 27.1) the scene prints `SCENE SKIP profile-intent` and is skipped (XCTSkip), not failed.
 final class ProfileIntentSceneTests: SceneTestCase {
     func testProfileIntentScene() throws {
+        // duo-110: the scene drives Shortcuts; on a runtime without it (iPhone Duo iOS 27.1) it is skipped, not failed.
+        guard shortcutsAvailable(step: "profile-intent") else {
+            throw XCTSkip("com.apple.shortcuts is not installed on this simulator")
+        }
         // 1. Launch Shinsoku once: Dart publishes `profiles.v1` (the intents' entity list) at launch.
         //    pricing-01: Set Shinsoku Profile is Shinsoku Pro; the Debug fixture writes the mirror `pro.v1` owned
         //    (the intents read it; later launches without the fixture keep it, E1).

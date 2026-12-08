@@ -430,8 +430,11 @@ class SceneTestCase: XCTestCase {
             let globe = globeButton()
             if globe.exists {
                 globe.tap()
-            } else {
+            } else if target.exists {
                 target.tap()
+            } else if field().exists {
+                // duo-110: the element the caller passed can go stale (Safari rebuilt the page's tree).
+                field().tap()
             }
         }
         require(recordKey(), step, timeout: 3)
@@ -477,9 +480,20 @@ class SceneTestCase: XCTestCase {
     }
 
     func globeButton() -> XCUIElement {
-        safari.buttons.matching(
-            NSPredicate(format: "label IN[c] %@ OR identifier IN[c] %@", L.nextKeyboard, L.nextKeyboard)
-        ).firstMatch
+        nextKeyboardButton(in: safari)
+    }
+
+    /// The control that switches to the next keyboard: Shinsoku's own globe (`kb.globe`, shown wherever the system
+    /// draws none, e.g. iPhone Duo; duo-110) or the system's "Next keyboard" — in the app's tree or SpringBoard's
+    /// (the Face ID row may be either). Returns the app's query when nothing exists yet, so callers can wait on it.
+    func nextKeyboardButton(in app: XCUIApplication) -> XCUIElement {
+        let predicate = NSPredicate(format: "identifier == 'kb.globe' OR label IN[c] %@ OR identifier IN[c] %@",
+                                    L.nextKeyboard, L.nextKeyboard)
+        // Our globe is a KeyboardKey (XCUI type Key, not Button): search every element type.
+        let inApp = app.descendants(matching: .any).matching(predicate).firstMatch
+        if inApp.exists { return inApp }
+        let inSpringBoard = springboard.descendants(matching: .any).matching(predicate).firstMatch
+        return inSpringBoard.exists ? inSpringBoard : inApp
     }
 
     func field() -> XCUIElement {
@@ -634,6 +648,33 @@ class SceneTestCase: XCTestCase {
         }
     }
 
+    /// duo-110 (#110): whether an app is installed on this simulator. Launching a missing app fails the test outright
+    /// ("Application info provider … returned nil"; the iPhone Duo iOS 27.1 runtime has no Shortcuts). Asks
+    /// LaunchServices (`LSApplicationWorkspace.applicationIsInstalled:`, test runner only, never shipped); nil when
+    /// that is unavailable, then the caller assumes the app is there.
+    static func appInstalled(_ bundleId: String) -> Bool? {
+        guard let type = NSClassFromString("LSApplicationWorkspace") as? NSObject.Type else { return nil }
+        let defaultSel = NSSelectorFromString("defaultWorkspace")
+        guard type.responds(to: defaultSel),
+              let workspace = type.perform(defaultSel)?.takeUnretainedValue() as? NSObject else { return nil }
+        let sel = NSSelectorFromString("applicationIsInstalled:")
+        guard workspace.responds(to: sel) else { return nil }
+        typealias IsInstalled = @convention(c) (AnyObject, Selector, NSString) -> Bool
+        let call = unsafeBitCast(workspace.method(for: sel), to: IsInstalled.self)
+        return call(workspace, sel, bundleId as NSString)
+    }
+
+    /// Shortcuts (com.apple.shortcuts) is on this simulator; prints `SCENE SKIP <step>` when it is not.
+    func shortcutsAvailable(step: String) -> Bool {
+        let installed = Self.appInstalled("com.apple.shortcuts")
+        print("SCENE shortcuts installed: \(installed.map(String.init) ?? "unknown (assumed)")")
+        if installed == false {
+            print("SCENE SKIP \(step): com.apple.shortcuts is not installed on this simulator")
+            return false
+        }
+        return true
+    }
+
     /// Shortcuts › the Shinsoku app section (on the root page, next to the library). Shortcuts restores the
     /// last page (e.g. "All Shortcuts"), so walk back by tapping (back button, else an edge swipe) until the
     /// section shows; no typing needed. The section appears once the system has indexed the app's App Shortcuts
@@ -686,12 +727,17 @@ class SceneTestCase: XCTestCase {
         (element.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
     }
 
-    /// If the Shinsoku keyboard is up (its Record key exists), taps the globe until it is gone.
+    /// If the Shinsoku keyboard is up (its Record key exists), taps the next-keyboard control (ours or the system's,
+    /// app or SpringBoard tree; duo-110) until it is gone.
     func ensureSystemKeyboard(in app: XCUIApplication, step: String) {
         let record = recordKey(in: app)
-        let globe = app.buttons.matching(labelEquals: L.nextKeyboard).firstMatch
         for _ in 0..<6 where record.waitForExistence(timeout: 1) {
-            guard globe.exists else { break }
+            let globe = nextKeyboardButton(in: app)
+            guard globe.waitForExistence(timeout: 2) else {
+                print("SCENE \(step): no next-keyboard control (kb.globe / Next keyboard) in the app or SpringBoard")
+                break
+            }
+            print("SCENE \(step): next keyboard via '\(globe.identifier.isEmpty ? globe.label : globe.identifier)'")
             globe.tap()
         }
         check(!record.exists, "\(step)-system-keyboard", "\(step): Shinsoku keyboard still selected")

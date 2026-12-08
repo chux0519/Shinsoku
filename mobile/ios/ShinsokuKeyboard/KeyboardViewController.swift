@@ -262,8 +262,31 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        globeKey.isHidden = !needsInputModeSwitchKey
+        updateGlobeKey()
         heightConstraint?.constant = Self.preferredHeight(for: view.bounds.size, traits: traitCollection)
+    }
+
+    /// duo-110 (#110, App Review 4.4.1): our globe shows when iOS asks for it or draws no switch key of its own
+    /// (iPhone Duo reports false but draws none; see KeyboardGlobeRule). The inputs are logged when the outcome
+    /// changes, for tier-B checks on a device.
+    private var globeLogged: Bool?
+    private func updateGlobeKey() {
+        let needs = needsInputModeSwitchKey
+        let screen = screenSize
+        let shows = KeyboardGlobeRule.showsGlobe(needsInputModeSwitchKey: needs, screen: screen)
+        globeKey.isHidden = !shows
+        if globeLogged != shows {
+            globeLogged = shows
+            Self.dictationLog.info("globe: shown=\(shows) needsSwitchKey=\(needs) screen=\(Int(screen.width))x\(Int(screen.height))")
+        }
+    }
+
+    /// The device screen in points (the extension's own window is only the keyboard area).
+    private var screenSize: CGSize {
+        #if SHINSOKU_HOST_RENDER
+        if let sceneScreen { return sceneScreen }
+        #endif
+        return (view.window?.windowScene?.screen ?? UIScreen.main).bounds.size
     }
 
     override func viewDidLayoutSubviews() {
@@ -1544,16 +1567,19 @@ final class KeyboardViewController: UIInputViewController {
     /// Catalyst has no App Group and no Full Access: the scenes show the profile control as a person with Full
     /// Access and three profiles sees it.
     override var hasFullAccess: Bool { true }
-    /// Store scenes (S1): on Face ID iPhones the system draws the globe below the keyboard, so the key is hidden.
-    var sceneHidesGlobe = false
-    override var needsInputModeSwitchKey: Bool { sceneHidesGlobe ? false : super.needsInputModeSwitchKey }
+    /// duo-110: the device the scene stands for — its screen (KeyboardGlobeRule) and what iOS reports for
+    /// needsInputModeSwitchKey there. Store scenes (S1) are a Face ID iPhone: the system draws the globe, ours hidden.
+    var sceneScreen: CGSize?
+    var sceneNeedsSwitchKey: Bool?
+    override var needsInputModeSwitchKey: Bool { sceneNeedsSwitchKey ?? super.needsInputModeSwitchKey }
 
     /// App Store screenshots (store-110 S1, RenderChecks SHINSOKU_RENDER_STORE): the keyboard in the store locale,
     /// with that locale's built-in profile names and dictated words. `listening` = live words in the pane;
     /// `tray` = the profile tray open (pick mode), the first profile selected.
     func renderStoreScene(_ name: String, profileNames: [String], committed: String, pending: String, seconds: Int) {
         loadViewIfNeeded()
-        sceneHidesGlobe = true
+        sceneScreen = CGSize(width: 440, height: 956)
+        sceneNeedsSwitchKey = false
         profiles = profileNames.enumerated().map { ProfileGroup.Profile(id: "store-\($0.offset)", name: $0.element) }
         shownProfile = profiles.first
         shownSource = "manual"
