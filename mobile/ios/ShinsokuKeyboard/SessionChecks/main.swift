@@ -977,6 +977,30 @@ do { // polish-01: the polish failure stays with the record; only a plain failur
     check(redone != nil && redone?.0.polishFailure == nil, "PF3 a successful Retry clears the failure")
 }
 
+do { // duo-110 (#110, App Review 4.4.1): our globe shows whenever the system draws no switch key of its own.
+    let iPhone17 = CGSize(width: 402, height: 874), proMax = CGSize(width: 440, height: 956)
+    let se = CGSize(width: 375, height: 667), duoOuter = CGSize(width: 466, height: 678)
+    let duoInner = CGSize(width: 951, height: 669), iPad = CGSize(width: 1024, height: 1366)
+    for (screen, name) in [(iPhone17, "iPhone 17"), (proMax, "Pro Max")] {
+        check(!KeyboardGlobeRule.showsGlobe(needsInputModeSwitchKey: false, screen: screen),
+              "G1 \(name) portrait: the system row has the globe, ours hidden")
+        let landscape = CGSize(width: screen.height, height: screen.width)
+        check(!KeyboardGlobeRule.showsGlobe(needsInputModeSwitchKey: false, screen: landscape),
+              "G1 \(name) landscape: ours hidden")
+    }
+    for (screen, name) in [(duoOuter, "Duo outer"), (duoInner, "Duo unfolded"),
+                           (CGSize(width: 669, height: 951), "Duo unfolded portrait")] {
+        check(KeyboardGlobeRule.showsGlobe(needsInputModeSwitchKey: false, screen: screen),
+              "G2 \(name): iOS says no key needed but draws none — ours shown")
+    }
+    for (screen, name) in [(iPhone17, "iPhone 17"), (se, "iPhone SE"), (duoOuter, "Duo"), (iPad, "iPad")] {
+        check(KeyboardGlobeRule.showsGlobe(needsInputModeSwitchKey: true, screen: screen),
+              "G3 \(name): iOS asks for the key — always shown")
+    }
+    check(KeyboardGlobeRule.showsGlobe(needsInputModeSwitchKey: false, screen: .zero),
+          "G4 unknown screen: shown (a missing globe is a 4.4.1 rejection)")
+}
+
 if failures == 0 {
     print("SessionChecks OK (seeds \(seeds.map(String.init).joined(separator: "/")))")
 } else {

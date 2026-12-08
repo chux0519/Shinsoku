@@ -143,14 +143,30 @@ let scenes = ["idle", "listening", "listening-long", "polishing", "inserted", "a
     .filter { only.isEmpty || only.contains($0) }
 // iPhone 17 portrait (402 pt, 226 keyboard), iPhone landscape (874 − 2 × 62 safe area, 176), iPhone Duo folded
 // outer (466 pt wide, 226).
-let canvases: [(name: String, size: CGSize)] = [
-    ("iphone", CGSize(width: 402, height: 226)),
-    ("iphone-landscape", CGSize(width: 750, height: 176)),
-    ("duo-outer", CGSize(width: 466, height: 226)),
+// duo-110: each canvas also carries its device screen; iOS reports needsInputModeSwitchKey = false on all of them
+// (Face ID iPhones and iPhone Duo alike), so the globe must show exactly on the Duo canvases (KeyboardGlobeRule).
+let canvases: [(name: String, size: CGSize, screen: CGSize, globe: Bool)] = [
+    ("iphone", CGSize(width: 402, height: 226), CGSize(width: 402, height: 874), false),
+    ("iphone-landscape", CGSize(width: 750, height: 176), CGSize(width: 874, height: 402), false),
+    ("duo-outer", CGSize(width: 466, height: 226), CGSize(width: 466, height: 678), true),
     // K5b: iPhone Duo unfolded, portrait (669 pt) and landscape (951 pt, 176).
-    ("duo-inner", CGSize(width: 669, height: 226)),
-    ("duo-inner-landscape", CGSize(width: 951, height: 176)),
+    ("duo-inner", CGSize(width: 669, height: 226), CGSize(width: 669, height: 951), true),
+    ("duo-inner-landscape", CGSize(width: 951, height: 176), CGSize(width: 951, height: 669), true),
 ]
+/// duo-110: the globe key (kb.globe) is on screen (not hidden, inside the keyboard, at least 44 pt wide).
+func globeVisible(_ root: UIView) -> Bool {
+    func find(_ v: UIView) -> UIView? {
+        if v.accessibilityIdentifier == "kb.globe" { return v }
+        for sub in v.subviews { if let hit = find(sub) { return hit } }
+        return nil
+    }
+    guard let globe = find(root) else { return false }
+    var view: UIView? = globe
+    while let current = view { if current.isHidden || current.alpha < 0.01 { return false }; view = current.superview }
+    let frame = globe.convert(globe.bounds, to: root)
+    return frame.width >= 44 && root.bounds.contains(frame)
+}
+var globeProblems: [String] = []
 var written = 0
 for style in [UIUserInterfaceStyle.dark, .light] {
     let traits = UITraitCollection(traitsFrom: [
@@ -167,6 +183,8 @@ for style in [UIUserInterfaceStyle.dark, .light] {
                 vc.view.overrideUserInterfaceStyle = style
                 vc.view.frame = CGRect(origin: .zero, size: canvas.size)
                 vc.sceneCompact = canvas.size.height < 200 // landscape: compact height
+                vc.sceneScreen = canvas.screen
+                vc.sceneNeedsSwitchKey = false
                 vc.renderScene(scene)
                 vc.view.setNeedsLayout()
                 vc.view.layoutIfNeeded()
@@ -190,6 +208,10 @@ for style in [UIUserInterfaceStyle.dark, .light] {
                 for t in truncatedLabels(vc.view) + [hidden].compactMap({ $0 }) {
                     truncations.append("\(renderLang) \(canvas.name) \(scene) \(style == .dark ? "dark" : "light"): \(t)")
                 }
+                if globeVisible(vc.view) != canvas.globe {
+                    globeProblems.append("\(canvas.name) \(scene) \(style == .dark ? "dark" : "light"): globe "
+                                         + (canvas.globe ? "missing (no way to switch keyboards)" : "shown twice"))
+                }
                 let file = out.appendingPathComponent("\(canvas.name)-\(scene)-\(style == .dark ? "dark" : "light").png")
                 try! image.pngData()!.write(to: file)
                 written += 1
@@ -199,3 +221,6 @@ for style in [UIUserInterfaceStyle.dark, .light] {
 }
 print("RenderChecks [\(renderLang)]: wrote \(written) images to \(out.path); \(truncations.count) truncated label(s)")
 truncations.forEach { print("  TRUNCATED \($0)") }
+print("RenderChecks [\(renderLang)]: globe on Duo canvases only — \(globeProblems.count) problem(s)")
+globeProblems.forEach { print("  GLOBE \($0)") }
+if !globeProblems.isEmpty { exit(4) }
