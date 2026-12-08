@@ -79,9 +79,9 @@ priorities are in [Roadmap.md](Roadmap.md).
   fails in the full run is rerun alone before it counts.
 
 ## Authorizations
-- Standing (no need to ask): push branches, open PRs, merge PRs to main — **only when the change can be rolled
+- Standing (no need to ask): TestFlight uploads (user, 2026-12-07; tell the user after each upload); push branches, open PRs, merge PRs to main — **only when the change can be rolled
   back** (a plain revert restores the previous state; no data migration, deletion, or external side effect).
-- Always ask: TestFlight uploads, store submissions and releases, creating simulators (never: disk), deleting the Qt code,
+- Always ask: store submissions and releases, creating simulators (never: disk), deleting the Qt code,
   anything public or hard to undo.
 - An authorization never extends to a different context. If the tool refuses an action, ask; don't work around.
 
