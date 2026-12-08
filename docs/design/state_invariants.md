@@ -182,6 +182,26 @@ keyboard target, checked by a host-run Swift check (`mobile/ios/ShinsokuKeyboard
   Tests: `polish.json` fixture cases (Dart `provider_fixtures_test.dart`, Swift `ClientChecks`), named cases
   `model_not_found_404`, `not_found_html_page`, `retry_only_once`, `lan_host_unavailable_in_keyboard`.
 
+## Z. Chinese output (zh-hant-01)
+Setting `chineseOutput` ('' = As recognized, `hans`, `tw`, `hk`), stored with the provider settings, read-only in
+the keyboard. Converter: `zh_script_converter.dart` = `ZhScriptConverter.swift`, data from `tool/gen_zh_hant.py`.
+
+- **Z1 Live conversion never rewrites shown text.** The live preview converts finished clauses only (text up to the
+  last clause separator); the shown committed text only grows (L1). The delivered text is the mapper's final text
+  (`ZhLiveMapper.finalText`), so what was shown is what is inserted. On a dropped recording the shown committed +
+  pending text stays as shown. Tests: `live.json` (Dart `zh_script_converter_test.dart`, `zh_pipeline_test.dart`
+  "live updates … follow live.json"; Swift `ZhScriptChecks` mapper + `ZhScriptBackend` simulation).
+- **Z2 As recognized is 1.1.0.** With the default, no conversion, no prompt line, no guarded pass, no locale
+  change: every live update and the text are the provider's. Tests: `zh_pipeline_test.dart` "As recognized",
+  `polish.json` (no line without the setting), `ondevice_locale.json` (unchanged locale).
+- **Z3 After polish only a guarded pass.** Polished text is converted only clause by clause where a clause holds a
+  wrong-script character; correct text is left alone (idempotent). Tests: "guarded idempotent" (all Taiwan golds
+  unchanged), `pipeline.json` guarded cases, `ClientChecks` chinese_output cases.
+- **Z4 Never converts Japanese or Korean.** Text with kana or hangul, or without Han characters, is returned as
+  is. Tests: `pipeline.json` gate cases, "gate" test.
+- **Z5 App = keyboard.** Both ports pass the same fixtures (`parity.json`, `pipeline.json`, `live.json`,
+  `prompt_lines.json`, `ondevice_locale.json`) byte for byte.
+
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.
 - Three layers: pure model test → real UI driven with fakes (clock, network, payments) → device scenario
