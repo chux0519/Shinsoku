@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
+import 'package:shinsoku_mobile/services/zh_script_converter.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
 
@@ -53,9 +54,23 @@ String onDeviceLocaleId(ProviderSettings settings, List<String> deviceLocales) {
     speechProviderBailian => bailian,
     _ => soniox ?? bailian,
   };
-  return normalizeLocaleId(
-    hint ?? (deviceLocales.isEmpty ? 'en-US' : deviceLocales.first),
+  return zhOnDeviceLocale(
+    normalizeLocaleId(
+      hint ?? (deviceLocales.isEmpty ? 'en-US' : deviceLocales.first),
+    ),
+    settings.chineseScript,
   );
+}
+
+/// zh-hant-01: a Chinese locale follows the Chinese output setting (Taiwan → `zh-TW`, Hong Kong → `zh-HK`,
+/// Simplified → `zh-CN`); others and As recognized are unchanged. Swift: `OnDeviceSpeech.chineseOutputLocale`.
+String zhOnDeviceLocale(String locale, ZhScript? script) {
+  if (script == null || locale.split('-').first != 'zh') return locale;
+  return switch (script) {
+    ZhScript.tw => 'zh-TW',
+    ZhScript.hk => 'zh-HK',
+    ZhScript.hans => 'zh-CN',
+  };
 }
 
 /// The device's preferred languages (BCP 47), first = most preferred.

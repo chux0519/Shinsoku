@@ -4,6 +4,7 @@ import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/shared_keychain.dart';
 
 import 'package:shinsoku_mobile/services/transcription_service.dart';
+import 'package:shinsoku_mobile/services/zh_script_converter.dart';
 
 class ProviderSettings {
   const ProviderSettings({
@@ -24,6 +25,7 @@ class ProviderSettings {
     this.polishApiBase = '',
     this.polishApiKey = '',
     this.polishModel = '',
+    this.chineseOutput = '',
   });
 
   factory ProviderSettings.defaults() {
@@ -98,6 +100,14 @@ class ProviderSettings {
   final String polishApiKey;
   final String polishModel;
 
+  /// zh-hant-01: Chinese output script — '' As recognized (default; absent key = 1.1.0 behaviour), `hans`
+  /// Simplified, `tw` Traditional (Taiwan), `hk` Traditional (Hong Kong). The keyboard reads the same item
+  /// (`KeyboardProviderConfig.chineseOutput`).
+  final String chineseOutput;
+
+  /// [chineseOutput] as a target script; null = As recognized (no conversion, no prompt line).
+  ZhScript? get chineseScript => zhScriptFromSetting(chineseOutput);
+
   String get effectivePolishPreset => polishPreset.isEmpty
       ? legacyPolishPreset(bailianApiBase)
       : polishPresetFor(polishPreset).id;
@@ -153,6 +163,7 @@ class ProviderSettings {
     String? polishApiBase,
     String? polishApiKey,
     String? polishModel,
+    String? chineseOutput,
   }) {
     return ProviderSettings(
       speechProvider: speechProvider ?? this.speechProvider,
@@ -172,6 +183,7 @@ class ProviderSettings {
       polishApiBase: polishApiBase ?? this.polishApiBase,
       polishApiKey: polishApiKey ?? this.polishApiKey,
       polishModel: polishModel ?? this.polishModel,
+      chineseOutput: chineseOutput ?? this.chineseOutput,
     );
   }
 
@@ -280,6 +292,7 @@ class ProviderSettingsStore {
       polishApiBase: await readString('polishApiBase', ''),
       polishApiKey: await readString('polishApiKey', ''),
       polishModel: await readString('polishModel', ''),
+      chineseOutput: await readString('chineseOutput', ''),
     );
   }
 
@@ -318,6 +331,7 @@ class ProviderSettingsStore {
       write('polishApiBase', normalizePolishBase(settings.polishApiBase)),
       write('polishApiKey', settings.polishApiKey.trim()),
       write('polishModel', settings.polishModel.trim()),
+      write('chineseOutput', settings.chineseOutput),
     ]);
     // A flag for another model than the saved one is stale.
     final flagged = await readModelUnavailable();

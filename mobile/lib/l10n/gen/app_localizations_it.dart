@@ -1156,4 +1156,23 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get recordOfflineOnDevice =>
       'Offline · su questo iPhone, senza rifinitura';
+
+  @override
+  String get settingsChineseOutputTitle => 'Output in cinese';
+
+  @override
+  String get settingsChineseOutputAsRecognized => 'Come riconosciuto';
+
+  @override
+  String get settingsChineseOutputSimplified => 'Cinese semplificato';
+
+  @override
+  String get settingsChineseOutputTaiwan => 'Cinese tradizionale (Taiwan)';
+
+  @override
+  String get settingsChineseOutputHongKong => 'Cinese tradizionale (Hong Kong)';
+
+  @override
+  String get settingsChineseOutputNote =>
+      'Converte il testo cinese del riconoscimento e della post-elaborazione, nell’app e nella tastiera. Le altre lingue restano invariate.';
 }

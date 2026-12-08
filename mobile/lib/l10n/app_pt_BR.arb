@@ -317,5 +317,11 @@
   "settingsOnDeviceUnsupported": "{language} não está disponível neste iPhone",
   "settingsOnDeviceNoPolish": "Sem chave do Bailian: o texto fica como falado, sem polimento",
   "settingsOnDeviceDownloadHint": "Baixado uma vez e mantido pelo iOS; o teclado também usa",
-  "recordOfflineOnDevice": "Offline · neste iPhone, sem polimento"
+  "recordOfflineOnDevice": "Offline · neste iPhone, sem polimento",
+  "settingsChineseOutputTitle": "Saída em chinês",
+  "settingsChineseOutputAsRecognized": "Como reconhecido",
+  "settingsChineseOutputSimplified": "Chinês simplificado",
+  "settingsChineseOutputTaiwan": "Chinês tradicional (Taiwan)",
+  "settingsChineseOutputHongKong": "Chinês tradicional (Hong Kong)",
+  "settingsChineseOutputNote": "Converte o texto em chinês do reconhecimento e do pós-processamento, no app e no teclado. Outros idiomas não mudam."
 }

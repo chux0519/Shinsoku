@@ -317,5 +317,11 @@
   "settingsOnDeviceUnsupported": "[{language} îšñ'ţ àvàîlàblé öñ ţhîš îPhöñé lörém îpšüm]",
   "settingsOnDeviceNoPolish": "[Ñö Bàîlîàñ kéý: ţéxţ šţàýš àš špökéñ, wîţhöüţ pölîšhîñĝ lörém îpšüm đölör šîţ]",
   "settingsOnDeviceDownloadHint": "[Đöwñlöàđéđ öñçé àñđ képţ bý îÖŠ; ţhé kéýböàrđ üšéš îţ ţöö lörém îpšüm đölör šîţ]",
-  "recordOfflineOnDevice": "[Öfflîñé · öñ ţhîš îPhöñé, ñö pölîšh lörém îpšüm đ]"
+  "recordOfflineOnDevice": "[Öfflîñé · öñ ţhîš îPhöñé, ñö pölîšh lörém îpšüm đ]",
+  "settingsChineseOutputTitle": "[Çhîñéšé öüţpüţ lörém]",
+  "settingsChineseOutputAsRecognized": "[Àš réçöĝñîzéđ löré]",
+  "settingsChineseOutputSimplified": "[Šîmplîfîéđ Çhîñéšé lörém]",
+  "settingsChineseOutputTaiwan": "[Ţràđîţîöñàl Çhîñéšé (Ţàîwàñ) lörém îpšü]",
+  "settingsChineseOutputHongKong": "[Ţràđîţîöñàl Çhîñéšé (Höñĝ Köñĝ) lörém îpšüm]",
+  "settingsChineseOutputNote": "[Çöñvérţš Çhîñéšé ţéxţ fröm réçöĝñîţîöñ àñđ pöšţ-pröçéššîñĝ, îñ ţhé àpp àñđ ţhé kéýböàrđ. Öţhér làñĝüàĝéš šţàý àš ţhéý àré. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñ]"
 }

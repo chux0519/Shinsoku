@@ -8,5 +8,5 @@ kb=$(cd "$here/.." && pwd)
 mobile=$(cd "$kb/../.." && pwd)
 out=$(mktemp -d)
 trap 'rm -rf "${out:?}"' EXIT
-xcrun swiftc -O -o "$out/checks" "$here/main.swift" "$kb/ZhScriptConverter.swift"
+xcrun swiftc -O -o "$out/checks" "$here/main.swift" "$kb/ZhScriptConverter.swift" "$kb/KeyboardDictationBackend.swift"
 "$out/checks" "$mobile/assets/zh_hant" "$mobile/test/fixtures/zh_hant"

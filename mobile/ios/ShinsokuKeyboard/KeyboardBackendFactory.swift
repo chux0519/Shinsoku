@@ -38,9 +38,9 @@ enum KeyboardBackendFactory {
     /// The locale on-device recognition would use for this config (decision 4).
     static func onDeviceLocale(_ config: KeyboardProviderConfig,
                                deviceLanguages: [String] = Locale.preferredLanguages) -> Locale {
-        Locale(identifier: OnDeviceSpeech.preferredLocaleId(
+        Locale(identifier: OnDeviceSpeech.chineseOutputLocale(OnDeviceSpeech.preferredLocaleId(
             provider: config.speechProvider, sonioxHints: config.sonioxLanguageHints,
-            bailianHint: config.bailianLanguageHint, deviceLanguages: deviceLanguages))
+            bailianHint: config.bailianLanguageHint, deviceLanguages: deviceLanguages), config.chineseOutput))
     }
 
     /// nil = cannot record here (KB1 fallback / journal path).
@@ -69,11 +69,13 @@ enum KeyboardBackendFactory {
         KeyboardMemory.mark("route_\(route.logName)")
         switch route {
         case .cloud:
-            return (ProviderDictationBackend(config: config, profile: profile), route)
+            return (ZhScriptBackend.wrap(ProviderDictationBackend(config: config, profile: profile),
+                                         chineseOutput: config.chineseOutput), route)
         case .onDevice, .onDeviceOffline:
             guard #available(iOS 26, *) else { return nil }
             let polisher = route.polishes(config) ? ProviderDictationBackend(config: config, profile: profile) : nil
-            return (OnDeviceDictationBackend(localeId: locale.identifier, polisher: polisher), route)
+            return (ZhScriptBackend.wrap(OnDeviceDictationBackend(localeId: locale.identifier, polisher: polisher),
+                                         chineseOutput: config.chineseOutput), route)
         }
     }
 }

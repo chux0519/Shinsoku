@@ -52,6 +52,7 @@ ProviderSettings _settings(Map<String, dynamic> raw) {
     polishApiBase: s('polishApiBase', ''),
     polishApiKey: s('polishApiKey', ''),
     polishModel: s('polishModel', ''),
+    chineseOutput: s('chineseOutput', ''),
   );
 }
 
@@ -102,6 +103,8 @@ class _DoneSession implements LiveAsrSession {
 }
 
 void main() {
+  // zh-hant-01: the Chinese conversion data loads through rootBundle.
+  TestWidgetsFlutterBinding.ensureInitialized();
   for (final c in _cases('soniox_config')) {
     test('soniox_config/${c['name']}', () async {
       final socket = ReplayLiveSocket(StreamingFixture('none', const {}));

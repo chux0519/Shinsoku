@@ -9,5 +9,5 @@ out=$(mktemp -d)
 trap 'rm -rf "${out:?}"' EXIT
 xcrun swiftc -o "$out/checks" "$here/main.swift" "$kb/ProviderWire.swift" "$kb/ProviderClients.swift" \
   "$kb/KeyboardProviderConfig.swift" "$kb/KeychainKeys.swift" "$kb/KeyboardDictationBackend.swift" \
-  "$kb/KeyboardRecordGate.swift" "$kb/KeyboardMemory.swift"
+  "$kb/KeyboardRecordGate.swift" "$kb/KeyboardMemory.swift" "$kb/ZhScriptConverter.swift"
 "$out/checks" "$fixtures"

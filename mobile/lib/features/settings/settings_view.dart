@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:shinsoku_mobile/features/settings/chinese_output_row.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
 import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
@@ -98,6 +99,9 @@ class _SettingsViewState extends State<SettingsView> {
   late String _cloudProvider;
   late String _bailianAsrMode;
   late bool _textTransformEnabled;
+
+  /// zh-hant-01: `ProviderSettings.chineseOutput` ('' = As recognized).
+  late String _chineseOutput;
   bool _showBailianKey = false;
   bool _showSonioxKey = false;
 
@@ -193,6 +197,7 @@ class _SettingsViewState extends State<SettingsView> {
         ? settings.bailianAsrMode
         : bailianAsrModeRealtime;
     _textTransformEnabled = settings.textTransformEnabled;
+    _chineseOutput = settings.chineseOutput;
     _bailianBaseController.text = settings.bailianApiBase;
     _bailianKeyController.text = settings.bailianApiKey;
     // polish-01: post-processing has its own card (migrated values).
@@ -222,6 +227,7 @@ class _SettingsViewState extends State<SettingsView> {
         // Not edited here (I3): keep what first launch or the user stored.
         sonioxLanguageHints: widget.providerSettings.sonioxLanguageHints,
         bailianLanguageHint: widget.providerSettings.bailianLanguageHint,
+        chineseOutput: _chineseOutput,
       ),
     );
 
@@ -305,6 +311,7 @@ class _SettingsViewState extends State<SettingsView> {
               localeId: onDeviceLocaleId(
                 widget.providerSettings.copyWith(
                   speechProvider: _speechProvider,
+                  chineseOutput: _chineseOutput,
                 ),
                 deviceLocaleIds(),
               ),
@@ -313,6 +320,10 @@ class _SettingsViewState extends State<SettingsView> {
                   .apiKey
                   .isNotEmpty,
               preview: widget.onDevicePreview,
+            ),
+            ChineseOutputRow(
+              value: _chineseOutput,
+              onChanged: (value) => setState(() => _chineseOutput = value),
             ),
             SkListRow.toggle(
               leading: Icons.translate_rounded,

@@ -113,7 +113,8 @@ enum ProviderWire {
         var body: [String: Any] = [
             "model": model,
             "messages": [
-                ["role": "system", "content": "\(intent)\nReturn only the final text."],
+                ["role": "system", "content": PolishWire.chineseOutputLine(c.chineseOutput)
+                    .map { "\(intent)\n\($0)\nReturn only the final text." } ?? "\(intent)\nReturn only the final text."],
                 ["role": "user", "content": transcript],
             ],
         ]

@@ -291,8 +291,10 @@ enum PolishClient {
                             completion: completion)
                     return
                 }
-                completion(ProviderWire.parsePolishResponse(status: status, body: body, transcript: transcript,
-                                                            model: config.effectivePolishModel))
+                let parsed = ProviderWire.parsePolishResponse(status: status, body: body, transcript: transcript,
+                                                              model: config.effectivePolishModel)
+                // zh-hant-01: clauses the model left in the wrong script are converted (guarded pass).
+                completion(parsed.map { ZhScriptBackend.guarded($0, chineseOutput: config.chineseOutput) })
             }
         }
     }

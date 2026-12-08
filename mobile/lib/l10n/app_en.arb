@@ -1443,5 +1443,29 @@
   "recordOfflineOnDevice": "Offline · on this iPhone, no polish",
   "@recordOfflineOnDevice": {
     "description": "Record screen status detail while listening: no network, so this recording uses iOS on-device recognition and is not polished (same wording as the keyboard)."
+  },
+  "settingsChineseOutputTitle": "Chinese output",
+  "@settingsChineseOutputTitle": {
+    "description": "Settings row and sheet title: which Chinese script (Simplified / Traditional Taiwan / Traditional Hong Kong) recognized and post-processed text is written in."
+  },
+  "settingsChineseOutputAsRecognized": "As recognized",
+  "@settingsChineseOutputAsRecognized": {
+    "description": "Chinese output option: keep the characters the speech recognizer returns (no conversion). The default."
+  },
+  "settingsChineseOutputSimplified": "Simplified Chinese",
+  "@settingsChineseOutputSimplified": {
+    "description": "Chinese output option: Simplified characters."
+  },
+  "settingsChineseOutputTaiwan": "Traditional Chinese (Taiwan)",
+  "@settingsChineseOutputTaiwan": {
+    "description": "Chinese output option: Traditional characters with Taiwan vocabulary (e.g. 軟體, 影片)."
+  },
+  "settingsChineseOutputHongKong": "Traditional Chinese (Hong Kong)",
+  "@settingsChineseOutputHongKong": {
+    "description": "Chinese output option: Traditional characters as used in Hong Kong."
+  },
+  "settingsChineseOutputNote": "Converts Chinese text from recognition and post-processing, in the app and the keyboard. Other languages stay as they are.",
+  "@settingsChineseOutputNote": {
+    "description": "Note under the Chinese output choices in the sheet."
   }
 }

@@ -70,9 +70,15 @@ class _Pipeline {
 class ZhScriptConverter {
   /// [files]: file name (e.g. `st_phrases.tsv`) → contents, for every file in [fileNames].
   ZhScriptConverter.fromFiles(Map<String, String> files) {
-    _Dict d(String name) => _Dict(files['$name.tsv'] ?? (throw ArgumentError('missing $name.tsv')));
-    Set<int> chars(String name) =>
-        {for (final l in (files[name] ?? (throw ArgumentError('missing $name'))).split('\n')) ...l.runes};
+    _Dict d(String name) =>
+        _Dict(files['$name.tsv'] ?? (throw ArgumentError('missing $name.tsv')));
+    Set<int> chars(String name) => {
+      for (final l
+          in (files[name] ?? (throw ArgumentError('missing $name'))).split(
+            '\n',
+          ))
+        ...l.runes,
+    };
     _norm = d('norm');
     final stPhrases = d('st_phrases');
     final stStage = [stPhrases, d('st_chars')];
@@ -95,8 +101,16 @@ class ZhScriptConverter {
   }
 
   static const fileNames = [
-    'norm.tsv', 'st_phrases.tsv', 'st_chars.tsv', 'tw_phrases.tsv', 'tw_variant_phrases.tsv', //
-    'tw_variants.tsv', 'tw_tai.tsv', 'hk_variant_phrases.tsv', 'hk_variants.tsv', 'ts_phrases.tsv',
+    'norm.tsv',
+    'st_phrases.tsv',
+    'st_chars.tsv',
+    'tw_phrases.tsv',
+    'tw_variant_phrases.tsv', //
+    'tw_variants.tsv',
+    'tw_tai.tsv',
+    'hk_variant_phrases.tsv',
+    'hk_variants.tsv',
+    'ts_phrases.tsv',
     'ts_chars.tsv', 'st_only.txt', 'ts_only.txt',
   ];
 
@@ -113,7 +127,10 @@ class ZhScriptConverter {
     if (cached != null) return cached;
     final files = <String, String>{};
     for (final name in fileNames) {
-      files[name] = await rootBundle.loadString('assets/zh_hant/$name', cache: false);
+      files[name] = await rootBundle.loadString(
+        'assets/zh_hant/$name',
+        cache: false,
+      );
     }
     return _loaded ??= ZhScriptConverter.fromFiles(files);
   }
@@ -166,7 +183,9 @@ class ZhScriptConverter {
       }
       if (pending.isNotEmpty) segments.add(String.fromCharCodes(pending));
     }
-    return segments.map((g) => p.stages.fold(g, (t, st) => _apply(st, t))).join();
+    return segments
+        .map((g) => p.stages.fold(g, (t, st) => _apply(st, t)))
+        .join();
   }
 
   bool _hasAny(String text, Set<int> set) => text.runes.any(set.contains);
@@ -175,7 +194,9 @@ class ZhScriptConverter {
   /// first. hans: converts only when Traditional-only characters occur.
   String _clause(String s, ZhScript target) {
     final hasTraditional = _hasAny(s, _traditionalOnly);
-    if (target == ZhScript.hans) return hasTraditional ? stage(s, ZhScript.hans) : s;
+    if (target == ZhScript.hans) {
+      return hasTraditional ? stage(s, ZhScript.hans) : s;
+    }
     return stage(hasTraditional ? stage(s, ZhScript.hans) : s, target);
   }
 
@@ -213,5 +234,66 @@ class ZhScriptConverter {
     if (!isChineseText(text)) return text;
     final wrong = target == ZhScript.hans ? _traditionalOnly : _simplifiedOnly;
     return _clauses(text, (s) => _hasAny(s, wrong) ? _clause(s, target) : s);
+  }
+}
+
+/// The `ProviderSettings.chineseOutput` value → target script; '' (As recognized) and unknown values → null.
+ZhScript? zhScriptFromSetting(String value) => switch (value) {
+  'hans' => ZhScript.hans,
+  'tw' => ZhScript.tw,
+  'hk' => ZhScript.hk,
+  _ => null,
+};
+
+/// The line the polish system prompt gets for [target] (`test/fixtures/zh_hant/prompt_lines.json`).
+String zhPromptLine(ZhScript target) => switch (target) {
+  ZhScript.tw =>
+    'Write Chinese in Traditional Chinese as used in Taiwan (台灣繁體中文與台灣用語), for example 軟體, 影片, 資訊, '
+        '網路, 列印, 檔案. Leave other languages as they are.',
+  ZhScript.hk =>
+    'Write Chinese in Traditional Chinese as used in Hong Kong (香港繁體中文). Leave other languages as they are.',
+  ZhScript.hans =>
+    'Write Chinese in Simplified Chinese (简体中文). Leave other languages as they are.',
+};
+
+/// Live preview (state invariant Z1). Finished clauses of the provider's committed text are converted once and
+/// only appended to, so the shown committed text only grows (L1); the open clause and the pending words are
+/// shown converted as pending. One mapper per recording. Same algorithm as the Swift `ZhLiveMapper` and the
+/// reference in `tool/gen_zh_hant.py` (`test/fixtures/zh_hant/live.json`).
+class ZhLiveMapper {
+  ZhLiveMapper(this.converter, this.target);
+
+  final ZhScriptConverter converter;
+  final ZhScript target;
+  String _rawHead = '';
+  String _shownHead = '';
+
+  /// (shown committed, shown pending) for the provider's (committed, pending).
+  (String, String) map(String committed, String pending) {
+    var k = -1;
+    final units = committed.codeUnits;
+    for (var i = units.length - 1; i >= 0; i--) {
+      if (zhClauseSeparators.codeUnits.contains(units[i])) {
+        k = i;
+        break;
+      }
+    }
+    final head = committed.substring(0, k + 1);
+    final tail = committed.substring(k + 1);
+    if (head != _rawHead) {
+      if (head.startsWith(_rawHead)) {
+        _shownHead += converter.full(head.substring(_rawHead.length), target);
+      } else {
+        _shownHead = converter.full(head, target);
+      }
+      _rawHead = head;
+    }
+    return (_shownHead, converter.full(tail + pending, target));
+  }
+
+  /// The text the recording delivers: the preview of all of [committed] with nothing pending.
+  String finalText(String committed) {
+    final (c, p) = map(committed, '');
+    return c + p;
   }
 }
