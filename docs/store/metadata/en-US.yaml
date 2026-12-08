@@ -40,6 +40,8 @@ description: |
   Which languages you can speak depends on your provider. Soniox recognizes dozens of languages, including English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese and Italian.
 whats_new: |
   Dictate right in the keyboard, without switching to the app.
+  Choose your own post-processing provider and model (any OpenAI-compatible API).
+  A lighter keyboard design.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
   record-live: "See your words as you speak"

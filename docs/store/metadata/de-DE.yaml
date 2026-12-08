@@ -39,7 +39,9 @@ description: |
 
   Welche Sprachen erkannt werden, hängt vom Anbieter ab. Soniox erkennt Dutzende Sprachen, darunter Deutsch, Englisch, Chinesisch, Japanisch, Koreanisch, Französisch, Spanisch, Portugiesisch und Italienisch.
 whats_new: |
-  Diktieren direkt in der Tastatur, ohne in die App zu wechseln.
+  Diktiere direkt in der Tastatur, ohne in die App zu wechseln.
+  Wähle deinen eigenen Nachbearbeitungsanbieter und dein Modell (jede OpenAI-kompatible API).
+  Ein schlankeres Tastaturdesign.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
   record-live: "Deine Worte erscheinen live"

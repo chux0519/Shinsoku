@@ -39,7 +39,9 @@ description: |
 
   認識できる言語はサービスによって異なります。Sonioxは日本語、英語、中国語、韓国語、ドイツ語、フランス語、スペイン語、ポルトガル語、イタリア語など数十の言語に対応しています。
 whats_new: |
-  Appに移動せず、キーボードの中でそのまま音声入力できます。
+  アプリに切り替えずに、キーボードの中でそのまま音声入力できます。
+  後処理のサービスとモデルを自分で選べます（OpenAI互換のAPIならどれでも）。
+  キーボードのデザインがより軽やかになりました。
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
   record-live: "話すそばから文字に"
