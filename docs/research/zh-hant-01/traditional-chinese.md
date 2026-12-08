@@ -31,7 +31,7 @@ Research only: no app code changed, no simulator, no API key. Everything below w
 |---|---|---|
 | Soniox (`stt-rt-v4`) | One language code `zh`; no script or region option. The docs say nothing about Traditional output. Expect Simplified output (needs one check with the review key, below). | docs: [supported languages](https://docs.soniox.com/stt/concepts/supported-languages) (only `zh`), [language restrictions](https://soniox.com/docs/stt/concepts/language-restrictions); the Pipecat integration says region variants are ignored ([pipecat](https://docs.pipecat.ai/api-reference/server/services/stt/soniox)). |
 | Bailian Fun-ASR realtime | `language_hints` takes `zh` (only the first value is read); there is no Traditional / zh-TW option. Output is Simplified. Taiwan is not listed among its Mandarin accents. | docs: [Fun-ASR client events](https://www.alibabacloud.com/help/zh/model-studio/fun-asr-client-events), [improve ASR accuracy](https://docs.bailian.console.aliyun.com/zh/model-studio/improve-asr-accuracy), [fun-asr model info](https://www.alibabacloud.com/help/zh/model-studio/fun-asr). |
-| iOS / macOS SpeechAnalyzer | `SpeechTranscriber.supportedLocales` and `DictationTranscriber.supportedLocales` have `zh-CN`, `zh-TW`, `zh-HK`, `yue-CN`; `zh-Hant-TW` maps to `zh-TW`. `zh-TW` output is **Traditional characters with naive mapping and mainland words** (sample below). | `scripts/locales.swift`, `scripts/tr.swift` (run here). |
+| iOS / macOS SpeechAnalyzer | `SpeechTranscriber.supportedLocales` and `DictationTranscriber.supportedLocales` have `zh-CN`, `zh-TW`, `zh-HK`, `yue-CN`; `zh-Hant-TW` maps to `zh-TW`. `zh-TW` output is **Traditional characters with naive mapping and mainland words** (sample below). | `tools/locales.swift`, `tools/tr.swift` (run here). |
 
 **On-device downloads (M16).** On this Mac `zh-TW` and `zh-CN` are in `SpeechTranscriber.installedLocales`
 (system-wide), but `AssetInventory.status(forModules:)` in a fresh process says `.supported` for `zh-TW`,
@@ -54,7 +54,7 @@ stays): it has to go back to Simplified first (`t2s`), then forward.
 
 **Taiwan Mandarin accuracy (proxy).** No real Taiwan recordings and no API keys were used, so this is a proxy:
 the 91 Taiwan gold sentences (Taiwan words, e.g. 計程車, 軟體) were read by the macOS Taiwan voice (Meijia) and
-transcribed on-device with `zh-TW` and `zh-CN` (`scripts/asr_score.py`). Punctuation and spaces are ignored.
+transcribed on-device with `zh-TW` and `zh-CN` (`tools/asr_score.py`). Punctuation and spaces are ignored.
 
 | Pipeline (on-device, TTS proxy) | CER vs Taiwan gold | term errors (of 153) |
 |---|---|---|
@@ -86,7 +86,7 @@ It covers the issue's words (软件, 视频, 信息, 网络, 打印) and the one
 数据 as figures stays 數據; paper 文件 stays 文件). `terms` are the words that must appear; `accept` lists
 allowed alternatives (臺 for 台, 周末 for 週末, near-synonyms).
 
-`scripts/score.py` (OpenCC 1.4.2 via pip `opencc`; ICU via `scripts/icu.swift`):
+`tools/score.py` (OpenCC 1.4.2 via pip `opencc`; ICU via `tools/icu.swift`):
 
 | Method | char errors (CER) | term errors | sentences exact | unchanged on Taiwan gold |
 |---|---|---|---|---|
@@ -111,7 +111,7 @@ By category (char / term errors): ICU tech 83/52, `s2twp` tech 17/6; email `s2tw
 - one wrong character: 冲个澡 → 衝 (沖);
 - over-localisation (rewrites ordinary Taiwan words): 连接→連線, 点击→點選, 打开→開啟, 脚本→指令碼, 审核→稽核.
 
-**`tw_safe`** removes the over-localisation. Deny list (20 `TWPhrases` entries, `scripts/make_tw_safe.py`):
+**`tw_safe`** removes the over-localisation. Deny list (20 `TWPhrases` entries, `tools/make_tw_safe.py`):
 - rule: an entry with several candidates whose key is itself a Taiwan candidate but not the first —
   壁紙 社區 菜單 循環 消息 粘貼 低級 實例 數據 打開 進程 高級 信號 代碼 對象 (e.g. 菜單→選單 is wrong at a
   restaurant, 對象→物件 is wrong for a partner, 循環→迴圈 is programming-only);
@@ -136,8 +136,8 @@ v1.4.2, active). Fine for a paid app: ship the generated data with the licence t
 **Packages.** Swift: `SwiftyOpenCC` (MIT) compiles the C++ OpenCC + marisa trie — a native C++ dependency in
 the keyboard extension and a different code path from Dart. Dart: `opencc-dart` / `flutter_opencc_plus`
 (Apache-2.0, ~0–6 stars, FFI or plugins). None gives "app and keyboard convert identically" for free.
-→ **Write our own**: the algorithm is small. Prototypes (`scripts/ZhConverter.swift`, `scripts/Mapped.swift`,
-`scripts/zh_converter.dart`, about 60–80 lines each):
+→ **Write our own**: the algorithm is small. Prototypes (`tools/ZhConverter.swift`, `tools/Mapped.swift`,
+`tools/zh_converter.dart`, about 60–80 lines each):
 
 1. normalise (CJK compatibility ideographs);
 2. segment by longest match on the phrase dictionary;
@@ -231,7 +231,7 @@ text with kana or hangul. Never on Japanese (会議 → 會議 measured).
 ## Reproduce
 
 Scratch layout used: `/tmp/zh-hant-z1` with a venv (`pip install opencc` → 1.4.2), dictionaries dumped with
-the bundled `opencc_dict -f ocd2 -t text`. Scripts in `scripts/`: `make_tw_safe.py` (configs + TSV),
+the bundled `opencc_dict -f ocd2 -t text`. Scripts in `tools/`: `make_tw_safe.py` (configs + TSV),
 `score.py` (text set), `icu.swift` (ICU outputs), `locales.swift` / `tr.swift` (SpeechAnalyzer locales and
 transcription of `say -v Meijia` audio), `asr_score.py` (TTS proxy), `ZhConverter.swift` / `Mapped.swift` +
 `main.swift` and `zh_converter.dart` (ports, parity and memory). Audio and corpora are not committed.
