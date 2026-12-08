@@ -18,7 +18,9 @@ import XCTest
 ///   PHASE-xx-store-<locale>-app       Shinsoku launched in the locale, the text seeded as the latest
 ///   PHASE-xx-store-<locale>-ready     the field focused, the Shinsoku keyboard up ("Latest text ready")
 ///   PHASE-xx-store-<locale>-inserted  after Insert: the text in the field (the store frame)
-/// tool/store_frames.py picks `light/PHASE-*-store-<locale>-inserted.png`.
+/// Optional since store-110 S1: the store keyboard scenes are host-rendered in every locale (RenderChecks +
+/// tool/store_keyboard.py). To use a simulator frame instead, copy it to
+/// `build/store/keyboard/<locale>-keyboard-live.png` (or `-keyboard-tray`); tool/store_frames.py prefers it.
 /// Messages: the inserted text is deleted (system keyboard) and the thread left (best effort, SCENE line
 /// `thread-cleared`). No contacts, keys or real names: the text is the store fixture text
 /// (mobile/test/host_review/store_fixtures.dart).

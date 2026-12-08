@@ -51,6 +51,84 @@ func hiddenStatus(_ root: UIView) -> String? {
     return "status \"\(text)\" hidden behind the chip (\(Int(label.bounds.width)) pt)"
 }
 
+/// Renders [vc] (already in its scene) to a PNG: layout, colours re-resolved without a window (see below).
+func snapshot(_ vc: KeyboardViewController, style: UIUserInterfaceStyle, scale: CGFloat) -> UIImage {
+    vc.view.setNeedsLayout()
+    vc.view.layoutIfNeeded()
+    func retrait(_ v: UIView) {
+        v.overrideUserInterfaceStyle = style
+        v.traitCollectionDidChange(nil)
+        v.subviews.forEach(retrait)
+    }
+    retrait(vc.view)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = scale
+    return UIGraphicsImageRenderer(bounds: vc.view.bounds, format: format).image { ctx in
+        vc.view.layer.render(in: ctx.cgContext)
+    }
+}
+
+// store-110 S1: SHINSOKU_RENDER_STORE=<spec.json> renders the App Store keyboard scenes (written by
+// mobile/test/host_review/store_test.dart, run by tool/store_shots.sh) and exits. Spec:
+//   {"width": 440, "height": 226, "scale": 3, "themes": ["light"],
+//    "scenes": [{"scene": "listening"|"tray", "out": "<png path without -<theme>.png>", "profiles": [names],
+//                "committed": "...", "pending": "...", "seconds": 7}]}
+struct StoreSpec: Decodable {
+    struct Scene: Decodable {
+        let scene: String
+        let out: String
+        let profiles: [String]
+        let committed: String
+        let pending: String
+        let seconds: Int
+    }
+    let width: Double
+    let height: Double
+    let scale: Double
+    let themes: [String]
+    let scenes: [Scene]
+}
+if let specPath = ProcessInfo.processInfo.environment["SHINSOKU_RENDER_STORE"] {
+    let spec = try! JSONDecoder().decode(StoreSpec.self, from: Data(contentsOf: URL(fileURLWithPath: specPath)))
+    var problems: [String] = []
+    for theme in spec.themes {
+        let style: UIUserInterfaceStyle = theme == "dark" ? .dark : .light
+        KeyboardTheme.forcedStyle = style
+        let traits = UITraitCollection(traitsFrom: [
+            UITraitCollection(userInterfaceStyle: style),
+            UITraitCollection(verticalSizeClass: .regular),
+            UITraitCollection(displayScale: spec.scale),
+        ])
+        traits.performAsCurrent {
+            for scene in spec.scenes {
+                let vc = KeyboardViewController()
+                vc.overrideUserInterfaceStyle = style
+                vc.view.overrideUserInterfaceStyle = style
+                vc.view.frame = CGRect(x: 0, y: 0, width: spec.width, height: spec.height)
+                vc.sceneCompact = false
+                vc.renderStoreScene(scene.scene, profileNames: scene.profiles, committed: scene.committed,
+                                    pending: scene.pending, seconds: scene.seconds)
+                vc.view.layoutIfNeeded()
+                // Again after layout: the pane fits its text to the laid-out size.
+                vc.renderStoreScene(scene.scene, profileNames: scene.profiles, committed: scene.committed,
+                                    pending: scene.pending, seconds: scene.seconds)
+                let image = snapshot(vc, style: style, scale: spec.scale)
+                for t in truncatedLabels(vc.view) + [hiddenStatus(vc.view)].compactMap({ $0 }) {
+                    problems.append("\(renderLang) store \(scene.scene) \(theme): \(t)")
+                }
+                let file = URL(fileURLWithPath: "\(scene.out)-\(theme).png")
+                try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(),
+                                                         withIntermediateDirectories: true)
+                try! image.pngData()!.write(to: file)
+            }
+        }
+    }
+    print("RenderChecks store [\(renderLang)]: \(spec.scenes.count * spec.themes.count) image(s); "
+          + "\(problems.count) truncated label(s)")
+    problems.forEach { print("  TRUNCATED \($0)") }
+    exit(problems.isEmpty ? 0 : 3)
+}
+
 /// SHINSOKU_RENDER_SCENES=a,b renders only those scenes.
 let only = Set((ProcessInfo.processInfo.environment["SHINSOKU_RENDER_SCENES"] ?? "").split(separator: ",").map(String.init))
 let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/k5a-render")
