@@ -42,3 +42,8 @@ Held-out misses (not tuned, recorded only): 幹洗 (乾洗), 出租車, 應用 (
 ## Open
 - The app has no acknowledgements screen; the licence ships in `zh_hant/LICENSE` in both bundles. A user-visible
   "Open-source licences" row would be a separate small unit.
+
+## Checks at a15fe24
+`flutter analyze` clean · `review_lint.py` clean · `tool/test_diff.sh`: no new failures · Swift checks all pass
+(Client, DocumentId, Keychain, OnDevice, Recovery, Render [en], Resolver, Session, ZhScript) · scene
+`--build-only` (Xcode 27.2) builds; `ShinsokuKeyboard.appex/zh_hant/` present in the built app.
