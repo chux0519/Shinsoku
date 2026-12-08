@@ -1095,4 +1095,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get recordOfflineOnDevice => 'オフライン · このiPhoneで認識、整形なし';
+
+  @override
+  String get settingsChineseOutputTitle => '中国語の出力';
+
+  @override
+  String get settingsChineseOutputAsRecognized => '認識どおり';
+
+  @override
+  String get settingsChineseOutputSimplified => '簡体字中国語';
+
+  @override
+  String get settingsChineseOutputTaiwan => '繁体字中国語（台湾）';
+
+  @override
+  String get settingsChineseOutputHongKong => '繁体字中国語（香港）';
+
+  @override
+  String get settingsChineseOutputNote =>
+      '音声認識と後処理の中国語テキストを、アプリとキーボードで変換します。ほかの言語は変わりません。';
 }

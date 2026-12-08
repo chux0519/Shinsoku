@@ -1090,4 +1090,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get recordOfflineOnDevice => '오프라인 · 이 iPhone에서 인식, 다듬기 없음';
+
+  @override
+  String get settingsChineseOutputTitle => '중국어 출력';
+
+  @override
+  String get settingsChineseOutputAsRecognized => '인식된 그대로';
+
+  @override
+  String get settingsChineseOutputSimplified => '중국어 간체';
+
+  @override
+  String get settingsChineseOutputTaiwan => '중국어 번체(대만)';
+
+  @override
+  String get settingsChineseOutputHongKong => '중국어 번체(홍콩)';
+
+  @override
+  String get settingsChineseOutputNote =>
+      '음성 인식과 후처리의 중국어 텍스트를 앱과 키보드에서 변환합니다. 다른 언어는 바뀌지 않습니다.';
 }

@@ -1141,6 +1141,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordOfflineOnDevice => 'Offline · on this iPhone, no polish';
+
+  @override
+  String get settingsChineseOutputTitle => 'Chinese output';
+
+  @override
+  String get settingsChineseOutputAsRecognized => 'As recognized';
+
+  @override
+  String get settingsChineseOutputSimplified => 'Simplified Chinese';
+
+  @override
+  String get settingsChineseOutputTaiwan => 'Traditional Chinese (Taiwan)';
+
+  @override
+  String get settingsChineseOutputHongKong => 'Traditional Chinese (Hong Kong)';
+
+  @override
+  String get settingsChineseOutputNote =>
+      'Converts Chinese text from recognition and post-processing, in the app and the keyboard. Other languages stay as they are.';
 }
 
 /// The translations for English (`en_XA`).
@@ -2316,4 +2335,25 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get recordOfflineOnDevice =>
       '[Öfflîñé · öñ ţhîš îPhöñé, ñö pölîšh lörém îpšüm đ]';
+
+  @override
+  String get settingsChineseOutputTitle => '[Çhîñéšé öüţpüţ lörém]';
+
+  @override
+  String get settingsChineseOutputAsRecognized => '[Àš réçöĝñîzéđ löré]';
+
+  @override
+  String get settingsChineseOutputSimplified => '[Šîmplîfîéđ Çhîñéšé lörém]';
+
+  @override
+  String get settingsChineseOutputTaiwan =>
+      '[Ţràđîţîöñàl Çhîñéšé (Ţàîwàñ) lörém îpšü]';
+
+  @override
+  String get settingsChineseOutputHongKong =>
+      '[Ţràđîţîöñàl Çhîñéšé (Höñĝ Köñĝ) lörém îpšüm]';
+
+  @override
+  String get settingsChineseOutputNote =>
+      '[Çöñvérţš Çhîñéšé ţéxţ fröm réçöĝñîţîöñ àñđ pöšţ-pröçéššîñĝ, îñ ţhé àpp àñđ ţhé kéýböàrđ. Öţhér làñĝüàĝéš šţàý àš ţhéý àré. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñ]';
 }

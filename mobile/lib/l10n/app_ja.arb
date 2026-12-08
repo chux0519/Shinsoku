@@ -317,5 +317,11 @@
   "settingsOnDeviceUnsupported": "{language} はこのiPhoneでは利用できません",
   "settingsOnDeviceNoPolish": "Bailian キーがないため、整形せず話したとおりの文字になります",
   "settingsOnDeviceDownloadHint": "一度だけダウンロードされ iOS が保持します。キーボードでも使えます",
-  "recordOfflineOnDevice": "オフライン · このiPhoneで認識、整形なし"
+  "recordOfflineOnDevice": "オフライン · このiPhoneで認識、整形なし",
+  "settingsChineseOutputTitle": "中国語の出力",
+  "settingsChineseOutputAsRecognized": "認識どおり",
+  "settingsChineseOutputSimplified": "簡体字中国語",
+  "settingsChineseOutputTaiwan": "繁体字中国語（台湾）",
+  "settingsChineseOutputHongKong": "繁体字中国語（香港）",
+  "settingsChineseOutputNote": "音声認識と後処理の中国語テキストを、アプリとキーボードで変換します。ほかの言語は変わりません。"
 }

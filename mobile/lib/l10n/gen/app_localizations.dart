@@ -2023,6 +2023,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline · on this iPhone, no polish'**
   String get recordOfflineOnDevice;
+
+  /// Settings row and sheet title: which Chinese script (Simplified / Traditional Taiwan / Traditional Hong Kong) recognized and post-processed text is written in.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese output'**
+  String get settingsChineseOutputTitle;
+
+  /// Chinese output option: keep the characters the speech recognizer returns (no conversion). The default.
+  ///
+  /// In en, this message translates to:
+  /// **'As recognized'**
+  String get settingsChineseOutputAsRecognized;
+
+  /// Chinese output option: Simplified characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Simplified Chinese'**
+  String get settingsChineseOutputSimplified;
+
+  /// Chinese output option: Traditional characters with Taiwan vocabulary (e.g. 軟體, 影片).
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional Chinese (Taiwan)'**
+  String get settingsChineseOutputTaiwan;
+
+  /// Chinese output option: Traditional characters as used in Hong Kong.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional Chinese (Hong Kong)'**
+  String get settingsChineseOutputHongKong;
+
+  /// Note under the Chinese output choices in the sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Converts Chinese text from recognition and post-processing, in the app and the keyboard. Other languages stay as they are.'**
+  String get settingsChineseOutputNote;
 }
 
 class _AppLocalizationsDelegate

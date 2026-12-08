@@ -18,6 +18,7 @@ import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
 import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
+import 'package:shinsoku_mobile/features/settings/chinese_output_row.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
 import 'package:shinsoku_mobile/nearby/nearby_microphone_view.dart';
@@ -408,6 +409,9 @@ final scenes = <String, SceneBuilder>{
   // kb-inline-01 K8: "On this iPhone" — chosen without a Bailian key, chosen
   // before the download, and disabled below iOS 26.
   'settings-ondevice': _onDeviceRows,
+  // zh-hant-01: Settings › Chinese output sheet (Taiwan chosen).
+  'chinese-output': () =>
+      _pro(_sheetOver(_settings(), const ChineseOutputSheet(value: 'tw'))),
   // polish-01 P2: Settings › Post-processing and the model browser.
   'settings-polish': () => _polishSection(_polishBailian()),
   'settings-polish-custom': () =>
@@ -521,6 +525,7 @@ const largeTextScenes = {
   'record-idle',
   'settings',
   'settings-ondevice',
+  'chinese-output',
   ..._recoveredScenes,
   ..._polishScenes,
 };

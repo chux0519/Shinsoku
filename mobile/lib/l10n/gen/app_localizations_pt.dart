@@ -1148,6 +1148,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get recordOfflineOnDevice => 'Offline · neste iPhone, sem polimento';
+
+  @override
+  String get settingsChineseOutputTitle => 'Saída em chinês';
+
+  @override
+  String get settingsChineseOutputAsRecognized => 'Como reconhecido';
+
+  @override
+  String get settingsChineseOutputSimplified => 'Chinês simplificado';
+
+  @override
+  String get settingsChineseOutputTaiwan => 'Chinês tradicional (Taiwan)';
+
+  @override
+  String get settingsChineseOutputHongKong => 'Chinês tradicional (Hong Kong)';
+
+  @override
+  String get settingsChineseOutputNote =>
+      'Converte o texto em chinês do reconhecimento e do pós-processamento, no app e no teclado. Outros idiomas não mudam.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -2294,4 +2313,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get recordOfflineOnDevice => 'Offline · neste iPhone, sem polimento';
+
+  @override
+  String get settingsChineseOutputTitle => 'Saída em chinês';
+
+  @override
+  String get settingsChineseOutputAsRecognized => 'Como reconhecido';
+
+  @override
+  String get settingsChineseOutputSimplified => 'Chinês simplificado';
+
+  @override
+  String get settingsChineseOutputTaiwan => 'Chinês tradicional (Taiwan)';
+
+  @override
+  String get settingsChineseOutputHongKong => 'Chinês tradicional (Hong Kong)';
+
+  @override
+  String get settingsChineseOutputNote =>
+      'Converte o texto em chinês do reconhecimento e do pós-processamento, no app e no teclado. Outros idiomas não mudam.';
 }

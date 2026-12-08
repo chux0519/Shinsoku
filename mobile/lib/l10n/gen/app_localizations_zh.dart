@@ -1069,6 +1069,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recordOfflineOnDevice => '离线 · 在这台 iPhone 上识别，不润色';
+
+  @override
+  String get settingsChineseOutputTitle => '中文输出';
+
+  @override
+  String get settingsChineseOutputAsRecognized => '按识别结果';
+
+  @override
+  String get settingsChineseOutputSimplified => '简体中文';
+
+  @override
+  String get settingsChineseOutputTaiwan => '繁体中文（台湾）';
+
+  @override
+  String get settingsChineseOutputHongKong => '繁体中文（香港）';
+
+  @override
+  String get settingsChineseOutputNote =>
+      '在 App 和键盘中转换语音识别与后处理得到的中文文本。其他语言保持不变。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2136,6 +2155,25 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get recordOfflineOnDevice => '离线 · 在这台 iPhone 上识别，不润色';
+
+  @override
+  String get settingsChineseOutputTitle => '中文输出';
+
+  @override
+  String get settingsChineseOutputAsRecognized => '按识别结果';
+
+  @override
+  String get settingsChineseOutputSimplified => '简体中文';
+
+  @override
+  String get settingsChineseOutputTaiwan => '繁体中文（台湾）';
+
+  @override
+  String get settingsChineseOutputHongKong => '繁体中文（香港）';
+
+  @override
+  String get settingsChineseOutputNote =>
+      '在 App 和键盘中转换语音识别与后处理得到的中文文本。其他语言保持不变。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3204,4 +3242,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get recordOfflineOnDevice => '離線 · 在這支 iPhone 上辨識，不潤飾';
+
+  @override
+  String get settingsChineseOutputTitle => '中文輸出';
+
+  @override
+  String get settingsChineseOutputAsRecognized => '依辨識結果';
+
+  @override
+  String get settingsChineseOutputSimplified => '簡體中文';
+
+  @override
+  String get settingsChineseOutputTaiwan => '繁體中文（台灣）';
+
+  @override
+  String get settingsChineseOutputHongKong => '繁體中文（香港）';
+
+  @override
+  String get settingsChineseOutputNote =>
+      '在 App 和鍵盤中轉換語音辨識與後處理得到的中文文字。其他語言保持不變。';
 }
