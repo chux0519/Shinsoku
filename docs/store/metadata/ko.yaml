@@ -44,10 +44,13 @@ whats_new: |
   더 가벼워진 키보드 디자인이에요.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
+  # Uploaded: the lineup in tool/store_metadata.py (CAPTION_SCENES); spare: drafts, field-rules.
+  keyboard-live: "키보드에서 바로 음성 입력"
+  keyboard-tray: "키보드에서 바로 프로필 전환"
   record-live: "말하는 대로 바로 글자로"
-  keyboard: "모든 앱에서 키보드로 음성 입력"
   record-done: "깔끔한 텍스트, 바로 편집하고 삽입"
-  drafts: "모든 녹음은 초안으로 저장"
+  post-processing: "후처리 서비스와 모델은 직접 선택"
   profiles: "쓰는 방식마다 맞는 프로필"
-  field-rules: "입력란마다 프로필 자동 전환"
   desktop: "iPhone을 Mac·PC 마이크로"
+  drafts: "모든 녹음은 초안으로 저장"
+  field-rules: "입력란마다 프로필 자동 전환"

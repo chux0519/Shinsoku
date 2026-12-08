@@ -44,10 +44,13 @@ whats_new: |
   Ein schlankeres Tastaturdesign.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
+  # Uploaded: the lineup in tool/store_metadata.py (CAPTION_SCENES); spare: drafts, field-rules.
+  keyboard-live: "Diktieren direkt in der Tastatur"
+  keyboard-tray: "Profil wechseln, ohne die Tastatur zu verlassen"
   record-live: "Deine Worte erscheinen live"
-  keyboard: "Diktieren in jeder App per Tastatur"
   record-done: "Sauberer Text, bereit zum Einfügen"
-  drafts: "Jede Aufnahme bleibt als Entwurf"
+  post-processing: "Dein Anbieter, dein Modell"
   profiles: "Profile für jede Art zu schreiben"
-  field-rules: "Das passende Profil für jedes Feld"
   desktop: "Dein iPhone als Mikro für Mac und PC"
+  drafts: "Jede Aufnahme bleibt als Entwurf"
+  field-rules: "Das passende Profil für jedes Feld"

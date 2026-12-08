@@ -44,10 +44,13 @@ whats_new: |
   Un diseño de teclado más ligero.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
+  # Uploaded: the lineup in tool/store_metadata.py (CAPTION_SCENES); spare: drafts, field-rules.
+  keyboard-live: "Dicta directamente en el teclado"
+  keyboard-tray: "Cambia de perfil sin salir del teclado"
   record-live: "Tus palabras aparecen en directo"
-  keyboard: "Dicta en cualquier app con el teclado"
   record-done: "Texto limpio, listo para insertar"
-  drafts: "Cada grabación se guarda como borrador"
+  post-processing: "Tu proveedor, tu modelo"
   profiles: "Un perfil para cada forma de escribir"
-  field-rules: "El perfil adecuado para cada campo"
   desktop: "Tu iPhone como micro para Mac o PC"
+  drafts: "Cada grabación se guarda como borrador"
+  field-rules: "El perfil adecuado para cada campo"

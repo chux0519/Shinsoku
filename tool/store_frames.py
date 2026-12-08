@@ -8,13 +8,13 @@ Needs Pillow, from a venv under build/ (never a global install):
 
 Inputs:
   build/store/raw/<locale>/NN-<scene>-<look>.png   host renders, 1320×2868 (tool/store_shots.sh)
-  build/store/keyboard/<look>/PHASE-*-store-<locale>-inserted.png
-                                                   keyboard frame from the simulator (StoreSceneTests run by
-                                                   tool/ios_keyboard_scene.sh into build/store/keyboard, coordinator,
-                                                   tier B; 1206×2622 on iPhone 17), or build/store/keyboard/<locale>.png
-                                                   to override. zh-Hans only (KEYBOARD_LOCALES);
-                                                   a missing frame is listed, not an error.
-  docs/store/metadata/<locale>.yaml  captions      one per scene, in upload order
+                                                   keyboard-* scenes: host render + the real keyboard
+                                                   (RenderChecks, pasted by tool/store_keyboard.py), every locale
+  build/store/keyboard/<locale>-<scene>.png        optional override for a keyboard-* scene: a simulator frame
+                                                   (StoreSceneTests via tool/ios_keyboard_scene.sh, coordinator,
+                                                   tier B; any size, the status bar is redrawn clean)
+  docs/store/metadata/<locale>.yaml  captions      one per scene; the lineup and its order are CAPTION_SCENES in
+                                                   tool/store_metadata.py
 Output:
   build/store/screenshots/<locale>/NN-<scene>.png  1320×2868 RGB (no alpha), NN = upload order
   build/store/screenshots/index.html               contact sheet
@@ -48,10 +48,6 @@ OUT = ROOT / 'build' / 'store' / 'screenshots'
 W, H = 1320, 2868
 SCENES = store_metadata.CAPTION_SCENES
 PRO_SCENES = {'profiles', 'field-rules', 'desktop'}
-# The keyboard extension shows the system language (zh-Hans on the shared simulators, never changed), so only
-# zh-Hans gets the keyboard frame; every other locale (zh-Hant included: its keys would be Simplified) ships
-# 6 screenshots (coordinator, 2026-11-20).
-KEYBOARD_LOCALES = {'zh-Hans'}
 LOOKS = {
     'light': {'bg': (0x1F, 0x64, 0x70), 'text': (0xFF, 0xFF, 0xFF), 'tag_bg': (0xD6, 0xEC, 0xEF),
               'tag_text': (0x1F, 0x64, 0x70), 'edge': (255, 255, 255, 60)},
@@ -245,13 +241,13 @@ def clean_status_bar(img: Image.Image) -> Image.Image:
     return img
 
 
+def override_for(locale: str, scene: str):
+    """A hand-picked simulator frame for a keyboard scene (tier B), or None."""
+    p = KEYBOARD / f'{locale}-{scene}.png'
+    return p if scene.startswith('keyboard-') and p.is_file() else None
+
+
 def raw_for(locale: str, scene: str, look: str):
-    if scene == 'keyboard':
-        p = KEYBOARD / f'{locale}.png'  # a hand-picked frame wins
-        if p.is_file():
-            return p
-        hits = sorted((KEYBOARD / look).glob(f'PHASE-*-store-{locale}-inserted.png'))
-        return hits[-1] if hits else None
     hits = sorted((RAW / locale).glob(f'[0-9][0-9]-{scene}-{look}.png'))
     return hits[0] if hits else None
 
@@ -284,8 +280,8 @@ def contact_sheet(locales):
              '<style>body{font:13px -apple-system,sans-serif;background:#1b1d1e;color:#ddd;margin:16px}'
              'section{margin-bottom:28px}div{display:flex;gap:10px;flex-wrap:wrap}figure{margin:0}'
              'img{height:420px;border:1px solid #444}figcaption{color:#aaa;margin-top:4px}</style>',
-             '<p>App Store screenshots, 6.9" (1320×2868), upload order. Host renders; keyboard frames come from '
-             'the simulator (tier B).</p>']
+             '<p>App Store screenshots, 6.9" (1320×2868), upload order. Host renders; the keyboard scenes '
+             'show the real keyboard (RenderChecks, Mac Catalyst) under a host-drawn compose screen.</p>']
     count = 0
     for loc in locales:
         files = sorted((OUT / loc).glob('*.png'))
@@ -321,17 +317,16 @@ def main():
         n = 0
         missing = []
         for scene in SCENES:
-            if scene == 'keyboard' and loc not in KEYBOARD_LOCALES:
-                continue
-            src = raw_for(loc, scene, a.look)
+            override = override_for(loc, scene)
+            src = override or raw_for(loc, scene, a.look)
             if src is None:
                 missing.append(scene)
                 continue
             n += 1
             img = Image.open(src)
-            if scene == 'keyboard':
+            if override:
                 img = clean_status_bar(img)
-            if scene != 'keyboard' and img.size != (W, H):
+            elif img.size != (W, H):
                 print(f'FAIL {loc}/{scene}: render is {img.size}, expected {(W, H)}')
                 status = 1
             out = compose(loc, scene, img, a.look)
@@ -339,7 +334,7 @@ def main():
             out.save(d / f'{n:02d}-{scene}.png', optimize=True)
         note = f' (missing: {", ".join(missing)})' if missing else ''
         print(f'{loc}: {n} screenshots{note}')
-        if set(missing) - {'keyboard'}:
+        if missing:
             status = 1
     contact_sheet([x for x in store_metadata.LOCALES if (OUT / x).is_dir()])
     return status

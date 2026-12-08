@@ -18,6 +18,7 @@ import 'package:shinsoku_mobile/app/shell_scaffold.dart';
 import 'package:shinsoku_mobile/features/drafts/drafts_view.dart';
 import 'package:shinsoku_mobile/features/record/record_view.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
+import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 import 'package:shinsoku_mobile/nearby/nearby_microphone_view.dart';
@@ -27,8 +28,11 @@ import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
+import 'package:shinsoku_mobile/services/polish_models.dart';
+import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/pro_entitlement.dart';
 import 'package:shinsoku_mobile/services/profile_reason.dart';
+import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
@@ -44,7 +48,7 @@ const _pixelRatio = 3.0;
 
 /// Everything a scene needs, in the render's language.
 class _Ctx {
-  _Ctx(this.l, this.text, String language)
+  _Ctx(this.l, this.text, this.kb, String language)
     : profiles = [
         ...localizedDefaultProfiles(
           l,
@@ -63,6 +67,7 @@ class _Ctx {
 
   final AppLocalizations l;
   final StoreText text;
+  final StoreKeyboardText kb;
   final List<VoiceProfile> profiles;
 
   VoiceProfile byId(String id) => profiles.firstWhere((p) => p.id == id);
@@ -151,8 +156,45 @@ List<DraftEntry> _drafts(_Ctx c) => [
   ),
 ];
 
-/// Store scenes in upload order (file names `NN-<scene>`).
+/// store-110 S1 keyboard scenes (points on the 440×956 canvas): the
+/// keyboard's own 226 pt (RenderChecks renders it, tool/store_keyboard.py
+/// pastes it into the slot), the system's globe / dictation bar under it and
+/// the rounded container lip above, as on iPhone 17 with iOS 26+.
+const _kbHeight = 226.0;
+const _kbBar = 75.0;
+const _kbLip = 18.0;
+
+/// The keyboard slot in pixels: x, y, width, height.
+List<int> get _kbSlot => [
+  0,
+  ((_size.height - _kbBar - _kbHeight) * _pixelRatio).round(),
+  (_size.width * _pixelRatio).round(),
+  (_kbHeight * _pixelRatio).round(),
+];
+
+/// What RenderChecks draws per keyboard scene (SHINSOKU_RENDER_STORE spec).
+final _kbScenes = <String, Map<String, Object?> Function(_Ctx c)>{
+  'keyboard-live': (c) => {
+    'scene': 'listening',
+    'committed': c.kb.liveCommitted,
+    'pending': c.kb.livePending,
+    'seconds': 9,
+  },
+  'keyboard-tray': (c) => {
+    'scene': 'tray',
+    'committed': '',
+    'pending': '',
+    'seconds': 0,
+  },
+};
+
+/// Store scenes (file names `NN-<scene>`, NN = position in
+/// SHINSOKU_STORE_SCENES, the lineup in tool/store_metadata.py).
 final _scenes = <String, _Scene>{
+  // Dictating in the keyboard, under a message being written.
+  'keyboard-live': (c) => _ComposeHost(kb: c.kb, body: ''),
+  // The message dictated; the keyboard's profile tray open.
+  'keyboard-tray': (c) => _ComposeHost(kb: c.kb, body: c.kb.done),
   // Words appear live, mid-sentence.
   'record-live': (c) => _record(
     c,
@@ -171,6 +213,42 @@ final _scenes = <String, _Scene>{
       detail: '',
       transcript: c.text.result,
       finished: true,
+    ),
+  ),
+  // Settings › Post-processing with the model browser open.
+  'post-processing': (c) => _sheetOver(
+    _shell(
+      c,
+      3,
+      SkPage(
+        title: c.l.settingsSectionPostProcessing,
+        children: [
+          PostProcessingSection(
+            form: PolishForm()
+              ..apply(
+                ProviderSettings.defaults().copyWith(
+                  polishPreset: polishPresetBailianIntl,
+                  bailianApiKey: 'example-key',
+                ),
+              ),
+            recognitionKey: () => 'example-key',
+            cache: _StoreModelCache(),
+            loadModels: (_) async => _storeModels.models,
+            flaggedModel: '',
+          ),
+        ],
+      ),
+    ),
+    PolishModelSheet(
+      target: const PolishTarget(
+        preset: polishPresetBailianIntl,
+        base: 'https://example-provider.invalid/v1',
+        apiKey: 'example-key',
+        model: 'qwen-flash',
+      ),
+      cached: _storeModels,
+      current: 'qwen-flash',
+      load: (_) async => _storeModels.models,
     ),
   ),
   'drafts': (c) => _shell(
@@ -222,8 +300,7 @@ final _scenes = <String, _Scene>{
           serviceName: 'example-mac',
           host: '192.0.2.10',
           port: 39273,
-          certificateSha256:
-              '3f9a1c2b7d4e8f60a1b2c3d4e5f60718293a4b5c6d7e8f9012a3b4c5d6e7f809',
+          certificateSha256: '3f9a1c2b7d4e8f60a1b2c3d4e5f60718293a4b5c6d7e8f9012a3b4c5d6e7f809',
           instanceId: 'example-instance',
         ),
       ],
@@ -249,6 +326,224 @@ final _setups = <String, Future<void> Function(WidgetTester t, _Ctx c)>{
     await t.pumpAndSettle();
   },
 };
+
+/// The provider's model list as the browser shows it (chat models first; the
+/// speech and embedding ones sit behind "Show all").
+final _storeModels = PolishModelList([
+  const PolishModelInfo('qwen-flash', contextLength: 1000000),
+  const PolishModelInfo('qwen-plus', contextLength: 131072),
+  const PolishModelInfo('qwen3-max', contextLength: 262144),
+  const PolishModelInfo('qwq-plus', reasoning: true, contextLength: 131072),
+  const PolishModelInfo('qwen-max', contextLength: 32768),
+  const PolishModelInfo('qwen-turbo', contextLength: 1000000),
+  const PolishModelInfo('qwen3-asr-flash'),
+  const PolishModelInfo('text-embedding-v4'),
+], _now.subtract(const Duration(minutes: 3)));
+
+class _StoreModelCache extends PolishModelCache {
+  @override
+  Future<PolishModelList?> read(String preset, String base) async =>
+      _storeModels;
+
+  @override
+  Future<void> write(String preset, String base, PolishModelList list) async {}
+}
+
+/// A sheet as the modal route shows it (like host_review/scenes.dart).
+Widget _sheetOver(Widget page, Widget sheet) => Builder(
+  builder: (context) {
+    final c = SkColors.of(context);
+    return Stack(
+      children: [
+        page,
+        const ModalBarrier(color: Colors.black54),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+            child: Material(
+              color: c.raised,
+              elevation: 8,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(SkShape.sheet),
+                ),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: sheet,
+            ),
+          ),
+        ),
+      ],
+    );
+  },
+);
+
+/// A neutral message compose screen (our own drawing; no other app's look,
+/// names or marks) with the keyboard container at the bottom. The keyboard
+/// slot is filled with the keyboard's frame colour; the real keyboard is
+/// pasted in afterwards.
+class _ComposeHost extends StatelessWidget {
+  const _ComposeHost({required this.kb, required this.body});
+
+  final StoreKeyboardText kb;
+
+  /// The dictated message under the greeting ('' = not yet).
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final bg = dark ? const Color(0xFF000000) : const Color(0xFFFFFFFF);
+    final text = dark ? const Color(0xFFF2F2F2) : const Color(0xFF1C1C1E);
+    final secondary = dark ? const Color(0xFF98989F) : const Color(0xFF85858B);
+    final accent = dark ? const Color(0xFF5B9DF0) : const Color(0xFF2468C9);
+    final line = dark ? const Color(0xFF2C2C2E) : const Color(0xFFE3E3E6);
+    // KeyboardTheme.frame, and the system container around a keyboard.
+    final frame = dark ? const Color(0xFF161A1B) : const Color(0xFFEEF1F1);
+    final container = dark ? const Color(0xFF26292B) : const Color(0xFFE2E3E8);
+    const bodyStyle = TextStyle(fontSize: 17, height: 1.4);
+    return Material(
+      color: bg,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: MediaQuery.paddingOf(context).top),
+          SizedBox(
+            height: 52,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      kb.cancel,
+                      style: TextStyle(fontSize: 17, color: accent),
+                    ),
+                  ),
+                  Text(
+                    kb.title,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: text,
+                    ),
+                  ),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          color: body.isEmpty ? line : accent,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.arrow_upward_rounded,
+                          size: 20,
+                          color: body.isEmpty ? secondary : bg,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Divider(height: 1, thickness: 1, color: line),
+          SizedBox(
+            height: 48,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Row(
+                children: [
+                  Text(kb.to, style: TextStyle(fontSize: 16, color: secondary)),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: accent.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      storeRecipient,
+                      style: TextStyle(fontSize: 16, color: accent),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Divider(height: 1, thickness: 1, color: line),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+              child: Text.rich(
+                TextSpan(
+                  style: bodyStyle.copyWith(color: text),
+                  children: [
+                    TextSpan(text: '${kb.greeting}\n'),
+                    if (body.isNotEmpty) TextSpan(text: body),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Container(
+                        width: 2,
+                        height: 22,
+                        margin: const EdgeInsets.only(left: 1),
+                        color: accent,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Container(
+            height: _kbLip + _kbHeight + _kbBar,
+            decoration: BoxDecoration(
+              color: container,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(26),
+              ),
+              border: Border(
+                top: BorderSide(
+                  color: dark
+                      ? const Color(0xFF3A3D40)
+                      : const Color(0xFFD5D6DB),
+                ),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: _kbLip - 1),
+                Container(height: _kbHeight, color: frame),
+                SizedBox(
+                  height: _kbBar,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(28, 8, 28, 0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(Icons.language_rounded, size: 29, color: text),
+                        const Spacer(),
+                        Icon(Icons.mic_none_rounded, size: 29, color: text),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// iOS-style status bar: 9:41, full signal, Wi-Fi, full battery.
 class _StatusBar extends StatelessWidget {
@@ -364,7 +659,8 @@ void main() {
   final storeLocale = Platform.environment['SHINSOKU_STORE_LOCALE'] ?? 'en-US';
   final appTag = storeAppLocale[storeLocale];
   final text = storeText[storeLocale];
-  if (appTag == null || text == null) {
+  final kb = storeKeyboardText[storeLocale];
+  if (appTag == null || text == null || kb == null) {
     throw StateError('unknown store locale $storeLocale');
   }
   final out = Directory(
@@ -398,8 +694,36 @@ void main() {
     await loadHostFonts(fontPath);
   });
 
+  // The lineup (tool/store_shots.sh passes tool/store_metadata.py's); default:
+  // every scene.
+  final wanted = (Platform.environment['SHINSOKU_STORE_SCENES'] ?? '')
+      .split(',')
+      .where((s) => s.isNotEmpty)
+      .toList();
+  final unknown = wanted.where((s) => !_scenes.containsKey(s));
+  if (unknown.isNotEmpty) throw StateError('unknown store scenes $unknown');
+  final lineup = wanted.isEmpty ? _scenes.keys.toList() : wanted;
+  // Keyboard scenes for RenderChecks (written once all scenes ran).
+  final keyboardSpec = <Map<String, Object?>>[];
+  tearDownAll(() async {
+    if (keyboardSpec.isEmpty) return;
+    await File('${out.path}/keyboard-spec.json').writeAsString(
+      const JsonEncoder.withIndent('  ').convert({
+        'width': _size.width,
+        'height': _kbHeight,
+        'scale': _pixelRatio,
+        'themes': [
+          for (final b in Brightness.values)
+            if (themes.contains(b.name)) b.name,
+        ],
+        'scenes': keyboardSpec,
+      }),
+    );
+  });
+
   var index = 0;
-  for (final MapEntry(key: scene, value: build) in _scenes.entries) {
+  for (final scene in lineup) {
+    final build = _scenes[scene]!;
     index++;
     final name = '${index.toString().padLeft(2, '0')}-$scene';
     for (final brightness in Brightness.values) {
@@ -426,9 +750,8 @@ void main() {
                 theme: buildSkTheme(brightness),
                 themeAnimationStyle: AnimationStyle.noAnimation,
                 builder: (context, page) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(disableAnimations: true),
+                  data: MediaQuery.of(context)
+                      .copyWith(disableAnimations: true),
                   child: Stack(
                     children: [
                       page!,
@@ -448,7 +771,7 @@ void main() {
                   entitlement: FakeProEntitlement(owned: true),
                   child: Builder(
                     builder: (context) => build(
-                      ctx = _Ctx(context.l10n, text, appTag.split('-')[0]),
+                      ctx = _Ctx(context.l10n, text, kb, appTag.split('-')[0]),
                     ),
                   ),
                 ),
@@ -474,8 +797,19 @@ void main() {
             await out.create(recursive: true);
             final base = '${out.path}/$name-${brightness.name}';
             await File('$base.png').writeAsBytes(bytes!.buffer.asUint8List());
+            final kbScene = _kbScenes[scene];
+            if (kbScene != null &&
+                !keyboardSpec.any((k) => k['name'] == name)) {
+              keyboardSpec.add({
+                'name': name,
+                'out': '${out.absolute.path}/keyboard/$name',
+                'profiles': [for (final p in ctx.profiles) p.name],
+                ...kbScene(ctx),
+              });
+            }
             await File('$base.json').writeAsString(
               jsonEncode({
+                if (kbScene != null) 'keyboardSlot': _kbSlot,
                 'scene': scene,
                 'locale': storeLocale,
                 'appLocale': appTag,

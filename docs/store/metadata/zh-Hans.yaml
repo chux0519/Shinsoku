@@ -44,10 +44,13 @@ whats_new: |
   键盘外观更轻盈。
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
 captions:
+  # Uploaded: the lineup in tool/store_metadata.py (CAPTION_SCENES); spare: drafts, field-rules.
+  keyboard-live: "在键盘里|直接语音输入"
+  keyboard-tray: "不离开键盘|随手切换模式"
   record-live: "边说边出字"
-  keyboard: "在任何 App 里|用键盘语音输入"
   record-done: "说完即得整洁文字|可改可插入"
-  drafts: "每次录音都存为草稿"
+  post-processing: "后处理的服务和模型|由你来选"
   profiles: "不同场景，用不同模式"
-  field-rules: "不同输入框，自动换模式"
   desktop: "iPhone 变成|电脑的无线麦克风"
+  drafts: "每次录音都存为草稿"
+  field-rules: "不同输入框，自动换模式"

@@ -26,9 +26,13 @@ FIELDS = ['name', 'subtitle', 'promotional_text', 'description', 'keywords', 'wh
 # Apple's limits; keywords are counted in UTF-8 bytes (stricter than Apple's character count, on purpose).
 LIMITS = {'name': 30, 'subtitle': 30, 'promotional_text': 170, 'description': 4000, 'whats_new': 4000}
 KEYWORD_BYTES = 100
-# Screenshot captions (release-01 R3): one per scene, in upload order (tool/store_frames.py). Not sent by push;
+# Screenshot lineup (store-110 S1): the scenes uploaded, in this order (file names NN-<scene>; tool/store_shots.sh
+# renders them, tool/store_frames.py frames them). Reorder or swap scenes here only. SPARE_SCENES can be rendered and
+# keep their captions but are not uploaded. Captions (release-01 R3): one per scene. Not sent by push;
 # tool/store_frames.py checks that each fits in 2 lines on the 1320×2868 canvas; '|' marks the line break.
-CAPTION_SCENES = ['record-live', 'keyboard', 'record-done', 'drafts', 'profiles', 'field-rules', 'desktop']
+CAPTION_SCENES = ['keyboard-live', 'keyboard-tray', 'record-live', 'record-done', 'post-processing', 'profiles',
+                  'desktop']
+SPARE_SCENES = ['drafts', 'field-rules']
 CAPTION_MAX = 48  # characters; a quick bound, the real fit check is in tool/store_frames.py
 # Other products and trademarks never go into keywords (App Review guideline 2.3.7).
 TRADEMARKS = ['siri', 'apple', 'iphone', 'ios', 'whisper', 'wispr', 'chatgpt', 'openai', 'gpt', 'google', 'gboard',
@@ -210,8 +214,11 @@ def check():
         if not isinstance(caps, dict):
             problems.append(f'{loc}: captions missing')
         else:
-            if list(caps) != CAPTION_SCENES:
-                problems.append(f'{loc}: captions must be {CAPTION_SCENES} in this order, got {list(caps)}')
+            missing = [k for k in CAPTION_SCENES if k not in caps]
+            extra = [k for k in caps if k not in CAPTION_SCENES + SPARE_SCENES]
+            if missing or extra:
+                problems.append(f'{loc}: captions missing {missing} / unknown {extra} '
+                                f'(scenes: {CAPTION_SCENES + SPARE_SCENES})')
             for k, v in caps.items():
                 if not isinstance(v, str) or not v.strip() or '\n' in v:
                     problems.append(f'{loc}: caption {k} empty or not one line')

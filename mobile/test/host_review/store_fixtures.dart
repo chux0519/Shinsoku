@@ -198,3 +198,148 @@ const storeText = <String, StoreText>{
     emailProfileIntent: 'Un’e-mail cortese dai miei appunti',
   ),
 };
+
+/// store-110 S1: the keyboard scenes — a neutral message compose screen (our
+/// own drawing, no other app's UI) with the Shinsoku keyboard under it.
+class StoreKeyboardText {
+  const StoreKeyboardText({
+    required this.cancel,
+    required this.title,
+    required this.to,
+    required this.greeting,
+    required this.liveCommitted,
+    required this.livePending,
+    required this.done,
+  });
+
+  /// Compose screen chrome: Cancel, title, recipient label.
+  final String cancel;
+  final String title;
+  final String to;
+
+  /// Already in the message before dictating.
+  final String greeting;
+
+  /// keyboard-live: final words, then interim words in the keyboard's pane.
+  final String liveCommitted;
+  final String livePending;
+
+  /// keyboard-tray: the message after the dictation was inserted.
+  final String done;
+}
+
+/// The recipient chip (example-* names only).
+const storeRecipient = 'example-team';
+
+const storeKeyboardText = <String, StoreKeyboardText>{
+  'en-US': StoreKeyboardText(
+    cancel: 'Cancel',
+    title: 'New Message',
+    to: 'To:',
+    greeting: 'Hi everyone,',
+    liveCommitted: 'Dinner on Friday is booked for 7 pm at the usual place, ',
+    livePending: 'so let me know by Wednesday',
+    done:
+        'Dinner on Friday is booked for 7 pm at the usual place, so let me '
+        'know by Wednesday if you can make it.',
+  ),
+  'zh-Hans': StoreKeyboardText(
+    cancel: '取消',
+    title: '新信息',
+    to: '收件人：',
+    greeting: '大家好，',
+    liveCommitted: '周五的晚饭订在老地方，晚上七点，',
+    livePending: '能来的话周三前告诉我',
+    done: '周五的晚饭订在老地方，晚上七点。能来的话周三前告诉我一声。',
+  ),
+  'zh-Hant': StoreKeyboardText(
+    cancel: '取消',
+    title: '新訊息',
+    to: '收件人：',
+    greeting: '大家好，',
+    liveCommitted: '週五的晚餐訂在老地方，晚上七點，',
+    livePending: '能來的話週三前跟我說',
+    done: '週五的晚餐訂在老地方，晚上七點。能來的話週三前跟我說一聲。',
+  ),
+  'ja': StoreKeyboardText(
+    cancel: 'キャンセル',
+    title: '新規メッセージ',
+    to: '宛先:',
+    greeting: '皆さん、お疲れさまです。',
+    liveCommitted: '金曜日の夕食はいつものお店で7時に予約しました。',
+    livePending: '参加できるか水曜日までに',
+    done: '金曜日の夕食はいつものお店で7時に予約しました。参加できるか水曜日までに教えてください。',
+  ),
+  'ko': StoreKeyboardText(
+    cancel: '취소',
+    title: '새로운 메시지',
+    to: '받는 사람:',
+    greeting: '다들 안녕하세요,',
+    liveCommitted: '금요일 저녁은 늘 가던 곳에 7시로 예약했어요. ',
+    livePending: '올 수 있는지 수요일까지',
+    done: '금요일 저녁은 늘 가던 곳에 7시로 예약했어요. 올 수 있는지 수요일까지 알려 주세요.',
+  ),
+  'de-DE': StoreKeyboardText(
+    cancel: 'Abbrechen',
+    title: 'Neue Nachricht',
+    to: 'An:',
+    greeting: 'Hallo zusammen,',
+    liveCommitted:
+        'das Abendessen am Freitag ist für 19 Uhr am üblichen Ort '
+        'reserviert. ',
+    livePending: 'Sagt mir bis Mittwoch',
+    done:
+        'das Abendessen am Freitag ist für 19 Uhr am üblichen Ort reserviert. '
+        'Sagt mir bis Mittwoch Bescheid, ob ihr dabei seid.',
+  ),
+  'fr-FR': StoreKeyboardText(
+    cancel: 'Annuler',
+    title: 'Nouveau message',
+    to: 'À :',
+    greeting: 'Bonjour à tous,',
+    liveCommitted:
+        'Le dîner de vendredi est réservé à 19 h au restaurant '
+        'habituel. ',
+    livePending: 'Dites-moi d’ici mercredi',
+    done:
+        'Le dîner de vendredi est réservé à 19 h au restaurant habituel. '
+        'Dites-moi d’ici mercredi si vous venez.',
+  ),
+  'es-ES': StoreKeyboardText(
+    cancel: 'Cancelar',
+    title: 'Nuevo mensaje',
+    to: 'Para:',
+    greeting: 'Hola a todos:',
+    liveCommitted:
+        'La cena del viernes está reservada a las 7 en el sitio '
+        'de siempre. ',
+    livePending: 'Decidme antes del miércoles',
+    done:
+        'La cena del viernes está reservada a las 7 en el sitio de siempre. '
+        'Decidme antes del miércoles si venís.',
+  ),
+  'pt-BR': StoreKeyboardText(
+    cancel: 'Cancelar',
+    title: 'Nova mensagem',
+    to: 'Para:',
+    greeting: 'Oi, pessoal,',
+    liveCommitted:
+        'O jantar de sexta está reservado para as 19h no lugar de '
+        'sempre. ',
+    livePending: 'Me avisem até quarta',
+    done:
+        'O jantar de sexta está reservado para as 19h no lugar de sempre. '
+        'Me avisem até quarta se vocês vêm.',
+  ),
+  'it': StoreKeyboardText(
+    cancel: 'Annulla',
+    title: 'Nuovo messaggio',
+    to: 'A:',
+    greeting: 'Ciao a tutti,',
+    liveCommitted: 'la cena di venerdì è prenotata alle 19 nel solito posto. ',
+    livePending: 'Fatemi sapere entro mercoledì',
+    done:
+        'la cena di venerdì è prenotata alle 19 nel solito posto. '
+        'Fatemi sapere entro mercoledì se ci siete.',
+  ),
+};
