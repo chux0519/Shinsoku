@@ -39,7 +39,7 @@ description: |
 
   Welche Sprachen erkannt werden, hängt vom Anbieter ab. Soniox erkennt Dutzende Sprachen, darunter Deutsch, Englisch, Chinesisch, Japanisch, Koreanisch, Französisch, Spanisch, Portugiesisch und Italienisch.
 whats_new: |
-  Die Auswahl „Chinesische Ausgabe“ gilt jetzt sofort, ohne auf „Einstellungen sichern“ zu tippen.
+  Einstellungen gelten jetzt sofort; die Taste „Einstellungen sichern“ entfällt. Das gilt auch für „Chinesische Ausgabe“.
   Neue Einstellung „Chinesische Ausgabe“: Traditionelles Chinesisch (Taiwan), Traditionelles Chinesisch (Hongkong) oder Vereinfachtes Chinesisch, in der App und in der Tastatur.
   Die Tastatur zeigt jetzt eine eigene Globus-Taste, wo iOS keine anzeigt, etwa beim iPhone Duo.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.

@@ -39,7 +39,7 @@ description: |
 
   Les langues reconnues dépendent de votre fournisseur. Soniox reconnaît des dizaines de langues, dont le français, l’anglais, le chinois, le japonais, le coréen, l’allemand, l’espagnol, le portugais et l’italien.
 whats_new: |
-  Le choix « Sortie en chinois » s’applique désormais dès que vous le sélectionnez, sans toucher « Enregistrer les réglages ».
+  Les réglages s’appliquent désormais dès que vous les modifiez ; le bouton « Enregistrer les réglages » disparaît. Cela vaut aussi pour « Sortie en chinois ».
   Nouveau réglage « Sortie en chinois » : chinois traditionnel (Taïwan), traditionnel (Hong Kong) ou simplifié, dans l’app et le clavier.
   Le clavier affiche sa propre touche globe là où iOS ne le fait pas, par exemple sur l’iPhone Duo.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
