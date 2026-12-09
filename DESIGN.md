@@ -110,6 +110,10 @@ Own component layer (`mobile/lib/ui/`), new UI uses it, not raw Material widgets
   what changes (provider · host, "API key: replaced"); keys are never shown; nothing changes until Import. A
   recognition host that is not the default shows under the provider with "Reset to default".
   Settings › Recognition has "Paste setup link" (reads the clipboard only on tap) for chat apps that can't open links.
+  Service configurations (user, 2026-12-09, provider-configs-01): recognition + post-processing are kept as named
+  sets; Settings › Recognition starts with "Service configuration" (list, switch, rename, delete; never the active
+  one). A setup link adds a configuration ("Add and use" / "Add only", or "Update" for the same source) instead of
+  overwriting. Drafts show which configuration made them. Free.
 - **Shinsoku Pro (pricing-01):** locked features stay visible with a small "Pro" badge and a locked note; tapping
   opens the Pro sheet (`SkProSheet`): the three things Pro adds, "One-time purchase. Family Sharing included.",
   Restore Purchases, and the primary "Unlock for <localized StoreKit price>" at the bottom. Losing Pro never
