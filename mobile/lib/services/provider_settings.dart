@@ -145,6 +145,39 @@ class ProviderSettings {
     ).contains(PolishBaseIssue.localNetwork);
   }
 
+  /// What [ProviderSettingsStore.save] writes, by storage key (without the
+  /// prefix). One list for saving and for comparing settings.
+  Map<String, String> get storageValues => {
+    'speechProvider': speechProvider,
+    'textTransformEnabled': textTransformEnabled.toString(),
+    'bailianAsrMode': bailianAsrMode,
+    'bailianApiBase': bailianApiBase,
+    'bailianApiKey': bailianApiKey,
+    'bailianTextModel': bailianTextModel,
+    'bailianAsrModel': bailianAsrModel,
+    'bailianRealtimeUrl': bailianRealtimeUrl,
+    'bailianRealtimeModel': bailianRealtimeModel,
+    'sonioxApiKey': sonioxApiKey,
+    'sonioxModel': sonioxModel,
+    'sonioxLanguageHints': ProviderSettingsStore.encodeHints(
+      sonioxLanguageHints,
+    ),
+    'bailianLanguageHint': bailianLanguageHint,
+    'polishPreset': polishPreset,
+    'polishApiBase': normalizePolishBase(polishApiBase),
+    'polishApiKey': polishApiKey.trim(),
+    'polishModel': polishModel.trim(),
+    'chineseOutput': chineseOutput,
+  };
+
+  /// zh-hant-02: whether [other] differs from this at most in
+  /// [chineseOutput] (Settings keeps its unsaved form edits then).
+  bool sameExceptChineseOutput(ProviderSettings other) {
+    final a = storageValues..remove('chineseOutput');
+    final b = other.storageValues..remove('chineseOutput');
+    return a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
+  }
+
   ProviderSettings copyWith({
     String? speechProvider,
     bool? textTransformEnabled,
@@ -296,6 +329,12 @@ class ProviderSettingsStore {
     );
   }
 
+  /// zh-hant-02: stores only the Chinese output choice (Settings applies it
+  /// on pick; the other fields keep what was stored, unsaved form edits are
+  /// not written). The keyboard reads it on its next recording.
+  Future<void> saveChineseOutput(String value) =>
+      _storage.write(key: '${_prefix}chineseOutput', value: value);
+
   /// polish-01: the model id the keyboard (or the app) found unavailable
   /// (`provider_settings.polishModelUnavailable`, written by the keyboard
   /// into the shared group). Empty = none.
@@ -309,29 +348,9 @@ class ProviderSettingsStore {
   );
 
   Future<void> save(ProviderSettings settings) async {
-    Future<void> write(String key, String value) {
-      return _storage.write(key: '$_prefix$key', value: value);
-    }
-
     await Future.wait([
-      write('speechProvider', settings.speechProvider),
-      write('textTransformEnabled', settings.textTransformEnabled.toString()),
-      write('bailianAsrMode', settings.bailianAsrMode),
-      write('bailianApiBase', settings.bailianApiBase),
-      write('bailianApiKey', settings.bailianApiKey),
-      write('bailianTextModel', settings.bailianTextModel),
-      write('bailianAsrModel', settings.bailianAsrModel),
-      write('bailianRealtimeUrl', settings.bailianRealtimeUrl),
-      write('bailianRealtimeModel', settings.bailianRealtimeModel),
-      write('sonioxApiKey', settings.sonioxApiKey),
-      write('sonioxModel', settings.sonioxModel),
-      write('sonioxLanguageHints', encodeHints(settings.sonioxLanguageHints)),
-      write('bailianLanguageHint', settings.bailianLanguageHint),
-      write('polishPreset', settings.polishPreset),
-      write('polishApiBase', normalizePolishBase(settings.polishApiBase)),
-      write('polishApiKey', settings.polishApiKey.trim()),
-      write('polishModel', settings.polishModel.trim()),
-      write('chineseOutput', settings.chineseOutput),
+      for (final MapEntry(:key, :value) in settings.storageValues.entries)
+        _storage.write(key: '$_prefix$key', value: value),
     ]);
     // A flag for another model than the saved one is stale.
     final flagged = await readModelUnavailable();

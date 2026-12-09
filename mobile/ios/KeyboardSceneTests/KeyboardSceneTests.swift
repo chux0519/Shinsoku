@@ -372,8 +372,9 @@ final class PolishModelSceneTests: SceneTestCase {
 /// Run by the coordinator only: `SCENE_TEST=KeyboardSceneTests/ChineseOutputSceneTests tool/ios_keyboard_scene.sh
 /// <UDID> <out-dir>`. Lives in this file so the test target needs no new project entry.
 ///
-/// No microphone, no key. Debug-only hooks (R10): `-ShinsokuSceneChineseOutput tw|hk|reset` writes the setting as
-/// Settings › Chinese output + Save would (shared keychain); `-ShinsokuSceneKeyboardFake on` +
+/// No microphone, no key. Step 1 picks Traditional (Taiwan) through the app's Settings UI, without Save (zh-hant-02:
+/// the row stores on pick). Debug-only hooks (R10): `-ShinsokuSceneChineseOutput tw|hk|reset` writes the setting as
+/// the row would (shared keychain) for the later steps and the reset; `-ShinsokuSceneKeyboardFake on` +
 /// `-ShinsokuSceneKeyboardFakeScript zh` make the Debug keyboard "hear" Simplified words (软件 / 视频 / 头发, one event
 /// every 0.8 s, the last sentence at Stop) through the real `ZhScriptBackend`, with a polish that returns its input;
 /// the app replays `bailian_zh_scene` (`-ShinsokuSceneLiveFixture`). All strings below are
@@ -414,11 +415,14 @@ final class ChineseOutputSceneTests: SceneTestCase {
             self.restoreSystemKeyboard()
         }
 
-        // 1. Keyboard, Traditional (Taiwan).
+        // 1. Keyboard, Traditional (Taiwan), picked the way a user does (zh-hant-02): Settings › Chinese output →
+        //    Traditional Chinese (Taiwan), then leave Settings without tapping Save. The launch starts from As
+        //    recognized (`reset`), so only the pick can make the keyboard convert.
         launchRunner(["-ShinsokuSceneKeyboardFake", "on", "-ShinsokuSceneKeyboardFakeScript", "zh",
-                      "-ShinsokuSceneChineseOutput", "tw", "-ShinsokuSceneRecordInKeyboard", "reset",
+                      "-ShinsokuSceneChineseOutput", "reset", "-ShinsokuSceneRecordInKeyboard", "reset",
                       "-ShinsokuSceneResetSelection", "YES", "-ShinsokuSceneResetLatest", "YES"],
-                     shotName: "runner-taiwan")
+                     shotName: "runner-as-recognized")
+        pickChineseOutput("tw", label: "Traditional Chinese (Taiwan)")
         runner.terminate()
         focusFieldWithShinsoku()
         kb("kb.delete").press(forDuration: 2.0)
@@ -470,6 +474,29 @@ final class ChineseOutputSceneTests: SceneTestCase {
     }
 
     // MARK: Helpers
+
+    /// In the running app (English UI): Settings tab → the Chinese output row (on the first screen, no scrolling:
+    /// M07) → the choice `chinese-output.<value>` → the row shows it. Leaves for Record without Save.
+    private func pickChineseOutput(_ value: String, label: String) {
+        tap(runner.buttons.matching(labelEquals: ["Settings"]).firstMatch, "settings-tab")
+        let row = runner.descendants(matching: .any).matching(identifier: "settings.chinese-output").firstMatch
+        require(row, "chinese-output-row")
+        check(row.isHittable, "chinese-output-row-on-screen", "the row should be on the first Settings screen")
+        shot("settings-chinese-output")
+        tap(row, "chinese-output-open")
+        let choice = runner.descendants(matching: .any).matching(identifier: "chinese-output.\(value)").firstMatch
+        require(choice, "chinese-output-sheet", timeout: 5)
+        shot("chinese-output-sheet")
+        tap(choice, "chinese-output-pick")
+        let picked = waitUntil(timeout: 5) {
+            !choice.exists && runner.descendants(matching: .any)
+                .matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch.exists
+        }
+        check(picked, "chinese-output-picked", "the row should show '\(label)' after the pick")
+        shot("settings-chinese-output-picked")
+        // Leave Settings without Save: the pick alone must be stored.
+        tap(runner.buttons.matching(labelEquals: ["Record"]).firstMatch, "record-tab")
+    }
 
     private func paneValue() -> String {
         let pane = kb("kb.pane")

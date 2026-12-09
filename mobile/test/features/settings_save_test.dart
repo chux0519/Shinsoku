@@ -11,8 +11,9 @@ import '../support/l10n.dart' show en;
 
 Widget _settings(
   ProviderSettings settings,
-  ValueChanged<ProviderSettings> onSaved,
-) => MaterialApp(
+  ValueChanged<ProviderSettings> onSaved, {
+  Future<void> Function(String value)? onChineseOutput,
+}) => MaterialApp(
   theme: buildSkTheme(Brightness.dark),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
@@ -28,6 +29,7 @@ Widget _settings(
       onKeyboardChanged: (_) {},
       onCloudProcessingChanged: (_) {},
       onProviderSettingsSaved: (s) async => onSaved(s),
+      onChineseOutputChanged: onChineseOutput ?? (_) async {},
     ),
   ),
 );
@@ -46,12 +48,7 @@ Future<void> _tapSave(WidgetTester tester) async {
 }
 
 void main() {
-  // zh-hant-01: Chinese output row → sheet → Save stores the choice; untouched it stays As recognized.
-  testWidgets('Chinese output: pick Taiwan, Save stores tw', (tester) async {
-    ProviderSettings? saved;
-    await tester.pumpWidget(
-      _settings(ProviderSettings.defaults(), (s) => saved = s),
-    );
+  Future<Finder> openChineseOutput(WidgetTester tester) async {
     final row = find.byKey(const ValueKey('chinese-output-row'));
     await tester.scrollUntilVisible(
       row,
@@ -60,27 +57,57 @@ void main() {
     );
     await tester.ensureVisible(row);
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: row,
-        matching: find.text(en.settingsChineseOutputAsRecognized),
-      ),
-      findsOneWidget,
-    );
     await tester.tap(row);
     await tester.pumpAndSettle();
+    return row;
+  }
+
+  Finder rowShows(Finder row, String text) =>
+      find.descendant(of: row, matching: find.text(text));
+
+  // zh-hant-02: the row applies on pick (no Save); Save then carries the same value.
+  testWidgets('Chinese output: pick Taiwan stores tw without Save', (
+    tester,
+  ) async {
+    ProviderSettings? saved;
+    final picked = <String>[];
+    await tester.pumpWidget(
+      _settings(
+        ProviderSettings.defaults(),
+        (s) => saved = s,
+        onChineseOutput: (v) async => picked.add(v),
+      ),
+    );
+    final row = await openChineseOutput(tester);
     expect(find.text(en.settingsChineseOutputNote), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('chinese-output-tw')));
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: row,
-        matching: find.text(en.settingsChineseOutputTaiwan),
-      ),
-      findsOneWidget,
-    );
+    expect(picked, ['tw']);
+    expect(saved, isNull);
+    expect(rowShows(row, en.settingsChineseOutputTaiwan), findsOneWidget);
+    // No success snackbar: the row shows the value.
+    expect(find.byType(SnackBar), findsNothing);
     await _tapSave(tester);
     expect(saved?.chineseOutput, 'tw');
+  });
+
+  testWidgets('Chinese output: a failed store reverts the row', (tester) async {
+    await tester.pumpWidget(
+      _settings(
+        ProviderSettings.defaults().copyWith(chineseOutput: 'hk'),
+        (_) {},
+        onChineseOutput: (_) async => throw Exception('keychain'),
+      ),
+    );
+    final row = await openChineseOutput(tester);
+    await tester.tap(find.byKey(const ValueKey('chinese-output-tw')));
+    await tester.pumpAndSettle();
+    expect(rowShows(row, en.settingsChineseOutputHongKong), findsOneWidget);
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(
+      find.textContaining(en.settingsSaveFailed('').trim()),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Chinese output: untouched Save keeps As recognized', (
@@ -117,6 +144,7 @@ void main() {
             onKeyboardChanged: (_) {},
             onCloudProcessingChanged: (_) {},
             onProviderSettingsSaved: (settings) async => saved = settings,
+            onChineseOutputChanged: (_) async {},
           ),
         ),
       ),

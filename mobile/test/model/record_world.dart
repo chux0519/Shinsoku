@@ -345,7 +345,7 @@ class RecordSystem {
         key: UniqueKey(),
         theme: buildSkTheme(Brightness.dark),
         home: MobileShell(
-          pipelineFactory: () {
+          pipelineFactory: (_) {
             final p = ScriptedPipeline(
               postProcess: nextPost ? processed : null,
             );

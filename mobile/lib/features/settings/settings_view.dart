@@ -33,6 +33,7 @@ class SettingsView extends StatefulWidget {
     required this.onKeyboardChanged,
     required this.onCloudProcessingChanged,
     required this.onProviderSettingsSaved,
+    required this.onChineseOutputChanged,
     this.profiles = const [],
     this.onProfileAdded,
     this.onProfileOpened,
@@ -59,6 +60,10 @@ class SettingsView extends StatefulWidget {
   final ValueChanged<bool> onCloudProcessingChanged;
   final Future<void> Function(ProviderSettings settings)
   onProviderSettingsSaved;
+
+  /// zh-hant-02: stores the Chinese output choice right away (the row looks
+  /// applied, so it is). Throws when storing fails; the row then reverts.
+  final Future<void> Function(String value) onChineseOutputChanged;
 
   /// Voice profiles (DESIGN §7: Settings › Profiles).
   final List<VoiceProfile> profiles;
@@ -137,8 +142,14 @@ class _SettingsViewState extends State<SettingsView> {
   @override
   void didUpdateWidget(covariant SettingsView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.providerSettings != widget.providerSettings) {
-      _applySettings(widget.providerSettings);
+    final old = oldWidget.providerSettings;
+    final next = widget.providerSettings;
+    if (old == next) return;
+    if (old.sameExceptChineseOutput(next)) {
+      // zh-hant-02: the row stored its choice; keep the unsaved form edits.
+      _chineseOutput = next.chineseOutput;
+    } else {
+      _applySettings(next);
     }
   }
 
@@ -209,6 +220,29 @@ class _SettingsViewState extends State<SettingsView> {
     _sonioxModelController.text = settings.sonioxModel;
   }
 
+  /// zh-hant-02: applied on pick; a failed store reverts the row.
+  Future<void> _pickChineseOutput(String value) async {
+    final previous = _chineseOutput;
+    setState(() => _chineseOutput = value);
+    try {
+      await widget.onChineseOutputChanged(value);
+    } catch (error) {
+      if (!mounted) return;
+      if (_chineseOutput == value) setState(() => _chineseOutput = previous);
+      _showSaveFailed(error);
+    }
+  }
+
+  void _showSaveFailed(Object error) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          context.l10n.settingsSaveFailed(describeFailure(context.l10n, error)),
+        ),
+      ),
+    );
+  }
+
   Future<void> _save() async {
     final settings = _polish.applyTo(
       ProviderSettings(
@@ -243,15 +277,7 @@ class _SettingsViewState extends State<SettingsView> {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            context.l10n.settingsSaveFailed(
-              describeFailure(context.l10n, error),
-            ),
-          ),
-        ),
-      );
+      _showSaveFailed(error);
     }
   }
 
@@ -323,7 +349,7 @@ class _SettingsViewState extends State<SettingsView> {
             ),
             ChineseOutputRow(
               value: _chineseOutput,
-              onChanged: (value) => setState(() => _chineseOutput = value),
+              onChanged: _pickChineseOutput,
             ),
             SkListRow.toggle(
               leading: Icons.translate_rounded,

@@ -14,7 +14,7 @@ String chineseOutputLabel(AppLocalizations l, String value) => switch (value) {
 };
 
 /// Settings › Recognition row: "Chinese output" with the current choice; opens a sheet with the four choices.
-/// Saved with the other provider settings (Save button).
+/// zh-hant-02: a pick is stored right away (not with the Save button).
 class ChineseOutputRow extends StatelessWidget {
   const ChineseOutputRow({
     required this.value,
@@ -36,13 +36,18 @@ class ChineseOutputRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return SkListRow(
-      key: const ValueKey('chinese-output-row'),
-      leading: Icons.text_fields_rounded,
-      title: l.settingsChineseOutputTitle,
-      subtitle: chineseOutputLabel(l, value),
-      chevron: true,
-      onTap: () => _pick(context),
+    // zh-hant-02: identifiers for the tier-B scene (M17), which picks the value here.
+    return Semantics(
+      container: true,
+      identifier: 'settings.chinese-output',
+      child: SkListRow(
+        key: const ValueKey('chinese-output-row'),
+        leading: Icons.text_fields_rounded,
+        title: l.settingsChineseOutputTitle,
+        subtitle: chineseOutputLabel(l, value),
+        chevron: true,
+        onTap: () => _pick(context),
+      ),
     );
   }
 }
@@ -68,13 +73,18 @@ class ChineseOutputSheet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final v in chineseOutputValues)
-                  SkListRow(
-                    key: ValueKey(
-                      'chinese-output-${v.isEmpty ? 'as-recognized' : v}',
+                  Semantics(
+                    container: true,
+                    identifier:
+                        'chinese-output.${v.isEmpty ? 'as-recognized' : v}',
+                    child: SkListRow(
+                      key: ValueKey(
+                        'chinese-output-${v.isEmpty ? 'as-recognized' : v}',
+                      ),
+                      title: chineseOutputLabel(l, v),
+                      selected: v == value,
+                      onTap: () => Navigator.of(context).pop(v),
                     ),
-                    title: chineseOutputLabel(l, v),
-                    selected: v == value,
-                    onTap: () => Navigator.of(context).pop(v),
                   ),
               ],
             ),

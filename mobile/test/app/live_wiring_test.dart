@@ -53,7 +53,7 @@ class ShellDriver {
 
         theme: buildSkTheme(Brightness.dark),
         home: MobileShell(
-          pipelineFactory: () {
+          pipelineFactory: (_) {
             final p = ScriptedPipeline(postProcess: postProcess);
             pipelines.add(p);
             return p;

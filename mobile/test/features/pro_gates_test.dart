@@ -67,6 +67,7 @@ void main() {
           onKeyboardChanged: (_) {},
           onCloudProcessingChanged: (_) {},
           onProviderSettingsSaved: (_) async {},
+          onChineseOutputChanged: (_) async {},
           profiles: const [...defaultVoiceProfiles, _custom],
           onProfileAdded: () => added++,
           onProfileOpened: (_) {},
