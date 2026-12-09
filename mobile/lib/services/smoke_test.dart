@@ -120,6 +120,8 @@ class SonioxSmokeTestRunner {
     }
     final channel = IOWebSocketChannel.connect(
       Uri.parse('wss://stt-rt.soniox.com/transcribe-websocket'),
+      // The key goes on the handshake; Soniox deprecated the config's api_key.
+      headers: {'Authorization': 'Bearer $apiKey'},
     );
     final transcript = StringBuffer();
     final resultCompleter = Completer<SonioxSmokeTestResult>();
@@ -196,7 +198,6 @@ class SonioxSmokeTestRunner {
     try {
       channel.sink.add(
         jsonEncode({
-          'api_key': apiKey,
           'model': 'stt-rt-v6',
           'audio_format': audioFormat,
           'enable_endpoint_detection': true,

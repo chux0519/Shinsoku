@@ -172,7 +172,7 @@ for c in cases("soniox_config") {
                                   scheduler: ManualScheduler())
     session.start()
     check(socket.url?.absoluteString == c["expected_url"] as? String, "\(name) url")
-    check(socket.headers.isEmpty, "\(name) no headers (key goes in the config frame)")
+    check(socket.headers == (c["expected_headers"] as? [String: String] ?? [:]), "\(name) headers (key on the handshake)")
     check(canonText(socket.sentText.first ?? "") == canon(c["expected_frame"]!), "\(name) config frame")
     check(session.phase == .listening, "\(name) listening right away")
     session.addPCM(Data(count: 320))

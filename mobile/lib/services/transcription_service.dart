@@ -377,13 +377,19 @@ class SonioxLiveSession extends _SocketLiveSession {
     int sampleRate = bailianRealtimeSampleRate,
     int numChannels = bailianRealtimeChannels,
   }) async {
-    final socket = connect(Uri.parse(settings.sonioxRealtimeUrl));
+    // Called only when a recording starts: Soniox bills every open stream,
+    // so no socket is opened (or kept warm) before the person records.
+    // provider-import-01 r2: the key goes on the handshake (Soniox deprecated
+    // the config's `api_key`); a relay can then connect upstream at once.
+    final socket = connect(
+      Uri.parse(settings.sonioxRealtimeUrl),
+      headers: {'Authorization': 'Bearer ${settings.sonioxApiKey}'},
+    );
     final session = SonioxLiveSession._(socket, onUpdate: onUpdate);
     onUpdate?.call(session.current);
     session.listen();
     socket.send(
       jsonEncode({
-        'api_key': settings.sonioxApiKey,
         'model': settings.sonioxModel,
         'audio_format': audioFormat,
         if (audioFormat != 'wav') ...{
