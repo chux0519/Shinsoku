@@ -106,6 +106,9 @@ Own component layer (`mobile/lib/ui/`), new UI uses it, not raw Material widgets
   Profiles (user, 2026-12-09, profile-templates-01): Add profile starts from Blank or "Translate to…" (target list in
   each language's own name, prefilled English prompt); an existing profile's sheet has Duplicate. Both open the New
   profile editor prefilled; nothing is stored until Save.
+  Provider setup links (user, 2026-12-09, provider-import-01): `setup?c=<base64 JSON>` opens a confirm sheet listing
+  what changes (provider · host, "API key: replaced"); keys are never shown; nothing changes until Import. A
+  recognition host that is not the default shows under the provider with "Reset to default".
 - **Shinsoku Pro (pricing-01):** locked features stay visible with a small "Pro" badge and a locked note; tapping
   opens the Pro sheet (`SkProSheet`): the three things Pro adds, "One-time purchase. Family Sharing included.",
   Restore Purchases, and the primary "Unlock for <localized StoreKit price>" at the bottom. Losing Pro never
