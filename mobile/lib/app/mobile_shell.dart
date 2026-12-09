@@ -516,7 +516,12 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   }
 
   /// Sub-pages reachable by `<scheme>://settings/<page>` (scheme per flavor). Unknown pages are ignored.
-  static const settingsLinkPages = {'field-rules', 'use-in-apps'};
+  static const settingsLinkPages = {
+    'field-rules',
+    'use-in-apps',
+    // provider-configs-01 (scenes open it without scrolling, M07).
+    'service-configs',
+  };
 
   /// polish-01: `<scheme>://settings/post-processing` selects Settings and
   /// scrolls to the post-processing card (a removed model's warning).
@@ -553,6 +558,10 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
                   profiles: _profiles,
                   rules: _fieldRules,
                   onChanged: _saveFieldRules,
+                ),
+                'service-configs' => ProviderConfigsPage(
+                  configs: _providerConfigs,
+                  onSwitch: _switchProviderConfig,
                 ),
                 _ => UseInAppsView.withSystemVersion(
                   onOpenShortcuts: openShortcutsApp,

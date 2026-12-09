@@ -426,6 +426,15 @@ void main() {
     expect(stored('bailianApiKey'), _ownKey);
   });
 
+  testWidgets('settings/service-configs opens the page (scenes)', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    await openUrl(tester, 'shinsoku://settings/service-configs');
+    expect(find.byType(ProviderConfigsPage), findsOneWidget);
+    expect(find.text(en.providerConfigDefaultName), findsOneWidget);
+  });
+
   testWidgets('a new draft shows its configuration and provider', (
     tester,
   ) async {

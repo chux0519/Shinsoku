@@ -245,7 +245,7 @@ Widget _settingsView({
   onDevicePreview: OnDeviceState.installed,
   revealPostProcessing: reveal,
   onPasteSetupLink: () async {},
-  providerConfigs: _sampleConfigs(),
+  providerConfigs: _sampleConfigs(active: 'mine'),
   onSwitchProviderConfig: (_) async {},
 );
 

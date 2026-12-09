@@ -213,12 +213,19 @@ class _ConfigRow extends StatelessWidget {
         customSemanticsActions: {
           CustomSemanticsAction(label: l.providerConfigRename): onOptions,
         },
-        trailing: SkIconButton(
-          key: ValueKey('config-options-${entry.id}'),
-          icon: Icons.more_horiz_rounded,
-          tooltip: l.providerConfigOptions(name),
-          size: 22,
-          onPressed: onOptions,
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SkIconButton(
+              key: ValueKey('config-options-${entry.id}'),
+              icon: Icons.more_horiz_rounded,
+              tooltip: l.providerConfigOptions(name),
+              size: 22,
+              onPressed: onOptions,
+            ),
+            // The active row's check follows; keep the buttons aligned.
+            if (!active) const SizedBox(width: SkSpace.s + 20),
+          ],
         ),
       ),
     );
