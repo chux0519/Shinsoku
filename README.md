@@ -1,11 +1,9 @@
 # Shinsoku
 
-Shinsoku is a cross-platform voice input product for desktop and mobile.
+Shinsoku is a voice input product: speak, get clean text where you type.
 
-Today the repository contains:
-
-- a Qt desktop app for Windows, macOS, and Linux
-- a Flutter mobile app for Android and iOS under [mobile](/Volumes/ZT/repos/Shinsoku/mobile)
+This repository contains the Qt desktop app for Windows, macOS, and Linux. It is in maintenance mode: fixes only,
+no new features. The iPhone app is developed separately and is available on the App Store.
 
 ## Product shape
 
@@ -29,7 +27,7 @@ The project is opinionated about that loop, but not about one single provider or
 - transform / post-processing pipeline
 - history, local persistence, clipboard/paste flows, HUD surfaces
 
-Code lives under [src](/Volumes/ZT/repos/Shinsoku/src).
+Code lives under [src](src).
 
 Known limitation: desktop selection-command support is app-dependent. On macOS,
 native text fields and terminal text selection are expected to work better than
@@ -37,22 +35,11 @@ Electron/Monaco editors such as VS Code, which may intercept modifier keys or
 not expose selected editor text reliably through Accessibility APIs. Prefer a
 non-conflicting hold key when testing editor integrations.
 
-### Mobile
-
-- Flutter product shell for Android and iOS
-- real microphone capture, editable drafts, Profiles, and provider settings
-- Bailian batch/realtime and Soniox streaming transcription paths
-- iOS keyboard extension handoff
-- secure Nearby Desktop Mic client with local discovery and PCM streaming
-
-Code lives under [mobile](/Volumes/ZT/repos/Shinsoku/mobile).
-
 ## Repository layout
 
-- [src](/Volumes/ZT/repos/Shinsoku/src): desktop app
-- [resources](/Volumes/ZT/repos/Shinsoku/resources): shared brand/theme assets
-- [packaging](/Volumes/ZT/repos/Shinsoku/packaging): desktop packaging scripts
-- [mobile](/Volumes/ZT/repos/Shinsoku/mobile): Flutter mobile app and generated platform runners
+- [src](src): desktop app
+- [resources](resources): shared brand/theme assets
+- [packaging](packaging): desktop packaging scripts
 
 ## Build
 
@@ -67,7 +54,7 @@ cmake --build build --config Debug --target shinsoku
 cmake --build build --config Release --target shinsoku
 ```
 
-See [RELEASE.md](/Volumes/ZT/repos/Shinsoku/RELEASE.md) for packaging and release details.
+See [RELEASE.md](RELEASE.md) for packaging and release details.
 
 ### Local history for agents
 
@@ -107,8 +94,8 @@ only when intentionally reading a non-default Shinsoku database.
 ### Nearby Desktop Mic
 
 The desktop can accept a private local-network microphone stream from the
-Flutter iPhone client. Enable it under `Settings > Network > Nearby
-Microphone`, create a two-digit pairing code, then open the mobile app's
+Shinsoku iPhone app. Enable it under `Settings > Network > Nearby
+Microphone`, create a two-digit pairing code, then open the iPhone app's
 `Desktop` tab. The client discovers the desktop with Bonjour or accepts a
 manual WSS endpoint plus certificate fingerprint.
 
@@ -138,30 +125,3 @@ The desktop can run one explicitly selected executable from `Settings >
 Advanced > Device Adapter`; it displays the adapter's declared permissions and
 routes accepted PCM through the normal Profile pipeline. This child process is
 not an OS sandbox, so only select an adapter you trust.
-
-### Mobile
-
-```bash
-cd mobile
-flutter pub get
-flutter test
-flutter run
-```
-
-Mobile details live in [mobile/README.md](/Volumes/ZT/repos/Shinsoku/mobile/README.md).
-
-## Design direction
-
-The product direction is simple:
-
-- Qt desktop UI and Flutter mobile UI
-- shared prompt/profile/pipeline logic where it is worth reusing
-- shared brand language across desktop, Android, and iOS
-- black/white system-following themes instead of heavily branded chrome
-
-## Collaboration
-
-If you are continuing work in this repo, read:
-
-- [Roadmap.md](/Volumes/ZT/repos/Shinsoku/Roadmap.md)
-- [AGENT.md](/Volumes/ZT/repos/Shinsoku/AGENT.md)

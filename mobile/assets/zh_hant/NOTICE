@@ -1,1 +1,0 @@
-Chinese conversion data in this folder is derived from OpenCC 1.4.2 (https://github.com/BYVoid/OpenCC), Copyright BYVoid and contributors, licensed under the Apache License 2.0 (LICENSE). Changes: first candidate only, a Taiwan phrase deny list and 臺→台, see tool/gen_zh_hant.py.

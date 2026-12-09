@@ -1,8 +1,0 @@
-{
- "description": "zh-hant-01 Z3: the line added to the polish system prompt for each Chinese output setting, between the profile intent and 'Return only the final text.'. Same strings in Dart (zhPromptLine), Swift (ZhScript.promptLine) and tool/zh_hant_eval.py (reads this file). As recognized adds nothing.",
- "lines": {
-  "tw": "Write Chinese in Traditional Chinese as used in Taiwan (台灣繁體中文與台灣用語), for example 軟體, 影片, 資訊, 網路, 列印, 檔案. Leave other languages as they are.",
-  "hk": "Write Chinese in Traditional Chinese as used in Hong Kong (香港繁體中文). Leave other languages as they are.",
-  "hans": "Write Chinese in Simplified Chinese (简体中文). Leave other languages as they are."
- }
-}
