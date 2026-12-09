@@ -103,6 +103,9 @@ Own component layer (`mobile/lib/ui/`), new UI uses it, not raw Material widgets
   Every setting applies when changed; there is no Save button (user, 2026-12-09, settings-autosave): switches,
   segments and pickers store on change, text fields about 1 s after typing stops and on leaving the field, the
   page or the app. No toast on success; a failed store shows "Couldn't save" and keeps the typed value.
+  Profiles (user, 2026-12-09, profile-templates-01): Add profile starts from Blank or "Translate to…" (target list in
+  each language's own name, prefilled English prompt); an existing profile's sheet has Duplicate. Both open the New
+  profile editor prefilled; nothing is stored until Save.
 - **Shinsoku Pro (pricing-01):** locked features stay visible with a small "Pro" badge and a locked note; tapping
   opens the Pro sheet (`SkProSheet`): the three things Pro adds, "One-time purchase. Family Sharing included.",
   Restore Purchases, and the primary "Unlock for <localized StoreKit price>" at the bottom. Losing Pro never
