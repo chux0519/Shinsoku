@@ -456,16 +456,28 @@ void main() {
     expect(row.draft.configName, en.providerConfigDefaultName);
     expect(row.draft.recognitionProvider, speechProviderBailian);
     expect(
-      draftSourceLine(en, row.draft),
+      draftCaptionDetail(en, row.draft),
       '${en.providerConfigDefaultName} · Bailian',
     );
-    // Older drafts (no source) show nothing.
+    // One caption line: the time, then the configuration and provider.
     expect(
-      draftSourceLine(
-        en,
-        DraftEntry(text: 'x', profileName: 'p', createdAt: DateTime(2026)),
+      find.textContaining(
+        '· ${en.providerConfigDefaultName} · Bailian',
+        skipOffstage: false,
       ),
-      isNull,
+      findsWidgets,
+    );
+    // Older drafts (no configuration) keep what they showed before.
+    expect(
+      draftCaptionDetail(
+        en,
+        DraftEntry(
+          text: 'x',
+          profileName: 'Bailian',
+          createdAt: DateTime(2026),
+        ),
+      ),
+      'Bailian',
     );
   });
 }

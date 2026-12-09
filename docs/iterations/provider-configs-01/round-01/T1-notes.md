@@ -41,8 +41,8 @@ iPhone, as before.
   (`import.add-only`), or primary "Update" when an entry with the same label + host exists. Note text says a new
   configuration is added and what the link doesn't set is copied from the one in use.
 - **Drafts**: `DraftEntry.configName` / `recognitionProvider` (optional, default ''). Drafts are memory-only (no
-  JSON exists), so nothing to migrate. List row and editor show one caption line "name · Provider"; old/typed/
-  recovered drafts show nothing.
+  JSON exists), so nothing to migrate. List row and editor keep ONE caption line (review fix): with a
+  configuration "time · configuration · provider" (`draftCaptionDetail`), else "time · profileName" as before.
 - **Debug scene hook** `-ShinsokuSceneProviderSettings snapshot|restore|clear` covers `provider_configs*` too.
 - **Strings**: 20 keys in all ARBs (+ zh/pt copies, pseudo); removed `providerImportAction`,
   `providerImportOthersKept`, `providerImportDone`. Glossary row "service configuration".
@@ -77,6 +77,5 @@ iPhone, as before.
   writes items in parallel; Settings retries). With configurations, the next launch then copies that partial state
   into the active entry (C1: live is the truth). The model test therefore injects only "all writes fail" or "list
   write fails" for autosaves; switch/import failures are injected at every write index.
-- Drafts' first caption line already shows `result.provider` for recorded drafts (pre-existing), so a draft may read
-  "5:55 PM · Bailian" over "My configuration · Bailian". Left as is; say if the first line should change.
+- Review fix (coordinator): the two draft caption lines are now one; host fixture values agree (renders redone).
 - DESIGN.md bullet: coordinator (scope 5).

@@ -121,15 +121,12 @@ class _DraftEditorPageState extends State<DraftEditorPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    context.l10n.draftEditorCaptured(time, draft.profileName),
+                    context.l10n.draftEditorCaptured(
+                      time,
+                      draftCaptionDetail(context.l10n, draft),
+                    ),
                     style: SkType.caption.copyWith(color: c.textTertiary),
                   ),
-                  if (draftSourceLine(context.l10n, draft) case final src?)
-                    Text(
-                      src,
-                      key: const ValueKey('draft-editor-source'),
-                      style: SkType.caption.copyWith(color: c.textTertiary),
-                    ),
                   const SizedBox(height: SkSpace.m),
                   Expanded(
                     child: SkTranscriptArea(

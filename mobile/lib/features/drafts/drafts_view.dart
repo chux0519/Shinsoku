@@ -149,17 +149,9 @@ class DraftRow extends StatelessWidget {
                     ),
                     const SizedBox(height: SkSpace.xs),
                     Text(
-                      '$time · ${draft.profileName}',
+                      '$time · ${draftCaptionDetail(context.l10n, draft)}',
                       style: SkType.caption.copyWith(color: c.textTertiary),
                     ),
-                    if (draftSourceLine(context.l10n, draft) case final src?)
-                      Text(
-                        src,
-                        key: const ValueKey('draft-source'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: SkType.caption.copyWith(color: c.textTertiary),
-                      ),
                   ],
                 ),
               ),
@@ -177,13 +169,15 @@ class DraftRow extends StatelessWidget {
   }
 }
 
-/// provider-configs-01: "configuration · recognition provider" for a
-/// draft that recorded them; null for older, typed or recovered drafts.
-String? draftSourceLine(AppLocalizations l, DraftEntry draft) {
-  final parts = [
+/// What follows the time in a draft's caption (list and editor). A draft
+/// that recorded its service configuration (provider-configs-01) shows
+/// "configuration · recognition provider"; older, typed or recovered drafts
+/// keep what they showed before ([DraftEntry.profileName]).
+String draftCaptionDetail(AppLocalizations l, DraftEntry draft) {
+  if (draft.configName.isEmpty) return draft.profileName;
+  return [
     draft.configName,
     if (draft.recognitionProvider.isNotEmpty)
       recognitionProviderLabel(l, draft.recognitionProvider),
-  ].where((p) => p.isNotEmpty).toList();
-  return parts.isEmpty ? null : parts.join(' · ');
+  ].join(' · ');
 }

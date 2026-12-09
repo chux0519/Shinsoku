@@ -62,14 +62,14 @@ final _now = DateTime.now();
 List<DraftEntry> sampleDrafts() => [
   DraftEntry(
     text: sampleTranscript,
-    profileName: 'Bailian',
+    profileName: 'Soniox',
     createdAt: _now.subtract(const Duration(minutes: 3)),
     configName: 'Shinsoku test service',
     recognitionProvider: 'soniox',
   ),
   DraftEntry(
     text: 'Pick up the parcel at the front desk after six.',
-    profileName: 'Soniox',
+    profileName: 'Bailian',
     createdAt: _now.subtract(const Duration(hours: 2)),
     configName: 'My configuration',
     recognitionProvider: 'bailian',
