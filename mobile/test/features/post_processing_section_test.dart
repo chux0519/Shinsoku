@@ -1,5 +1,5 @@
 // polish-01 P2: Settings › Post-processing — presets, same-key, Browse, Test,
-// warnings, and what Save stores.
+// warnings, and what Settings stores (on change, settings-autosave).
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -243,7 +243,7 @@ void main() {
     expect(find.byKey(const ValueKey('polish-same-key')), findsNothing);
   });
 
-  testWidgets('Settings Save stores the post-processing card', (tester) async {
+  testWidgets('Settings stores the post-processing card once typing stops', (tester) async {
     ProviderSettings? saved;
     await tester.pumpWidget(
       MaterialApp(
@@ -260,12 +260,10 @@ void main() {
               bailianTextModel: 'qwen3.5-flash',
             ),
             providerSettingsLoading: false,
-            providerSettingsSaving: false,
             onMicrophonePressed: () {},
             onKeyboardChanged: (_) {},
             onCloudProcessingChanged: (_) {},
-            onProviderSettingsSaved: (s) async => saved = s,
-            onChineseOutputChanged: (_) async {},
+            onProviderSettingsChanged: (s) async => saved = s,
             polishModelCache: _MemoryCache(),
             polishFlaggedModel: '',
           ),
@@ -290,13 +288,9 @@ void main() {
       reason: 'migrated, no re-entry',
     );
     await tester.enterText(model, 'qwen-plus');
-    final save = find.text(en.settingsSave);
-    await tester.scrollUntilVisible(
-      save,
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await _tapVisible(tester, save);
+    // settings-autosave: stored once typing stops, no Save button.
+    await tester.pump(SettingsView.storeDelay);
+    await tester.pumpAndSettle();
     expect(saved!.polishModel, 'qwen-plus');
     expect(saved!.polishPreset, polishPresetBailianCn);
     expect(saved!.polishApiKey, isEmpty);
@@ -320,12 +314,10 @@ void main() {
             cloudProcessingEnabled: true,
             providerSettings: ProviderSettings.defaults(),
             providerSettingsLoading: false,
-            providerSettingsSaving: false,
             onMicrophonePressed: () {},
             onKeyboardChanged: (_) {},
             onCloudProcessingChanged: (_) {},
-            onProviderSettingsSaved: (_) async {},
-            onChineseOutputChanged: (_) async {},
+            onProviderSettingsChanged: (_) async {},
             polishModelCache: _MemoryCache(),
             polishFlaggedModel: '',
             revealPostProcessing: reveal,

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -364,15 +365,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsRealtimeUrl => 'リアルタイムWebSocket URL';
-
-  @override
-  String get settingsSave => '設定を保存';
-
-  @override
-  String get settingsSaving => '保存中';
-
-  @override
-  String get settingsSaved => 'サービスの設定を保存しました';
 
   @override
   String settingsSaveFailed(String reason) {

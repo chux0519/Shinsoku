@@ -495,18 +495,6 @@
   "@settingsRealtimeUrl": {
     "description": "Field label for the real-time WebSocket address."
   },
-  "settingsSave": "Save Settings",
-  "@settingsSave": {
-    "description": "Button that saves the provider settings."
-  },
-  "settingsSaving": "Saving",
-  "@settingsSaving": {
-    "description": "Button label while saving."
-  },
-  "settingsSaved": "Provider settings saved",
-  "@settingsSaved": {
-    "description": "Snack bar after saving."
-  },
   "settingsSaveFailed": "Settings were not saved. {reason}",
   "@settingsSaveFailed": {
     "description": "Snack bar when saving failed. {reason} is a short explanation sentence.",

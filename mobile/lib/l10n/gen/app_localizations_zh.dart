@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -358,15 +359,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsRealtimeUrl => '实时 WebSocket URL';
-
-  @override
-  String get settingsSave => '保存设置';
-
-  @override
-  String get settingsSaving => '正在保存';
-
-  @override
-  String get settingsSaved => '服务设置已保存';
 
   @override
   String settingsSaveFailed(String reason) {
@@ -1446,15 +1438,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsRealtimeUrl => '实时 WebSocket URL';
 
   @override
-  String get settingsSave => '保存设置';
-
-  @override
-  String get settingsSaving => '正在保存';
-
-  @override
-  String get settingsSaved => '服务设置已保存';
-
-  @override
   String settingsSaveFailed(String reason) {
     return '设置未保存。$reason';
   }
@@ -2530,15 +2513,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsRealtimeUrl => '即時 WebSocket URL';
-
-  @override
-  String get settingsSave => '儲存設定';
-
-  @override
-  String get settingsSaving => '正在儲存';
-
-  @override
-  String get settingsSaved => '服務設定已儲存';
 
   @override
   String settingsSaveFailed(String reason) {

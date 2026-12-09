@@ -36,6 +36,7 @@ import 'package:shinsoku_mobile/services/region_defaults_store.dart';
 import 'package:shinsoku_mobile/services/shared_keychain.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
+import 'package:shinsoku_mobile/services/latest_writer.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
 
 export 'package:shinsoku_mobile/app/recording_pipeline.dart'
@@ -103,7 +104,12 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   bool _keyboardExtensionEnabled = false;
   bool _cloudProcessingEnabled = false;
   bool _providerSettingsLoading = true;
-  bool _providerSettingsSaving = false;
+
+  /// settings-autosave S1: every provider-settings store goes through here
+  /// (Settings on each change, profiles turning post-processing on).
+  late final _providerSettingsWriter = LatestWriter<ProviderSettings>(
+    _storeProviderSettings,
+  );
   ProviderSettings _providerSettings = ProviderSettings.defaults();
   SmokeTestStatus? _smokeTestStatus;
 
@@ -1015,40 +1021,22 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> _saveProviderSettings(ProviderSettings settings) async {
-    setState(() {
-      _providerSettingsSaving = true;
-    });
-    try {
-      await _providerSettingsStore.save(settings);
-      if (!mounted) {
-        return;
-      }
-      setState(() {
-        _providerSettings = settings;
-        _providerSettingsSaving = false;
-        _cloudProcessingEnabled = settings.activeProviderConfigured;
-      });
-    } catch (_) {
-      if (!mounted) {
-        return;
-      }
-      setState(() {
-        _providerSettingsSaving = false;
-      });
-      rethrow;
-    }
-  }
+  /// Stores [settings] (serialized, last value wins). Throws when storing
+  /// fails; the shell's settings then stay what was last stored.
+  Future<void> _saveProviderSettings(ProviderSettings settings) =>
+      _providerSettingsWriter.write(settings);
 
-  /// zh-hant-02: the Chinese output row applies on pick. Only this field is
-  /// stored, merged into the last stored settings (never the form's unsaved
-  /// edits); the app's next pipeline and the keyboard's next recording use it.
-  Future<void> _saveChineseOutput(String value) async {
+  Future<void> _storeProviderSettings(ProviderSettings settings) async {
+    // Never race the launch load (it would replace what is stored here).
     await _providerSettingsReady;
-    await _providerSettingsStore.saveChineseOutput(value);
-    if (!mounted) return;
+    // Also clears a stale "model unavailable" flag (polish-01).
+    await _providerSettingsStore.save(settings);
+    // A newer value is queued: Settings shows that one already; publishing
+    // this one would hand the form an older value.
+    if (!mounted || _providerSettingsWriter.hasQueued) return;
     setState(() {
-      _providerSettings = _providerSettings.copyWith(chineseOutput: value);
+      _providerSettings = settings;
+      _cloudProcessingEnabled = settings.activeProviderConfigured;
     });
   }
 
@@ -1255,7 +1243,6 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         cloudProcessingEnabled: _cloudProcessingEnabled,
         providerSettings: _providerSettings,
         providerSettingsLoading: _providerSettingsLoading,
-        providerSettingsSaving: _providerSettingsSaving,
         onMicrophonePressed: _handleMicrophoneSettingsPressed,
         onKeyboardChanged: (value) {
           setState(() {
@@ -1267,8 +1254,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
             _cloudProcessingEnabled = value;
           });
         },
-        onProviderSettingsSaved: _saveProviderSettings,
-        onChineseOutputChanged: _saveChineseOutput,
+        onProviderSettingsChanged: _saveProviderSettings,
         profiles: _profiles,
         onProfileAdded: () => _showVoiceProfileEditor(),
         onProfileOpened: (profile) => _showVoiceProfileEditor(profile: profile),

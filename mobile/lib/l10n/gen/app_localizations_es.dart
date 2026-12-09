@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -381,15 +382,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsRealtimeUrl => 'URL de WebSocket en tiempo real';
-
-  @override
-  String get settingsSave => 'Guardar ajustes';
-
-  @override
-  String get settingsSaving => 'Guardando';
-
-  @override
-  String get settingsSaved => 'Ajustes del proveedor guardados';
 
   @override
   String settingsSaveFailed(String reason) {
