@@ -201,32 +201,33 @@ class _ConfigRow extends StatelessWidget {
       recognitionProviderLabel(l, entry.recognitionProvider),
       if (entry.fromLink && entry.linkHost.isNotEmpty) entry.linkHost,
     ].join(' · ');
-    return Semantics(
-      identifier: 'configs.entry',
-      child: SkListRow(
-        key: ValueKey('config-${entry.id}'),
-        title: name,
-        subtitle: subtitle,
-        subtitleMaxLines: 2,
-        selected: active,
-        onTap: active ? null : onSwitch,
-        customSemanticsActions: {
-          CustomSemanticsAction(label: l.providerConfigRename): onOptions,
-        },
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SkIconButton(
-              key: ValueKey('config-options-${entry.id}'),
-              icon: Icons.more_horiz_rounded,
-              tooltip: l.providerConfigOptions(name),
-              size: 22,
-              onPressed: onOptions,
-            ),
-            // The active row's check follows; keep the buttons aligned.
-            if (!active) const SizedBox(width: SkSpace.s + 20),
-          ],
-        ),
+    // Scenes find the row here (M17): on the row's own button node, with its
+    // label and selected state.
+    return SkListRow(
+      key: ValueKey('config-${entry.id}'),
+      semanticsIdentifier: 'configs.entry',
+      title: name,
+      subtitle: subtitle,
+      subtitleMaxLines: 2,
+      selected: active,
+      // The active row stays enabled (VoiceOver would say "dimmed").
+      onTap: active ? () {} : onSwitch,
+      customSemanticsActions: {
+        CustomSemanticsAction(label: l.providerConfigRename): onOptions,
+      },
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SkIconButton(
+            key: ValueKey('config-options-${entry.id}'),
+            icon: Icons.more_horiz_rounded,
+            tooltip: l.providerConfigOptions(name),
+            size: 22,
+            onPressed: onOptions,
+          ),
+          // The active row's check follows; keep the buttons aligned.
+          if (!active) const SizedBox(width: SkSpace.s + 20),
+        ],
       ),
     );
   }

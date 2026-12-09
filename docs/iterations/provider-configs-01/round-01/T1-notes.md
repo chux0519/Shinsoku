@@ -79,3 +79,12 @@ iPhone, as before.
   write fails" for autosaves; switch/import failures are injected at every write index.
 - Review fix (coordinator): the two draft caption lines are now one; host fixture values agree (renders redone).
 - DESIGN.md bullet: coordinator (scope 5).
+
+## Fix round (tier B at acb92a5: ProviderLinkSceneTests 'configs-relay: element not found')
+- Cause: `Semantics(identifier: 'configs.entry')` wrapped the row, but on iOS it became an unlabeled sibling node
+  next to the row's Button, so filtering the identifier by label found nothing.
+- Fix: `SkPressable` / `SkListRow` take an optional `semanticsIdentifier` set on the control's own node; the
+  configurations row uses it, so identifier, label ("name\nProvider · host") and Selected are one Button. The active
+  row now has a no-op tap instead of none (it was exposed as "Disabled"). The ••• button stays its own Button.
+- Test: "each row is one semantics node: identifier, label, selected". Scene unchanged (its query now hits the
+  Buttons). `--build-only` under Xcode 27.2: TEST BUILD SUCCEEDED, 0 warnings; analyze, review_lint, test_diff clean.

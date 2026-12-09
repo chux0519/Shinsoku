@@ -4,6 +4,7 @@
 // Update path, autosave following the active entry (C1), rename / delete,
 // the draft source line, and no key in any rendered text or Semantics.
 import 'dart:convert';
+import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -424,6 +425,45 @@ void main() {
     expect(storedList().entries, hasLength(1));
     expect(storedList().active, mineId);
     expect(stored('bailianApiKey'), _ownKey);
+  });
+
+  testWidgets('each row is one semantics node: identifier, label, selected '
+      '(scenes find it, M17)', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpShell(tester);
+    await import(tester, _relayLink(_key), const ValueKey('import-add-only'));
+    await openConfigs(tester);
+    final root = tester
+        .binding
+        .renderViews
+        .first
+        .owner!
+        .semanticsOwner!
+        .rootSemanticsNode!;
+    final rows = <SemanticsData>[];
+    void visit(SemanticsNode node) {
+      final data = node.getSemanticsData();
+      if (data.identifier == 'configs.entry') rows.add(data);
+      node.visitChildren((child) {
+        visit(child);
+        return true;
+      });
+    }
+
+    visit(root);
+    expect(rows, hasLength(2));
+    final mine = rows.firstWhere(
+      (d) => d.label.contains(en.providerConfigDefaultName),
+    );
+    final relay = rows.firstWhere((d) => d.label.contains('Example relay'));
+    expect(relay.label, contains('example-relay.net'));
+    expect(mine.flagsCollection.isSelected, Tristate.isTrue);
+    expect(relay.flagsCollection.isSelected, isNot(Tristate.isTrue));
+    for (final row in rows) {
+      expect(row.flagsCollection.isButton, isTrue);
+      expect(row.flagsCollection.isEnabled, Tristate.isTrue);
+    }
+    handle.dispose();
   });
 
   testWidgets('settings/service-configs opens the page (scenes)', (

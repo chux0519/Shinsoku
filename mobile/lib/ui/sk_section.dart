@@ -157,6 +157,7 @@ class SkListRow extends StatelessWidget {
     this.accentTitle = false,
     this.subtitleMaxLines,
     this.customSemanticsActions,
+    this.semanticsIdentifier,
     super.key,
   }) : toggleValue = null,
        onToggle = null;
@@ -179,7 +180,8 @@ class SkListRow extends StatelessWidget {
        selected = false,
        destructive = false,
        accentTitle = false,
-       customSemanticsActions = null;
+       customSemanticsActions = null,
+       semanticsIdentifier = null;
 
   final String title;
   final String? subtitle;
@@ -201,6 +203,9 @@ class SkListRow extends StatelessWidget {
   /// Null: wrap freely (large Dynamic Type sizes never truncate).
   final int? subtitleMaxLines;
   final Map<CustomSemanticsAction, VoidCallback>? customSemanticsActions;
+
+  /// See [SkPressable.semanticsIdentifier] (normal rows).
+  final String? semanticsIdentifier;
   final bool? toggleValue;
   final ValueChanged<bool>? onToggle;
 
@@ -221,6 +226,7 @@ class SkListRow extends StatelessWidget {
       selected: selected ? true : null,
       toggled: toggleValue,
       customSemanticsActions: customSemanticsActions,
+      semanticsIdentifier: semanticsIdentifier,
       builder: (context, pressed) {
         final fill = selected
             ? c.accentSubtle
