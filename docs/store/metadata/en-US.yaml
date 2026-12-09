@@ -39,6 +39,8 @@ description: |
 
   Which languages you can speak depends on your provider. Soniox recognizes dozens of languages, including English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese and Italian.
 whats_new: |
+  Profiles: Duplicate profile copies any profile, and Add profile can start from “Translate to…” with the language already filled in.
+  Set up recognition and text services in one tap with a setup link, or use Settings › Paste setup link.
   Settings now apply as soon as you change them; the Save Settings button is gone. This includes Chinese output.
   New “Chinese output” setting: Traditional Chinese (Taiwan wording), Traditional (Hong Kong) or Simplified, in the app and the keyboard.
   The keyboard now shows its own globe key where iOS doesn’t, such as on iPhone Duo.

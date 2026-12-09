@@ -39,6 +39,8 @@ description: |
 
   Les langues reconnues dépendent de votre fournisseur. Soniox reconnaît des dizaines de langues, dont le français, l’anglais, le chinois, le japonais, le coréen, l’allemand, l’espagnol, le portugais et l’italien.
 whats_new: |
+  Profils : « Dupliquer le profil » copie n’importe quel profil, et « Ajouter un profil » peut partir de « Traduire vers… », la langue déjà remplie.
+  Configurez la reconnaissance et le service de texte d’un seul geste avec un lien de configuration, ou via Réglages › « Coller le lien de configuration ».
   Les réglages s’appliquent désormais dès que vous les modifiez ; le bouton « Enregistrer les réglages » disparaît. Cela vaut aussi pour « Sortie en chinois ».
   Nouveau réglage « Sortie en chinois » : chinois traditionnel (Taïwan), traditionnel (Hong Kong) ou simplifié, dans l’app et le clavier.
   Le clavier affiche sa propre touche globe là où iOS ne le fait pas, par exemple sur l’iPhone Duo.

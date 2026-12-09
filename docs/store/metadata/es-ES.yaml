@@ -39,6 +39,8 @@ description: |
 
   Los idiomas que se reconocen dependen del proveedor. Soniox reconoce decenas de idiomas, entre ellos español, inglés, chino, japonés, coreano, alemán, francés, portugués e italiano.
 whats_new: |
+  Perfiles: «Duplicar perfil» copia cualquier perfil, y «Añadir perfil» puede empezar desde «Traducir a…» con el idioma ya rellenado.
+  Configura el reconocimiento y el servicio de texto con un toque desde un enlace de configuración, o en Ajustes › «Pegar enlace de configuración».
   Los ajustes se aplican en cuanto los cambias; ya no hay botón «Guardar ajustes». También «Salida en chino».
   Nuevo ajuste «Salida en chino»: chino tradicional (Taiwán), tradicional (Hong Kong) o simplificado, en la app y en el teclado.
   El teclado muestra su propia tecla del globo donde iOS no la muestra, por ejemplo en el iPhone Duo.
