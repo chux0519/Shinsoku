@@ -1,6 +1,6 @@
 # App-level App Store fields (release-01 R2). Pushed by `tool/store_metadata.py push`.
 bundle_id: "net.potafree.shinsoku"
-version: "1.1.1"
+version: "1.1.2"
 primary_category: "PRODUCTIVITY"
 secondary_category: "UTILITIES"
 copyright: "2026 Potafree LLC"

@@ -39,6 +39,7 @@ description: |
 
   Which languages you can speak depends on your provider. Soniox recognizes dozens of languages, including English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese and Italian.
 whats_new: |
+  The “Chinese output” choice now applies as soon as you pick it; no need to tap Save Settings.
   New “Chinese output” setting: Traditional Chinese (Taiwan wording), Traditional (Hong Kong) or Simplified, in the app and the keyboard.
   The keyboard now shows its own globe key where iOS doesn’t, such as on iPhone Duo.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
