@@ -1,7 +1,7 @@
 name: shinsoku_mobile
 description: Flutter mobile shell for Shinsoku voice input.
 publish_to: 'none'
-version: 1.1.2+27
+version: 1.1.2+28
 
 environment:
   sdk: ^3.9.2
