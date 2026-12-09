@@ -7,9 +7,10 @@
   pane's VoiceOver value leaves out the live tail while listening (by design), and the Hong Kong insert can land
   before leftover text when the delete hold does not clear the field.
 - TestFlight 1.1.1 (26) uploaded 2026-12-09 (delivery 255e10f2), version bump #126.
-- Blocked: App Store version 1.1.1 cannot be created while 1.1.0 (25) is WAITING_FOR_REVIEW (ASC 409). Asked the
-  user: wait for 1.1.0 to be approved, or pull 1.1.0 and submit 26 instead.
-- Next: create ASC 1.1.1 (AFTER_APPROVAL), `store_metadata.py push --apply`, `asc_submit.py --build 26 --apply`.
+- Submitted: 1.1.0 was approved and released (READY_FOR_DISTRIBUTION, 2026-12-09); user chose to wait for it.
+  ASC version 1.1.1 created (436f6efb, AFTER_APPROVAL), what's new pushed (10 locales), build 26 submitted
+  2026-12-09 (review submission 48916a30), state WAITING_FOR_REVIEW.
+- Next: watch App Review; it releases itself after approval.
 - Open: no acknowledgements screen in the app (licence ships in `zh_hant/LICENSE`); gate-flip edge (Z3-notes).
 - Verify: `flutter test test/services/zh_script_converter_test.dart test/services/zh_pipeline_test.dart
   test/features/settings_save_test.dart`, `mobile/ios/ShinsokuKeyboard/ZhScriptChecks/run.sh`, `ClientChecks`,
