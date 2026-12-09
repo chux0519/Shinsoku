@@ -100,6 +100,9 @@ Own component layer (`mobile/lib/ui/`), new UI uses it, not raw Material widgets
 - **Settings:** grouped sections (Shinsoku Pro, Recognition, Profiles, Keyboard, Nearby, About); one detail per
   row. Shinsoku Pro is first (2026-11-19, pricing-01): a row with what Pro adds and the price (or "Unlocked")
   opening the Pro sheet, and Restore Purchases, so Restore is easy to find for users and App Review.
+  Every setting applies when changed; there is no Save button (user, 2026-12-09, settings-autosave): switches,
+  segments and pickers store on change, text fields about 1 s after typing stops and on leaving the field, the
+  page or the app. No toast on success; a failed store shows "Couldn't save" and keeps the typed value.
 - **Shinsoku Pro (pricing-01):** locked features stay visible with a small "Pro" badge and a locked note; tapping
   opens the Pro sheet (`SkProSheet`): the three things Pro adds, "One-time purchase. Family Sharing included.",
   Restore Purchases, and the primary "Unlock for <localized StoreKit price>" at the bottom. Losing Pro never
