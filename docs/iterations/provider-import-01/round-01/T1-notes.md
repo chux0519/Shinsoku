@@ -1,0 +1,64 @@
+# provider-import-01 round 01 — T1 implementation notes
+
+Branch `provider-import`, one PR. Plan: `docs/iterations/provider-import-01/PLAN.md` (scope 1–5, A1–A5), plus the
+coordinator's scope add (default Soniox model `stt-rt-v6`).
+
+## What changed
+- **Endpoints (scope 1, A3).** `ProviderSettings.sonioxRealtimeUrl` (storage key `sonioxRealtimeUrl`, default
+  `defaultSonioxRealtimeUrl`; the old const `sonioxRealtimeUrl` is renamed). `bailianRealtimeUrl` was already
+  stored; its default is now the const `defaultBailianRealtimeUrl`. Same store path (S1–S4). The **keyboard** reads
+  the same item (`KeyboardProviderConfig.sonioxRealtimeUrl`, used by `RealtimeSession`), otherwise an imported relay
+  key would hit Soniox's own server from the keyboard. Shared fixture case `soniox_config/relay_url` (Dart + Swift
+  ClientChecks).
+- **Default model.** `stt-rt-v6` (Dart default, keyboard default, smoke test, fixtures). A stored value is kept
+  (absent key only gets the new default). `api_key` still goes in the Soniox config frame.
+- **Link (scope 2).** `lib/services/provider_link.dart`: parse/validate (`v`≤1, `wss://` for asr.url, `https://` for
+  polish.base, host required, no userinfo, ≤ 8 KB, base64url with optional padding; `+`/`/` and a form-decoded space
+  tolerated; strings without control characters; label one line ≤ 60). `applyTo` changes only named fields:
+  recognition switches the active provider to the link's (also from On this iPhone); Bailian also switches to
+  streaming mode (the URL is the realtime one); polish with a base → Custom preset + normalized base; the polish model
+  is pinned (explicit or the current effective one). The post-processing switch is not touched (profiles turn it on).
+  `toString`/exceptions never carry keys.
+- **Import flow.** Shell `_handleDeepLink` gets the `setup` host (not awaited: openURL returns at once). The
+  `_importProviderLink` method: refused link → snackbar (newer version / insecure / damaged), nothing changes. S4
+  decision: **wait for the launch read, then read once more if needed; still unreadable → refused** with "Couldn't
+  read your settings yet. Unlock your iPhone and open the link again." (no queued import: it could apply long after
+  the person left the sheet). Then the confirm sheet (`features/settings/provider_import_sheet.dart`); Import → one
+  write through the shell's `LatestWriter` (S1) with `allOrNothing: true`: if `save` throws, the last stored settings
+  are written back (best effort) and "Couldn't import. Your settings are unchanged." shows. Success → snackbar and the
+  Settings tab. The same link delivered again within 10 s of showing the sheet is ignored (openURL + retry +
+  consumeInitialURL).
+- **Settings.** Under the Soniox / Bailian key: "Server · <host>" with "Reset to default", only when the URL is not
+  the default. Reset is a pick (stores at once). `SettingsView.initialScrollOffset` (visibleForTesting) for the scene.
+- **Provider messages (scope 3, A4).** `lib/services/provider_message.dart`: for 402/403/429 a readable message
+  (JSON `error.message` / `error` / `message`, or ≤ 300 chars of non-HTML text) becomes `ProviderMessageFailure`;
+  plain one line, ≤ 160 chars. Sources: polish HTTP (`PolishFailure.status`), Qwen-ASR HTTP, Soniox error frames with
+  `error_code` 402/403/429, and **WebSocket handshakes**: `connectIoLiveSocket` now does the client handshake itself
+  (`connectWebSocket`: HttpClient upgrade, `Sec-WebSocket-Accept` checked, no compression offered) so a relay's
+  429 body is readable; `WebSocket.connect` drops it. Other refusals still throw `WebSocketException` (same text
+  pattern). `describeFailure` unwraps `WebSocketChannelException` and shows "Provider: {message}"; all other errors
+  unchanged (500 → generic, bare 429 → quota line, bare 403 → key line). The channel's `ready` future is now
+  ignored (a failed connect was an unhandled async error before; the stream still reports it).
+- **Tool (scope 4).** `tool/provider_link.py config.json [--scheme shinsoku|shinsoku-dev]`; keys from `key` or
+  `key_env`; same validation; the key is printed only inside the link.
+- **Strings (scope 5).** 15 new keys in all ARBs (9 languages + zh/pt copies), glossary terms.
+
+## Evidence (source a00547f + this commit)
+- A1 `test/services/provider_link_test.dart` (14, incl. round trip through the tool and "refusal prints no key").
+- A2 `test/app/provider_import_test.dart` (5: sheet rows + no key in Text/RichText/Semantics, Cancel stores nothing,
+  Import stores exactly the named fields + Settings host row + Reset, store failure rolls back, refused links, S4).
+- A3 `soniox_config/relay_url` (Dart `provider_fixtures_test`, Swift ClientChecks); other cases keep the default URL.
+- A4 `test/services/provider_message_test.dart` (parse rules, 429 shown / 500 unchanged, Soniox error frame, real
+  loopback handshake: echo works, 429 → message, 500 → generic, end to end through `SonioxLiveSession`).
+- A5 `flutter analyze` clean; `python3 tool/review_lint.py` all ok; `check_arb` 0 problems; `tool/test_diff.sh` no new
+  failures (0 known); ClientChecks all passed.
+- Host renders: `build/ui-review/provider-import-01/round-01/` (+ `-pseudo`): `provider-import`,
+  `provider-import-asr`, `settings-server`, all devices × light/dark; pseudo run passes (no overflow).
+
+## Open / for the coordinator
+- Tier B: the custom handshake replaces `WebSocket.connect` for every live session (default endpoints included):
+  please run LiveSceneTests on a device/simulator; Soniox and Bailian handshakes were only tested against a local
+  server here.
+- The keyboard (Swift) does not show the readable 402/403/429 messages yet (it uses its own failure lines); follow-up
+  if wanted.
+- DESIGN.md bullet already in main (#143); no change needed for the "Server" row wording unless you want it named.

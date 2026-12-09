@@ -44,6 +44,7 @@ class SettingsView extends StatefulWidget {
     this.polishModelsLoader,
     this.polishFlaggedModel,
     this.revealPostProcessing,
+    this.initialScrollOffset = 0,
     super.key,
   });
 
@@ -90,6 +91,10 @@ class SettingsView extends StatefulWidget {
   /// `settings/post-processing`).
   final ValueListenable<int>? revealPostProcessing;
 
+  /// Where the page starts scrolled to (host review scenes).
+  @visibleForTesting
+  final double initialScrollOffset;
+
   /// How long after the last keystroke a text field is stored.
   static const storeDelay = Duration(seconds: 1);
 
@@ -119,7 +124,9 @@ class _SettingsViewState extends State<SettingsView>
   late final TextEditingController _bailianBaseController;
   late final TextEditingController _bailianKeyController;
   final _polish = PolishForm();
-  final _scroll = ScrollController();
+  late final _scroll = ScrollController(
+    initialScrollOffset: widget.initialScrollOffset,
+  );
   final _polishKey = GlobalKey();
   late final TextEditingController _bailianAsrModelController;
   late final TextEditingController bailianRealtimeUrlController;

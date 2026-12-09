@@ -21,7 +21,9 @@ import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/features/settings/chinese_output_row.dart';
 import 'package:shinsoku_mobile/features/settings/profile_chooser_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
+import 'package:shinsoku_mobile/features/settings/provider_import_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
+import 'package:shinsoku_mobile/services/provider_link.dart';
 import 'package:shinsoku_mobile/nearby/nearby_microphone_view.dart';
 import 'package:shinsoku_mobile/nearby/nearby_models.dart';
 import 'package:shinsoku_mobile/nearby/nearby_tab.dart';
@@ -214,13 +216,18 @@ Widget _draftsView(List<DraftEntry> drafts) => DraftsView(
   onCopy: (_) {},
 );
 
-Widget _settingsView({ValueListenable<int>? reveal}) => SettingsView(
+Widget _settingsView({
+  ValueListenable<int>? reveal,
+  ProviderSettings? settings,
+  double scrollOffset = 0,
+}) => SettingsView(
+  initialScrollOffset: scrollOffset,
   microphoneAllowed: true,
   keyboardExtensionEnabled: false,
   cloudProcessingEnabled: true,
-  providerSettings: ProviderSettings.defaults().copyWith(
-    bailianApiKey: 'example-key-0000',
-  ),
+  providerSettings:
+      settings ??
+      ProviderSettings.defaults().copyWith(bailianApiKey: 'example-key-0000'),
   providerSettingsLoading: false,
   onMicrophonePressed: () {},
   onKeyboardChanged: (_) {},
@@ -272,6 +279,21 @@ Widget _sheetOver(Widget page, Widget sheet) => Builder(
       ],
     );
   },
+);
+
+const _importLinkFull = ProviderLink(
+  label: 'Example relay',
+  asr: ProviderLinkAsr(
+    provider: 'soniox',
+    url: 'wss://example-relay.net/soniox-rt/transcribe-websocket',
+    key: 'example-key-0001',
+    model: 'stt-rt-v6',
+  ),
+  polish: ProviderLinkPolish(
+    base: 'https://example-relay.net/dashscope/compatible-mode/v1',
+    key: 'example-key-0001',
+    model: 'qwen-flash',
+  ),
 );
 
 final scenes = <String, SceneBuilder>{
@@ -405,6 +427,46 @@ final scenes = <String, SceneBuilder>{
   // Profiles section follows directly (no Save Settings button).
   'settings-autosave': () =>
       _pro(_tab(3, settings: _settingsView(reveal: ValueNotifier(1)))),
+  // provider-import-01: the setup link sheet (labelled, both blocks) and a
+  // Bailian-only link without a label; Settings with a relay server row.
+  'provider-import': () => _pro(
+    _sheetOver(
+      _settings(),
+      ProviderImportSheet(
+        link: _importLinkFull,
+        current: ProviderSettings.defaults(),
+      ),
+    ),
+  ),
+  'provider-import-asr': () => _pro(
+    _sheetOver(
+      _settings(),
+      ProviderImportSheet(
+        link: const ProviderLink(
+          asr: ProviderLinkAsr(
+            provider: 'bailian',
+            url: 'wss://example-relay.net/dashscope/api-ws/v1/inference',
+            key: 'example-key-0001',
+          ),
+        ),
+        current: ProviderSettings.defaults(),
+      ),
+    ),
+  ),
+  'settings-server': () => _pro(
+    _tab(
+      3,
+      settings: _settingsView(
+        scrollOffset: 420,
+        settings: ProviderSettings.defaults().copyWith(
+          speechProvider: 'soniox',
+          sonioxApiKey: 'example-key-0000',
+          sonioxRealtimeUrl:
+              'wss://example-relay.net/soniox-rt/transcribe-websocket',
+        ),
+      ),
+    ),
+  ),
   'profile-chooser': () =>
       _pro(_sheetOver(_settings(), const ProfileChooserSheet())),
   'profile-chooser-targets': () => _pro(

@@ -343,7 +343,8 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     } else if (uri.host == 'settings' && uri.pathSegments.length == 1) {
       await _openSettingsPage(uri.pathSegments.single);
     } else if (uri.host == 'setup') {
-      await _importProviderLink(uri);
+      // Not awaited: the host's openURL call returns now, not on Import.
+      unawaited(_importProviderLink(uri));
     }
   }
 
@@ -361,7 +362,6 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         DateTime.now().difference(last.at) < const Duration(seconds: 10)) {
       return;
     }
-    _lastImportLink = (link: raw, at: DateTime.now());
     final messenger = ScaffoldMessenger.of(context);
     void say(String text) =>
         messenger.showSnackBar(SnackBar(content: Text(text)));
@@ -376,6 +376,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         return;
       }
       if (!mounted) return;
+      _lastImportLink = (link: raw, at: DateTime.now());
       final confirmed = await showProviderImportSheet(
         context,
         link: link,
