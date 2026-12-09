@@ -347,7 +347,11 @@ class BailianRealtimeLiveSession extends _SocketLiveSession {
   }
 }
 
-const sonioxRealtimeUrl = 'wss://stt-rt.soniox.com/transcribe-websocket';
+/// Official realtime endpoints; the defaults of the stored URLs
+/// (`ProviderSettings.sonioxRealtimeUrl` / `bailianRealtimeUrl`).
+const defaultSonioxRealtimeUrl = 'wss://stt-rt.soniox.com/transcribe-websocket';
+const defaultBailianRealtimeUrl =
+    'wss://dashscope.aliyuncs.com/api-ws/v1/inference';
 
 class SonioxLiveSession extends _SocketLiveSession {
   SonioxLiveSession._(super.socket, {super.onUpdate});
@@ -372,7 +376,7 @@ class SonioxLiveSession extends _SocketLiveSession {
     int sampleRate = bailianRealtimeSampleRate,
     int numChannels = bailianRealtimeChannels,
   }) async {
-    final socket = connect(Uri.parse(sonioxRealtimeUrl));
+    final socket = connect(Uri.parse(settings.sonioxRealtimeUrl));
     final session = SonioxLiveSession._(socket, onUpdate: onUpdate);
     onUpdate?.call(session.current);
     session.listen();

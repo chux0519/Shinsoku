@@ -17,6 +17,8 @@ struct KeyboardProviderConfig {
     var bailianRealtimeModel = "fun-asr-realtime"
     var sonioxApiKey = KeychainKeys.ProviderKey.missing
     var sonioxModel = "stt-rt-v4"
+    /// provider-import-01: `ProviderSettings.sonioxRealtimeUrl` (a relay may mirror the official route).
+    var sonioxRealtimeUrl = ProviderWire.sonioxRealtimeURL.absoluteString
     var sonioxLanguageHints: [String] = []
     var bailianLanguageHint = ""
     /// polish-01: post-processing provider (`ProviderSettings.polish*`). Empty = not set yet: the pre-polish-01
@@ -72,6 +74,7 @@ struct KeyboardProviderConfig {
         c.bailianRealtimeModel = string("bailianRealtimeModel", c.bailianRealtimeModel)
         c.sonioxApiKey = KeychainKeys.ProviderKey(value: read("sonioxApiKey") ?? "")
         c.sonioxModel = string("sonioxModel", c.sonioxModel)
+        c.sonioxRealtimeUrl = string("sonioxRealtimeUrl", c.sonioxRealtimeUrl)
         c.sonioxLanguageHints = decodeHints(read("sonioxLanguageHints"))
         c.bailianLanguageHint = string("bailianLanguageHint", c.bailianLanguageHint)
         c.polishPreset = string("polishPreset", "")

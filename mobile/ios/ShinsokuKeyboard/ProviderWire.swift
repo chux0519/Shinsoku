@@ -6,6 +6,7 @@ import Foundation
 /// `mobile/test/fixtures/providers/` and `mobile/test/fixtures/streaming/`, the same files Dart tests.
 /// Keep both sides in step. Nothing here logs; keys only go into headers / the Soniox config frame.
 enum ProviderWire {
+    /// Default of `KeyboardProviderConfig.sonioxRealtimeUrl`.
     static let sonioxRealtimeURL = URL(string: "wss://stt-rt.soniox.com/transcribe-websocket")!
     static let sampleRate = 16000
     static let numChannels = 1

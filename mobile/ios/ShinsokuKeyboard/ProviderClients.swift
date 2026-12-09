@@ -87,7 +87,9 @@ final class RealtimeSession {
         self.taskId = taskId
         kind = config.usesSoniox ? .soniox : .bailian
         if kind == .soniox {
-            socket = connect(ProviderWire.sonioxRealtimeURL, [:])
+            // An invalid stored URL fails at open, like the Bailian one below.
+            let url = URL(string: config.sonioxRealtimeUrl) ?? URL(string: "wss://invalid.invalid/")!
+            socket = connect(url, [:])
         } else {
             // An invalid stored URL fails at open (the socket reports it), like Dart's connect.
             let url = URL(string: config.bailianRealtimeUrl) ?? URL(string: "wss://invalid.invalid/")!

@@ -50,6 +50,29 @@
     "client_reference_id": "shinsoku-mobile-live-recording"
    },
    "expected_finish_frame": ""
+  },
+  {
+   "name": "relay_url",
+   "settings": {
+    "bailianApiBase": "https://example-provider.invalid/v1",
+    "bailianApiKey": "example-key",
+    "bailianRealtimeUrl": "wss://example-provider.invalid/ws",
+    "sonioxApiKey": "example-key",
+    "speechProvider": "soniox",
+    "sonioxRealtimeUrl": "wss://example-relay.net/soniox-rt/transcribe-websocket"
+   },
+   "expected_url": "wss://example-relay.net/soniox-rt/transcribe-websocket",
+   "expected_frame": {
+    "api_key": "example-key",
+    "model": "stt-rt-v4",
+    "audio_format": "pcm_s16le",
+    "sample_rate": 16000,
+    "num_channels": 1,
+    "enable_endpoint_detection": true,
+    "max_endpoint_delay_ms": 900,
+    "client_reference_id": "shinsoku-mobile-live-recording"
+   },
+   "expected_finish_frame": ""
   }
  ]
 }
