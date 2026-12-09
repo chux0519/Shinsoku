@@ -236,6 +236,34 @@ disposed, store succeeds/fails, settings arrive from the shell.
   read; a retry shows the stored values and drops that change", "load failed: resume reads again…" (keychain that
   throws on provider reads, then works).
 
+## C. Service configurations (provider-configs-01, user 2026-12-09)
+A configuration is one set of provider fields (recognition + post-processing, `providerConfigFields` in
+`lib/services/provider_configs.dart`); preferences (Chinese output, language hints, On this iPhone, post-processing
+on/off, cloud processing, keyboard) stay global. Storage: keychain items `provider_configs` (JSON list) and
+`provider_configs.active` (id), shared group. Events: autosave store, Reset to default, import add-and-use /
+add-only / update, switch, rename, delete, a failed keychain write (live or list), launch load (readable or not).
+
+- **C1 Active = live.** The active configuration's values always equal the live provider settings' fields
+  (`configValuesOf(live)`; On this iPhone is global, so the entry keeps its cloud provider). Every provider-field store
+  (autosave, Reset, import) also updates the active entry, in the same serialized step (one lock for the shell's
+  writer and every configuration operation). The keyboard keeps reading the live settings unchanged. The live
+  settings are the truth: if a list write was lost (crash, failed write), the next load repairs the list — an entry
+  equal to the live values becomes active, else the active entry takes the live values.
+- **C2 Switch is all-or-nothing.** Switching (and import add-and-use / update) writes the list with the new active
+  entry first, then the live settings with the all-or-nothing rollback of an import. A failed live write restores
+  the previous live values and the previous list; the previous configuration stays active and the user sees a
+  message. A failed list write changes nothing. Rename / delete / add-only change only the list; a failed write
+  leaves it as it was (message).
+- **C3 Nothing before the read (extends S4).** The list is read only after the stored provider settings were read;
+  until both were read, no configuration is created, changed, migrated or switched (operations are refused with
+  the not-loaded message). An unreadable list is retried with the settings (resume), never replaced.
+- **C4 Migration once, nothing lost.** First load with no `provider_configs` item: one entry "My configuration"
+  (stored with an empty name, shown localized) with the live values, active. The old `provider_settings.*` items
+  stay where they are (the keyboard and an older build read them). A second load finds the list and does nothing.
+- Always at least one entry; the active entry can't be deleted. Tests: `test/model/provider_configs_model_test.dart`
+  (random sequences, failing writes, reload after every event), `test/services/provider_configs_test.dart`
+  (migration A3), `test/app/provider_configs_test.dart` (shell + Settings).
+
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.
 - Three layers: pure model test → real UI driven with fakes (clock, network, payments) → device scenario

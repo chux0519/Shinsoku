@@ -21,6 +21,9 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// import cycle; `provider_settings.dart` uses the same value).
 const providerSettingsPrefix = 'provider_settings.';
 
+/// Storage key of `ProviderConfigStore` (and `<key>.active`).
+const providerConfigsKey = 'provider_configs';
+
 /// Storage key of `VoiceProfileStore`.
 const voiceProfilesKey = 'voice_profiles.v1';
 
@@ -143,8 +146,12 @@ class SharedKeychain {
 
   /// Items the keyboard reads: every provider setting (keys, provider, models,
   /// hints) and the voice profiles (the active profile's prompt).
+  /// provider-configs-01: the configuration list sits next to them.
   static bool isSharedItem(String key) =>
-      key.startsWith(providerSettingsPrefix) || key == voiceProfilesKey;
+      key.startsWith(providerSettingsPrefix) ||
+      key == voiceProfilesKey ||
+      key == providerConfigsKey ||
+      key.startsWith('$providerConfigsKey.');
 
   Future<KeychainGroups?> get groups async {
     if (_groupsLoaded) return _groups;
