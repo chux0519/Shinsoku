@@ -243,7 +243,9 @@ void main() {
     expect(find.byKey(const ValueKey('polish-same-key')), findsNothing);
   });
 
-  testWidgets('Settings stores the post-processing card once typing stops', (tester) async {
+  testWidgets('Settings stores the post-processing card once typing stops', (
+    tester,
+  ) async {
     ProviderSettings? saved;
     await tester.pumpWidget(
       MaterialApp(

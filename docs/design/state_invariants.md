@@ -201,11 +201,32 @@ the keyboard. Converter: `zh_script_converter.dart` = `ZhScriptConverter.swift`,
   is. Tests: `pipeline.json` gate cases, "gate" test.
 - **Z5 App = keyboard.** Both ports pass the same fixtures (`parity.json`, `pipeline.json`, `live.json`,
   `prompt_lines.json`, `ondevice_locale.json`) byte for byte.
-- **Z6 Picked = stored (zh-hant-02).** A pick in Settings › Chinese output is stored at once, alone (merged into
-  the stored settings; the form's unsaved edits are not written and stay in the form). The app's next pipeline and
-  the keyboard's next recording use it; a failed store reverts the row with the save-failed snackbar. Tests:
-  `chinese_output_autosave_test.dart` (real shell, in-memory keychain), `settings_save_test.dart` "pick Taiwan
-  stores tw without Save" / "a failed store reverts the row"; scene `ChineseOutputSceneTests` step 1 picks in the UI.
+- **Z6 Picked = stored (zh-hant-02; generalised by S1–S3).** A pick in Settings › Chinese output is stored at
+  once, like every other setting (S2). The app's next pipeline and the keyboard's next recording use it. Tests:
+  `settings_autosave_app_test.dart` (real shell, in-memory keychain), `settings_autosave_test.dart` "a pick stores
+  at once"; scene `ChineseOutputSceneTests` step 1 picks in the UI.
+
+## S. Settings apply on change (settings-autosave, user 2026-12-09)
+No Save button: Settings stores what the form shows. Events: pick (switch, segment, picker, preset, "same key",
+Browse model), keystroke, focus change, tab leaves Settings (TickerMode off), app inactive/hidden/paused, Settings
+disposed, store succeeds/fails, settings arrive from the shell.
+
+- **S1 One write path, last value wins.** Every provider-settings store (Settings, a profile turning
+  post-processing on) goes through the shell's `LatestWriter`: writes never interleave, a value queued behind a
+  running write replaces older queued values, the store ends with the last value given. The shell publishes a
+  stored value only when nothing newer is queued. Each store also runs `activeProviderConfigured` → cloud flag and
+  clears a stale "model unavailable" flag (`ProviderSettingsStore.save`). Tests: `latest_writer_test.dart` (incl.
+  "model: random writes, delays and failures", 200 seeds).
+- **S2 Typed before suspended.** A pick stores at once. Typing stores `SettingsView.storeDelay` (1 s) after the
+  last keystroke, and at once on focus loss, leaving Settings, the app going inactive/hidden/paused, or dispose —
+  so a value typed in Settings is stored before the app can be suspended. Caret moves alone never store. Tests:
+  `settings_autosave_test.dart` "typing stores once…", "focus loss…", "leaving Settings…", "the app going to the
+  background…", "dispose…"; `settings_autosave_app_test.dart` tab switch and background cases.
+- **S3 The form is the truth while Settings is open.** Settings arriving from the shell with the values Settings
+  last sent are never applied (caret, selection and focus stay); other values (launch load, a profile turning
+  post-processing on) are applied and cancel a pending text store. A failed store keeps the form as typed, shows
+  the save-failed snackbar, and the next change or flush retries. Tests: "the stored value coming back keeps the
+  caret and the typing", "a failed store keeps the typed text and says so".
 
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.
