@@ -238,6 +238,7 @@ Widget _settingsView({
   onProfileOpened: (_) {},
   onDevicePreview: OnDeviceState.installed,
   revealPostProcessing: reveal,
+  onPasteSetupLink: () async {},
 );
 
 Widget _settings() => _tab(3);
@@ -467,6 +468,9 @@ final scenes = <String, SceneBuilder>{
       ),
     ),
   ),
+  // provider-import-01 r2: Settings › Recognition with "Paste setup link".
+  'settings-paste': () =>
+      _pro(_tab(3, settings: _settingsView(scrollOffset: 120))),
   'profile-chooser': () =>
       _pro(_sheetOver(_settings(), const ProfileChooserSheet())),
   'profile-chooser-targets': () => _pro(

@@ -207,15 +207,16 @@ void main() {
     ]);
   });
 
-  test('soniox live session streams raw PCM and sends the key only in the '
-      'config message', () async {
+  test('soniox live session streams raw PCM; the key goes only on the '
+      'handshake (provider-import-01 r2)', () async {
     final run = await _startLive('soniox_basic', 'soniox');
     final session = await run.service.startLiveSession();
     final config = jsonDecode(run.socket.sent.first as String) as Map;
     expect(config['audio_format'], 'pcm_s16le');
     expect(config['sample_rate'], 16000);
     expect(config['num_channels'], 1);
-    expect(run.socket.headers, isNull);
+    expect(config.containsKey('api_key'), isFalse);
+    expect(run.socket.headers, {'Authorization': 'Bearer example-key'});
     await session.close();
   });
 
