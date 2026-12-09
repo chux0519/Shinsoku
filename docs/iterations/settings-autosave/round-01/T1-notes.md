@@ -50,6 +50,16 @@ Branch `settings-autosave`. Tested source: the commit this file lands in (code a
   The renderer printed one CLIPPED note for the sample draft text on the (offstage) Drafts page in
   `settings-autosave-light` en; not part of Settings.
 
+## Review fix (S4, from t2pd)
+- A failed launch load left defaults in Settings; the first autosave would have written them over the stored keys.
+  Now `_saveProviderSettings` tags each change with `onLoaded`; `_storeProviderSettings` refuses an untagged change
+  after reading again (`ProviderSettingsNotLoaded`, existing save-failed snackbar): still unreadable → form keeps its
+  values; readable → Settings shows the stored values, that change dropped. Also covers a change made while the
+  launch load is still running (the old "known edge" below is gone). Resume retries a failed load.
+- Tests: two shell tests with a keychain that throws on provider reads, then works. Mutation: disabling the guard
+  fails the first one.
+- Found, not fixed (out of scope): `VoiceProfileStore.load` throws unhandled when the keychain is unreadable at launch
+  (`_loadVoiceProfiles`, seen in the test log). Same class of risk for profile writes; worth its own task.
+
 ## Open / for the coordinator
 - Tier B: on a simulator, change the key in Settings, leave, record in the keyboard (planned by the coordinator).
-- Known edge: an edit typed while the launch load is still running is replaced by the loaded values (as before).

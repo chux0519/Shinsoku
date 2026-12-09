@@ -240,6 +240,18 @@ void flagPolishModelUnavailable(String model) {
   );
 }
 
+/// S4: a store was refused because the stored settings could not be read yet
+/// ([reloaded]: a retry read them now; Settings shows them, the change made on
+/// the defaults was dropped).
+class ProviderSettingsNotLoaded implements Exception {
+  const ProviderSettingsNotLoaded({required this.reloaded});
+
+  final bool reloaded;
+
+  @override
+  String toString() => 'ProviderSettingsNotLoaded(reloaded: $reloaded)';
+}
+
 class ProviderSettingsStore {
   ProviderSettingsStore({SharedKeychain? keychain})
     : _storage = _KeychainAdapter(keychain ?? SharedKeychain.instance);

@@ -22,8 +22,11 @@ const _secureStorage = MethodChannel(
 
 void main() {
   late Map<String, String> keychain;
+  // S4: the keychain cannot be read (e.g. launched before first unlock).
+  var failReads = false;
 
   setUp(() {
+    failReads = false;
     keychain = {
       ProviderSettingsStore.keyFor('bailianApiKey'): 'example-stored-key',
     };
@@ -34,6 +37,9 @@ void main() {
       final key = args['key'] as String?;
       switch (call.method) {
         case 'read':
+          if (failReads && ProviderSettingsStore.isProviderKey(key!)) {
+            throw PlatformException(code: '-25308', message: 'locked');
+          }
           return keychain[key];
         case 'write':
           keychain[key!] = args['value'] as String;
@@ -101,6 +107,43 @@ void main() {
     );
     await tester.enterText(field, key);
     await tester.pump();
+  }
+
+  Finder keyField() => find
+      .descendant(
+        of: find
+            .ancestor(
+              of: find.text(en.settingsApiKey),
+              matching: find.byType(Column),
+            )
+            .first,
+        matching: find.byType(EditableText),
+      )
+      .first;
+
+  /// The text of the Bailian key field (scrolled into view; the list builds
+  /// lazily).
+  Future<String> shownKey(WidgetTester tester) async {
+    final label = find.text(en.settingsApiKey);
+    await tester.scrollUntilVisible(
+      label,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    return tester.widget<EditableText>(keyField()).controller.text;
+  }
+
+  Future<void> tapPostProcessing(WidgetTester tester) async {
+    final toggle = find.text(en.settingsPostProcessingTitle);
+    await tester.scrollUntilVisible(
+      toggle,
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
   }
 
   void phoneView(WidgetTester tester) {
@@ -218,5 +261,70 @@ void main() {
     expect(stored('bailianApiKey'), 'example-bg-key');
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
+  });
+
+  // S4: a failed launch load never lets a change made on the defaults replace
+  // the stored keys; once the keychain reads again, Settings shows the stored
+  // values and later changes store normally.
+  testWidgets('load failed: no store until read; a retry shows the stored '
+      'values and drops that change', (tester) async {
+    phoneView(tester);
+    failReads = true;
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await openSettings(tester);
+    Map<String, String> providerKeys() => {
+      for (final e in keychain.entries)
+        if (ProviderSettingsStore.isProviderKey(e.key)) e.key: e.value,
+    };
+    final writesBefore = providerKeys();
+
+    // Still locked: refused, the snackbar says so, nothing written.
+    await tapPostProcessing(tester);
+    expect(providerKeys(), writesBefore);
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(await shownKey(tester), isEmpty, reason: 'defaults shown');
+    ScaffoldMessenger.of(
+      tester.element(find.byType(SnackBar)),
+    ).removeCurrentSnackBar();
+    await tester.pumpAndSettle();
+
+    // Readable again: the refused toggle is still in the form; the next flush
+    // (app to the background) reads first, the change is dropped, and the
+    // form now shows the stored values.
+    failReads = false;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(providerKeys(), writesBefore);
+    expect(await shownKey(tester), 'example-stored-key');
+    expect(stored('bailianApiKey'), 'example-stored-key');
+
+    // Made on the loaded values: stored, the key kept.
+    final before = stored('textTransformEnabled');
+    await tapPostProcessing(tester);
+    expect(stored('textTransformEnabled'), isNotNull);
+    expect(stored('textTransformEnabled'), isNot(before));
+    expect(stored('bailianApiKey'), 'example-stored-key');
+  });
+
+  testWidgets('load failed: resume reads again and Settings shows the values', (
+    tester,
+  ) async {
+    phoneView(tester);
+    failReads = true;
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await openSettings(tester);
+    expect(await shownKey(tester), isEmpty);
+    failReads = false;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(await shownKey(tester), 'example-stored-key');
+    // A change now is stored and keeps the key.
+    await tapPostProcessing(tester);
+    expect(stored('textTransformEnabled'), isNotNull);
+    expect(stored('bailianApiKey'), 'example-stored-key');
   });
 }

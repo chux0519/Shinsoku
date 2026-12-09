@@ -227,6 +227,14 @@ disposed, store succeeds/fails, settings arrive from the shell.
   post-processing on) are applied and cancel a pending text store. A failed store keeps the form as typed, shows
   the save-failed snackbar, and the next change or flush retries. Tests: "the stored value coming back keeps the
   caret and the typing", "a failed store keeps the typed text and says so".
+- **S4 Nothing is stored on unread settings.** Until the stored settings were read once (launch still loading, or
+  the keychain unreadable, e.g. launched in the background before first unlock) Settings shows defaults; a change
+  made then is never written (it would replace the stored keys). The shell tags each change with whether it was
+  made on loaded settings; an untagged one reads again first: still unreadable → refused (save-failed snackbar, the
+  form keeps its values); readable → Settings shows the stored values and that one change is dropped (snackbar).
+  A failed load is retried on every resume. Tests: `settings_autosave_app_test.dart` "load failed: no store until
+  read; a retry shows the stored values and drops that change", "load failed: resume reads again…" (keychain that
+  throws on provider reads, then works).
 
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.
