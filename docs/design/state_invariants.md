@@ -201,6 +201,11 @@ the keyboard. Converter: `zh_script_converter.dart` = `ZhScriptConverter.swift`,
   is. Tests: `pipeline.json` gate cases, "gate" test.
 - **Z5 App = keyboard.** Both ports pass the same fixtures (`parity.json`, `pipeline.json`, `live.json`,
   `prompt_lines.json`, `ondevice_locale.json`) byte for byte.
+- **Z6 Picked = stored (zh-hant-02).** A pick in Settings › Chinese output is stored at once, alone (merged into
+  the stored settings; the form's unsaved edits are not written and stay in the form). The app's next pipeline and
+  the keyboard's next recording use it; a failed store reverts the row with the save-failed snackbar. Tests:
+  `chinese_output_autosave_test.dart` (real shell, in-memory keychain), `settings_save_test.dart` "pick Taiwan
+  stores tw without Save" / "a failed store reverts the row"; scene `ChineseOutputSceneTests` step 1 picks in the UI.
 
 ## Process
 - Seeds are fixed in CI. A failing seed prints its shrunk sequence and is kept as a named regression case.

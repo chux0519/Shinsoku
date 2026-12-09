@@ -70,6 +70,7 @@ void main() {
   testWidgets('pick Taiwan without Save: stored alone, next pipeline uses it', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     final pipelineSettings = <ProviderSettings>[];
     tester.view.physicalSize = const Size(402, 874);
     tester.view.devicePixelRatio = 1;
@@ -92,6 +93,13 @@ void main() {
     // Settings tab.
     await tester.tap(find.text(en.tabSettings).last);
     await tester.pumpAndSettle();
+    // M07: the tier-B scene taps the row without scrolling, so it is on the
+    // first Settings screen of a phone (above the tab bar).
+    final row = find.byKey(const ValueKey('chinese-output-row'));
+    expect(row.hitTestable(), findsOneWidget);
+    expect(tester.getRect(row).bottom, lessThan(874 - 100));
+    // The scene finds the row and the choice by these identifiers (M17).
+    expect(find.bySemanticsIdentifier('settings.chinese-output'), findsOne);
 
     // Edit the stored key but do not save it.
     final keyField = find.byWidgetPredicate(
@@ -106,7 +114,6 @@ void main() {
     await tester.pumpAndSettle();
 
     // Pick Traditional (Taiwan).
-    final row = find.byKey(const ValueKey('chinese-output-row'));
     await tester.scrollUntilVisible(
       row,
       -200,
@@ -116,6 +123,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(row);
     await tester.pumpAndSettle();
+    expect(find.bySemanticsIdentifier('chinese-output.tw'), findsOne);
     await tester.tap(find.byKey(const ValueKey('chinese-output-tw')));
     await tester.pumpAndSettle();
 
@@ -153,5 +161,6 @@ void main() {
     expect(pipelineSettings, isNotEmpty);
     expect(pipelineSettings.last.chineseOutput, 'tw');
     expect(pipelineSettings.last.bailianApiKey, 'example-stored-key');
+    semantics.dispose();
   });
 }

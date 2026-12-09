@@ -295,6 +295,40 @@ def globe_rule():
     return problems
 
 
+# Settings rows that apply on pick (they look applied, so they are stored): row widget → nothing. Their onChanged
+# in settings_view.dart must not be a bare setState (that only changes the form until Save; zh-hant-02).
+R14_APPLY_ON_PICK = ['ChineseOutputRow']
+# Scene classes that must set a setting through the app's UI at least once: class → helper that does it.
+R14_UI_SCENES = {'ChineseOutputSceneTests': 'pickChineseOutput('}
+
+
+@rule('R14', 'Settings rows that look applied are stored on pick (no bare setState onChanged); scenes set them '
+             'through the UI at least once')
+def settings_apply_on_pick():
+    problems = []
+    f = ROOT / 'mobile/lib/features/settings/settings_view.dart'
+    s = f.read_text()
+    for row in R14_APPLY_ON_PICK:
+        m = re.search(row + r'\((.*?)\n\s*\),', s, re.S)
+        if not m:
+            problems.append(f'{f.relative_to(ROOT)}: {row}( not found')
+            continue
+        if re.search(r'onChanged:\s*\([^)]*\)\s*=>\s*setState\(', m.group(1)):
+            problems.append(f'{f.relative_to(ROOT)}: {row} onChanged only sets form state (store it on pick)')
+    scenes = ROOT / 'mobile/ios/KeyboardSceneTests/KeyboardSceneTests.swift'
+    text = scenes.read_text()
+    for cls, helper in R14_UI_SCENES.items():
+        start = text.find(f'class {cls}')
+        if start < 0:
+            problems.append(f'{scenes.relative_to(ROOT)}: class {cls} not found')
+            continue
+        end = text.find('\nfinal class ', start + 1)
+        body = text[start:end if end > 0 else len(text)]
+        if helper not in body.split('// MARK: Helpers')[0]:
+            problems.append(f'{scenes.relative_to(ROOT)}: {cls} never sets the setting through the UI ({helper}...)')
+    return problems
+
+
 def main(argv):
     selected = argv or sorted(RULES)
     failed = False
