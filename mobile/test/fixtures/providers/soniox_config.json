@@ -13,7 +13,7 @@
    "expected_url": "wss://stt-rt.soniox.com/transcribe-websocket",
    "expected_frame": {
     "api_key": "example-key",
-    "model": "stt-rt-v4",
+    "model": "stt-rt-v6",
     "audio_format": "pcm_s16le",
     "sample_rate": 16000,
     "num_channels": 1,
@@ -64,7 +64,7 @@
    "expected_url": "wss://example-relay.net/soniox-rt/transcribe-websocket",
    "expected_frame": {
     "api_key": "example-key",
-    "model": "stt-rt-v4",
+    "model": "stt-rt-v6",
     "audio_format": "pcm_s16le",
     "sample_rate": 16000,
     "num_channels": 1,

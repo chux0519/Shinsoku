@@ -61,7 +61,7 @@ class ProviderSettings {
       sonioxApiKey: '',
       sonioxModel: String.fromEnvironment(
         'SONIOX_MODEL',
-        defaultValue: 'stt-rt-v4',
+        defaultValue: 'stt-rt-v6',
       ),
       sonioxLanguageHints: [],
       bailianLanguageHint: '',

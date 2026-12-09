@@ -16,7 +16,7 @@ struct KeyboardProviderConfig {
     var bailianRealtimeUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/inference"
     var bailianRealtimeModel = "fun-asr-realtime"
     var sonioxApiKey = KeychainKeys.ProviderKey.missing
-    var sonioxModel = "stt-rt-v4"
+    var sonioxModel = "stt-rt-v6"
     /// provider-import-01: `ProviderSettings.sonioxRealtimeUrl` (a relay may mirror the official route).
     var sonioxRealtimeUrl = ProviderWire.sonioxRealtimeURL.absoluteString
     var sonioxLanguageHints: [String] = []

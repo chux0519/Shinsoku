@@ -7,7 +7,7 @@ config.json is the link JSON (docs/iterations/provider-import-01/PLAN.md):
 
     {"label": "Example relay",
      "asr": {"provider": "soniox", "url": "wss://example-relay.net/soniox-rt/transcribe-websocket",
-             "key_env": "RELAY_KEY", "model": "stt-rt-v4"},
+             "key_env": "RELAY_KEY", "model": "stt-rt-v6"},
      "polish": {"base": "https://example-relay.net/dashscope/compatible-mode/v1",
                 "key_env": "RELAY_KEY", "model": "qwen-flash"}}
 

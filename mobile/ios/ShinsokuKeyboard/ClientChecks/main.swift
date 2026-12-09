@@ -473,7 +473,7 @@ do {
           "defaults match ProviderSettings.defaults")
     check(d.bailianApiBase == "https://dashscope.aliyuncs.com/compatible-mode/v1" && d.bailianTextModel == "qwen-flash"
           && d.bailianRealtimeUrl == "wss://dashscope.aliyuncs.com/api-ws/v1/inference"
-          && d.bailianRealtimeModel == "fun-asr-realtime" && d.sonioxModel == "stt-rt-v4", "default endpoints/models")
+          && d.bailianRealtimeModel == "fun-asr-realtime" && d.sonioxModel == "stt-rt-v6", "default endpoints/models")
     check(!d.activeKeyPresent && !d.polishes, "no keys: not recordable, no polish")
     let c = config(["speechProvider": "soniox", "sonioxApiKey": "example-key", "textTransformEnabled": "false",
                     "sonioxLanguageHints": " ja,,en ,"])

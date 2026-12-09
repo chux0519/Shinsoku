@@ -33,7 +33,7 @@ const _full = {
     'provider': 'soniox',
     'url': 'wss://example-relay.net/soniox-rt/transcribe-websocket',
     'key': _key,
-    'model': 'stt-rt-v4',
+    'model': 'stt-rt-v6',
   },
   'polish': {
     'base': 'https://example-relay.net/dashscope/compatible-mode/v1/',
@@ -224,7 +224,7 @@ void main() {
         'wss://example-relay.net/soniox-rt/transcribe-websocket',
       );
       expect(next.sonioxApiKey, _key);
-      expect(next.sonioxModel, 'stt-rt-v4');
+      expect(next.sonioxModel, 'stt-rt-v6');
       expect(next.polishPreset, polishPresetCustom);
       expect(
         next.polishApiBase,
