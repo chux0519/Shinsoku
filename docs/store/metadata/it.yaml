@@ -40,7 +40,7 @@ description: |
   Le lingue riconosciute dipendono dal fornitore. Soniox riconosce decine di lingue, tra cui italiano, inglese, cinese, giapponese, coreano, tedesco, francese, spagnolo e portoghese.
 whats_new: |
   Profili: «Duplica profilo» copia qualsiasi profilo e «Aggiungi profilo» può partire da «Traduci in…» con la lingua già compilata.
-  Configura riconoscimento e servizio di testo con un tocco da un link di configurazione, oppure da Impostazioni › «Incolla link di configurazione».
+  Configura riconoscimento e servizio di testo con un tocco da un link di configurazione (o Impostazioni › «Incolla link di configurazione»). Ogni link aggiunge una configurazione del servizio; le tue chiavi restano e puoi passare dall’una all’altra in Impostazioni › Configurazione del servizio.
   Le impostazioni ora valgono subito appena le cambi; il pulsante «Salva impostazioni» non c’è più. Vale anche per «Output in cinese».
   Nuova impostazione «Output in cinese»: cinese tradizionale (Taiwan), tradizionale (Hong Kong) o semplificato, nell’app e nella tastiera.
   La tastiera mostra il proprio tasto globo dove iOS non lo mostra, ad esempio su iPhone Duo.
