@@ -1,2 +1,0 @@
-[x] ios 支持
-[x] 重写 README
