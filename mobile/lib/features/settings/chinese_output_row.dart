@@ -14,7 +14,7 @@ String chineseOutputLabel(AppLocalizations l, String value) => switch (value) {
 };
 
 /// Settings › Recognition row: "Chinese output" with the current choice; opens a sheet with the four choices.
-/// Saved with the other provider settings (Save button).
+/// zh-hant-02: a pick is stored right away (not with the Save button).
 class ChineseOutputRow extends StatelessWidget {
   const ChineseOutputRow({
     required this.value,

@@ -221,6 +221,7 @@ Widget _settingsView() => SettingsView(
   onKeyboardChanged: (_) {},
   onCloudProcessingChanged: (_) {},
   onProviderSettingsSaved: (_) async {},
+  onChineseOutputChanged: (_) async {},
   profiles: defaultVoiceProfiles,
   onProfileAdded: () {},
   onProfileOpened: (_) {},

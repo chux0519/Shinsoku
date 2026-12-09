@@ -61,9 +61,10 @@ class MobileShell extends StatefulWidget {
   final DebugCapture? debugCapture;
 
   /// Makes each recording's pipeline instead of the microphone + provider
-  /// (model tests drive live words through it).
+  /// (model tests drive live words through it). Gets the settings the
+  /// microphone pipeline would use.
   @visibleForTesting
-  final RecordingPipeline Function()? pipelineFactory;
+  final RecordingPipeline Function(ProviderSettings settings)? pipelineFactory;
 
   /// The keyboard's recovery journals (kb-inline-01 K4); defaults to the
   /// native App Group channel.
@@ -496,7 +497,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     final debug = widget.debugCapture;
     if (debug != null) return DebugCapturePipeline(debug);
     final factory = widget.pipelineFactory;
-    if (factory != null) return factory();
+    if (factory != null) return factory(_providerSettings);
     final fixture = _liveFixture;
     if (kDebugMode && fixture != null) {
       return LiveFixturePipeline(
@@ -1039,6 +1040,18 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     }
   }
 
+  /// zh-hant-02: the Chinese output row applies on pick. Only this field is
+  /// stored, merged into the last stored settings (never the form's unsaved
+  /// edits); the app's next pipeline and the keyboard's next recording use it.
+  Future<void> _saveChineseOutput(String value) async {
+    await _providerSettingsReady;
+    await _providerSettingsStore.saveChineseOutput(value);
+    if (!mounted) return;
+    setState(() {
+      _providerSettings = _providerSettings.copyWith(chineseOutput: value);
+    });
+  }
+
   // i18n-ignore-start: developer smoke tests (SHINSOKU_SMOKE_TEST), English only.
   Future<void> _runSonioxSmokeTest() async {
     setState(() {
@@ -1255,6 +1268,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
           });
         },
         onProviderSettingsSaved: _saveProviderSettings,
+        onChineseOutputChanged: _saveChineseOutput,
         profiles: _profiles,
         onProfileAdded: () => _showVoiceProfileEditor(),
         onProfileOpened: (profile) => _showVoiceProfileEditor(profile: profile),
