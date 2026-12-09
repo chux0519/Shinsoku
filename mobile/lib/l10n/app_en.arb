@@ -1574,5 +1574,17 @@
   "settingsServerReset": "Reset to default",
   "@settingsServerReset": {
     "description": "Settings: button that puts the recognition server back to the provider's own."
+  },
+  "settingsPasteSetupLink": "Paste setup link",
+  "@settingsPasteSetupLink": {
+    "description": "Settings › Recognition: row that reads the clipboard (only on tap) for a provider setup link copied from a chat app."
+  },
+  "settingsPasteSetupLinkSubtitle": "For a link from a chat app that can't open it",
+  "@settingsPasteSetupLinkSubtitle": {
+    "description": "Settings › Recognition: subtitle of the paste-setup-link row."
+  },
+  "providerPasteNone": "No setup link on the clipboard.",
+  "@providerPasteNone": {
+    "description": "Snackbar after tapping Paste setup link when the clipboard holds no setup link; nothing was changed."
   }
 }

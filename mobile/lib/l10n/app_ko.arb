@@ -343,5 +343,8 @@
   "providerImportInsecure": "이 설정 링크는 안전하지 않아요. 주소는 https:// 또는 wss://로 시작해야 해요.",
   "providerImportInvalid": "이 설정 링크가 손상되었거나 불완전해요.",
   "settingsServer": "서버",
-  "settingsServerReset": "기본값으로 재설정"
+  "settingsServerReset": "기본값으로 재설정",
+  "settingsPasteSetupLink": "설정 링크 붙여넣기",
+  "settingsPasteSetupLinkSubtitle": "채팅 앱에서 열리지 않는 링크용",
+  "providerPasteNone": "클립보드에 설정 링크가 없어요."
 }

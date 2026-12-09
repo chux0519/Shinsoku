@@ -325,4 +325,93 @@ void main() {
     await openUrl(tester, _full);
     expect(find.byType(ProviderImportSheet), findsOneWidget);
   });
+
+  group('r2: Paste setup link', () {
+    late List<String?> clipboard;
+    var reads = 0;
+
+    setUp(() {
+      // This build's scheme, as the iOS host reports it.
+      DeepLinkBridge.resetScheme();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            DeepLinkBridge.channel,
+            (call) async => call.method == 'scheme' ? 'shinsoku' : null,
+          );
+      addTearDown(DeepLinkBridge.resetScheme);
+      clipboard = [null];
+      reads = 0;
+      tester() =>
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      tester().setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.getData') {
+          reads++;
+          final text = clipboard.single;
+          return text == null ? null : {'text': text};
+        }
+        return null;
+      });
+      addTearDown(
+        () => tester().setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+    });
+
+    Future<void> tapPaste(WidgetTester tester) async {
+      final row = find.byKey(const ValueKey('settings-paste-setup'));
+      await tester.tap(find.text(en.tabSettings).last);
+      await tester.pumpAndSettle();
+      // Back to the top (after an import Settings is scrolled further down).
+      final page = find.byType(Scrollable).first;
+      tester.state<ScrollableState>(page).position.jumpTo(0);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(row, 200, scrollable: page);
+      await tester.pumpAndSettle();
+      expect(reads, 0, reason: 'the clipboard is read only on the tap');
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a link inside a chat message opens the confirm sheet; '
+        'nothing stored until Import', (tester) async {
+      await pumpShell(tester);
+      final before = Map<String, String>.of(keychain);
+      clipboard = ['Setup for Shinsoku:\n$_full 打开它就行。\n'];
+      await tapPaste(tester);
+      expect(reads, 1);
+      expect(find.byType(ProviderImportSheet), findsOneWidget);
+      expect(find.text('Soniox · example-relay.net'), findsOneWidget);
+      expect(keychain, before);
+      await tester.tap(find.byKey(const ValueKey('import-confirm')));
+      await tester.pumpAndSettle();
+      expect(find.text(en.providerImportDone), findsOneWidget);
+      expect(stored('sonioxApiKey'), _key);
+      expect(stored('sonioxRealtimeUrl'), _relaySoniox);
+
+      // A second tap with the same link is not dropped as a repeat.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      reads = 0;
+      await tapPaste(tester);
+      expect(find.byType(ProviderImportSheet), findsOneWidget);
+    });
+
+    testWidgets('no setup link → a message, nothing stored', (tester) async {
+      await pumpShell(tester);
+      final before = Map<String, String>.of(keychain);
+      for (final text in [
+        null,
+        'see https://example-relay.net/s/abc#xyz',
+        'otherapp://setup?c=abc',
+      ]) {
+        clipboard = [text];
+        reads = 0;
+        await tapPaste(tester);
+        expect(find.byType(ProviderImportSheet), findsNothing);
+        expect(find.text(en.providerPasteNone), findsOneWidget);
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+      }
+      expect(keychain, before);
+    });
+  });
 }

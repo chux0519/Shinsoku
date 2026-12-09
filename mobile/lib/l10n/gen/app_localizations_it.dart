@@ -1251,4 +1251,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsServerReset => 'Ripristina predefinito';
+
+  @override
+  String get settingsPasteSetupLink => 'Incolla link di configurazione';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      'Per un link da un’app di chat che non lo apre';
+
+  @override
+  String get providerPasteNone =>
+      'Nessun link di configurazione negli appunti.';
 }

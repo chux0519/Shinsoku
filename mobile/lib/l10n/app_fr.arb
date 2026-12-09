@@ -343,5 +343,8 @@
   "providerImportInsecure": "Ce lien n’est pas sécurisé : les adresses doivent commencer par https:// ou wss://.",
   "providerImportInvalid": "Ce lien de configuration est endommagé ou incomplet.",
   "settingsServer": "Serveur",
-  "settingsServerReset": "Rétablir par défaut"
+  "settingsServerReset": "Rétablir par défaut",
+  "settingsPasteSetupLink": "Coller le lien de configuration",
+  "settingsPasteSetupLinkSubtitle": "Pour un lien venant d’une app de messagerie qui ne l’ouvre pas",
+  "providerPasteNone": "Aucun lien de configuration dans le presse-papiers."
 }

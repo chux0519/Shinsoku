@@ -33,6 +33,7 @@ import 'package:shinsoku_mobile/services/recovered_dictations.dart';
 import 'package:shinsoku_mobile/services/shortcuts.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
+import 'package:shinsoku_mobile/services/provider_link.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults_store.dart';
 import 'package:shinsoku_mobile/services/shared_keychain.dart';
@@ -353,11 +354,13 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   /// still unread (keychain locked) → read once more, else refused with a
   /// message and nothing changes. A failed store writes the previous values
   /// back and says so.
-  Future<void> _importProviderLink(Uri uri) async {
+  Future<void> _importProviderLink(Uri uri, {bool pasted = false}) async {
     if (!mounted || _importingLink) return;
     final raw = uri.toString();
     final last = _lastImportLink;
-    if (last != null &&
+    // A paste is one deliberate tap: never dropped as a repeat delivery.
+    if (!pasted &&
+        last != null &&
         last.link == raw &&
         DateTime.now().difference(last.at) < const Duration(seconds: 10)) {
       return;
@@ -399,6 +402,30 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     } finally {
       _importingLink = false;
     }
+  }
+
+  /// provider-import-01 r2: Settings › "Paste setup link". Reads the
+  /// clipboard only here, on the tap (chat apps' in-app browsers can't open
+  /// the app's scheme, so the page copies the link instead). A setup link
+  /// → the same confirm sheet as the deep link; anything else → a message.
+  Future<void> _pasteSetupLink() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
+    String? text;
+    try {
+      text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+    } catch (_) {
+      text = null;
+    }
+    final uri = text == null
+        ? null
+        : extractSetupLink(text, scheme: await DeepLinkBridge.scheme());
+    if (!mounted) return;
+    if (uri == null) {
+      messenger.showSnackBar(SnackBar(content: Text(l.providerPasteNone)));
+      return;
+    }
+    await _importProviderLink(uri, pasted: true);
   }
 
   /// Sub-pages reachable by `<scheme>://settings/<page>` (scheme per flavor). Unknown pages are ignored.
@@ -1397,6 +1424,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         onOpenShortcuts: openShortcutsApp,
         revealPostProcessing: _revealPostProcessing,
         revealRecognition: _revealRecognition,
+        onPasteSetupLink: _pasteSetupLink,
       ),
     ];
 

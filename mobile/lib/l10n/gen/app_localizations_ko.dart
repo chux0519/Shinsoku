@@ -1182,4 +1182,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsServerReset => '기본값으로 재설정';
+
+  @override
+  String get settingsPasteSetupLink => '설정 링크 붙여넣기';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle => '채팅 앱에서 열리지 않는 링크용';
+
+  @override
+  String get providerPasteNone => '클립보드에 설정 링크가 없어요.';
 }
