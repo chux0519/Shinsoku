@@ -97,3 +97,7 @@ coordinator's scope add (default Soniox model `stt-rt-v6`).
 - The iPhone 17 dev app still holds the fake token from the 4521cd1 run (no snapshot existed then): clear it once
   before the next run (e.g. uninstall the dev app), otherwise the snapshot preserves it.
 - `--build-only` under Xcode 27.2: TEST BUILD SUCCEEDED, 0 warnings; review_lint all ok.
+- Rerun at d2582c7: keychain items survive an uninstall, so the fake token stayed. Third mode
+  `-ShinsokuSceneProviderSettings clear`: deletes every `provider_settings.*` item and every `scene.snapshot.*`
+  copy + marker (counts only in the log). Launch the dev app once with it to get the no-key state back, e.g.
+  `xcrun simctl launch <UDID> <dev bundle id> -ShinsokuSceneProviderSettings clear`.

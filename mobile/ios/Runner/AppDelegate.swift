@@ -183,14 +183,16 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     applySceneProviderSettings(value(after: "-ShinsokuSceneProviderSettings"))
   }
 
-  /// provider-import-01 scene hook: `-ShinsokuSceneProviderSettings snapshot|restore`. `snapshot` copies every
+  /// provider-import-01 scene hook: `-ShinsokuSceneProviderSettings snapshot|restore|clear`. `snapshot` copies every
   /// `provider_settings.*` item of the shared keychain group (keys included, never logged) to
   /// `scene.snapshot.provider_settings.*` plus a marker; `restore` deletes every `provider_settings.*` item, puts the
   /// copies back with their attributes and removes the copies and the marker. A scene that changes provider
-  /// settings through the UI (ProviderLinkSceneTests) leaves the dev app exactly as it found it. Runs before the
+  /// settings through the UI (ProviderLinkSceneTests) leaves the dev app exactly as it found it. `clear` deletes
+  /// every `provider_settings.*` item and every `scene.snapshot.*` copy and the marker: the dev app's no-key state
+  /// (keychain items survive an uninstall; the simulator's keychain is shared with other projects). Runs before the
   /// Flutter engine reads the settings.
   private static func applySceneProviderSettings(_ action: String?) {
-    guard let action, action == "snapshot" || action == "restore" else { return }
+    guard let action, ["snapshot", "restore", "clear"].contains(action) else { return }
     guard let group = KeychainGroupChannel.groups()?["shared"] else {
       log.error("scene provider settings: no shared keychain group in this build")
       return
@@ -228,6 +230,15 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       return SecItemAdd(add as CFDictionary, nil)
     }
     let markerData = Data("1".utf8)
+    if action == "clear" {
+      var deleted = 0
+      var failed = 0
+      for account in Array(items(startingWith: prefix).keys) + Array(items(startingWith: copyPrefix).keys) {
+        if SecItemDelete(base(account) as CFDictionary) == errSecSuccess { deleted += 1 } else { failed += 1 }
+      }
+      log.notice("scene provider settings clear: deleted=\(deleted) failed=\(failed)")
+      return
+    }
     if action == "snapshot" {
       for account in items(startingWith: copyPrefix).keys { SecItemDelete(base(account) as CFDictionary) }
       var failed = 0
