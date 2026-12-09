@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -746,6 +745,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Dienst meldet kein Kontingent mehr oder zu viele Anfragen. Prüfe dein Konto.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Dienst: $message';
+  }
+
+  @override
   String get failureNothingHeard =>
       'Es wurde keine Sprache erkannt. Versuche es erneut.';
 
@@ -1203,4 +1207,54 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       'Wandelt chinesischen Text aus Spracherkennung und Nachbearbeitung um, in der App und in der Tastatur. Andere Sprachen bleiben unverändert.';
+
+  @override
+  String get providerImportTitle => 'Dienste einrichten';
+
+  @override
+  String get providerImportIntro => 'Dieser Link ändert diese Einstellungen:';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label richtet diese Einstellungen ein:';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'API-Schlüssel: ersetzt';
+
+  @override
+  String get providerImportOthersKept =>
+      'Alles andere bleibt, wie es ist. Erst „Importieren“ ändert etwas.';
+
+  @override
+  String get providerImportAction => 'Importieren';
+
+  @override
+  String get providerImportDone => 'Diensteinstellungen importiert.';
+
+  @override
+  String get providerImportFailed =>
+      'Import fehlgeschlagen. Deine Einstellungen sind unverändert.';
+
+  @override
+  String get providerImportNotLoaded =>
+      'Deine Einstellungen können noch nicht gelesen werden. Entsperre dein iPhone und öffne den Link erneut.';
+
+  @override
+  String get providerImportNewer =>
+      'Für diesen Link brauchst du eine neuere Version von Shinsoku.';
+
+  @override
+  String get providerImportInsecure =>
+      'Dieser Link ist nicht sicher: Adressen müssen mit https:// oder wss:// beginnen.';
+
+  @override
+  String get providerImportInvalid =>
+      'Dieser Link ist beschädigt oder unvollständig.';
+
+  @override
+  String get settingsServer => 'Server';
+
+  @override
+  String get settingsServerReset => 'Auf Standard zurücksetzen';
 }

@@ -1364,6 +1364,12 @@ abstract class AppLocalizations {
   /// **'The provider reports no quota left or too many requests. Check your account.'**
   String get failureQuota;
 
+  /// Failure line when the recognition or post-processing server refused (quota, rate limit, a relay's limit) with its own readable message. {message} is the server's text, shown as is (often English).
+  ///
+  /// In en, this message translates to:
+  /// **'Provider: {message}'**
+  String failureProviderMessage(String message);
+
   /// Friendly error: empty result.
   ///
   /// In en, this message translates to:
@@ -2089,6 +2095,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Converts Chinese text from recognition and post-processing, in the app and the keyboard. Other languages stay as they are.'**
   String get settingsChineseOutputNote;
+
+  /// Title of the sheet a provider setup link opens (provider-import-01).
+  ///
+  /// In en, this message translates to:
+  /// **'Set up providers'**
+  String get providerImportTitle;
+
+  /// Setup link sheet: intro above the list of changes when the link has no label.
+  ///
+  /// In en, this message translates to:
+  /// **'This link changes these settings:'**
+  String get providerImportIntro;
+
+  /// Setup link sheet: intro when the link names who it is from. {label} is the link's own text, e.g. a relay name.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} sets up these settings:'**
+  String providerImportIntroFrom(String label);
+
+  /// Setup link sheet row: the link replaces the API key above it (the key itself is never shown).
+  ///
+  /// In en, this message translates to:
+  /// **'API key: replaced'**
+  String get providerImportKeyReplaced;
+
+  /// Setup link sheet: note under the list of changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else stays as it is. Nothing changes until you tap Import.'**
+  String get providerImportOthersKept;
+
+  /// Setup link sheet: the button that applies the link's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get providerImportAction;
+
+  /// Snackbar after a setup link was imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider settings imported.'**
+  String get providerImportDone;
+
+  /// Snackbar when storing an imported setup link failed; the old settings are kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t import. Your settings are unchanged.'**
+  String get providerImportFailed;
+
+  /// Snackbar when a setup link arrives before the stored settings could be read (e.g. before first unlock); nothing was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read your settings yet. Unlock your iPhone and open the link again.'**
+  String get providerImportNotLoaded;
+
+  /// Snackbar for a setup link of a newer format; nothing was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'This link needs a newer version of Shinsoku.'**
+  String get providerImportNewer;
+
+  /// Snackbar for a setup link with an http:// or otherwise unsafe address; nothing was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'This setup link isn\'t secure: its addresses must start with https:// or wss://.'**
+  String get providerImportInsecure;
+
+  /// Snackbar for a setup link that cannot be read (bad encoding, too long, nothing to set); nothing was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'This setup link is damaged or incomplete.'**
+  String get providerImportInvalid;
+
+  /// Settings, under the recognition provider: label of the server host, shown only when it is not the provider's own server.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get settingsServer;
+
+  /// Settings: button that puts the recognition server back to the provider's own.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get settingsServerReset;
 }
 
 class _AppLocalizationsDelegate

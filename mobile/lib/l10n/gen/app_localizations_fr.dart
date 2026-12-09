@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -743,6 +742,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le service signale un quota épuisé ou trop de requêtes. Vérifiez votre compte.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Service : $message';
+  }
+
+  @override
   String get failureNothingHeard => 'Aucune parole reconnue. Réessayez.';
 
   @override
@@ -1196,4 +1200,54 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       'Convertit le texte chinois issu de la reconnaissance et du post-traitement, dans l’app et le clavier. Les autres langues ne changent pas.';
+
+  @override
+  String get providerImportTitle => 'Configurer les services';
+
+  @override
+  String get providerImportIntro => 'Ce lien modifie ces réglages :';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label configure ces réglages :';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'Clé API : remplacée';
+
+  @override
+  String get providerImportOthersKept =>
+      'Le reste ne change pas. Rien n’est modifié avant que vous touchiez Importer.';
+
+  @override
+  String get providerImportAction => 'Importer';
+
+  @override
+  String get providerImportDone => 'Réglages des services importés.';
+
+  @override
+  String get providerImportFailed =>
+      'Import impossible. Vos réglages n’ont pas changé.';
+
+  @override
+  String get providerImportNotLoaded =>
+      'Vos réglages ne peuvent pas encore être lus. Déverrouillez votre iPhone et rouvrez le lien.';
+
+  @override
+  String get providerImportNewer =>
+      'Ce lien nécessite une version plus récente de Shinsoku.';
+
+  @override
+  String get providerImportInsecure =>
+      'Ce lien n’est pas sécurisé : les adresses doivent commencer par https:// ou wss://.';
+
+  @override
+  String get providerImportInvalid =>
+      'Ce lien de configuration est endommagé ou incomplet.';
+
+  @override
+  String get settingsServer => 'Serveur';
+
+  @override
+  String get settingsServerReset => 'Rétablir par défaut';
 }

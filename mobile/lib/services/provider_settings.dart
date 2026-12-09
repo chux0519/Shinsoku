@@ -20,6 +20,7 @@ class ProviderSettings {
     required this.sonioxApiKey,
     required this.sonioxModel,
     required this.sonioxLanguageHints,
+    this.sonioxRealtimeUrl = defaultSonioxRealtimeUrl,
     required this.bailianLanguageHint,
     this.polishPreset = '',
     this.polishApiBase = '',
@@ -51,7 +52,7 @@ class ProviderSettings {
       ),
       bailianRealtimeUrl: String.fromEnvironment(
         'BAILIAN_REALTIME_URL',
-        defaultValue: 'wss://dashscope.aliyuncs.com/api-ws/v1/inference',
+        defaultValue: defaultBailianRealtimeUrl,
       ),
       bailianRealtimeModel: String.fromEnvironment(
         'BAILIAN_REALTIME_MODEL',
@@ -60,7 +61,7 @@ class ProviderSettings {
       sonioxApiKey: '',
       sonioxModel: String.fromEnvironment(
         'SONIOX_MODEL',
-        defaultValue: 'stt-rt-v4',
+        defaultValue: 'stt-rt-v6',
       ),
       sonioxLanguageHints: [],
       bailianLanguageHint: '',
@@ -78,6 +79,10 @@ class ProviderSettings {
   final String bailianRealtimeModel;
   final String sonioxApiKey;
   final String sonioxModel;
+
+  /// provider-import-01: Soniox realtime WebSocket URL (a relay may mirror
+  /// the official route on its own host). Absent = [defaultSonioxRealtimeUrl].
+  final String sonioxRealtimeUrl;
 
   /// Soniox `language_hints` (ISO 639-1, bias only). Empty = auto. Set once
   /// on first launch from the device languages (i18n-01 I3); an absent key
@@ -159,6 +164,7 @@ class ProviderSettings {
     'bailianRealtimeModel': bailianRealtimeModel,
     'sonioxApiKey': sonioxApiKey,
     'sonioxModel': sonioxModel,
+    'sonioxRealtimeUrl': sonioxRealtimeUrl,
     'sonioxLanguageHints': ProviderSettingsStore.encodeHints(
       sonioxLanguageHints,
     ),
@@ -190,6 +196,7 @@ class ProviderSettings {
     String? bailianRealtimeModel,
     String? sonioxApiKey,
     String? sonioxModel,
+    String? sonioxRealtimeUrl,
     List<String>? sonioxLanguageHints,
     String? bailianLanguageHint,
     String? polishPreset,
@@ -210,6 +217,7 @@ class ProviderSettings {
       bailianRealtimeModel: bailianRealtimeModel ?? this.bailianRealtimeModel,
       sonioxApiKey: sonioxApiKey ?? this.sonioxApiKey,
       sonioxModel: sonioxModel ?? this.sonioxModel,
+      sonioxRealtimeUrl: sonioxRealtimeUrl ?? this.sonioxRealtimeUrl,
       sonioxLanguageHints: sonioxLanguageHints ?? this.sonioxLanguageHints,
       bailianLanguageHint: bailianLanguageHint ?? this.bailianLanguageHint,
       polishPreset: polishPreset ?? this.polishPreset,
@@ -326,6 +334,10 @@ class ProviderSettingsStore {
       ),
       sonioxApiKey: await readString('sonioxApiKey', defaults.sonioxApiKey),
       sonioxModel: await readString('sonioxModel', defaults.sonioxModel),
+      sonioxRealtimeUrl: await readString(
+        'sonioxRealtimeUrl',
+        defaults.sonioxRealtimeUrl,
+      ),
       sonioxLanguageHints: decodeHints(
         await _storage.read(key: '${_prefix}sonioxLanguageHints'),
       ),

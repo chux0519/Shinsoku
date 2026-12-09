@@ -44,6 +44,10 @@ read -r -a SIGN_ARGS <<<"${SCENE_SIGN_ARGS:-$DEFAULT_SIGN_ARGS}"
 # zh-hant-01 Z5 (Chinese output: keyboard live pane + insert in Taiwan and Hong Kong, the app's Record screen):
 # SCENE_TEST=KeyboardSceneTests/ChineseOutputSceneTests
 # (TEST_RUNNER_STORE_LOCALES limits the locales).
+# provider-import-01 (setup link from outside → confirm sheet → Import → Settings server row → Reset to default):
+# SCENE_TEST=KeyboardSceneTests/ProviderLinkSceneTests (snapshots the stored provider settings and restores them at the end)
+# Back to the dev app's no-key state (keychain items survive an uninstall): launch the dev app once with
+#   xcrun simctl launch <UDID> <dev bundle id> -ShinsokuSceneProviderSettings clear
 SCENE_TEST=${SCENE_TEST:-KeyboardSceneTests/KeyboardSceneTests}
 # SCENE_STATUS_BAR=clean: 9:41, full bars, charged battery for the run (simctl status_bar override, cleared on exit).
 STATUS_BAR=${SCENE_STATUS_BAR:-}

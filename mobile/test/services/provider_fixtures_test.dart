@@ -44,6 +44,7 @@ ProviderSettings _settings(Map<String, dynamic> raw) {
     bailianRealtimeModel: s('bailianRealtimeModel', d.bailianRealtimeModel),
     sonioxApiKey: s('sonioxApiKey', d.sonioxApiKey),
     sonioxModel: s('sonioxModel', d.sonioxModel),
+    sonioxRealtimeUrl: s('sonioxRealtimeUrl', d.sonioxRealtimeUrl),
     sonioxLanguageHints: ProviderSettingsStore.decodeHints(
       raw['sonioxLanguageHints'] as String?,
     ),

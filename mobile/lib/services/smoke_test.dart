@@ -197,7 +197,7 @@ class SonioxSmokeTestRunner {
       channel.sink.add(
         jsonEncode({
           'api_key': apiKey,
-          'model': 'stt-rt-v4',
+          'model': 'stt-rt-v6',
           'audio_format': audioFormat,
           'enable_endpoint_detection': true,
           'max_endpoint_delay_ms': 500,

@@ -1,0 +1,7 @@
+{
+ "label": "Example relay",
+ "asr": {"provider": "soniox", "url": "wss://example-relay.net/soniox-rt/transcribe-websocket",
+         "key_env": "EXAMPLE_RELAY_KEY", "model": "stt-rt-v6"},
+ "polish": {"base": "https://example-relay.net/dashscope/compatible-mode/v1",
+            "key_env": "EXAMPLE_RELAY_KEY", "model": "qwen-flash"}
+}

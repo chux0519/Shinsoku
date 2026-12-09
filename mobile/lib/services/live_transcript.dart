@@ -1,6 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
+import 'package:shinsoku_mobile/services/provider_message.dart';
 import 'package:web_socket_channel/io.dart';
 
 /// Where a recording's text is in its life. See docs/iterations/live-01/plan.md.
@@ -191,10 +196,90 @@ typedef LiveSocketConnector =
     LiveSocket Function(Uri uri, {Map<String, String>? headers});
 
 LiveSocket connectIoLiveSocket(Uri uri, {Map<String, String>? headers}) =>
-    _IoLiveSocket(IOWebSocketChannel.connect(uri, headers: headers));
+    _IoLiveSocket(IOWebSocketChannel(connectWebSocket(uri, headers: headers)));
+
+/// Opens a client WebSocket like `WebSocket.connect`, but keeps the body of a
+/// refused handshake (provider-import-01 scope 3): a readable 401/402/403/429
+/// throws [ProviderMessageFailure]; any other refusal throws
+/// [WebSocketException] naming the status, as `WebSocket.connect` does.
+/// No compression extension is offered (none was negotiated before either:
+/// the providers answer without one).
+Future<WebSocket> connectWebSocket(
+  Uri uri, {
+  Map<String, String>? headers,
+}) async {
+  if (uri.scheme != 'ws' && uri.scheme != 'wss') {
+    throw WebSocketException("Unsupported URL scheme '${uri.scheme}'");
+  }
+  final random = Random.secure();
+  final nonce = base64.encode([
+    for (var i = 0; i < 16; i++) random.nextInt(256),
+  ]);
+  final client = HttpClient();
+  try {
+    final request = await client.openUrl(
+      'GET',
+      uri.replace(scheme: uri.scheme == 'wss' ? 'https' : 'http'),
+    );
+    request.followRedirects = false;
+    request.headers
+      ..set(HttpHeaders.connectionHeader, 'Upgrade')
+      ..set(HttpHeaders.upgradeHeader, 'websocket')
+      ..set(HttpHeaders.cacheControlHeader, 'no-cache')
+      ..set('Sec-WebSocket-Key', nonce)
+      ..set('Sec-WebSocket-Version', '13');
+    headers?.forEach(request.headers.set);
+    final response = await request.close();
+    if (response.statusCode != HttpStatus.switchingProtocols) {
+      final body = await _readSome(response, 4096);
+      throw providerMessageFailure(response.statusCode, body) ??
+          WebSocketException(
+            'Connection to the provider was not upgraded to websocket, '
+            'HTTP status code: ${response.statusCode}',
+          );
+    }
+    final accept = response.headers.value('Sec-WebSocket-Accept');
+    final expected = base64.encode(
+      sha1.convert(utf8.encode('$nonce$_webSocketGuid')).bytes,
+    );
+    final upgrade = response.headers.value(HttpHeaders.upgradeHeader);
+    if (accept != expected || upgrade?.toLowerCase() != 'websocket') {
+      throw const WebSocketException('Bad websocket upgrade response.');
+    }
+    final socket = await response.detachSocket();
+    return WebSocket.fromUpgradedSocket(
+      socket,
+      serverSide: false,
+      compression: CompressionOptions.compressionOff,
+    );
+  } finally {
+    // Detached sockets live on; the client only held the handshake.
+    client.close();
+  }
+}
+
+const _webSocketGuid = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+
+/// Up to [limit] bytes of [response] as text (a refusal body).
+Future<String> _readSome(HttpClientResponse response, int limit) async {
+  final bytes = <int>[];
+  try {
+    await for (final chunk in response.timeout(const Duration(seconds: 5))) {
+      bytes.addAll(chunk.take(limit - bytes.length));
+      if (bytes.length >= limit) break;
+    }
+  } on Object {
+    // A body that cannot be read leaves only the status.
+  }
+  return utf8.decode(bytes, allowMalformed: true);
+}
 
 class _IoLiveSocket implements LiveSocket {
-  _IoLiveSocket(this._channel);
+  _IoLiveSocket(this._channel) {
+    // A failed connect also arrives on [stream] (the session reports it);
+    // [WebSocketChannel.ready] would otherwise be an unhandled error.
+    _channel.ready.ignore();
+  }
 
   final IOWebSocketChannel _channel;
 

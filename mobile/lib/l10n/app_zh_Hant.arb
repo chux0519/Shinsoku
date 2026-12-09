@@ -328,5 +328,20 @@
   "settingsChineseOutputSimplified": "簡體中文",
   "settingsChineseOutputTaiwan": "繁體中文（台灣）",
   "settingsChineseOutputHongKong": "繁體中文（香港）",
-  "settingsChineseOutputNote": "在 App 和鍵盤中轉換語音辨識與後處理得到的中文文字。其他語言保持不變。"
+  "settingsChineseOutputNote": "在 App 和鍵盤中轉換語音辨識與後處理得到的中文文字。其他語言保持不變。",
+  "failureProviderMessage": "服務回覆：{message}",
+  "providerImportTitle": "設定服務",
+  "providerImportIntro": "這個連結會變更以下設定：",
+  "providerImportIntroFrom": "「{label}」會設定以下項目：",
+  "providerImportKeyReplaced": "API 金鑰：已取代",
+  "providerImportOthersKept": "其他設定維持不變。點一下「匯入」之前不會有任何變更。",
+  "providerImportAction": "匯入",
+  "providerImportDone": "已匯入服務設定。",
+  "providerImportFailed": "無法匯入，設定未變更。",
+  "providerImportNotLoaded": "目前還無法讀取設定。請解鎖 iPhone 後再開啟一次連結。",
+  "providerImportNewer": "這個連結需要較新版本的 Shinsoku。",
+  "providerImportInsecure": "這個設定連結不安全：位址必須以 https:// 或 wss:// 開頭。",
+  "providerImportInvalid": "這個設定連結已損毀或不完整。",
+  "settingsServer": "伺服器",
+  "settingsServerReset": "還原為預設值"
 }

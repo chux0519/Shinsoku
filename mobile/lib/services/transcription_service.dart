@@ -8,6 +8,7 @@ import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/polish_provider.dart';
+import 'package:shinsoku_mobile/services/provider_message.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/wav.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
@@ -347,7 +348,11 @@ class BailianRealtimeLiveSession extends _SocketLiveSession {
   }
 }
 
-const sonioxRealtimeUrl = 'wss://stt-rt.soniox.com/transcribe-websocket';
+/// Official realtime endpoints; the defaults of the stored URLs
+/// (`ProviderSettings.sonioxRealtimeUrl` / `bailianRealtimeUrl`).
+const defaultSonioxRealtimeUrl = 'wss://stt-rt.soniox.com/transcribe-websocket';
+const defaultBailianRealtimeUrl =
+    'wss://dashscope.aliyuncs.com/api-ws/v1/inference';
 
 class SonioxLiveSession extends _SocketLiveSession {
   SonioxLiveSession._(super.socket, {super.onUpdate});
@@ -372,7 +377,7 @@ class SonioxLiveSession extends _SocketLiveSession {
     int sampleRate = bailianRealtimeSampleRate,
     int numChannels = bailianRealtimeChannels,
   }) async {
-    final socket = connect(Uri.parse(sonioxRealtimeUrl));
+    final socket = connect(Uri.parse(settings.sonioxRealtimeUrl));
     final session = SonioxLiveSession._(socket, onUpdate: onUpdate);
     onUpdate?.call(session.current);
     session.listen();
@@ -401,7 +406,15 @@ class SonioxLiveSession extends _SocketLiveSession {
   void onMessage(Map<String, dynamic> message) {
     final errorMessage = message['error_message'];
     if (errorMessage is String && errorMessage.isNotEmpty) {
-      fail(StateError(errorMessage));
+      final code = message['error_code'];
+      final status = code is int ? code : int.tryParse('$code') ?? 0;
+      // scope 3: a readable 401/402/403/429 (quota, a relay's limit) is shown.
+      fail(
+        providerMessageStatuses.contains(status) &&
+                plainProviderMessage(errorMessage).isNotEmpty
+            ? ProviderMessageFailure(status, plainProviderMessage(errorMessage))
+            : StateError(errorMessage),
+      );
       return;
     }
     final tokens = message['tokens'];
@@ -778,6 +791,13 @@ class RealTranscriptionService {
           )
           .timeout(const Duration(seconds: 45));
       watch.stop();
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        final refusal = providerMessageFailure(
+          response.statusCode,
+          utf8.decode(response.bodyBytes, allowMalformed: true),
+        );
+        if (refusal != null) throw refusal;
+      }
       final decoded = jsonDecode(response.body) as Map<String, dynamic>;
       if (response.statusCode < 200 || response.statusCode >= 300) {
         final error = decoded['error'];

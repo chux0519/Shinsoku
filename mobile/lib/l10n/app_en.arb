@@ -945,6 +945,16 @@
   "@failureQuota": {
     "description": "Friendly error: quota or rate limit."
   },
+  "failureProviderMessage": "Provider: {message}",
+  "@failureProviderMessage": {
+    "description": "Failure line when the recognition or post-processing server refused (quota, rate limit, a relay's limit) with its own readable message. {message} is the server's text, shown as is (often English).",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Daily limit reached. Try again tomorrow."
+      }
+    }
+  },
   "failureNothingHeard": "No speech was recognized. Try again.",
   "@failureNothingHeard": {
     "description": "Friendly error: empty result."
@@ -1502,5 +1512,67 @@
   "settingsChineseOutputNote": "Converts Chinese text from recognition and post-processing, in the app and the keyboard. Other languages stay as they are.",
   "@settingsChineseOutputNote": {
     "description": "Note under the Chinese output choices in the sheet."
+  },
+  "providerImportTitle": "Set up providers",
+  "@providerImportTitle": {
+    "description": "Title of the sheet a provider setup link opens (provider-import-01)."
+  },
+  "providerImportIntro": "This link changes these settings:",
+  "@providerImportIntro": {
+    "description": "Setup link sheet: intro above the list of changes when the link has no label."
+  },
+  "providerImportIntroFrom": "{label} sets up these settings:",
+  "@providerImportIntroFrom": {
+    "description": "Setup link sheet: intro when the link names who it is from. {label} is the link's own text, e.g. a relay name.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
+  },
+  "providerImportKeyReplaced": "API key: replaced",
+  "@providerImportKeyReplaced": {
+    "description": "Setup link sheet row: the link replaces the API key above it (the key itself is never shown)."
+  },
+  "providerImportOthersKept": "Everything else stays as it is. Nothing changes until you tap Import.",
+  "@providerImportOthersKept": {
+    "description": "Setup link sheet: note under the list of changes."
+  },
+  "providerImportAction": "Import",
+  "@providerImportAction": {
+    "description": "Setup link sheet: the button that applies the link's settings."
+  },
+  "providerImportDone": "Provider settings imported.",
+  "@providerImportDone": {
+    "description": "Snackbar after a setup link was imported."
+  },
+  "providerImportFailed": "Couldn't import. Your settings are unchanged.",
+  "@providerImportFailed": {
+    "description": "Snackbar when storing an imported setup link failed; the old settings are kept."
+  },
+  "providerImportNotLoaded": "Couldn't read your settings yet. Unlock your iPhone and open the link again.",
+  "@providerImportNotLoaded": {
+    "description": "Snackbar when a setup link arrives before the stored settings could be read (e.g. before first unlock); nothing was changed."
+  },
+  "providerImportNewer": "This link needs a newer version of Shinsoku.",
+  "@providerImportNewer": {
+    "description": "Snackbar for a setup link of a newer format; nothing was changed."
+  },
+  "providerImportInsecure": "This setup link isn't secure: its addresses must start with https:// or wss://.",
+  "@providerImportInsecure": {
+    "description": "Snackbar for a setup link with an http:// or otherwise unsafe address; nothing was changed."
+  },
+  "providerImportInvalid": "This setup link is damaged or incomplete.",
+  "@providerImportInvalid": {
+    "description": "Snackbar for a setup link that cannot be read (bad encoding, too long, nothing to set); nothing was changed."
+  },
+  "settingsServer": "Server",
+  "@settingsServer": {
+    "description": "Settings, under the recognition provider: label of the server host, shown only when it is not the provider's own server."
+  },
+  "settingsServerReset": "Reset to default",
+  "@settingsServerReset": {
+    "description": "Settings: button that puts the recognition server back to the provider's own."
   }
 }

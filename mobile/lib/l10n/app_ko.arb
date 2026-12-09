@@ -328,5 +328,20 @@
   "settingsChineseOutputSimplified": "중국어 간체",
   "settingsChineseOutputTaiwan": "중국어 번체(대만)",
   "settingsChineseOutputHongKong": "중국어 번체(홍콩)",
-  "settingsChineseOutputNote": "음성 인식과 후처리의 중국어 텍스트를 앱과 키보드에서 변환합니다. 다른 언어는 바뀌지 않습니다."
+  "settingsChineseOutputNote": "음성 인식과 후처리의 중국어 텍스트를 앱과 키보드에서 변환합니다. 다른 언어는 바뀌지 않습니다.",
+  "failureProviderMessage": "서비스 응답: {message}",
+  "providerImportTitle": "서비스 설정",
+  "providerImportIntro": "이 링크는 다음 설정을 변경해요:",
+  "providerImportIntroFrom": "{label}에서 다음 설정을 적용해요:",
+  "providerImportKeyReplaced": "API 키: 교체됨",
+  "providerImportOthersKept": "다른 설정은 그대로예요. 가져오기를 탭하기 전에는 아무것도 바뀌지 않아요.",
+  "providerImportAction": "가져오기",
+  "providerImportDone": "서비스 설정을 가져왔어요.",
+  "providerImportFailed": "가져오지 못했어요. 설정은 바뀌지 않았어요.",
+  "providerImportNotLoaded": "아직 설정을 읽을 수 없어요. iPhone 잠금을 해제하고 링크를 다시 열어 주세요.",
+  "providerImportNewer": "이 링크를 열려면 최신 버전의 Shinsoku가 필요해요.",
+  "providerImportInsecure": "이 설정 링크는 안전하지 않아요. 주소는 https:// 또는 wss://로 시작해야 해요.",
+  "providerImportInvalid": "이 설정 링크가 손상되었거나 불완전해요.",
+  "settingsServer": "서버",
+  "settingsServerReset": "기본값으로 재설정"
 }

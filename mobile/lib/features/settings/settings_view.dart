@@ -44,6 +44,8 @@ class SettingsView extends StatefulWidget {
     this.polishModelsLoader,
     this.polishFlaggedModel,
     this.revealPostProcessing,
+    this.revealRecognition,
+    this.initialScrollOffset = 0,
     super.key,
   });
 
@@ -90,6 +92,14 @@ class SettingsView extends StatefulWidget {
   /// `settings/post-processing`).
   final ValueListenable<int>? revealPostProcessing;
 
+  /// provider-import-01: bumped after a setup link was imported; scrolls to
+  /// the recognition provider's card (key, model, server row).
+  final ValueListenable<int>? revealRecognition;
+
+  /// Where the page starts scrolled to (host review scenes).
+  @visibleForTesting
+  final double initialScrollOffset;
+
   /// How long after the last keystroke a text field is stored.
   static const storeDelay = Duration(seconds: 1);
 
@@ -100,6 +110,10 @@ class SettingsView extends StatefulWidget {
 class _SettingsViewState extends State<SettingsView>
     with WidgetsBindingObserver {
   late String _speechProvider;
+
+  /// provider-import-01: not a text field (a setup link sets it); shown with
+  /// Reset when it is not Soniox's own server.
+  late String _sonioxRealtimeUrl;
 
   /// The cloud provider the segmented control shows (K8: kept while
   /// "On this iPhone" is on, restored when it is turned off).
@@ -115,8 +129,11 @@ class _SettingsViewState extends State<SettingsView>
   late final TextEditingController _bailianBaseController;
   late final TextEditingController _bailianKeyController;
   final _polish = PolishForm();
-  final _scroll = ScrollController();
+  late final _scroll = ScrollController(
+    initialScrollOffset: widget.initialScrollOffset,
+  );
   final _polishKey = GlobalKey();
+  final _providerKey = GlobalKey();
   late final TextEditingController _bailianAsrModelController;
   late final TextEditingController bailianRealtimeUrlController;
   late final TextEditingController bailianRealtimeModelController;
@@ -150,6 +167,7 @@ class _SettingsViewState extends State<SettingsView>
     _polish.addListener(_refreshPostProcessingModelLabel);
     _polish.onPicked = _storeNow;
     widget.revealPostProcessing?.addListener(_reveal);
+    widget.revealRecognition?.addListener(_revealProvider);
     if ((widget.revealPostProcessing?.value ?? 0) > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
     }
@@ -218,6 +236,7 @@ class _SettingsViewState extends State<SettingsView>
     _polish.onPicked = null;
     _polish.removeListener(_refreshPostProcessingModelLabel);
     widget.revealPostProcessing?.removeListener(_reveal);
+    widget.revealRecognition?.removeListener(_revealProvider);
     _scroll.dispose();
     _polish.dispose();
     _bailianBaseController.dispose();
@@ -230,10 +249,14 @@ class _SettingsViewState extends State<SettingsView>
     super.dispose();
   }
 
+  Future<void> _reveal() => _revealCard(_polishKey);
+
+  Future<void> _revealProvider() => _revealCard(_providerKey);
+
   /// Scrolls until the (lazily built) card exists, then brings it to the top.
-  Future<void> _reveal() async {
+  Future<void> _revealCard(GlobalKey key) async {
     for (var i = 0; i < 30 && mounted; i++) {
-      final target = _polishKey.currentContext;
+      final target = key.currentContext;
       if (target != null && target.mounted) {
         await Scrollable.ensureVisible(target, alignment: 0.02);
         return;
@@ -280,6 +303,7 @@ class _SettingsViewState extends State<SettingsView>
     bailianRealtimeModelController.text = settings.bailianRealtimeModel;
     _sonioxKeyController.text = settings.sonioxApiKey;
     _sonioxModelController.text = settings.sonioxModel;
+    _sonioxRealtimeUrl = settings.sonioxRealtimeUrl;
     _applying = false;
     _lastSent = settings;
     _formAtLastStore = _formSettings();
@@ -365,6 +389,7 @@ class _SettingsViewState extends State<SettingsView>
         bailianRealtimeModel: bailianRealtimeModelController.text.trim(),
         sonioxApiKey: _sonioxKeyController.text.trim(),
         sonioxModel: _sonioxModelController.text.trim(),
+        sonioxRealtimeUrl: _sonioxRealtimeUrl,
         // Not edited here (I3): keep what first launch or the user stored.
         sonioxLanguageHints: widget.providerSettings.sonioxLanguageHints,
         bailianLanguageHint: widget.providerSettings.bailianLanguageHint,
@@ -467,6 +492,7 @@ class _SettingsViewState extends State<SettingsView>
           const SizedBox(height: SkSpace.m),
         ],
         SkSection(
+          key: _providerKey,
           label: _speechProvider == 'soniox' ? 'Soniox' : 'Bailian',
           children: [
             SkSectionBody(
@@ -485,6 +511,13 @@ class _SettingsViewState extends State<SettingsView>
                           controller: _sonioxModelController,
                           label: l.settingsRealtimeModel,
                         ),
+                        ..._serverRow(
+                          url: _sonioxRealtimeUrl,
+                          defaultUrl: defaultSonioxRealtimeUrl,
+                          onReset: () => _pick(
+                            () => _sonioxRealtimeUrl = defaultSonioxRealtimeUrl,
+                          ),
+                        ),
                       ],
                     )
                   : Column(
@@ -495,6 +528,14 @@ class _SettingsViewState extends State<SettingsView>
                           show: _showBailianKey,
                           onToggle: () => setState(
                             () => _showBailianKey = !_showBailianKey,
+                          ),
+                        ),
+                        ..._serverRow(
+                          url: bailianRealtimeUrlController.text,
+                          defaultUrl: defaultBailianRealtimeUrl,
+                          onReset: () => _pick(
+                            () => bailianRealtimeUrlController.text =
+                                defaultBailianRealtimeUrl,
                           ),
                         ),
                         fieldGap,
@@ -566,6 +607,56 @@ class _SettingsViewState extends State<SettingsView>
         ),
       ],
     );
+  }
+
+  /// provider-import-01: the recognition server's host, only when it is not
+  /// the provider's own, with "Reset to default".
+  List<Widget> _serverRow({
+    required String url,
+    required String defaultUrl,
+    required VoidCallback onReset,
+  }) {
+    final trimmed = url.trim();
+    if (trimmed.isEmpty || trimmed == defaultUrl) return const [];
+    final l = context.l10n;
+    final c = SkColors.of(context);
+    final host = Uri.tryParse(trimmed)?.host ?? '';
+    return [
+      const SizedBox(height: SkSpace.m),
+      Row(
+        key: const ValueKey('settings-server-row'),
+        children: [
+          Expanded(
+            // Scenes find the host here (M17).
+            child: Semantics(
+              container: true,
+              identifier: 'settings.server',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _FieldLabel(l.settingsServer),
+                  Text(
+                    host.isEmpty ? trimmed : host,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SkType.body.copyWith(color: c.text),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: SkSpace.m),
+          Semantics(
+            identifier: 'settings.server-reset',
+            child: SkButton.text(
+              key: const ValueKey('settings-server-reset'),
+              label: l.settingsServerReset,
+              onPressed: onReset,
+            ),
+          ),
+        ],
+      ),
+    ];
   }
 
   Widget _keyField(
