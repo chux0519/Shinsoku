@@ -2589,4 +2589,81 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get providerPasteNone =>
       '[Ñö šéţüp lîñk öñ ţhé çlîpböàrđ. lörém îpšüm]';
+
+  @override
+  String get settingsServiceConfig => '[Šérvîçé çöñfîĝüràţîöñ lörém î]';
+
+  @override
+  String get providerConfigsTitle => '[Šérvîçé çöñfîĝüràţîöñš lörém îp]';
+
+  @override
+  String get providerConfigsIntro =>
+      '[Éàçh çöñfîĝüràţîöñ kéépš îţš öwñ kéýš, šérvérš àñđ möđélš för réçöĝñîţîöñ àñđ pöšţ-pröçéššîñĝ. Ţàp öñé ţö üšé îţ; ţhé kéýböàrđ üšéš îţ ţöö. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñĝ élîţ]';
+
+  @override
+  String get providerConfigDefaultName => '[Mý çöñfîĝüràţîöñ lörém]';
+
+  @override
+  String providerConfigOptions(String name) {
+    return '[Öpţîöñš för  löré$name]';
+  }
+
+  @override
+  String get providerConfigRename => '[Réñàmé lö]';
+
+  @override
+  String get providerConfigRenameTitle => '[Réñàmé çöñfîĝüràţîöñ lörém î]';
+
+  @override
+  String get providerConfigNameLabel => '[Ñàmé lö]';
+
+  @override
+  String get providerConfigDeleteTitle => '[Đéléţé çöñfîĝüràţîöñ? lörém î]';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '[“ lö$name” àñđ îţš kéýš wîll bé rémövéđ fröm ţhîš îPhöñé. lörém îpšüm đölör]';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      '[Ţhé çöñfîĝüràţîöñ îñ üšé çàñ’ţ bé đéléţéđ. Šwîţçh ţö àñöţhér öñé fîršţ. lörém îpšüm đölör šîţ àméţ]';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '[Ñöw üšîñĝ  lör$name. lö]';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return '[Çöülđñ’ţ šwîţçh.  lörém$name îš šţîll îñ üšé. lörém]';
+  }
+
+  @override
+  String get providerConfigSaveFailed =>
+      '[Çöülđñ’ţ šàvé ţhé çhàñĝé. lörém îpš]';
+
+  @override
+  String get providerImportAddAndUse => '[Àđđ àñđ üšé lör]';
+
+  @override
+  String get providerImportAddOnly => '[Àđđ öñlý lö]';
+
+  @override
+  String get providerImportUpdate => '[Üpđàţé lö]';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return '[Ţhîš àđđš à ñéw çöñfîĝüràţîöñ, “ lörém îpšüm$name”. Ýöür öţhér çöñfîĝüràţîöñš kéép ţhéîr kéýš. Whàţ ţhé lîñk đöéšñ’ţ šéţ îš çöpîéđ fröm ţhé öñé îñ üšé. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür à]';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return '[Ýöü àlréàđý hàvé “ lörém$name” fröm ţhîš šöürçé. Üpđàţé réplàçéš îţš šéţţîñĝš àñđ šwîţçhéš ţö îţ. Öţhér çöñfîĝüràţîöñš kéép ţhéîr kéýš. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđ]';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '[Àđđéđ  lö$name. Šwîţçh ţö îţ îñ Šérvîçé çöñfîĝüràţîöñ. lörém îpšüm đöl]';
+  }
 }

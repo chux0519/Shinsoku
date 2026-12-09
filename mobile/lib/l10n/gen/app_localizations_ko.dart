@@ -1183,78 +1183,78 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerPasteNone => '클립보드에 설정 링크가 없어요.';
 
   @override
-  String get settingsServiceConfig => 'Service configuration';
+  String get settingsServiceConfig => '서비스 구성';
 
   @override
-  String get providerConfigsTitle => 'Service configurations';
+  String get providerConfigsTitle => '서비스 구성';
 
   @override
   String get providerConfigsIntro =>
-      'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.';
+      '구성마다 음성 인식과 후처리의 API 키, 서버, 모델을 따로 저장해요. 탭하면 전환되고 키보드도 같은 구성을 사용해요.';
 
   @override
-  String get providerConfigDefaultName => 'My configuration';
+  String get providerConfigDefaultName => '내 구성';
 
   @override
   String providerConfigOptions(String name) {
-    return 'Options for $name';
+    return '$name 옵션';
   }
 
   @override
-  String get providerConfigRename => 'Rename';
+  String get providerConfigRename => '이름 변경';
 
   @override
-  String get providerConfigRenameTitle => 'Rename configuration';
+  String get providerConfigRenameTitle => '구성 이름 변경';
 
   @override
-  String get providerConfigNameLabel => 'Name';
+  String get providerConfigNameLabel => '이름';
 
   @override
-  String get providerConfigDeleteTitle => 'Delete configuration?';
+  String get providerConfigDeleteTitle => '구성을 삭제할까요?';
 
   @override
   String providerConfigDeleteMessage(String name) {
-    return '“$name” and its keys will be removed from this iPhone.';
+    return '‘$name’과(와) API 키가 이 iPhone에서 삭제돼요.';
   }
 
   @override
   String get providerConfigInUseNote =>
-      'The configuration in use can’t be deleted. Switch to another one first.';
+      '사용 중인 구성은 삭제할 수 없어요. 먼저 다른 구성으로 전환하세요.';
 
   @override
   String providerConfigSwitched(String name) {
-    return 'Now using $name.';
+    return '이제 $name을(를) 사용해요.';
   }
 
   @override
   String providerConfigSwitchFailed(String name) {
-    return 'Couldn’t switch. $name is still in use.';
+    return '전환하지 못했어요. $name을(를) 계속 사용해요.';
   }
 
   @override
-  String get providerConfigSaveFailed => 'Couldn’t save the change.';
+  String get providerConfigSaveFailed => '변경 사항을 저장하지 못했어요.';
 
   @override
-  String get providerImportAddAndUse => 'Add and use';
+  String get providerImportAddAndUse => '추가하고 사용';
 
   @override
-  String get providerImportAddOnly => 'Add only';
+  String get providerImportAddOnly => '추가만';
 
   @override
-  String get providerImportUpdate => 'Update';
+  String get providerImportUpdate => '업데이트';
 
   @override
   String providerImportAddsConfig(String name) {
-    return 'This adds a new configuration, “$name”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.';
+    return '새 구성 ‘$name’(으)로 추가해요. 다른 구성의 키는 그대로예요. 링크에 없는 항목은 사용 중인 구성에서 복사해요.';
   }
 
   @override
   String providerImportUpdatesConfig(String name) {
-    return 'You already have “$name” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.';
+    return '이 출처의 ‘$name’이(가) 이미 있어요. 업데이트하면 설정을 바꾸고 전환해요. 다른 구성의 키는 그대로예요.';
   }
 
   @override
   String providerImportAdded(String name) {
-    return 'Added $name. Switch to it in Service configuration.';
+    return '$name을(를) 추가했어요. 서비스 구성에서 전환할 수 있어요.';
   }
 }

@@ -1188,78 +1188,77 @@ class AppLocalizationsJa extends AppLocalizations {
   String get providerPasteNone => 'クリップボードに設定リンクがありません。';
 
   @override
-  String get settingsServiceConfig => 'Service configuration';
+  String get settingsServiceConfig => 'サービス構成';
 
   @override
-  String get providerConfigsTitle => 'Service configurations';
+  String get providerConfigsTitle => 'サービス構成';
 
   @override
   String get providerConfigsIntro =>
-      'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.';
+      '構成ごとに、音声認識と後処理のAPIキー・サーバ・モデルを保存します。タップすると切り替わり、キーボードもその構成を使います。';
 
   @override
-  String get providerConfigDefaultName => 'My configuration';
+  String get providerConfigDefaultName => 'マイ構成';
 
   @override
   String providerConfigOptions(String name) {
-    return 'Options for $name';
+    return '$nameのオプション';
   }
 
   @override
-  String get providerConfigRename => 'Rename';
+  String get providerConfigRename => '名前を変更';
 
   @override
-  String get providerConfigRenameTitle => 'Rename configuration';
+  String get providerConfigRenameTitle => '構成の名前を変更';
 
   @override
-  String get providerConfigNameLabel => 'Name';
+  String get providerConfigNameLabel => '名前';
 
   @override
-  String get providerConfigDeleteTitle => 'Delete configuration?';
+  String get providerConfigDeleteTitle => '構成を削除しますか？';
 
   @override
   String providerConfigDeleteMessage(String name) {
-    return '“$name” and its keys will be removed from this iPhone.';
+    return '「$name」とそのAPIキーをこのiPhoneから削除します。';
   }
 
   @override
-  String get providerConfigInUseNote =>
-      'The configuration in use can’t be deleted. Switch to another one first.';
+  String get providerConfigInUseNote => '使用中の構成は削除できません。先に別の構成に切り替えてください。';
 
   @override
   String providerConfigSwitched(String name) {
-    return 'Now using $name.';
+    return '$nameを使用中です。';
   }
 
   @override
   String providerConfigSwitchFailed(String name) {
-    return 'Couldn’t switch. $name is still in use.';
+    return '切り替えられませんでした。$nameを引き続き使用します。';
   }
 
   @override
-  String get providerConfigSaveFailed => 'Couldn’t save the change.';
+  String get providerConfigSaveFailed => '変更を保存できませんでした。';
 
   @override
-  String get providerImportAddAndUse => 'Add and use';
+  String get providerImportAddAndUse => '追加して使用';
 
   @override
-  String get providerImportAddOnly => 'Add only';
+  String get providerImportAddOnly => '追加のみ';
 
   @override
-  String get providerImportUpdate => 'Update';
+  String get providerImportUpdate => '更新';
 
   @override
   String providerImportAddsConfig(String name) {
-    return 'This adds a new configuration, “$name”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.';
+    return '新しい構成「$name」として追加します。ほかの構成のAPIキーはそのままです。リンクで指定されていない項目は使用中の構成からコピーします。';
   }
 
   @override
   String providerImportUpdatesConfig(String name) {
-    return 'You already have “$name” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.';
+    return 'このリンク元の「$name」がすでにあります。「更新」で設定を置き換えて切り替えます。ほかの構成のAPIキーはそのままです。';
   }
 
   @override
   String providerImportAdded(String name) {
-    return 'Added $name. Switch to it in Service configuration.';
+    return '$nameを追加しました。「サービス構成」で切り替えられます。';
   }
 }

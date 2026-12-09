@@ -1247,79 +1247,79 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhum link de configuração na área de transferência.';
 
   @override
-  String get settingsServiceConfig => 'Service configuration';
+  String get settingsServiceConfig => 'Configuração de serviço';
 
   @override
-  String get providerConfigsTitle => 'Service configurations';
+  String get providerConfigsTitle => 'Configurações de serviço';
 
   @override
   String get providerConfigsIntro =>
-      'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.';
+      'Cada configuração guarda suas próprias chaves, servidores e modelos de reconhecimento e pós-processamento. Toque em uma para usá-la; o teclado também a usa.';
 
   @override
-  String get providerConfigDefaultName => 'My configuration';
+  String get providerConfigDefaultName => 'Minha configuração';
 
   @override
   String providerConfigOptions(String name) {
-    return 'Options for $name';
+    return 'Opções de $name';
   }
 
   @override
-  String get providerConfigRename => 'Rename';
+  String get providerConfigRename => 'Renomear';
 
   @override
-  String get providerConfigRenameTitle => 'Rename configuration';
+  String get providerConfigRenameTitle => 'Renomear configuração';
 
   @override
-  String get providerConfigNameLabel => 'Name';
+  String get providerConfigNameLabel => 'Nome';
 
   @override
-  String get providerConfigDeleteTitle => 'Delete configuration?';
+  String get providerConfigDeleteTitle => 'Apagar configuração?';
 
   @override
   String providerConfigDeleteMessage(String name) {
-    return '“$name” and its keys will be removed from this iPhone.';
+    return '“$name” e suas chaves serão removidas deste iPhone.';
   }
 
   @override
   String get providerConfigInUseNote =>
-      'The configuration in use can’t be deleted. Switch to another one first.';
+      'A configuração em uso não pode ser apagada. Mude para outra primeiro.';
 
   @override
   String providerConfigSwitched(String name) {
-    return 'Now using $name.';
+    return 'Agora usando $name.';
   }
 
   @override
   String providerConfigSwitchFailed(String name) {
-    return 'Couldn’t switch. $name is still in use.';
+    return 'Não foi possível mudar. $name continua em uso.';
   }
 
   @override
-  String get providerConfigSaveFailed => 'Couldn’t save the change.';
+  String get providerConfigSaveFailed => 'Não foi possível salvar a alteração.';
 
   @override
-  String get providerImportAddAndUse => 'Add and use';
+  String get providerImportAddAndUse => 'Adicionar e usar';
 
   @override
-  String get providerImportAddOnly => 'Add only';
+  String get providerImportAddOnly => 'Só adicionar';
 
   @override
-  String get providerImportUpdate => 'Update';
+  String get providerImportUpdate => 'Atualizar';
 
   @override
   String providerImportAddsConfig(String name) {
-    return 'This adds a new configuration, “$name”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.';
+    return 'Será adicionada como nova configuração, “$name”. Suas outras configurações mantêm as chaves. O que o link não define é copiado da configuração em uso.';
   }
 
   @override
   String providerImportUpdatesConfig(String name) {
-    return 'You already have “$name” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.';
+    return 'Você já tem “$name” desta origem. Atualizar substitui os ajustes dela e muda para ela. As outras configurações mantêm as chaves.';
   }
 
   @override
   String providerImportAdded(String name) {
-    return 'Added $name. Switch to it in Service configuration.';
+    return '$name adicionada. Mude para ela em Configuração de serviço.';
   }
 }
 
@@ -2564,4 +2564,80 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get providerPasteNone =>
       'Nenhum link de configuração na área de transferência.';
+
+  @override
+  String get settingsServiceConfig => 'Configuração de serviço';
+
+  @override
+  String get providerConfigsTitle => 'Configurações de serviço';
+
+  @override
+  String get providerConfigsIntro =>
+      'Cada configuração guarda suas próprias chaves, servidores e modelos de reconhecimento e pós-processamento. Toque em uma para usá-la; o teclado também a usa.';
+
+  @override
+  String get providerConfigDefaultName => 'Minha configuração';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Opções de $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Renomear';
+
+  @override
+  String get providerConfigRenameTitle => 'Renomear configuração';
+
+  @override
+  String get providerConfigNameLabel => 'Nome';
+
+  @override
+  String get providerConfigDeleteTitle => 'Apagar configuração?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name” e suas chaves serão removidas deste iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'A configuração em uso não pode ser apagada. Mude para outra primeiro.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return 'Agora usando $name.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Não foi possível mudar. $name continua em uso.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => 'Não foi possível salvar a alteração.';
+
+  @override
+  String get providerImportAddAndUse => 'Adicionar e usar';
+
+  @override
+  String get providerImportAddOnly => 'Só adicionar';
+
+  @override
+  String get providerImportUpdate => 'Atualizar';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'Será adicionada como nova configuração, “$name”. Suas outras configurações mantêm as chaves. O que o link não define é copiado da configuração em uso.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'Você já tem “$name” desta origem. Atualizar substitui os ajustes dela e muda para ela. As outras configurações mantêm as chaves.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '$name adicionada. Mude para ela em Configuração de serviço.';
+  }
 }
