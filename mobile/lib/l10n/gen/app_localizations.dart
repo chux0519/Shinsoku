@@ -758,24 +758,6 @@ abstract class AppLocalizations {
   /// **'Realtime WebSocket URL'**
   String get settingsRealtimeUrl;
 
-  /// Button that saves the provider settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Settings'**
-  String get settingsSave;
-
-  /// Button label while saving.
-  ///
-  /// In en, this message translates to:
-  /// **'Saving'**
-  String get settingsSaving;
-
-  /// Snack bar after saving.
-  ///
-  /// In en, this message translates to:
-  /// **'Provider settings saved'**
-  String get settingsSaved;
-
   /// Snack bar when saving failed. {reason} is a short explanation sentence.
   ///
   /// In en, this message translates to:

@@ -13,7 +13,8 @@ import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
 
-/// The post-processing fields being edited (saved with the rest of Settings).
+/// The post-processing fields being edited (stored with the rest of Settings:
+/// picks right away, typing after it stops; settings-autosave).
 class PolishForm extends ChangeNotifier {
   PolishForm() {
     for (final c in [base, key, model]) {
@@ -27,6 +28,9 @@ class PolishForm extends ChangeNotifier {
   final key = TextEditingController();
   final model = TextEditingController();
 
+  /// A pick (preset, "same key", a model from Browse): Settings stores now.
+  VoidCallback? onPicked;
+
   String get preset => _preset;
   PolishPreset get presetInfo => polishPresetFor(_preset);
 
@@ -35,6 +39,7 @@ class PolishForm extends ChangeNotifier {
   set sameKey(bool value) {
     _sameKey = value;
     notifyListeners();
+    onPicked?.call();
   }
 
   void apply(ProviderSettings s) {
@@ -59,6 +64,13 @@ class PolishForm extends ChangeNotifier {
     key.clear();
     _sameKey = true;
     notifyListeners();
+    onPicked?.call();
+  }
+
+  /// A model chosen in Browse (a pick, not typing).
+  void pickModel(String id) {
+    model.text = id.trim();
+    onPicked?.call();
   }
 
   /// [s] with the edited post-processing fields.
@@ -209,7 +221,7 @@ class _PostProcessingSectionState extends State<PostProcessingSection>
       ),
     );
     if (chosen != null && chosen.trim().isNotEmpty) {
-      form.model.text = chosen.trim();
+      form.pickModel(chosen);
     }
   }
 

@@ -1,8 +1,8 @@
 // Scenes for the tier-A host review (see host_review_test.dart). Each scene
 // builds a real screen with fake data: no network, no plugins.
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shinsoku_mobile/app/shell_scaffold.dart';
@@ -81,18 +81,23 @@ List<DraftEntry> sampleDrafts() => [
 
 /// The real shell with all four pages, [index] selected (and shown in the
 /// second pane on regular widths). [record] / [drafts] replace the defaults.
-Widget _tab(int index, {Widget? record, Widget? drafts, Widget? nearby}) =>
-    ShellScaffold(
-      tabIndex: index,
-      secondaryIndex: index == 0 ? 1 : index,
-      onTabSelected: (_) {},
-      pages: [
-        record ?? _recordView(),
-        drafts ?? _draftsView(sampleDrafts()),
-        nearby ?? const NearbyTab(profiles: _nearbyProfiles),
-        _settingsView(),
-      ],
-    );
+Widget _tab(
+  int index, {
+  Widget? record,
+  Widget? drafts,
+  Widget? nearby,
+  Widget? settings,
+}) => ShellScaffold(
+  tabIndex: index,
+  secondaryIndex: index == 0 ? 1 : index,
+  onTabSelected: (_) {},
+  pages: [
+    record ?? _recordView(),
+    drafts ?? _draftsView(sampleDrafts()),
+    nearby ?? const NearbyTab(profiles: _nearbyProfiles),
+    settings ?? _settingsView(),
+  ],
+);
 
 /// A status built from the scene's localized strings (so pseudo renders show
 /// pseudo text, not English).
@@ -208,7 +213,7 @@ Widget _draftsView(List<DraftEntry> drafts) => DraftsView(
   onCopy: (_) {},
 );
 
-Widget _settingsView() => SettingsView(
+Widget _settingsView({ValueListenable<int>? reveal}) => SettingsView(
   microphoneAllowed: true,
   keyboardExtensionEnabled: false,
   cloudProcessingEnabled: true,
@@ -216,16 +221,15 @@ Widget _settingsView() => SettingsView(
     bailianApiKey: 'example-key-0000',
   ),
   providerSettingsLoading: false,
-  providerSettingsSaving: false,
   onMicrophonePressed: () {},
   onKeyboardChanged: (_) {},
   onCloudProcessingChanged: (_) {},
-  onProviderSettingsSaved: (_) async {},
-  onChineseOutputChanged: (_) async {},
+  onProviderSettingsChanged: (_) async {},
   profiles: defaultVoiceProfiles,
   onProfileAdded: () {},
   onProfileOpened: (_) {},
   onDevicePreview: OnDeviceState.installed,
+  revealPostProcessing: reveal,
 );
 
 Widget _settings() => _tab(3);
@@ -396,6 +400,10 @@ final scenes = <String, SceneBuilder>{
   ),
   // The Shinsoku Pro row heads Settings ('settings' is the owned one).
   'settings-pro-locked': () => _pro(_settings(), owned: false),
+  // settings-autosave: scrolled to the post-processing card; below it the
+  // Profiles section follows directly (no Save Settings button).
+  'settings-autosave': () =>
+      _pro(_tab(3, settings: _settingsView(reveal: ValueNotifier(1)))),
   'profile-editor-locked': () => _pro(
     _sheetOver(_settings(), const ProfileEditorSheet(profile: _dictation)),
     owned: false,

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -363,15 +364,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsRealtimeUrl => '실시간 WebSocket URL';
-
-  @override
-  String get settingsSave => '설정 저장';
-
-  @override
-  String get settingsSaving => '저장 중';
-
-  @override
-  String get settingsSaved => '서비스 설정을 저장함';
 
   @override
   String settingsSaveFailed(String reason) {

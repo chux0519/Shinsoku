@@ -28,12 +28,10 @@ class SettingsView extends StatefulWidget {
     required this.cloudProcessingEnabled,
     required this.providerSettings,
     required this.providerSettingsLoading,
-    required this.providerSettingsSaving,
     required this.onMicrophonePressed,
     required this.onKeyboardChanged,
     required this.onCloudProcessingChanged,
-    required this.onProviderSettingsSaved,
-    required this.onChineseOutputChanged,
+    required this.onProviderSettingsChanged,
     this.profiles = const [],
     this.onProfileAdded,
     this.onProfileOpened,
@@ -54,16 +52,16 @@ class SettingsView extends StatefulWidget {
   final bool cloudProcessingEnabled;
   final ProviderSettings providerSettings;
   final bool providerSettingsLoading;
-  final bool providerSettingsSaving;
   final VoidCallback onMicrophonePressed;
   final ValueChanged<bool> onKeyboardChanged;
   final ValueChanged<bool> onCloudProcessingChanged;
-  final Future<void> Function(ProviderSettings settings)
-  onProviderSettingsSaved;
 
-  /// zh-hant-02: stores the Chinese output choice right away (the row looks
-  /// applied, so it is). Throws when storing fails; the row then reverts.
-  final Future<void> Function(String value) onChineseOutputChanged;
+  /// settings-autosave: stores the settings as edited. Called on every pick
+  /// and, for text fields, [storeDelay] after typing stops (or right away on
+  /// focus loss, leaving Settings, or the app going to the background).
+  /// Throws when storing fails; the form keeps what was typed.
+  final Future<void> Function(ProviderSettings settings)
+  onProviderSettingsChanged;
 
   /// Voice profiles (DESIGN §7: Settings › Profiles).
   final List<VoiceProfile> profiles;
@@ -92,11 +90,15 @@ class SettingsView extends StatefulWidget {
   /// `settings/post-processing`).
   final ValueListenable<int>? revealPostProcessing;
 
+  /// How long after the last keystroke a text field is stored.
+  static const storeDelay = Duration(seconds: 1);
+
   @override
   State<SettingsView> createState() => _SettingsViewState();
 }
 
-class _SettingsViewState extends State<SettingsView> {
+class _SettingsViewState extends State<SettingsView>
+    with WidgetsBindingObserver {
   late String _speechProvider;
 
   /// The cloud provider the segmented control shows (K8: kept while
@@ -121,12 +123,32 @@ class _SettingsViewState extends State<SettingsView> {
   late final TextEditingController _sonioxKeyController;
   late final TextEditingController _sonioxModelController;
 
+  /// The text-field store waiting for typing to stop.
+  Timer? _storeTimer;
+
+  /// The settings last handed to the shell (or applied from it): incoming
+  /// settings with the same values are our own and never re-applied.
+  late ProviderSettings _lastSent;
+
+  /// The form as last stored successfully (or applied); a store is needed
+  /// when the form differs from it.
+  late ProviderSettings _formAtLastStore;
+
+  /// Settings' tab is showing (TickerMode); leaving it flushes.
+  bool _visible = true;
+
+  /// True while [_applySettings] fills the fields (not an edit).
+  bool _applying = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    FocusManager.instance.addListener(_focusChanged);
     _bailianBaseController = TextEditingController();
     _bailianKeyController = TextEditingController();
     _polish.addListener(_refreshPostProcessingModelLabel);
+    _polish.onPicked = _storeNow;
     widget.revealPostProcessing?.addListener(_reveal);
     if ((widget.revealPostProcessing?.value ?? 0) > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
@@ -137,24 +159,63 @@ class _SettingsViewState extends State<SettingsView> {
     _sonioxKeyController = TextEditingController();
     _sonioxModelController = TextEditingController();
     _applySettings(widget.providerSettings);
+    for (final c in _textControllers) {
+      c.addListener(_textChanged);
+    }
+  }
+
+  /// Every text field of the form (each stores after typing stops).
+  List<TextEditingController> get _textControllers => [
+    _bailianBaseController,
+    _bailianKeyController,
+    _bailianAsrModelController,
+    bailianRealtimeUrlController,
+    bailianRealtimeModelController,
+    _sonioxKeyController,
+    _sonioxModelController,
+    _polish.base,
+    _polish.key,
+    _polish.model,
+  ];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final visible = TickerMode.valuesOf(context).enabled;
+    if (_visible && !visible) _flush();
+    _visible = visible;
   }
 
   @override
   void didUpdateWidget(covariant SettingsView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final old = oldWidget.providerSettings;
     final next = widget.providerSettings;
-    if (old == next) return;
-    if (old.sameExceptChineseOutput(next)) {
-      // zh-hant-02: the row stored its choice; keep the unsaved form edits.
-      _chineseOutput = next.chineseOutput;
-    } else {
-      _applySettings(next);
+    if (identical(oldWidget.providerSettings, next)) return;
+    // The form is the source of truth while Settings is open: what we just
+    // stored coming back must not touch the fields (caret, typing).
+    if (next.sameStoredValues(_lastSent)) return;
+    // Someone else changed the settings (launch load, a profile turning
+    // post-processing on): show them.
+    _storeTimer?.cancel();
+    _storeTimer = null;
+    _applySettings(next);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      _flush();
     }
   }
 
   @override
   void dispose() {
+    _flush(showFailure: false);
+    WidgetsBinding.instance.removeObserver(this);
+    FocusManager.instance.removeListener(_focusChanged);
+    _polish.onPicked = null;
     _polish.removeListener(_refreshPostProcessingModelLabel);
     widget.revealPostProcessing?.removeListener(_reveal);
     _scroll.dispose();
@@ -194,6 +255,7 @@ class _SettingsViewState extends State<SettingsView> {
   }
 
   void _applySettings(ProviderSettings settings) {
+    _applying = true;
     _speechProvider = settings.speechProvider;
     _cloudProvider = settings.speechProvider == speechProviderOnDevice
         ? (settings.sonioxApiKey.trim().isNotEmpty
@@ -218,18 +280,62 @@ class _SettingsViewState extends State<SettingsView> {
     bailianRealtimeModelController.text = settings.bailianRealtimeModel;
     _sonioxKeyController.text = settings.sonioxApiKey;
     _sonioxModelController.text = settings.sonioxModel;
+    _applying = false;
+    _lastSent = settings;
+    _formAtLastStore = _formSettings();
   }
 
-  /// zh-hant-02: applied on pick; a failed store reverts the row.
-  Future<void> _pickChineseOutput(String value) async {
-    final previous = _chineseOutput;
-    setState(() => _chineseOutput = value);
+  /// A switch, segment or picker changed: [change] the form, store now.
+  void _pick(VoidCallback change) {
+    setState(change);
+    _storeNow();
+  }
+
+  void _textChanged() {
+    if (_applying) return;
+    // Caret and selection moves notify too: only a changed value stores.
+    if (_formSettings().sameStoredValues(_formAtLastStore)) {
+      _storeTimer?.cancel();
+      _storeTimer = null;
+      return;
+    }
+    _storeTimer?.cancel();
+    _storeTimer = Timer(SettingsView.storeDelay, _storeNow);
+  }
+
+  void _focusChanged() {
+    if (_storeTimer != null) _flush();
+  }
+
+  /// Stores a pending text edit right away (focus loss, leaving Settings,
+  /// background, dispose).
+  void _flush({bool showFailure = true}) {
+    if (_storeTimer == null &&
+        _formSettings().sameStoredValues(_formAtLastStore)) {
+      return;
+    }
+    _storeNow(showFailure: showFailure);
+  }
+
+  void _storeNow({bool showFailure = true}) {
+    _storeTimer?.cancel();
+    _storeTimer = null;
+    final settings = _formSettings();
+    if (settings.sameStoredValues(_formAtLastStore)) return;
+    _lastSent = settings;
+    unawaited(_store(settings, showFailure: showFailure));
+  }
+
+  Future<void> _store(
+    ProviderSettings settings, {
+    required bool showFailure,
+  }) async {
     try {
-      await widget.onChineseOutputChanged(value);
+      await widget.onProviderSettingsChanged(settings);
+      _formAtLastStore = settings;
     } catch (error) {
-      if (!mounted) return;
-      if (_chineseOutput == value) setState(() => _chineseOutput = previous);
-      _showSaveFailed(error);
+      // The fields keep what was typed; the next change or flush retries.
+      if (showFailure && mounted) _showSaveFailed(error);
     }
   }
 
@@ -243,8 +349,9 @@ class _SettingsViewState extends State<SettingsView> {
     );
   }
 
-  Future<void> _save() async {
-    final settings = _polish.applyTo(
+  /// The settings as the form shows them (trimmed like a store).
+  ProviderSettings _formSettings() {
+    return _polish.applyTo(
       ProviderSettings(
         speechProvider: _speechProvider,
         textTransformEnabled: _textTransformEnabled,
@@ -264,21 +371,6 @@ class _SettingsViewState extends State<SettingsView> {
         chineseOutput: _chineseOutput,
       ),
     );
-
-    try {
-      await widget.onProviderSettingsSaved(settings);
-      if (!mounted) {
-        return;
-      }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.settingsSaved)));
-    } catch (error) {
-      if (!mounted) {
-        return;
-      }
-      _showSaveFailed(error);
-    }
   }
 
   @override
@@ -321,7 +413,7 @@ class _SettingsViewState extends State<SettingsView> {
                   SkSegment(value: 'soniox', label: 'Soniox'),
                 ],
                 selected: _cloudProvider,
-                onChanged: (value) => setState(() {
+                onChanged: (value) => _pick(() {
                   _cloudProvider = value;
                   _speechProvider = value;
                 }),
@@ -329,7 +421,7 @@ class _SettingsViewState extends State<SettingsView> {
             ),
             OnDeviceRow(
               selected: _speechProvider == speechProviderOnDevice,
-              onChanged: (on) => setState(
+              onChanged: (on) => _pick(
                 () => _speechProvider = on
                     ? speechProviderOnDevice
                     : _cloudProvider,
@@ -349,15 +441,14 @@ class _SettingsViewState extends State<SettingsView> {
             ),
             ChineseOutputRow(
               value: _chineseOutput,
-              onChanged: _pickChineseOutput,
+              onChanged: (value) => _pick(() => _chineseOutput = value),
             ),
             SkListRow.toggle(
               leading: Icons.translate_rounded,
               title: l.settingsPostProcessingTitle,
               subtitle: l.settingsPostProcessingSubtitle(textModel),
               value: _textTransformEnabled,
-              onChanged: (value) =>
-                  setState(() => _textTransformEnabled = value),
+              onChanged: (value) => _pick(() => _textTransformEnabled = value),
             ),
             SkListRow.toggle(
               leading: Icons.cloud_outlined,
@@ -422,7 +513,7 @@ class _SettingsViewState extends State<SettingsView> {
                           ],
                           selected: _bailianAsrMode,
                           onChanged: (value) =>
-                              setState(() => _bailianAsrMode = value),
+                              _pick(() => _bailianAsrMode = value),
                         ),
                         fieldGap,
                         SkTextArea.field(
@@ -459,15 +550,6 @@ class _SettingsViewState extends State<SettingsView> {
           cache: widget.polishModelCache,
           loadModels: widget.polishModelsLoader,
           flaggedModel: widget.polishFlaggedModel,
-        ),
-        const SizedBox(height: SkSpace.l),
-        SkButton(
-          label: widget.providerSettingsSaving
-              ? l.settingsSaving
-              : l.settingsSave,
-          busy: widget.providerSettingsSaving,
-          expand: true,
-          onPressed: _save,
         ),
         gap,
         SettingsProfilesSection(

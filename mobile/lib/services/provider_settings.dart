@@ -170,11 +170,11 @@ class ProviderSettings {
     'chineseOutput': chineseOutput,
   };
 
-  /// zh-hant-02: whether [other] differs from this at most in
-  /// [chineseOutput] (Settings keeps its unsaved form edits then).
-  bool sameExceptChineseOutput(ProviderSettings other) {
-    final a = storageValues..remove('chineseOutput');
-    final b = other.storageValues..remove('chineseOutput');
+  /// Whether [other] stores the same values (settings-autosave: Settings
+  /// ignores incoming settings equal to what it just stored).
+  bool sameStoredValues(ProviderSettings other) {
+    final a = storageValues;
+    final b = other.storageValues;
     return a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
   }
 
@@ -238,6 +238,18 @@ void flagPolishModelUnavailable(String model) {
         .writeModelUnavailable(model)
         .catchError((Object _) {}),
   );
+}
+
+/// S4: a store was refused because the stored settings could not be read yet
+/// ([reloaded]: a retry read them now; Settings shows them, the change made on
+/// the defaults was dropped).
+class ProviderSettingsNotLoaded implements Exception {
+  const ProviderSettingsNotLoaded({required this.reloaded});
+
+  final bool reloaded;
+
+  @override
+  String toString() => 'ProviderSettingsNotLoaded(reloaded: $reloaded)';
 }
 
 class ProviderSettingsStore {
@@ -328,12 +340,6 @@ class ProviderSettingsStore {
       chineseOutput: await readString('chineseOutput', ''),
     );
   }
-
-  /// zh-hant-02: stores only the Chinese output choice (Settings applies it
-  /// on pick; the other fields keep what was stored, unsaved form edits are
-  /// not written). The keyboard reads it on its next recording.
-  Future<void> saveChineseOutput(String value) =>
-      _storage.write(key: '${_prefix}chineseOutput', value: value);
 
   /// polish-01: the model id the keyboard (or the app) found unavailable
   /// (`provider_settings.polishModelUnavailable`, written by the keyboard

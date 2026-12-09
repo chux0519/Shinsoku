@@ -295,26 +295,28 @@ def globe_rule():
     return problems
 
 
-# Settings rows that apply on pick (they look applied, so they are stored): row widget → nothing. Their onChanged
-# in settings_view.dart must not be a bare setState (that only changes the form until Save; zh-hant-02).
-R14_APPLY_ON_PICK = ['ChineseOutputRow']
+# Settings apply on change (settings-autosave, user 2026-12-09; was zh-hant-02 apply-on-pick rows): in
+# settings_view.dart no control's onChanged is a bare setState (that changes only the form; use _pick), and no Save
+# button comes back.
+R14_NO_SAVE = [r'\bsettingsSave\b', r'onPressed:\s*_save\b', r'\bonProviderSettingsSaved\b']
 # Scene classes that must set a setting through the app's UI at least once: class → helper that does it.
 R14_UI_SCENES = {'ChineseOutputSceneTests': 'pickChineseOutput('}
 
 
-@rule('R14', 'Settings rows that look applied are stored on pick (no bare setState onChanged); scenes set them '
-             'through the UI at least once')
-def settings_apply_on_pick():
+@rule('R14', 'Settings apply on change: no bare setState onChanged, no Save button; scenes set settings through '
+             'the UI at least once')
+def settings_apply_on_change():
     problems = []
     f = ROOT / 'mobile/lib/features/settings/settings_view.dart'
     s = f.read_text()
-    for row in R14_APPLY_ON_PICK:
-        m = re.search(row + r'\((.*?)\n\s*\),', s, re.S)
-        if not m:
-            problems.append(f'{f.relative_to(ROOT)}: {row}( not found')
-            continue
-        if re.search(r'onChanged:\s*\([^)]*\)\s*=>\s*setState\(', m.group(1)):
-            problems.append(f'{f.relative_to(ROOT)}: {row} onChanged only sets form state (store it on pick)')
+    for n, line in enumerate(s.splitlines(), 1):
+        if re.search(r'onChanged:\s*\([^)]*\)\s*=>\s*setState\(', line) or \
+                (re.search(r'onChanged:\s*\([^)]*\)\s*=>\s*$', line) and n < len(s.splitlines())
+                 and s.splitlines()[n].strip().startswith('setState(')):
+            problems.append(f'{f.relative_to(ROOT)}:{n}: onChanged only sets form state (store it: _pick)')
+        for bad in R14_NO_SAVE:
+            if re.search(bad, line):
+                problems.append(f'{f.relative_to(ROOT)}:{n}: {bad} (no Save button; settings apply on change)')
     scenes = ROOT / 'mobile/ios/KeyboardSceneTests/KeyboardSceneTests.swift'
     text = scenes.read_text()
     for cls, helper in R14_UI_SCENES.items():
