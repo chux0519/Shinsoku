@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:intl/intl.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
+import 'package:shinsoku_mobile/features/settings/provider_configs_page.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
 
@@ -151,6 +152,14 @@ class DraftRow extends StatelessWidget {
                       '$time · ${draft.profileName}',
                       style: SkType.caption.copyWith(color: c.textTertiary),
                     ),
+                    if (draftSourceLine(context.l10n, draft) case final src?)
+                      Text(
+                        src,
+                        key: const ValueKey('draft-source'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: SkType.caption.copyWith(color: c.textTertiary),
+                      ),
                   ],
                 ),
               ),
@@ -166,4 +175,15 @@ class DraftRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// provider-configs-01: "configuration · recognition provider" for a
+/// draft that recorded them; null for older, typed or recovered drafts.
+String? draftSourceLine(AppLocalizations l, DraftEntry draft) {
+  final parts = [
+    draft.configName,
+    if (draft.recognitionProvider.isNotEmpty)
+      recognitionProviderLabel(l, draft.recognitionProvider),
+  ].where((p) => p.isNotEmpty).toList();
+  return parts.isEmpty ? null : parts.join(' · ');
 }

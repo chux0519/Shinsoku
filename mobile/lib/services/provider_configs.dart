@@ -329,6 +329,10 @@ class ProviderConfigs extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Host renders: show [list] without a keychain.
+  @visibleForTesting
+  void preview(ProviderConfigList list) => _set(list);
+
   /// C3/C4: called once the stored provider settings were read ([live]).
   /// No list → "My configuration" from the live values; a list → C1 repair.
   /// Unreadable → stays unloaded (retried with the settings). Never throws.

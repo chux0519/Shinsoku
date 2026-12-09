@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shinsoku_mobile/features/drafts/drafts_view.dart';
 import 'package:shinsoku_mobile/services/drafts.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
@@ -123,6 +124,12 @@ class _DraftEditorPageState extends State<DraftEditorPage> {
                     context.l10n.draftEditorCaptured(time, draft.profileName),
                     style: SkType.caption.copyWith(color: c.textTertiary),
                   ),
+                  if (draftSourceLine(context.l10n, draft) case final src?)
+                    Text(
+                      src,
+                      key: const ValueKey('draft-editor-source'),
+                      style: SkType.caption.copyWith(color: c.textTertiary),
+                    ),
                   const SizedBox(height: SkSpace.m),
                   Expanded(
                     child: SkTranscriptArea(

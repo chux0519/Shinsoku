@@ -1151,16 +1151,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerImportKeyReplaced => 'API 키: 교체됨';
 
   @override
-  String get providerImportOthersKept =>
-      '다른 설정은 그대로예요. 가져오기를 탭하기 전에는 아무것도 바뀌지 않아요.';
-
-  @override
-  String get providerImportAction => '가져오기';
-
-  @override
-  String get providerImportDone => '서비스 설정을 가져왔어요.';
-
-  @override
   String get providerImportFailed => '가져오지 못했어요. 설정은 바뀌지 않았어요.';
 
   @override
@@ -1191,4 +1181,80 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get providerPasteNone => '클립보드에 설정 링크가 없어요.';
+
+  @override
+  String get settingsServiceConfig => 'Service configuration';
+
+  @override
+  String get providerConfigsTitle => 'Service configurations';
+
+  @override
+  String get providerConfigsIntro =>
+      'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.';
+
+  @override
+  String get providerConfigDefaultName => 'My configuration';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Rename';
+
+  @override
+  String get providerConfigRenameTitle => 'Rename configuration';
+
+  @override
+  String get providerConfigNameLabel => 'Name';
+
+  @override
+  String get providerConfigDeleteTitle => 'Delete configuration?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name” and its keys will be removed from this iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'The configuration in use can’t be deleted. Switch to another one first.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return 'Now using $name.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Couldn’t switch. $name is still in use.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => 'Couldn’t save the change.';
+
+  @override
+  String get providerImportAddAndUse => 'Add and use';
+
+  @override
+  String get providerImportAddOnly => 'Add only';
+
+  @override
+  String get providerImportUpdate => 'Update';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'This adds a new configuration, “$name”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'You already have “$name” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return 'Added $name. Switch to it in Service configuration.';
+  }
 }

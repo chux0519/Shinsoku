@@ -1535,18 +1535,6 @@
   "@providerImportKeyReplaced": {
     "description": "Setup link sheet row: the link replaces the API key above it (the key itself is never shown)."
   },
-  "providerImportOthersKept": "Everything else stays as it is. Nothing changes until you tap Import.",
-  "@providerImportOthersKept": {
-    "description": "Setup link sheet: note under the list of changes."
-  },
-  "providerImportAction": "Import",
-  "@providerImportAction": {
-    "description": "Setup link sheet: the button that applies the link's settings."
-  },
-  "providerImportDone": "Provider settings imported.",
-  "@providerImportDone": {
-    "description": "Snackbar after a setup link was imported."
-  },
   "providerImportFailed": "Couldn't import. Your settings are unchanged.",
   "@providerImportFailed": {
     "description": "Snackbar when storing an imported setup link failed; the old settings are kept."
@@ -1586,5 +1574,127 @@
   "providerPasteNone": "No setup link on the clipboard.",
   "@providerPasteNone": {
     "description": "Snackbar after tapping Paste setup link when the clipboard holds no setup link; nothing was changed."
+  },
+  "settingsServiceConfig": "Service configuration",
+  "@settingsServiceConfig": {
+    "description": "Settings › Recognition, first row: opens the list of service configurations (sets of keys, servers and models for recognition and post-processing); its value is the name of the one in use (provider-configs-01)."
+  },
+  "providerConfigsTitle": "Service configurations",
+  "@providerConfigsTitle": {
+    "description": "Title of the page listing the service configurations."
+  },
+  "providerConfigsIntro": "Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.",
+  "@providerConfigsIntro": {
+    "description": "Service configurations page: intro above the list."
+  },
+  "providerConfigDefaultName": "My configuration",
+  "@providerConfigDefaultName": {
+    "description": "Name of the configuration made from the settings a person had before configurations existed (until renamed)."
+  },
+  "providerConfigOptions": "Options for {name}",
+  "@providerConfigOptions": {
+    "description": "Service configurations page: tooltip / VoiceOver label of the button that opens Rename and Delete for one configuration.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
+  },
+  "providerConfigRename": "Rename",
+  "@providerConfigRename": {
+    "description": "Service configurations page: action that renames a configuration."
+  },
+  "providerConfigRenameTitle": "Rename configuration",
+  "@providerConfigRenameTitle": {
+    "description": "Title of the sheet that renames a service configuration."
+  },
+  "providerConfigNameLabel": "Name",
+  "@providerConfigNameLabel": {
+    "description": "Rename sheet: label of the name field."
+  },
+  "providerConfigDeleteTitle": "Delete configuration?",
+  "@providerConfigDeleteTitle": {
+    "description": "Title of the confirmation before deleting a service configuration."
+  },
+  "providerConfigDeleteMessage": "“{name}” and its keys will be removed from this iPhone.",
+  "@providerConfigDeleteMessage": {
+    "description": "Confirmation message before deleting a service configuration.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
+  },
+  "providerConfigInUseNote": "The configuration in use can’t be deleted. Switch to another one first.",
+  "@providerConfigInUseNote": {
+    "description": "Options sheet of the configuration in use: why Delete is not offered."
+  },
+  "providerConfigSwitched": "Now using {name}.",
+  "@providerConfigSwitched": {
+    "description": "Snackbar after switching to (or importing and using) a service configuration.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
+  },
+  "providerConfigSwitchFailed": "Couldn’t switch. {name} is still in use.",
+  "@providerConfigSwitchFailed": {
+    "description": "Snackbar when storing the chosen configuration failed; the previous one stays in use.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
+  },
+  "providerConfigSaveFailed": "Couldn’t save the change.",
+  "@providerConfigSaveFailed": {
+    "description": "Snackbar when renaming or deleting a configuration could not be stored."
+  },
+  "providerImportAddAndUse": "Add and use",
+  "@providerImportAddAndUse": {
+    "description": "Setup link sheet: primary button; adds a new configuration from the link and switches to it."
+  },
+  "providerImportAddOnly": "Add only",
+  "@providerImportAddOnly": {
+    "description": "Setup link sheet: secondary button; adds the configuration without switching to it."
+  },
+  "providerImportUpdate": "Update",
+  "@providerImportUpdate": {
+    "description": "Setup link sheet: primary button when a configuration from the same source exists; replaces its settings and switches to it."
+  },
+  "providerImportAddsConfig": "This adds a new configuration, “{name}”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.",
+  "@providerImportAddsConfig": {
+    "description": "Setup link sheet: note under the list of changes (new configuration).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
+  },
+  "providerImportUpdatesConfig": "You already have “{name}” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.",
+  "@providerImportUpdatesConfig": {
+    "description": "Setup link sheet: note when a configuration from the same link source exists.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
+  },
+  "providerImportAdded": "Added {name}. Switch to it in Service configuration.",
+  "@providerImportAdded": {
+    "description": "Snackbar after Add only.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Example relay"
+      }
+    }
   }
 }

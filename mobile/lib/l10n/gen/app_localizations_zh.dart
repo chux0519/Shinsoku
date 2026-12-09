@@ -1130,15 +1130,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerImportKeyReplaced => 'API 密钥：已替换';
 
   @override
-  String get providerImportOthersKept => '其他设置保持不变。轻点“导入”之前不会有任何更改。';
-
-  @override
-  String get providerImportAction => '导入';
-
-  @override
-  String get providerImportDone => '已导入服务设置。';
-
-  @override
   String get providerImportFailed => '无法导入，设置未更改。';
 
   @override
@@ -1167,6 +1158,82 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get providerPasteNone => '剪贴板里没有设置链接。';
+
+  @override
+  String get settingsServiceConfig => 'Service configuration';
+
+  @override
+  String get providerConfigsTitle => 'Service configurations';
+
+  @override
+  String get providerConfigsIntro =>
+      'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.';
+
+  @override
+  String get providerConfigDefaultName => 'My configuration';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Rename';
+
+  @override
+  String get providerConfigRenameTitle => 'Rename configuration';
+
+  @override
+  String get providerConfigNameLabel => 'Name';
+
+  @override
+  String get providerConfigDeleteTitle => 'Delete configuration?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name” and its keys will be removed from this iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'The configuration in use can’t be deleted. Switch to another one first.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return 'Now using $name.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Couldn’t switch. $name is still in use.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => 'Couldn’t save the change.';
+
+  @override
+  String get providerImportAddAndUse => 'Add and use';
+
+  @override
+  String get providerImportAddOnly => 'Add only';
+
+  @override
+  String get providerImportUpdate => 'Update';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'This adds a new configuration, “$name”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'You already have “$name” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return 'Added $name. Switch to it in Service configuration.';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2293,15 +2360,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get providerImportKeyReplaced => 'API 密钥：已替换';
-
-  @override
-  String get providerImportOthersKept => '其他设置保持不变。轻点“导入”之前不会有任何更改。';
-
-  @override
-  String get providerImportAction => '导入';
-
-  @override
-  String get providerImportDone => '已导入服务设置。';
 
   @override
   String get providerImportFailed => '无法导入，设置未更改。';
@@ -3459,15 +3517,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get providerImportKeyReplaced => 'API 金鑰：已取代';
-
-  @override
-  String get providerImportOthersKept => '其他設定維持不變。點一下「匯入」之前不會有任何變更。';
-
-  @override
-  String get providerImportAction => '匯入';
-
-  @override
-  String get providerImportDone => '已匯入服務設定。';
 
   @override
   String get providerImportFailed => '無法匯入，設定未變更。';

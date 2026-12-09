@@ -1203,16 +1203,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get providerImportKeyReplaced => 'API key: replaced';
 
   @override
-  String get providerImportOthersKept =>
-      'Everything else stays as it is. Nothing changes until you tap Import.';
-
-  @override
-  String get providerImportAction => 'Import';
-
-  @override
-  String get providerImportDone => 'Provider settings imported.';
-
-  @override
   String get providerImportFailed =>
       'Couldn\'t import. Your settings are unchanged.';
 
@@ -1247,6 +1237,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerPasteNone => 'No setup link on the clipboard.';
+
+  @override
+  String get settingsServiceConfig => 'Service configuration';
+
+  @override
+  String get providerConfigsTitle => 'Service configurations';
+
+  @override
+  String get providerConfigsIntro =>
+      'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.';
+
+  @override
+  String get providerConfigDefaultName => 'My configuration';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Rename';
+
+  @override
+  String get providerConfigRenameTitle => 'Rename configuration';
+
+  @override
+  String get providerConfigNameLabel => 'Name';
+
+  @override
+  String get providerConfigDeleteTitle => 'Delete configuration?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name” and its keys will be removed from this iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'The configuration in use can’t be deleted. Switch to another one first.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return 'Now using $name.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Couldn’t switch. $name is still in use.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => 'Couldn’t save the change.';
+
+  @override
+  String get providerImportAddAndUse => 'Add and use';
+
+  @override
+  String get providerImportAddOnly => 'Add only';
+
+  @override
+  String get providerImportUpdate => 'Update';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'This adds a new configuration, “$name”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'You already have “$name” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return 'Added $name. Switch to it in Service configuration.';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -2486,16 +2552,6 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get providerImportKeyReplaced => '[ÀPÎ kéý: réplàçéđ lörém]';
-
-  @override
-  String get providerImportOthersKept =>
-      '[Évérýţhîñĝ élšé šţàýš àš îţ îš. Ñöţhîñĝ çhàñĝéš üñţîl ýöü ţàp Împörţ. lörém îpšüm đölör šîţ àméţ]';
-
-  @override
-  String get providerImportAction => '[Împörţ lö]';
-
-  @override
-  String get providerImportDone => '[Prövîđér šéţţîñĝš împörţéđ. lörém îpšü]';
 
   @override
   String get providerImportFailed =>

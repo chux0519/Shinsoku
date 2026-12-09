@@ -184,11 +184,11 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
   }
 
   /// provider-import-01 scene hook: `-ShinsokuSceneProviderSettings snapshot|restore|clear`. `snapshot` copies every
-  /// `provider_settings.*` item of the shared keychain group (keys included, never logged) to
-  /// `scene.snapshot.provider_settings.*` plus a marker; `restore` deletes every `provider_settings.*` item, puts the
+  /// `provider_settings.*` and `provider_configs*` item of the shared keychain group (keys included, never logged) to
+  /// `scene.snapshot.<account>` plus a marker; `restore` deletes every such item, puts the
   /// copies back with their attributes and removes the copies and the marker. A scene that changes provider
   /// settings through the UI (ProviderLinkSceneTests) leaves the dev app exactly as it found it. `clear` deletes
-  /// every `provider_settings.*` item and every `scene.snapshot.*` copy and the marker: the dev app's no-key state
+  /// every such item and every `scene.snapshot.*` copy and the marker: the dev app's no-key state
   /// (keychain items survive an uninstall; the simulator's keychain is shared with other projects). Runs before the
   /// Flutter engine reads the settings.
   private static func applySceneProviderSettings(_ action: String?) {
@@ -198,7 +198,8 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       return
     }
     let service = "flutter_secure_storage_service"
-    let prefix = "provider_settings."
+    // provider-configs-01: the configuration list (`provider_configs`, `provider_configs.active`) is part of the state.
+    let prefixes = ["provider_settings.", "provider_configs"]
     let copyPrefix = "scene.snapshot."
     let marker = "scene.snapshot.taken"
     func base(_ account: String) -> [CFString: Any] {
@@ -222,6 +223,10 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       }
       return out
     }
+    /// Every item a scene may change: provider settings and the configuration list.
+    func managedItems() -> [String: (Data, Any?)] {
+      prefixes.reduce(into: [:]) { out, start in out.merge(items(startingWith: start)) { a, _ in a } }
+    }
     func put(_ account: String, _ data: Data, _ accessible: Any?) -> OSStatus {
       SecItemDelete(base(account) as CFDictionary)
       var add = base(account)
@@ -233,7 +238,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     if action == "clear" {
       var deleted = 0
       var failed = 0
-      for account in Array(items(startingWith: prefix).keys) + Array(items(startingWith: copyPrefix).keys) {
+      for account in Array(managedItems().keys) + Array(items(startingWith: copyPrefix).keys) {
         if SecItemDelete(base(account) as CFDictionary) == errSecSuccess { deleted += 1 } else { failed += 1 }
       }
       log.notice("scene provider settings clear: deleted=\(deleted) failed=\(failed)")
@@ -242,7 +247,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     if action == "snapshot" {
       for account in items(startingWith: copyPrefix).keys { SecItemDelete(base(account) as CFDictionary) }
       var failed = 0
-      let current = items(startingWith: prefix)
+      let current = managedItems()
       for (account, (data, accessible)) in current where put(copyPrefix + account, data, accessible) != errSecSuccess {
         failed += 1
       }
@@ -254,7 +259,7 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
       log.error("scene provider settings restore: no snapshot, nothing changed")
       return
     }
-    for account in items(startingWith: prefix).keys { SecItemDelete(base(account) as CFDictionary) }
+    for account in managedItems().keys { SecItemDelete(base(account) as CFDictionary) }
     var restored = 0
     var failed = 0
     for (account, (data, accessible)) in items(startingWith: copyPrefix) where account != marker {

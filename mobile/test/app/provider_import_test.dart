@@ -191,14 +191,17 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('Import stores exactly the named fields; Settings shows the '
+  testWidgets('Add and use stores exactly the named fields; Settings shows the '
       'host with Reset', (tester) async {
     await pumpShell(tester);
     final before = Map<String, String>.of(keychain);
     await openUrl(tester, _full);
     await tester.tap(find.byKey(const ValueKey('import-confirm')));
     await tester.pumpAndSettle();
-    expect(find.text(en.providerImportDone), findsOneWidget);
+    expect(
+      find.text(en.providerConfigSwitched('Example relay')),
+      findsOneWidget,
+    );
 
     final changed = {
       for (final e in keychain.entries)
@@ -221,6 +224,9 @@ void main() {
     expect(stored('sonioxModel'), ProviderSettings.defaults().sonioxModel);
     final defaults = ProviderSettings.defaults().storageValues;
     for (final key in changed) {
+      // provider-configs-01: the new configuration (checked in
+      // provider_configs_test.dart).
+      if (!ProviderSettingsStore.isProviderKey(key)) continue;
       final name = key.substring(ProviderSettingsStore.keyFor('').length);
       if ({
         'speechProvider',
@@ -383,7 +389,10 @@ void main() {
       expect(keychain, before);
       await tester.tap(find.byKey(const ValueKey('import-confirm')));
       await tester.pumpAndSettle();
-      expect(find.text(en.providerImportDone), findsOneWidget);
+      expect(
+        find.text(en.providerConfigSwitched('Example relay')),
+        findsOneWidget,
+      );
       expect(stored('sonioxApiKey'), _key);
       expect(stored('sonioxRealtimeUrl'), _relaySoniox);
 

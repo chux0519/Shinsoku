@@ -7,6 +7,7 @@ import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/features/settings/keyboard_setup_view.dart';
 import 'package:shinsoku_mobile/features/settings/on_device_row.dart';
 import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
+import 'package:shinsoku_mobile/features/settings/provider_configs_page.dart';
 import 'package:shinsoku_mobile/features/settings/record_in_keyboard_row.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/l10n/failure_text.dart';
@@ -15,6 +16,7 @@ import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/polish_models.dart';
 import 'package:shinsoku_mobile/services/pro_entitlement.dart';
+import 'package:shinsoku_mobile/services/provider_configs.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
@@ -46,6 +48,8 @@ class SettingsView extends StatefulWidget {
     this.revealPostProcessing,
     this.revealRecognition,
     this.onPasteSetupLink,
+    this.providerConfigs,
+    this.onSwitchProviderConfig,
     this.initialScrollOffset = 0,
     super.key,
   });
@@ -100,6 +104,13 @@ class SettingsView extends StatefulWidget {
   /// provider-import-01 r2: "Paste setup link" (reads the clipboard only on
   /// the tap). Null hides the row.
   final Future<void> Function()? onPasteSetupLink;
+
+  /// provider-configs-01: the service configurations (first row of
+  /// Recognition). Null hides the row.
+  final ProviderConfigs? providerConfigs;
+
+  /// Switches to a configuration (the shell stores, publishes and says so).
+  final Future<void> Function(String id)? onSwitchProviderConfig;
 
   /// Where the page starts scrolled to (host review scenes).
   @visibleForTesting
@@ -426,6 +437,11 @@ class _SettingsViewState extends State<SettingsView>
         SkSection(
           label: l.settingsSectionRecognition,
           children: [
+            if (widget.providerConfigs case final configs?)
+              _ServiceConfigRow(
+                configs: configs,
+                onSwitch: widget.onSwitchProviderConfig ?? (_) async {},
+              ),
             SkListRow.toggle(
               leading: Icons.mic_none_rounded,
               title: l.settingsMicrophoneTitle,
@@ -883,6 +899,47 @@ class SettingsKeyboardSection extends StatelessWidget {
         ),
         RecordInKeyboardRow(initialValue: recordInKeyboardPreview),
       ],
+    );
+  }
+}
+
+/// provider-configs-01: Settings › Recognition, first row: the configuration
+/// in use; opens the list.
+class _ServiceConfigRow extends StatelessWidget {
+  const _ServiceConfigRow({required this.configs, required this.onSwitch});
+
+  final ProviderConfigs configs;
+  final Future<void> Function(String id) onSwitch;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ListenableBuilder(
+      listenable: configs,
+      builder: (context, _) {
+        final list = configs.list;
+        // Scenes find the row here (M17).
+        return Semantics(
+          identifier: 'settings.configs',
+          child: SkListRow(
+            key: const ValueKey('settings-configs'),
+            leading: Icons.layers_outlined,
+            title: l.settingsServiceConfig,
+            value: list == null ? null : providerConfigName(l, list.active),
+            chevron: true,
+            onTap: list == null
+                ? null
+                : () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (context) => ProviderConfigsPage(
+                        configs: configs,
+                        onSwitch: onSwitch,
+                      ),
+                    ),
+                  ),
+          ),
+        );
+      },
     );
   }
 }

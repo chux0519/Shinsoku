@@ -1217,16 +1217,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get providerImportKeyReplaced => 'Chiave API: sostituita';
 
   @override
-  String get providerImportOthersKept =>
-      'Il resto non cambia. Nulla viene modificato finché non tocchi Importa.';
-
-  @override
-  String get providerImportAction => 'Importa';
-
-  @override
-  String get providerImportDone => 'Impostazioni dei servizi importate.';
-
-  @override
   String get providerImportFailed =>
       'Importazione non riuscita. Le tue impostazioni non sono cambiate.';
 
@@ -1262,4 +1252,80 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get providerPasteNone =>
       'Nessun link di configurazione negli appunti.';
+
+  @override
+  String get settingsServiceConfig => 'Service configuration';
+
+  @override
+  String get providerConfigsTitle => 'Service configurations';
+
+  @override
+  String get providerConfigsIntro =>
+      'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.';
+
+  @override
+  String get providerConfigDefaultName => 'My configuration';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Rename';
+
+  @override
+  String get providerConfigRenameTitle => 'Rename configuration';
+
+  @override
+  String get providerConfigNameLabel => 'Name';
+
+  @override
+  String get providerConfigDeleteTitle => 'Delete configuration?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name” and its keys will be removed from this iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'The configuration in use can’t be deleted. Switch to another one first.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return 'Now using $name.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Couldn’t switch. $name is still in use.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => 'Couldn’t save the change.';
+
+  @override
+  String get providerImportAddAndUse => 'Add and use';
+
+  @override
+  String get providerImportAddOnly => 'Add only';
+
+  @override
+  String get providerImportUpdate => 'Update';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'This adds a new configuration, “$name”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'You already have “$name” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return 'Added $name. Switch to it in Service configuration.';
+  }
 }

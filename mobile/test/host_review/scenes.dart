@@ -21,8 +21,10 @@ import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/features/settings/chinese_output_row.dart';
 import 'package:shinsoku_mobile/features/settings/profile_chooser_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
+import 'package:shinsoku_mobile/features/settings/provider_configs_page.dart';
 import 'package:shinsoku_mobile/features/settings/provider_import_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
+import 'package:shinsoku_mobile/services/provider_configs.dart';
 import 'package:shinsoku_mobile/services/provider_link.dart';
 import 'package:shinsoku_mobile/nearby/nearby_microphone_view.dart';
 import 'package:shinsoku_mobile/nearby/nearby_models.dart';
@@ -62,11 +64,15 @@ List<DraftEntry> sampleDrafts() => [
     text: sampleTranscript,
     profileName: 'Bailian',
     createdAt: _now.subtract(const Duration(minutes: 3)),
+    configName: 'Shinsoku test service',
+    recognitionProvider: 'soniox',
   ),
   DraftEntry(
     text: 'Pick up the parcel at the front desk after six.',
     profileName: 'Soniox',
     createdAt: _now.subtract(const Duration(hours: 2)),
+    configName: 'My configuration',
+    recognitionProvider: 'bailian',
   ),
   DraftEntry(
     text:
@@ -239,7 +245,46 @@ Widget _settingsView({
   onDevicePreview: OnDeviceState.installed,
   revealPostProcessing: reveal,
   onPasteSetupLink: () async {},
+  providerConfigs: _sampleConfigs(),
+  onSwitchProviderConfig: (_) async {},
 );
+
+class _PreviewLive implements LiveProviderSettings {
+  @override
+  ProviderSettings stored = ProviderSettings.defaults();
+
+  @override
+  Future<void> save(ProviderSettings settings) async {}
+}
+
+/// provider-configs-01: the migrated entry (no name: "My configuration" in
+/// the scene's language) and two from setup links, the first in use.
+ProviderConfigs _sampleConfigs({String active = 'relay'}) {
+  final values = configValuesOf(ProviderSettings.defaults());
+  return ProviderConfigs(live: _PreviewLive())..preview(
+    ProviderConfigList(
+      activeId: active,
+      entries: [
+        ProviderConfig(id: 'mine', name: '', values: values),
+        ProviderConfig(
+          id: 'relay',
+          name: 'Shinsoku test service',
+          fromLink: true,
+          linkLabel: 'Shinsoku test service',
+          linkHost: 'example-relay.net',
+          values: {...values, 'speechProvider': 'soniox'},
+        ),
+        ProviderConfig(
+          id: 'team',
+          name: 'Team Bailian',
+          fromLink: true,
+          linkHost: 'example-team.net',
+          values: values,
+        ),
+      ],
+    ),
+  );
+}
 
 Widget _settings() => _tab(3);
 
@@ -436,6 +481,7 @@ final scenes = <String, SceneBuilder>{
       ProviderImportSheet(
         link: _importLinkFull,
         current: ProviderSettings.defaults(),
+        newName: _importLinkFull.label,
       ),
     ),
   ),
@@ -451,6 +497,7 @@ final scenes = <String, SceneBuilder>{
           ),
         ),
         current: ProviderSettings.defaults(),
+        newName: 'example-relay.net',
       ),
     ),
   ),
@@ -468,6 +515,21 @@ final scenes = <String, SceneBuilder>{
       ),
     ),
   ),
+  // provider-configs-01: the same source again offers Update; the
+  // configurations page (in use: a linked one).
+  'provider-import-update': () => _pro(
+    _sheetOver(
+      _settings(),
+      ProviderImportSheet(
+        link: _importLinkFull,
+        current: ProviderSettings.defaults(),
+        newName: _importLinkFull.label,
+        existingName: _importLinkFull.label,
+      ),
+    ),
+  ),
+  'provider-configs': () =>
+      ProviderConfigsPage(configs: _sampleConfigs(), onSwitch: (_) async {}),
   // provider-import-01 r2: Settings › Recognition with "Paste setup link".
   'settings-paste': () =>
       _pro(_tab(3, settings: _settingsView(scrollOffset: 120))),
@@ -618,6 +680,7 @@ const largeTextScenes = {
   'settings',
   'settings-ondevice',
   'chinese-output',
+  'provider-configs',
   ..._recoveredScenes,
   ..._polishScenes,
 };
