@@ -59,6 +59,7 @@
 		8A6D124401B1C0D000000001 /* ProfileGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D123101B1C0D000000001 /* ProfileGroup.swift */; };
 		8A6D125001B1C0D000000001 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D125101B1C0D000000001 /* ProStore.swift */; };
 		8A6D125401B1C0D000000001 /* ProSceneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D125501B1C0D000000001 /* ProSceneTests.swift */; };
+		8A6D125601B1C0D000000001 /* ProviderLinkSceneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6D125701B1C0D000000001 /* ProviderLinkSceneTests.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
@@ -162,6 +163,7 @@
 		8A6D125101B1C0D000000001 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		8A6D125301B1C0D000000001 /* Shinsoku.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Shinsoku.storekit; sourceTree = "<group>"; };
 		8A6D125501B1C0D000000001 /* ProSceneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSceneTests.swift; sourceTree = "<group>"; };
+		8A6D125701B1C0D000000001 /* ProviderLinkSceneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderLinkSceneTests.swift; sourceTree = "<group>"; };
 		8A6D127301B1C0D000000001 /* KeyboardDictationBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDictationBackend.swift; sourceTree = "<group>"; };
 		8A6D127501B1C0D000000001 /* KeyboardProviderConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardProviderConfig.swift; sourceTree = "<group>"; };
 		8A6D127701B1C0D000000001 /* ProviderWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderWire.swift; sourceTree = "<group>"; };
@@ -307,6 +309,7 @@
 				8A6D123B01B1C0D000000001 /* LiveSceneTests.swift */,
 				8A6D125B01B1C0D000000001 /* StoreSceneTests.swift */,
 				8A6D125501B1C0D000000001 /* ProSceneTests.swift */,
+				8A6D125701B1C0D000000001 /* ProviderLinkSceneTests.swift */,
 			);
 			path = KeyboardSceneTests;
 			sourceTree = "<group>";
@@ -724,6 +727,7 @@
 				8A6D123A01B1C0D000000001 /* LiveSceneTests.swift in Sources */,
 				8A6D125A01B1C0D000000001 /* StoreSceneTests.swift in Sources */,
 				8A6D125401B1C0D000000001 /* ProSceneTests.swift in Sources */,
+				8A6D125601B1C0D000000001 /* ProviderLinkSceneTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

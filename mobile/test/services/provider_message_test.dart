@@ -54,7 +54,11 @@ void main() {
         'Slow down please',
       );
       expect(readableProviderMessage(500, '{"message":"Boom"}'), isNull);
-      expect(readableProviderMessage(401, '{"message":"Bad key"}'), isNull);
+      expect(
+        readableProviderMessage(401, '{"message":"Unknown token"}'),
+        'Unknown token',
+      );
+      expect(readableProviderMessage(400, '{"message":"Bad request"}'), isNull);
       expect(
         readableProviderMessage(429, '<html><body>429</body></html>'),
         isNull,
@@ -92,6 +96,18 @@ void main() {
       expect(describeFailure(en, bare), en.failureQuota);
       final key = parsePolishError(403, null, 'qwen-flash');
       expect(describeFailure(en, key), en.failureKeyInvalid);
+      // 401: a relay's readable token message is shown; bare → key line.
+      final token = parsePolishError(401, {
+        'error': {'message': 'Unknown or disabled token.'},
+      }, 'qwen-flash');
+      expect(
+        describeFailure(en, token),
+        en.failureProviderMessage('Unknown or disabled token.'),
+      );
+      expect(
+        describeFailure(en, parsePolishError(401, null, 'qwen-flash')),
+        en.failureKeyInvalid,
+      );
     });
 
     test('Soniox error frame with code 429 shows its message', () async {
@@ -129,6 +145,8 @@ void main() {
     setUp(() async {
       server = await _server({
         429: '{"error":{"message":"Daily limit reached."}}',
+        401: '{"error":{"message":"Unknown or disabled token."}}',
+        403: '',
         500: '{"error":{"message":"Internal"}}',
       });
     });
@@ -156,6 +174,23 @@ void main() {
             'Daily limit reached.',
           ),
         ),
+      );
+    });
+
+    test('401 with a message → shown; 403 without a body → generic', () async {
+      await expectLater(
+        connectWebSocket(url('/refuse/401')),
+        throwsA(
+          isA<ProviderMessageFailure>().having(
+            (e) => e.message,
+            'message',
+            'Unknown or disabled token.',
+          ),
+        ),
+      );
+      await expectLater(
+        connectWebSocket(url('/refuse/403')),
+        throwsA(isA<WebSocketException>()),
       );
     });
 

@@ -408,7 +408,7 @@ class SonioxLiveSession extends _SocketLiveSession {
     if (errorMessage is String && errorMessage.isNotEmpty) {
       final code = message['error_code'];
       final status = code is int ? code : int.tryParse('$code') ?? 0;
-      // scope 3: a readable 402/403/429 (quota, a relay's limit) is shown.
+      // scope 3: a readable 401/402/403/429 (quota, a relay's limit) is shown.
       fail(
         providerMessageStatuses.contains(status) &&
                 plainProviderMessage(errorMessage).isNotEmpty

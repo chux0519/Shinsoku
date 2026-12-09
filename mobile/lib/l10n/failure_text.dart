@@ -14,7 +14,7 @@ import 'l10n.dart';
 /// detail goes to the log only. Provider messages are English and not ours,
 /// so they are classified here and never shown.
 ///
-/// provider-import-01 scope 3: a readable 402/403/429 message from the
+/// provider-import-01 scope 3: a readable 401/402/403/429 message from the
 /// server is the exception — shown as plain text, one line, truncated
 /// ([ProviderMessageFailure], or a [PolishFailure] with such a status).
 String describeFailure(AppLocalizations l, Object error) {

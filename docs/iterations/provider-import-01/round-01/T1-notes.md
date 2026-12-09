@@ -62,3 +62,18 @@ coordinator's scope add (default Soniox model `stt-rt-v6`).
 - The keyboard (Swift) does not show the readable 402/403/429 messages yet (it uses its own failure lines); follow-up
   if wanted.
 - DESIGN.md bullet already in main (#143); no change needed for the "Server" row wording unless you want it named.
+
+## Review round (coordinator, after tier B at dff1295)
+- **401 is readable too** (`providerMessageStatuses = {401, 402, 403, 429}`): a relay's JSON message for an unknown
+  or disabled token shows as "Provider: …"; a 401 without a readable body keeps the key line / generic
+  `WebSocketException`. Tests: `provider_message_test.dart` (parse, polish 401 with/without message, handshake 401
+  with a message, 403 without a body).
+- **Scene `KeyboardSceneTests/ProviderLinkSceneTests`** (`mobile/ios/KeyboardSceneTests/ProviderLinkSceneTests.swift`):
+  link built like `tool/provider_link.py` (example-relay.net, fake token, `shinsoku-dev` from the build's scheme),
+  opened with `XCUIDevice.shared.system.open` + the open-in confirmation; PHASE shots of the sheet, Settings after
+  Import and after Reset; asserts the rows, the snackbar, Server = example-relay.net, model stt-rt-v6, no token in any
+  label/value, and the row gone after Reset. No Flutter scrolling (M07): after Import the app scrolls Settings to the
+  recognition provider card (`SettingsView.revealRecognition`, also for users). New identifiers (M17):
+  `import.changes`, `import.confirm`, `settings.server`, `settings.server-reset`.
+  Left behind after the scene: provider Soniox, the fake Soniox token, the Custom post-processing preset.
+- `--build-only` under Xcode 27.2: TEST BUILD SUCCEEDED, 0 warnings. No simulator booted.

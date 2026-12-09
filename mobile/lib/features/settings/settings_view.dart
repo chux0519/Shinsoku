@@ -44,6 +44,7 @@ class SettingsView extends StatefulWidget {
     this.polishModelsLoader,
     this.polishFlaggedModel,
     this.revealPostProcessing,
+    this.revealRecognition,
     this.initialScrollOffset = 0,
     super.key,
   });
@@ -91,6 +92,10 @@ class SettingsView extends StatefulWidget {
   /// `settings/post-processing`).
   final ValueListenable<int>? revealPostProcessing;
 
+  /// provider-import-01: bumped after a setup link was imported; scrolls to
+  /// the recognition provider's card (key, model, server row).
+  final ValueListenable<int>? revealRecognition;
+
   /// Where the page starts scrolled to (host review scenes).
   @visibleForTesting
   final double initialScrollOffset;
@@ -128,6 +133,7 @@ class _SettingsViewState extends State<SettingsView>
     initialScrollOffset: widget.initialScrollOffset,
   );
   final _polishKey = GlobalKey();
+  final _providerKey = GlobalKey();
   late final TextEditingController _bailianAsrModelController;
   late final TextEditingController bailianRealtimeUrlController;
   late final TextEditingController bailianRealtimeModelController;
@@ -161,6 +167,7 @@ class _SettingsViewState extends State<SettingsView>
     _polish.addListener(_refreshPostProcessingModelLabel);
     _polish.onPicked = _storeNow;
     widget.revealPostProcessing?.addListener(_reveal);
+    widget.revealRecognition?.addListener(_revealProvider);
     if ((widget.revealPostProcessing?.value ?? 0) > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
     }
@@ -229,6 +236,7 @@ class _SettingsViewState extends State<SettingsView>
     _polish.onPicked = null;
     _polish.removeListener(_refreshPostProcessingModelLabel);
     widget.revealPostProcessing?.removeListener(_reveal);
+    widget.revealRecognition?.removeListener(_revealProvider);
     _scroll.dispose();
     _polish.dispose();
     _bailianBaseController.dispose();
@@ -241,10 +249,14 @@ class _SettingsViewState extends State<SettingsView>
     super.dispose();
   }
 
+  Future<void> _reveal() => _revealCard(_polishKey);
+
+  Future<void> _revealProvider() => _revealCard(_providerKey);
+
   /// Scrolls until the (lazily built) card exists, then brings it to the top.
-  Future<void> _reveal() async {
+  Future<void> _revealCard(GlobalKey key) async {
     for (var i = 0; i < 30 && mounted; i++) {
-      final target = _polishKey.currentContext;
+      final target = key.currentContext;
       if (target != null && target.mounted) {
         await Scrollable.ensureVisible(target, alignment: 0.02);
         return;
@@ -480,6 +492,7 @@ class _SettingsViewState extends State<SettingsView>
           const SizedBox(height: SkSpace.m),
         ],
         SkSection(
+          key: _providerKey,
           label: _speechProvider == 'soniox' ? 'Soniox' : 'Bailian',
           children: [
             SkSectionBody(
@@ -614,24 +627,32 @@ class _SettingsViewState extends State<SettingsView>
         key: const ValueKey('settings-server-row'),
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _FieldLabel(l.settingsServer),
-                Text(
-                  host.isEmpty ? trimmed : host,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: SkType.body.copyWith(color: c.text),
-                ),
-              ],
+            // Scenes find the host here (M17).
+            child: Semantics(
+              container: true,
+              identifier: 'settings.server',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _FieldLabel(l.settingsServer),
+                  Text(
+                    host.isEmpty ? trimmed : host,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SkType.body.copyWith(color: c.text),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(width: SkSpace.m),
-          SkButton.text(
-            key: const ValueKey('settings-server-reset'),
-            label: l.settingsServerReset,
-            onPressed: onReset,
+          Semantics(
+            identifier: 'settings.server-reset',
+            child: SkButton.text(
+              key: const ValueKey('settings-server-reset'),
+              label: l.settingsServerReset,
+              onPressed: onReset,
+            ),
           ),
         ],
       ),

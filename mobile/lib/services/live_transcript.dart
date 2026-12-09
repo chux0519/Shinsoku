@@ -199,7 +199,7 @@ LiveSocket connectIoLiveSocket(Uri uri, {Map<String, String>? headers}) =>
     _IoLiveSocket(IOWebSocketChannel(connectWebSocket(uri, headers: headers)));
 
 /// Opens a client WebSocket like `WebSocket.connect`, but keeps the body of a
-/// refused handshake (provider-import-01 scope 3): a readable 402/403/429
+/// refused handshake (provider-import-01 scope 3): a readable 401/402/403/429
 /// throws [ProviderMessageFailure]; any other refusal throws
 /// [WebSocketException] naming the status, as `WebSocket.connect` does.
 /// No compression extension is offered (none was negotiated before either:

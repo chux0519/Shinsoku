@@ -1,9 +1,10 @@
 import 'dart:convert';
 
 /// provider-import-01 scope 3: statuses whose server message is shown to the
-/// person (a relay saying "daily limit reached", a provider saying "balance
-/// exhausted"). Other statuses keep the generic, localized failure lines.
-const providerMessageStatuses = {402, 403, 429};
+/// person (a relay saying "daily limit reached" or "unknown token", a
+/// provider saying "balance exhausted"). Other statuses, and these without a
+/// readable message, keep the generic, localized failure lines.
+const providerMessageStatuses = {401, 402, 403, 429};
 
 /// Longest provider message shown (characters).
 const providerMessageMaxLength = 160;
@@ -65,7 +66,7 @@ String plainProviderMessage(String raw) {
   return '${plain.substring(0, providerMessageMaxLength - 1).trimRight()}…';
 }
 
-/// A [ProviderMessageFailure] for a readable 402/403/429 answer, else null.
+/// A [ProviderMessageFailure] for a readable 401/402/403/429 answer, else null.
 ProviderMessageFailure? providerMessageFailure(int status, String body) {
   final message = readableProviderMessage(status, body);
   return message == null ? null : ProviderMessageFailure(status, message);

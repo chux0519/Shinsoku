@@ -125,11 +125,14 @@ class ProviderImportSheet extends StatelessWidget {
           expand: true,
           onPressed: () => Navigator.of(context).pop(false),
         ),
-        SkButton(
-          key: const ValueKey('import-confirm'),
-          label: l.providerImportAction,
-          expand: true,
-          onPressed: () => Navigator.of(context).pop(true),
+        Semantics(
+          identifier: 'import.confirm',
+          child: SkButton(
+            key: const ValueKey('import-confirm'),
+            label: l.providerImportAction,
+            expand: true,
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
         ),
       ],
       child: Column(
@@ -142,11 +145,16 @@ class ProviderImportSheet extends StatelessWidget {
             style: SkType.body.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: SkSpace.m),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(SkShape.control),
-            child: ColoredBox(
-              color: c.frame,
-              child: Column(children: rows),
+          // Scenes find the list of changes here (M17).
+          Semantics(
+            container: true,
+            identifier: 'import.changes',
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(SkShape.control),
+              child: ColoredBox(
+                color: c.frame,
+                child: Column(children: rows),
+              ),
             ),
           ),
           const SizedBox(height: SkSpace.m),
