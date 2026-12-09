@@ -710,7 +710,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String failureProviderMessage(String message) {
-    return 'Provider: $message';
+    return 'サービス: $message';
   }
 
   @override
@@ -1140,4 +1140,50 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       '音声認識と後処理の中国語テキストを、アプリとキーボードで変換します。ほかの言語は変わりません。';
+
+  @override
+  String get providerImportTitle => 'サービスを設定';
+
+  @override
+  String get providerImportIntro => 'このリンクで次の設定が変わります:';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label が次の設定を行います:';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'APIキー: 置き換え';
+
+  @override
+  String get providerImportOthersKept => 'ほかの設定はそのままです。「読み込む」をタップするまで何も変わりません。';
+
+  @override
+  String get providerImportAction => '読み込む';
+
+  @override
+  String get providerImportDone => 'サービスの設定を読み込みました。';
+
+  @override
+  String get providerImportFailed => '読み込めませんでした。設定は変わっていません。';
+
+  @override
+  String get providerImportNotLoaded =>
+      '設定をまだ読み込めません。iPhoneのロックを解除して、もう一度リンクを開いてください。';
+
+  @override
+  String get providerImportNewer => 'このリンクには新しいバージョンのShinsokuが必要です。';
+
+  @override
+  String get providerImportInsecure =>
+      'この設定リンクは安全ではありません。アドレスは https:// または wss:// で始まる必要があります。';
+
+  @override
+  String get providerImportInvalid => 'この設定リンクは壊れているか、不完全です。';
+
+  @override
+  String get settingsServer => 'サーバ';
+
+  @override
+  String get settingsServerReset => 'デフォルトに戻す';
 }

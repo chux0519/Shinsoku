@@ -328,5 +328,20 @@
   "settingsChineseOutputSimplified": "Cinese semplificato",
   "settingsChineseOutputTaiwan": "Cinese tradizionale (Taiwan)",
   "settingsChineseOutputHongKong": "Cinese tradizionale (Hong Kong)",
-  "settingsChineseOutputNote": "Converte il testo cinese del riconoscimento e della post-elaborazione, nell’app e nella tastiera. Le altre lingue restano invariate."
+  "settingsChineseOutputNote": "Converte il testo cinese del riconoscimento e della post-elaborazione, nell’app e nella tastiera. Le altre lingue restano invariate.",
+  "failureProviderMessage": "Servizio: {message}",
+  "providerImportTitle": "Configura i servizi",
+  "providerImportIntro": "Questo link modifica queste impostazioni:",
+  "providerImportIntroFrom": "{label} configura queste impostazioni:",
+  "providerImportKeyReplaced": "Chiave API: sostituita",
+  "providerImportOthersKept": "Il resto non cambia. Nulla viene modificato finché non tocchi Importa.",
+  "providerImportAction": "Importa",
+  "providerImportDone": "Impostazioni dei servizi importate.",
+  "providerImportFailed": "Importazione non riuscita. Le tue impostazioni non sono cambiate.",
+  "providerImportNotLoaded": "Non è ancora possibile leggere le impostazioni. Sblocca l’iPhone e riapri il link.",
+  "providerImportNewer": "Questo link richiede una versione più recente di Shinsoku.",
+  "providerImportInsecure": "Questo link non è sicuro: gli indirizzi devono iniziare con https:// o wss://.",
+  "providerImportInvalid": "Questo link di configurazione è danneggiato o incompleto.",
+  "settingsServer": "Server",
+  "settingsServerReset": "Ripristina predefinito"
 }

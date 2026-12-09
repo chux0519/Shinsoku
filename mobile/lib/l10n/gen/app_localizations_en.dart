@@ -1187,6 +1187,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       'Converts Chinese text from recognition and post-processing, in the app and the keyboard. Other languages stay as they are.';
+
+  @override
+  String get providerImportTitle => 'Set up providers';
+
+  @override
+  String get providerImportIntro => 'This link changes these settings:';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label sets up these settings:';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'API key: replaced';
+
+  @override
+  String get providerImportOthersKept =>
+      'Everything else stays as it is. Nothing changes until you tap Import.';
+
+  @override
+  String get providerImportAction => 'Import';
+
+  @override
+  String get providerImportDone => 'Provider settings imported.';
+
+  @override
+  String get providerImportFailed =>
+      'Couldn\'t import. Your settings are unchanged.';
+
+  @override
+  String get providerImportNotLoaded =>
+      'Couldn\'t read your settings yet. Unlock your iPhone and open the link again.';
+
+  @override
+  String get providerImportNewer =>
+      'This link needs a newer version of Shinsoku.';
+
+  @override
+  String get providerImportInsecure =>
+      'This setup link isn\'t secure: its addresses must start with https:// or wss://.';
+
+  @override
+  String get providerImportInvalid =>
+      'This setup link is damaged or incomplete.';
+
+  @override
+  String get settingsServer => 'Server';
+
+  @override
+  String get settingsServerReset => 'Reset to default';
 }
 
 /// The translations for English (`en_XA`).
@@ -2411,4 +2461,55 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get settingsChineseOutputNote =>
       '[Çöñvérţš Çhîñéšé ţéxţ fröm réçöĝñîţîöñ àñđ pöšţ-pröçéššîñĝ, îñ ţhé àpp àñđ ţhé kéýböàrđ. Öţhér làñĝüàĝéš šţàý àš ţhéý àré. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñ]';
+
+  @override
+  String get providerImportTitle => '[Šéţ üp prövîđérš lörém]';
+
+  @override
+  String get providerImportIntro =>
+      '[Ţhîš lîñk çhàñĝéš ţhéšé šéţţîñĝš: lörém îpšüm]';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '[$label šéţš üp ţhéšé šéţţîñĝš: lörém îpš]';
+  }
+
+  @override
+  String get providerImportKeyReplaced => '[ÀPÎ kéý: réplàçéđ lörém]';
+
+  @override
+  String get providerImportOthersKept =>
+      '[Évérýţhîñĝ élšé šţàýš àš îţ îš. Ñöţhîñĝ çhàñĝéš üñţîl ýöü ţàp Împörţ. lörém îpšüm đölör šîţ àméţ]';
+
+  @override
+  String get providerImportAction => '[Împörţ lö]';
+
+  @override
+  String get providerImportDone => '[Prövîđér šéţţîñĝš împörţéđ. lörém îpšü]';
+
+  @override
+  String get providerImportFailed =>
+      '[Çöülđñ\'ţ împörţ. Ýöür šéţţîñĝš àré üñçhàñĝéđ. lörém îpšüm đölör]';
+
+  @override
+  String get providerImportNotLoaded =>
+      '[Çöülđñ\'ţ réàđ ýöür šéţţîñĝš ýéţ. Üñlöçk ýöür îPhöñé àñđ öpéñ ţhé lîñk àĝàîñ. lörém îpšüm đölör šîţ àméţ çö]';
+
+  @override
+  String get providerImportNewer =>
+      '[Ţhîš lîñk ñééđš à ñéwér véršîöñ öf Šhîñšökü. lörém îpšüm đölör]';
+
+  @override
+  String get providerImportInsecure =>
+      '[Ţhîš šéţüp lîñk îšñ\'ţ šéçüré: îţš àđđréššéš müšţ šţàrţ wîţh hţţpš:// ör wšš://. lörém îpšüm đölör šîţ àméţ çöñš]';
+
+  @override
+  String get providerImportInvalid =>
+      '[Ţhîš šéţüp lîñk îš đàmàĝéđ ör îñçömpléţé. lörém îpšüm đöl]';
+
+  @override
+  String get settingsServer => '[Šérvér lö]';
+
+  @override
+  String get settingsServerReset => '[Réšéţ ţö đéfàülţ lörém]';
 }

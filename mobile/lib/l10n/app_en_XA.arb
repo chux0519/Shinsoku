@@ -329,5 +329,19 @@
   "settingsChineseOutputSimplified": "[Šîmplîfîéđ Çhîñéšé lörém]",
   "settingsChineseOutputTaiwan": "[Ţràđîţîöñàl Çhîñéšé (Ţàîwàñ) lörém îpšü]",
   "settingsChineseOutputHongKong": "[Ţràđîţîöñàl Çhîñéšé (Höñĝ Köñĝ) lörém îpšüm]",
-  "settingsChineseOutputNote": "[Çöñvérţš Çhîñéšé ţéxţ fröm réçöĝñîţîöñ àñđ pöšţ-pröçéššîñĝ, îñ ţhé àpp àñđ ţhé kéýböàrđ. Öţhér làñĝüàĝéš šţàý àš ţhéý àré. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñ]"
+  "settingsChineseOutputNote": "[Çöñvérţš Çhîñéšé ţéxţ fröm réçöĝñîţîöñ àñđ pöšţ-pröçéššîñĝ, îñ ţhé àpp àñđ ţhé kéýböàrđ. Öţhér làñĝüàĝéš šţàý àš ţhéý àré. lörém îpšüm đölör šîţ àméţ çöñšéçţéţür àđîpîšçîñ]",
+  "providerImportTitle": "[Šéţ üp prövîđérš lörém]",
+  "providerImportIntro": "[Ţhîš lîñk çhàñĝéš ţhéšé šéţţîñĝš: lörém îpšüm]",
+  "providerImportIntroFrom": "[{label} šéţš üp ţhéšé šéţţîñĝš: lörém îpš]",
+  "providerImportKeyReplaced": "[ÀPÎ kéý: réplàçéđ lörém]",
+  "providerImportOthersKept": "[Évérýţhîñĝ élšé šţàýš àš îţ îš. Ñöţhîñĝ çhàñĝéš üñţîl ýöü ţàp Împörţ. lörém îpšüm đölör šîţ àméţ]",
+  "providerImportAction": "[Împörţ lö]",
+  "providerImportDone": "[Prövîđér šéţţîñĝš împörţéđ. lörém îpšü]",
+  "providerImportFailed": "[Çöülđñ'ţ împörţ. Ýöür šéţţîñĝš àré üñçhàñĝéđ. lörém îpšüm đölör]",
+  "providerImportNotLoaded": "[Çöülđñ'ţ réàđ ýöür šéţţîñĝš ýéţ. Üñlöçk ýöür îPhöñé àñđ öpéñ ţhé lîñk àĝàîñ. lörém îpšüm đölör šîţ àméţ çö]",
+  "providerImportNewer": "[Ţhîš lîñk ñééđš à ñéwér véršîöñ öf Šhîñšökü. lörém îpšüm đölör]",
+  "providerImportInsecure": "[Ţhîš šéţüp lîñk îšñ'ţ šéçüré: îţš àđđréššéš müšţ šţàrţ wîţh hţţpš:// ör wšš://. lörém îpšüm đölör šîţ àméţ çöñš]",
+  "providerImportInvalid": "[Ţhîš šéţüp lîñk îš đàmàĝéđ ör îñçömpléţé. lörém îpšüm đöl]",
+  "settingsServer": "[Šérvér lö]",
+  "settingsServerReset": "[Réšéţ ţö đéfàülţ lörém]"
 }

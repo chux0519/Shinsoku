@@ -742,7 +742,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String failureProviderMessage(String message) {
-    return 'Provider: $message';
+    return 'Servizio: $message';
   }
 
   @override
@@ -1201,4 +1201,54 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       'Converte il testo cinese del riconoscimento e della post-elaborazione, nell’app e nella tastiera. Le altre lingue restano invariate.';
+
+  @override
+  String get providerImportTitle => 'Configura i servizi';
+
+  @override
+  String get providerImportIntro => 'Questo link modifica queste impostazioni:';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label configura queste impostazioni:';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'Chiave API: sostituita';
+
+  @override
+  String get providerImportOthersKept =>
+      'Il resto non cambia. Nulla viene modificato finché non tocchi Importa.';
+
+  @override
+  String get providerImportAction => 'Importa';
+
+  @override
+  String get providerImportDone => 'Impostazioni dei servizi importate.';
+
+  @override
+  String get providerImportFailed =>
+      'Importazione non riuscita. Le tue impostazioni non sono cambiate.';
+
+  @override
+  String get providerImportNotLoaded =>
+      'Non è ancora possibile leggere le impostazioni. Sblocca l’iPhone e riapri il link.';
+
+  @override
+  String get providerImportNewer =>
+      'Questo link richiede una versione più recente di Shinsoku.';
+
+  @override
+  String get providerImportInsecure =>
+      'Questo link non è sicuro: gli indirizzi devono iniziare con https:// o wss://.';
+
+  @override
+  String get providerImportInvalid =>
+      'Questo link di configurazione è danneggiato o incompleto.';
+
+  @override
+  String get settingsServer => 'Server';
+
+  @override
+  String get settingsServerReset => 'Ripristina predefinito';
 }

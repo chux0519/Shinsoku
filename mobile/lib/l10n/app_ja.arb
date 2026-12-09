@@ -328,5 +328,20 @@
   "settingsChineseOutputSimplified": "簡体字中国語",
   "settingsChineseOutputTaiwan": "繁体字中国語（台湾）",
   "settingsChineseOutputHongKong": "繁体字中国語（香港）",
-  "settingsChineseOutputNote": "音声認識と後処理の中国語テキストを、アプリとキーボードで変換します。ほかの言語は変わりません。"
+  "settingsChineseOutputNote": "音声認識と後処理の中国語テキストを、アプリとキーボードで変換します。ほかの言語は変わりません。",
+  "failureProviderMessage": "サービス: {message}",
+  "providerImportTitle": "サービスを設定",
+  "providerImportIntro": "このリンクで次の設定が変わります:",
+  "providerImportIntroFrom": "{label} が次の設定を行います:",
+  "providerImportKeyReplaced": "APIキー: 置き換え",
+  "providerImportOthersKept": "ほかの設定はそのままです。「読み込む」をタップするまで何も変わりません。",
+  "providerImportAction": "読み込む",
+  "providerImportDone": "サービスの設定を読み込みました。",
+  "providerImportFailed": "読み込めませんでした。設定は変わっていません。",
+  "providerImportNotLoaded": "設定をまだ読み込めません。iPhoneのロックを解除して、もう一度リンクを開いてください。",
+  "providerImportNewer": "このリンクには新しいバージョンのShinsokuが必要です。",
+  "providerImportInsecure": "この設定リンクは安全ではありません。アドレスは https:// または wss:// で始まる必要があります。",
+  "providerImportInvalid": "この設定リンクは壊れているか、不完全です。",
+  "settingsServer": "サーバ",
+  "settingsServerReset": "デフォルトに戻す"
 }

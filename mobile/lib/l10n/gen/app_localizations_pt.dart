@@ -739,7 +739,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String failureProviderMessage(String message) {
-    return 'Provider: $message';
+    return 'Provedor: $message';
   }
 
   @override
@@ -1194,6 +1194,56 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       'Converte o texto em chinês do reconhecimento e do pós-processamento, no app e no teclado. Outros idiomas não mudam.';
+
+  @override
+  String get providerImportTitle => 'Configurar provedores';
+
+  @override
+  String get providerImportIntro => 'Este link altera estes ajustes:';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label configura estes ajustes:';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'Chave de API: substituída';
+
+  @override
+  String get providerImportOthersKept =>
+      'O restante continua igual. Nada muda até você tocar em Importar.';
+
+  @override
+  String get providerImportAction => 'Importar';
+
+  @override
+  String get providerImportDone => 'Ajustes de provedores importados.';
+
+  @override
+  String get providerImportFailed =>
+      'Não foi possível importar. Seus ajustes não mudaram.';
+
+  @override
+  String get providerImportNotLoaded =>
+      'Ainda não é possível ler seus ajustes. Desbloqueie o iPhone e abra o link de novo.';
+
+  @override
+  String get providerImportNewer =>
+      'Este link precisa de uma versão mais recente do Shinsoku.';
+
+  @override
+  String get providerImportInsecure =>
+      'Este link não é seguro: os endereços devem começar com https:// ou wss://.';
+
+  @override
+  String get providerImportInvalid =>
+      'Este link de configuração está danificado ou incompleto.';
+
+  @override
+  String get settingsServer => 'Servidor';
+
+  @override
+  String get settingsServerReset => 'Redefinir para o padrão';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1930,6 +1980,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'O provedor informa que a cota acabou ou que há solicitações demais. Verifique sua conta.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provedor: $message';
+  }
+
+  @override
   String get failureNothingHeard =>
       'Nenhuma fala foi reconhecida. Tente de novo.';
 
@@ -2381,4 +2436,54 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get settingsChineseOutputNote =>
       'Converte o texto em chinês do reconhecimento e do pós-processamento, no app e no teclado. Outros idiomas não mudam.';
+
+  @override
+  String get providerImportTitle => 'Configurar provedores';
+
+  @override
+  String get providerImportIntro => 'Este link altera estes ajustes:';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label configura estes ajustes:';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'Chave de API: substituída';
+
+  @override
+  String get providerImportOthersKept =>
+      'O restante continua igual. Nada muda até você tocar em Importar.';
+
+  @override
+  String get providerImportAction => 'Importar';
+
+  @override
+  String get providerImportDone => 'Ajustes de provedores importados.';
+
+  @override
+  String get providerImportFailed =>
+      'Não foi possível importar. Seus ajustes não mudaram.';
+
+  @override
+  String get providerImportNotLoaded =>
+      'Ainda não é possível ler seus ajustes. Desbloqueie o iPhone e abra o link de novo.';
+
+  @override
+  String get providerImportNewer =>
+      'Este link precisa de uma versão mais recente do Shinsoku.';
+
+  @override
+  String get providerImportInsecure =>
+      'Este link não é seguro: os endereços devem começar com https:// ou wss://.';
+
+  @override
+  String get providerImportInvalid =>
+      'Este link de configuração está danificado ou incompleto.';
+
+  @override
+  String get settingsServer => 'Servidor';
+
+  @override
+  String get settingsServerReset => 'Redefinir para o padrão';
 }

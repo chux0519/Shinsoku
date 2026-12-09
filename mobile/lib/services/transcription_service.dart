@@ -11,7 +11,6 @@ import 'package:shinsoku_mobile/services/polish_provider.dart';
 import 'package:shinsoku_mobile/services/provider_message.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/wav.dart';
-import 'package:shinsoku_mobile/services/provider_message.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/services/zh_script_converter.dart';

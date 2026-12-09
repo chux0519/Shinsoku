@@ -696,7 +696,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String failureProviderMessage(String message) {
-    return 'Provider: $message';
+    return '服务回复：$message';
   }
 
   @override
@@ -1114,6 +1114,50 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       '在 App 和键盘中转换语音识别与后处理得到的中文文本。其他语言保持不变。';
+
+  @override
+  String get providerImportTitle => '设置服务';
+
+  @override
+  String get providerImportIntro => '此链接会更改以下设置：';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '“$label”会设置以下项目：';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'API 密钥：已替换';
+
+  @override
+  String get providerImportOthersKept => '其他设置保持不变。轻点“导入”之前不会有任何更改。';
+
+  @override
+  String get providerImportAction => '导入';
+
+  @override
+  String get providerImportDone => '已导入服务设置。';
+
+  @override
+  String get providerImportFailed => '无法导入，设置未更改。';
+
+  @override
+  String get providerImportNotLoaded => '暂时无法读取设置。请解锁 iPhone 后再次打开链接。';
+
+  @override
+  String get providerImportNewer => '此链接需要更新版本的 Shinsoku。';
+
+  @override
+  String get providerImportInsecure => '此设置链接不安全：地址必须以 https:// 或 wss:// 开头。';
+
+  @override
+  String get providerImportInvalid => '此设置链接已损坏或不完整。';
+
+  @override
+  String get settingsServer => '服务器';
+
+  @override
+  String get settingsServerReset => '恢复默认';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1807,6 +1851,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
 
   @override
+  String failureProviderMessage(String message) {
+    return '服务回复：$message';
+  }
+
+  @override
   String get failureNothingHeard => '没有识别到语音。请再试一次。';
 
   @override
@@ -2221,6 +2270,50 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get settingsChineseOutputNote =>
       '在 App 和键盘中转换语音识别与后处理得到的中文文本。其他语言保持不变。';
+
+  @override
+  String get providerImportTitle => '设置服务';
+
+  @override
+  String get providerImportIntro => '此链接会更改以下设置：';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '“$label”会设置以下项目：';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'API 密钥：已替换';
+
+  @override
+  String get providerImportOthersKept => '其他设置保持不变。轻点“导入”之前不会有任何更改。';
+
+  @override
+  String get providerImportAction => '导入';
+
+  @override
+  String get providerImportDone => '已导入服务设置。';
+
+  @override
+  String get providerImportFailed => '无法导入，设置未更改。';
+
+  @override
+  String get providerImportNotLoaded => '暂时无法读取设置。请解锁 iPhone 后再次打开链接。';
+
+  @override
+  String get providerImportNewer => '此链接需要更新版本的 Shinsoku。';
+
+  @override
+  String get providerImportInsecure => '此设置链接不安全：地址必须以 https:// 或 wss:// 开头。';
+
+  @override
+  String get providerImportInvalid => '此设置链接已损坏或不完整。';
+
+  @override
+  String get settingsServer => '服务器';
+
+  @override
+  String get settingsServerReset => '恢复默认';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2915,6 +3008,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get failureQuota => '服務表示額度已用完或請求過多。請檢查你的帳號。';
 
   @override
+  String failureProviderMessage(String message) {
+    return '服務回覆：$message';
+  }
+
+  @override
   String get failureNothingHeard => '沒有辨識到語音。請再試一次。';
 
   @override
@@ -3329,4 +3427,48 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get settingsChineseOutputNote =>
       '在 App 和鍵盤中轉換語音辨識與後處理得到的中文文字。其他語言保持不變。';
+
+  @override
+  String get providerImportTitle => '設定服務';
+
+  @override
+  String get providerImportIntro => '這個連結會變更以下設定：';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '「$label」會設定以下項目：';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'API 金鑰：已取代';
+
+  @override
+  String get providerImportOthersKept => '其他設定維持不變。點一下「匯入」之前不會有任何變更。';
+
+  @override
+  String get providerImportAction => '匯入';
+
+  @override
+  String get providerImportDone => '已匯入服務設定。';
+
+  @override
+  String get providerImportFailed => '無法匯入，設定未變更。';
+
+  @override
+  String get providerImportNotLoaded => '目前還無法讀取設定。請解鎖 iPhone 後再開啟一次連結。';
+
+  @override
+  String get providerImportNewer => '這個連結需要較新版本的 Shinsoku。';
+
+  @override
+  String get providerImportInsecure => '這個設定連結不安全：位址必須以 https:// 或 wss:// 開頭。';
+
+  @override
+  String get providerImportInvalid => '這個設定連結已損毀或不完整。';
+
+  @override
+  String get settingsServer => '伺服器';
+
+  @override
+  String get settingsServerReset => '還原為預設值';
 }

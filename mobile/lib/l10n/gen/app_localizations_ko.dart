@@ -707,7 +707,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String failureProviderMessage(String message) {
-    return 'Provider: $message';
+    return '서비스 응답: $message';
   }
 
   @override
@@ -1135,4 +1135,51 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsChineseOutputNote =>
       '음성 인식과 후처리의 중국어 텍스트를 앱과 키보드에서 변환합니다. 다른 언어는 바뀌지 않습니다.';
+
+  @override
+  String get providerImportTitle => '서비스 설정';
+
+  @override
+  String get providerImportIntro => '이 링크는 다음 설정을 변경해요:';
+
+  @override
+  String providerImportIntroFrom(String label) {
+    return '$label에서 다음 설정을 적용해요:';
+  }
+
+  @override
+  String get providerImportKeyReplaced => 'API 키: 교체됨';
+
+  @override
+  String get providerImportOthersKept =>
+      '다른 설정은 그대로예요. 가져오기를 탭하기 전에는 아무것도 바뀌지 않아요.';
+
+  @override
+  String get providerImportAction => '가져오기';
+
+  @override
+  String get providerImportDone => '서비스 설정을 가져왔어요.';
+
+  @override
+  String get providerImportFailed => '가져오지 못했어요. 설정은 바뀌지 않았어요.';
+
+  @override
+  String get providerImportNotLoaded =>
+      '아직 설정을 읽을 수 없어요. iPhone 잠금을 해제하고 링크를 다시 열어 주세요.';
+
+  @override
+  String get providerImportNewer => '이 링크를 열려면 최신 버전의 Shinsoku가 필요해요.';
+
+  @override
+  String get providerImportInsecure =>
+      '이 설정 링크는 안전하지 않아요. 주소는 https:// 또는 wss://로 시작해야 해요.';
+
+  @override
+  String get providerImportInvalid => '이 설정 링크가 손상되었거나 불완전해요.';
+
+  @override
+  String get settingsServer => '서버';
+
+  @override
+  String get settingsServerReset => '기본값으로 재설정';
 }

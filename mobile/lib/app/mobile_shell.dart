@@ -20,6 +20,7 @@ import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 import 'package:shinsoku_mobile/features/settings/profile_chooser_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
+import 'package:shinsoku_mobile/features/settings/provider_import_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/active_profile.dart';
@@ -114,10 +115,19 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   /// (Settings on each change, profiles turning post-processing on).
   /// S4: each value carries whether it was made on loaded settings.
   late final _providerSettingsWriter =
-      LatestWriter<({ProviderSettings settings, bool onLoaded})>(
-        _storeProviderSettings,
-      );
+      LatestWriter<
+        ({ProviderSettings settings, bool onLoaded, bool allOrNothing})
+      >(_storeProviderSettings);
   ProviderSettings _providerSettings = ProviderSettings.defaults();
+
+  /// What the keychain holds as far as this shell knows (last read or
+  /// stored); a failed all-or-nothing store (a setup link) writes it back.
+  ProviderSettings? _storedProviderSettings;
+
+  /// provider-import-01: a setup link being handled, and the last one shown
+  /// (the host can deliver one link more than once).
+  bool _importingLink = false;
+  ({String link, DateTime at})? _lastImportLink;
   SmokeTestStatus? _smokeTestStatus;
 
   /// The current (or last) recording; one per recording.
@@ -332,6 +342,60 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       _revealPostProcessing.value++;
     } else if (uri.host == 'settings' && uri.pathSegments.length == 1) {
       await _openSettingsPage(uri.pathSegments.single);
+    } else if (uri.host == 'setup') {
+      await _importProviderLink(uri);
+    }
+  }
+
+  /// provider-import-01: `<scheme>://setup?c=…` → confirm sheet → one store
+  /// of everything the link names. S4: waits for the launch read; settings
+  /// still unread (keychain locked) → read once more, else refused with a
+  /// message and nothing changes. A failed store writes the previous values
+  /// back and says so.
+  Future<void> _importProviderLink(Uri uri) async {
+    if (!mounted || _importingLink) return;
+    final raw = uri.toString();
+    final last = _lastImportLink;
+    if (last != null &&
+        last.link == raw &&
+        DateTime.now().difference(last.at) < const Duration(seconds: 10)) {
+      return;
+    }
+    _lastImportLink = (link: raw, at: DateTime.now());
+    final messenger = ScaffoldMessenger.of(context);
+    void say(String text) =>
+        messenger.showSnackBar(SnackBar(content: Text(text)));
+    final l = context.l10n;
+    final link = readProviderLinkOrSay(uri, l, say);
+    if (link == null) return;
+    _importingLink = true;
+    try {
+      await _providerSettingsReady;
+      if (!_providerSettingsLoaded && !await _loadProviderSettings()) {
+        say(l.providerImportNotLoaded);
+        return;
+      }
+      if (!mounted) return;
+      final confirmed = await showProviderImportSheet(
+        context,
+        link: link,
+        current: _providerSettings,
+      );
+      if (!confirmed || !mounted) return;
+      try {
+        await _providerSettingsWriter.write((
+          settings: link.applyTo(_providerSettings),
+          onLoaded: true,
+          allOrNothing: true,
+        ));
+      } catch (_) {
+        say(l.providerImportFailed);
+        return;
+      }
+      say(l.providerImportDone);
+      _selectTab(3);
+    } finally {
+      _importingLink = false;
     }
   }
 
@@ -1039,6 +1103,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     try {
       final settings = await _providerSettingsStore.load();
       _providerSettingsLoaded = true;
+      _storedProviderSettings = settings;
       if (!mounted) {
         return true;
       }
@@ -1065,10 +1130,11 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       _providerSettingsWriter.write((
         settings: settings,
         onLoaded: _providerSettingsLoaded,
+        allOrNothing: false,
       ));
 
   Future<void> _storeProviderSettings(
-    ({ProviderSettings settings, bool onLoaded}) change,
+    ({ProviderSettings settings, bool onLoaded, bool allOrNothing}) change,
   ) async {
     final settings = change.settings;
     // Never race the launch load (it would replace what is stored here).
@@ -1082,7 +1148,17 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       throw ProviderSettingsNotLoaded(reloaded: loaded);
     }
     // Also clears a stale "model unavailable" flag (polish-01).
-    await _providerSettingsStore.save(settings);
+    final previous = _storedProviderSettings;
+    try {
+      await _providerSettingsStore.save(settings);
+    } catch (_) {
+      // provider-import-01: no half-applied link; best effort.
+      if (change.allOrNothing && previous != null) {
+        await _providerSettingsStore.save(previous).catchError((Object _) {});
+      }
+      rethrow;
+    }
+    _storedProviderSettings = settings;
     // A newer value is queued: Settings shows that one already; publishing
     // this one would hand the form an older value.
     if (!mounted || _providerSettingsWriter.hasQueued) return;
