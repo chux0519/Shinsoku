@@ -491,6 +491,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileNewTitle => '新建模式';
 
   @override
+  String get profileBlankTitle => '空白';
+
+  @override
+  String get profileBlankSubtitle => '从默认指令开始';
+
+  @override
+  String get profileTranslateTitle => '翻译成…';
+
+  @override
+  String get profileTranslateSubtitle => '语音输出为你选的语言';
+
+  @override
+  String profileTranslateToName(String language) {
+    return '翻译→$language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return '把语音翻译成$language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '$name 副本';
+  }
+
+  @override
+  String get profileDuplicate => '复制模式';
+
+  @override
   String get profileEditTitle => '编辑模式';
 
   @override
@@ -1566,6 +1596,36 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get profileNewTitle => '新建模式';
+
+  @override
+  String get profileBlankTitle => '空白';
+
+  @override
+  String get profileBlankSubtitle => '从默认指令开始';
+
+  @override
+  String get profileTranslateTitle => '翻译成…';
+
+  @override
+  String get profileTranslateSubtitle => '语音输出为你选的语言';
+
+  @override
+  String profileTranslateToName(String language) {
+    return '翻译→$language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return '把语音翻译成$language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '$name 副本';
+  }
+
+  @override
+  String get profileDuplicate => '复制模式';
 
   @override
   String get profileEditTitle => '编辑模式';
@@ -2644,6 +2704,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get profileNewTitle => '新增模式';
+
+  @override
+  String get profileBlankTitle => '空白';
+
+  @override
+  String get profileBlankSubtitle => '從預設指令開始';
+
+  @override
+  String get profileTranslateTitle => '翻譯成…';
+
+  @override
+  String get profileTranslateSubtitle => '語音輸出為你選的語言';
+
+  @override
+  String profileTranslateToName(String language) {
+    return '翻譯→$language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return '把語音翻譯成$language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '$name 副本';
+  }
+
+  @override
+  String get profileDuplicate => '複製模式';
 
   @override
   String get profileEditTitle => '編輯模式';

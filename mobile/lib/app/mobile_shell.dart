@@ -18,6 +18,7 @@ import 'package:shinsoku_mobile/features/record/recovered_card.dart';
 import 'package:shinsoku_mobile/features/settings/field_rules_view.dart';
 import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
+import 'package:shinsoku_mobile/features/settings/profile_chooser_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
@@ -973,10 +974,27 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     await _saveVoiceProfiles(profiles);
   }
 
-  Future<void> _showVoiceProfileEditor({VoiceProfile? profile}) async {
+  /// Add profile: the Blank / Translate to… chooser, then the new-profile
+  /// editor (prefilled for a translation; nothing is stored until Save).
+  Future<void> _addVoiceProfile() async {
+    final choice = await showProfileChooser(context);
+    if (choice == null || !mounted) {
+      return;
+    }
+    final target = choice.target;
+    await _showVoiceProfileEditor(
+      prefill: target == null ? null : translateToProfile(context.l10n, target),
+    );
+  }
+
+  Future<void> _showVoiceProfileEditor({
+    VoiceProfile? profile,
+    VoiceProfile? prefill,
+  }) async {
     final result = await showProfileEditor(
       context,
       profile: profile,
+      prefill: prefill,
       canDelete: profile != null && _profiles.length > 1,
     );
     if (result == null || !mounted) {
@@ -984,6 +1002,14 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     }
     if (result.delete) {
       await _confirmDeleteVoiceProfile(profile!);
+      return;
+    }
+    if (result.duplicate) {
+      await _showVoiceProfileEditor(
+        prefill: profile!.copyWith(
+          name: context.l10n.profileCopyName(profile.name),
+        ),
+      );
       return;
     }
     await _upsertVoiceProfile(result.profile!);
@@ -1282,7 +1308,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         },
         onProviderSettingsChanged: _saveProviderSettings,
         profiles: _profiles,
-        onProfileAdded: () => _showVoiceProfileEditor(),
+        onProfileAdded: _addVoiceProfile,
         onProfileOpened: (profile) => _showVoiceProfileEditor(profile: profile),
         fieldRules: _fieldRules,
         onFieldRulesChanged: _saveFieldRules,

@@ -528,6 +528,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileNewTitle => 'Nouveau profil';
 
   @override
+  String get profileBlankTitle => 'Vierge';
+
+  @override
+  String get profileBlankSubtitle => 'Partir de l’instruction par défaut';
+
+  @override
+  String get profileTranslateTitle => 'Traduire vers…';
+
+  @override
+  String get profileTranslateSubtitle =>
+      'La dictée ressort dans la langue choisie';
+
+  @override
+  String profileTranslateToName(String language) {
+    return 'Vers $language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return 'Traduire la voix en $language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return 'Copie de $name';
+  }
+
+  @override
+  String get profileDuplicate => 'Dupliquer le profil';
+
+  @override
   String get profileEditTitle => 'Modifier le profil';
 
   @override

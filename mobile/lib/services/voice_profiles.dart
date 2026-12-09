@@ -165,6 +165,55 @@ VoiceProfile translationProfile(AppLocalizations l, String? source) {
   );
 }
 
+/// A language a "Translate to…" profile can target. [endonym] is its own name
+/// (shown in lists and in the profile name); [english] goes into the prompt,
+/// which is English because it is sent to the model.
+class TranslationTarget {
+  const TranslationTarget(
+    this.endonym,
+    this.english, {
+    this.latinScript = true,
+  });
+
+  final String endonym;
+  final String english;
+
+  /// Latin-script targets append a space after the text; zh / ja / ko none.
+  final bool latinScript;
+}
+
+/// The "Translate to…" targets, in list order.
+const translationTargets = [
+  TranslationTarget('English', 'English'),
+  // One Chinese entry: the script (Simplified / Taiwan / HK Traditional) is
+  // the global Chinese output setting's job, applied after post-processing.
+  TranslationTarget('中文', 'Simplified Chinese', latinScript: false),
+  TranslationTarget('日本語', 'Japanese', latinScript: false),
+  TranslationTarget('한국어', 'Korean', latinScript: false),
+  TranslationTarget('Deutsch', 'German'),
+  TranslationTarget('Español', 'Spanish'),
+  TranslationTarget('Français', 'French'),
+  TranslationTarget('Português', 'Portuguese'),
+  TranslationTarget('Italiano', 'Italian'),
+];
+
+/// The English prompt of a "Translate to…" profile for [target].
+String translateToIntent(TranslationTarget target) =>
+    'Translate the speech into natural ${target.english}, whatever language '
+    'it is in. Preserve the meaning, keep it concise, and return only the '
+    '${target.english} text.';
+
+/// A new (unsaved, fresh id) "Translate to…" profile for [target].
+VoiceProfile translateToProfile(AppLocalizations l, TranslationTarget target) {
+  return VoiceProfile(
+    id: 'profile_${DateTime.now().microsecondsSinceEpoch}',
+    name: l.profileTranslateToName(target.endonym),
+    intent: translateToIntent(target),
+    commitSuffix: target.latinScript ? CommitSuffix.space : CommitSuffix.none,
+    autoCommit: true,
+  );
+}
+
 /// The one-line description of [profile] in profile lists. The built-in
 /// translation profiles' instructions are English on purpose (they go to the
 /// AI model), so while one is unchanged the list shows a short description in
@@ -177,6 +226,13 @@ String profileListDescription(AppLocalizations l, VoiceProfile profile) {
         translationProfile(l, source).intent.trim(),
     };
     if (builtIn.contains(intent)) return l.profileTranslationDescription;
+  }
+  // A "Translate to…" profile with its prompt unchanged.
+  final intent = profile.intent.trim();
+  for (final target in translationTargets) {
+    if (intent == translateToIntent(target)) {
+      return l.profileTranslateToDescription(target.endonym);
+    }
   }
   return profile.intent;
 }

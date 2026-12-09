@@ -1004,6 +1004,54 @@ abstract class AppLocalizations {
   /// **'New profile'**
   String get profileNewTitle;
 
+  /// Add-profile chooser row: a new profile with the default instruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank'**
+  String get profileBlankTitle;
+
+  /// Subtitle of the Blank row.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from the default instruction'**
+  String get profileBlankSubtitle;
+
+  /// Add-profile chooser row and the title of the target-language list.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate to…'**
+  String get profileTranslateTitle;
+
+  /// Subtitle of the Translate to… row.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech comes out in the language you pick'**
+  String get profileTranslateSubtitle;
+
+  /// Name of a translation profile created from the target list. {language} is the target language in its own name (日本語, Deutsch).
+  ///
+  /// In en, this message translates to:
+  /// **'To {language}'**
+  String profileTranslateToName(String language);
+
+  /// List description of a translation profile whose instruction is unchanged. {language} is the target language in its own name.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate speech into {language}'**
+  String profileTranslateToDescription(String language);
+
+  /// Name of a duplicated profile. {name} is the original name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copy'**
+  String profileCopyName(String name);
+
+  /// Button in the profile editor that opens a new profile prefilled with a copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate profile'**
+  String get profileDuplicate;
+
   /// Sheet title.
   ///
   /// In en, this message translates to:

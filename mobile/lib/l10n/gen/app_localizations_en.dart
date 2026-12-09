@@ -519,6 +519,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileNewTitle => 'New profile';
 
   @override
+  String get profileBlankTitle => 'Blank';
+
+  @override
+  String get profileBlankSubtitle => 'Start from the default instruction';
+
+  @override
+  String get profileTranslateTitle => 'Translate to…';
+
+  @override
+  String get profileTranslateSubtitle =>
+      'Speech comes out in the language you pick';
+
+  @override
+  String profileTranslateToName(String language) {
+    return 'To $language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return 'Translate speech into $language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '$name copy';
+  }
+
+  @override
+  String get profileDuplicate => 'Duplicate profile';
+
+  @override
   String get profileEditTitle => 'Edit profile';
 
   @override
@@ -1682,6 +1713,38 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get profileNewTitle => '[Ñéw pröfîlé lör]';
+
+  @override
+  String get profileBlankTitle => '[Blàñk lö]';
+
+  @override
+  String get profileBlankSubtitle =>
+      '[Šţàrţ fröm ţhé đéfàülţ îñšţrüçţîöñ lörém îpšüm đ]';
+
+  @override
+  String get profileTranslateTitle => '[Ţràñšlàţé ţö… löré]';
+
+  @override
+  String get profileTranslateSubtitle =>
+      '[Špééçh çöméš öüţ îñ ţhé làñĝüàĝé ýöü pîçk lörém îpšüm đöl]';
+
+  @override
+  String profileTranslateToName(String language) {
+    return '[Ţö  lö$language]';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return '[Ţràñšlàţé špééçh îñţö  lörém îp$language]';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '[$name çöpý lö]';
+  }
+
+  @override
+  String get profileDuplicate => '[Đüplîçàţé pröfîlé lörém]';
 
   @override
   String get profileEditTitle => '[Éđîţ pröfîlé löré]';

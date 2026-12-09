@@ -501,6 +501,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileNewTitle => '새로운 프로필';
 
   @override
+  String get profileBlankTitle => '빈 프로필';
+
+  @override
+  String get profileBlankSubtitle => '기본 지시문으로 시작';
+
+  @override
+  String get profileTranslateTitle => '번역할 언어…';
+
+  @override
+  String get profileTranslateSubtitle => '고른 언어로 텍스트가 나옵니다';
+
+  @override
+  String profileTranslateToName(String language) {
+    return '$language로 번역';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return '음성을 $language로 번역';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '$name 복사본';
+  }
+
+  @override
+  String get profileDuplicate => '프로필 복제';
+
+  @override
   String get profileEditTitle => '프로필 편집';
 
   @override

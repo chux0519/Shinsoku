@@ -5,33 +5,59 @@ import 'package:shinsoku_mobile/services/pro_entitlement.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/ui/ui.dart';
 
-/// What the profile sheet decided: a profile to save, or a delete request.
+/// What the profile sheet decided: a profile to save, a delete request, or a
+/// request to continue in a new profile prefilled with a copy.
 class ProfileEditResult {
-  const ProfileEditResult.save(VoiceProfile this.profile) : delete = false;
-  const ProfileEditResult.delete() : profile = null, delete = true;
+  const ProfileEditResult.save(VoiceProfile this.profile)
+    : delete = false,
+      duplicate = false;
+  const ProfileEditResult.delete()
+    : profile = null,
+      delete = true,
+      duplicate = false;
+  const ProfileEditResult.duplicate()
+    : profile = null,
+      delete = false,
+      duplicate = true;
 
   final VoiceProfile? profile;
   final bool delete;
+  final bool duplicate;
 }
 
 /// Shows the new/edit profile sheet. [canDelete] offers Delete for an
-/// existing profile (never the last one).
+/// existing profile (never the last one). [prefill] opens a new profile (not
+/// stored until Save, fresh id) starting from that profile's fields.
 Future<ProfileEditResult?> showProfileEditor(
   BuildContext context, {
   VoiceProfile? profile,
+  VoiceProfile? prefill,
   bool canDelete = false,
 }) {
   return showSkSheet<ProfileEditResult>(
     context: context,
-    builder: (context) =>
-        ProfileEditorSheet(profile: profile, canDelete: canDelete),
+    builder: (context) => ProfileEditorSheet(
+      profile: profile,
+      prefill: prefill,
+      canDelete: canDelete,
+    ),
   );
 }
 
 class ProfileEditorSheet extends StatefulWidget {
-  const ProfileEditorSheet({this.profile, this.canDelete = false, super.key});
+  const ProfileEditorSheet({
+    this.profile,
+    this.prefill,
+    this.canDelete = false,
+    super.key,
+  });
 
+  /// The profile being edited; null for a new one.
   final VoiceProfile? profile;
+
+  /// Initial values of a new profile (its id is ignored; a fresh one is made
+  /// on Save).
+  final VoiceProfile? prefill;
   final bool canDelete;
 
   @override
@@ -39,22 +65,23 @@ class ProfileEditorSheet extends StatefulWidget {
 }
 
 class _ProfileEditorSheetState extends State<ProfileEditorSheet> {
+  VoiceProfile? get _initial => widget.profile ?? widget.prefill;
+
   late final TextEditingController _name = TextEditingController(
-    text: widget.profile?.name ?? '',
+    text: _initial?.name ?? '',
   );
   late final TextEditingController _intent = TextEditingController(
-    text: widget.profile?.intent ?? '',
+    text: _initial?.intent ?? '',
   );
   bool _intentSeeded = false;
-  late CommitSuffix _suffix =
-      widget.profile?.commitSuffix ?? CommitSuffix.space;
-  late bool _autoCommit = widget.profile?.autoCommit ?? true;
+  late CommitSuffix _suffix = _initial?.commitSuffix ?? CommitSuffix.space;
+  late bool _autoCommit = _initial?.autoCommit ?? true;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // A new profile starts with the default prompt in the app's language.
-    if (!_intentSeeded && widget.profile == null) {
+    if (!_intentSeeded && _initial == null) {
       _intent.text = context.l10n.profileDefaultIntent;
     }
     _intentSeeded = true;
@@ -191,15 +218,30 @@ class _ProfileEditorSheetState extends State<ProfileEditorSheet> {
               ),
             ),
           ),
-          if (editing && widget.canDelete) ...[
+          if (editing) ...[
             const SizedBox(height: SkSpace.m),
-            Center(
-              child: SkButton.text(
-                label: l.profileDelete,
-                destructive: true,
-                onPressed: () =>
-                    Navigator.of(context).pop(const ProfileEditResult.delete()),
-              ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                SkButton.text(
+                  key: const ValueKey('profile-duplicate'),
+                  label: l.profileDuplicate,
+                  // Creating a profile needs Pro, a copy included.
+                  onPressed: locked
+                      ? () => showProSheet(context)
+                      : () => Navigator.of(
+                          context,
+                        ).pop(const ProfileEditResult.duplicate()),
+                ),
+                if (widget.canDelete)
+                  SkButton.text(
+                    label: l.profileDelete,
+                    destructive: true,
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).pop(const ProfileEditResult.delete()),
+                  ),
+              ],
             ),
           ],
         ],
