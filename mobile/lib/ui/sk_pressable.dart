@@ -14,6 +14,7 @@ class SkPressable extends StatefulWidget {
     this.selected,
     this.toggled,
     this.customSemanticsActions,
+    this.semanticsIdentifier,
     this.minSize = const Size(SkShape.minTarget, SkShape.minTarget),
     super.key,
   });
@@ -28,6 +29,10 @@ class SkPressable extends StatefulWidget {
   final bool? selected;
   final bool? toggled;
   final Map<CustomSemanticsAction, VoidCallback>? customSemanticsActions;
+
+  /// On the control's own node (iOS accessibilityIdentifier, scenes M17), so
+  /// the identifier, label and state are one element.
+  final String? semanticsIdentifier;
   final Size minSize;
 
   @override
@@ -58,6 +63,7 @@ class _SkPressableState extends State<SkPressable> {
     }
     return Semantics(
       container: true,
+      identifier: widget.semanticsIdentifier,
       button: widget.toggled == null,
       enabled: enabled,
       selected: widget.selected,

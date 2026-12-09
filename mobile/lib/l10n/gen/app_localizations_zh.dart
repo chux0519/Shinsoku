@@ -1130,15 +1130,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerImportKeyReplaced => 'API 密钥：已替换';
 
   @override
-  String get providerImportOthersKept => '其他设置保持不变。轻点“导入”之前不会有任何更改。';
-
-  @override
-  String get providerImportAction => '导入';
-
-  @override
-  String get providerImportDone => '已导入服务设置。';
-
-  @override
   String get providerImportFailed => '无法导入，设置未更改。';
 
   @override
@@ -1167,6 +1158,81 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get providerPasteNone => '剪贴板里没有设置链接。';
+
+  @override
+  String get settingsServiceConfig => '服务配置';
+
+  @override
+  String get providerConfigsTitle => '服务配置';
+
+  @override
+  String get providerConfigsIntro =>
+      '每个配置各自保存语音识别和后处理的 API 密钥、服务器和模型。轻点即可切换，键盘也会一起使用。';
+
+  @override
+  String get providerConfigDefaultName => '我的配置';
+
+  @override
+  String providerConfigOptions(String name) {
+    return '“$name”的选项';
+  }
+
+  @override
+  String get providerConfigRename => '重命名';
+
+  @override
+  String get providerConfigRenameTitle => '重命名配置';
+
+  @override
+  String get providerConfigNameLabel => '名称';
+
+  @override
+  String get providerConfigDeleteTitle => '删除配置？';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name”及其 API 密钥将从这台 iPhone 上删除。';
+  }
+
+  @override
+  String get providerConfigInUseNote => '无法删除正在使用的配置，请先切换到其他配置。';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '正在使用“$name”。';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return '无法切换，仍在使用“$name”。';
+  }
+
+  @override
+  String get providerConfigSaveFailed => '无法保存更改。';
+
+  @override
+  String get providerImportAddAndUse => '添加并使用';
+
+  @override
+  String get providerImportAddOnly => '仅添加';
+
+  @override
+  String get providerImportUpdate => '更新';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return '将添加新配置“$name”。其他配置的密钥保持不变。链接未设置的项目会从当前配置复制。';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return '你已有来自此来源的“$name”。“更新”会替换它的设置并切换过去。其他配置的密钥保持不变。';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '已添加“$name”。可在“服务配置”中切换。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2295,15 +2361,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get providerImportKeyReplaced => 'API 密钥：已替换';
 
   @override
-  String get providerImportOthersKept => '其他设置保持不变。轻点“导入”之前不会有任何更改。';
-
-  @override
-  String get providerImportAction => '导入';
-
-  @override
-  String get providerImportDone => '已导入服务设置。';
-
-  @override
   String get providerImportFailed => '无法导入，设置未更改。';
 
   @override
@@ -2332,6 +2389,81 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get providerPasteNone => '剪贴板里没有设置链接。';
+
+  @override
+  String get settingsServiceConfig => '服务配置';
+
+  @override
+  String get providerConfigsTitle => '服务配置';
+
+  @override
+  String get providerConfigsIntro =>
+      '每个配置各自保存语音识别和后处理的 API 密钥、服务器和模型。轻点即可切换，键盘也会一起使用。';
+
+  @override
+  String get providerConfigDefaultName => '我的配置';
+
+  @override
+  String providerConfigOptions(String name) {
+    return '“$name”的选项';
+  }
+
+  @override
+  String get providerConfigRename => '重命名';
+
+  @override
+  String get providerConfigRenameTitle => '重命名配置';
+
+  @override
+  String get providerConfigNameLabel => '名称';
+
+  @override
+  String get providerConfigDeleteTitle => '删除配置？';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name”及其 API 密钥将从这台 iPhone 上删除。';
+  }
+
+  @override
+  String get providerConfigInUseNote => '无法删除正在使用的配置，请先切换到其他配置。';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '正在使用“$name”。';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return '无法切换，仍在使用“$name”。';
+  }
+
+  @override
+  String get providerConfigSaveFailed => '无法保存更改。';
+
+  @override
+  String get providerImportAddAndUse => '添加并使用';
+
+  @override
+  String get providerImportAddOnly => '仅添加';
+
+  @override
+  String get providerImportUpdate => '更新';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return '将添加新配置“$name”。其他配置的密钥保持不变。链接未设置的项目会从当前配置复制。';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return '你已有来自此来源的“$name”。“更新”会替换它的设置并切换过去。其他配置的密钥保持不变。';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '已添加“$name”。可在“服务配置”中切换。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3461,15 +3593,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get providerImportKeyReplaced => 'API 金鑰：已取代';
 
   @override
-  String get providerImportOthersKept => '其他設定維持不變。點一下「匯入」之前不會有任何變更。';
-
-  @override
-  String get providerImportAction => '匯入';
-
-  @override
-  String get providerImportDone => '已匯入服務設定。';
-
-  @override
   String get providerImportFailed => '無法匯入，設定未變更。';
 
   @override
@@ -3498,4 +3621,79 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get providerPasteNone => '剪貼簿裡沒有設定連結。';
+
+  @override
+  String get settingsServiceConfig => '服務設定檔';
+
+  @override
+  String get providerConfigsTitle => '服務設定檔';
+
+  @override
+  String get providerConfigsIntro =>
+      '每個設定檔各自保存語音辨識與後處理的 API 金鑰、伺服器和模型。點一下即可切換，鍵盤也會跟著使用。';
+
+  @override
+  String get providerConfigDefaultName => '我的設定檔';
+
+  @override
+  String providerConfigOptions(String name) {
+    return '「$name」的選項';
+  }
+
+  @override
+  String get providerConfigRename => '重新命名';
+
+  @override
+  String get providerConfigRenameTitle => '重新命名設定檔';
+
+  @override
+  String get providerConfigNameLabel => '名稱';
+
+  @override
+  String get providerConfigDeleteTitle => '要刪除設定檔嗎？';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '「$name」和它的 API 金鑰會從這台 iPhone 移除。';
+  }
+
+  @override
+  String get providerConfigInUseNote => '無法刪除使用中的設定檔，請先切換到其他設定檔。';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '現在使用「$name」。';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return '無法切換，仍在使用「$name」。';
+  }
+
+  @override
+  String get providerConfigSaveFailed => '無法儲存變更。';
+
+  @override
+  String get providerImportAddAndUse => '新增並使用';
+
+  @override
+  String get providerImportAddOnly => '僅新增';
+
+  @override
+  String get providerImportUpdate => '更新';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return '將新增設定檔「$name」。其他設定檔的金鑰不受影響。連結沒有指定的項目會從使用中的設定檔複製。';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return '你已經有來自此來源的「$name」。「更新」會取代它的設定並切換過去。其他設定檔的金鑰不受影響。';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '已新增「$name」。可在「服務設定檔」中切換。';
+  }
 }

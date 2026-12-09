@@ -1216,16 +1216,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get providerImportKeyReplaced => 'Clé API : remplacée';
 
   @override
-  String get providerImportOthersKept =>
-      'Le reste ne change pas. Rien n’est modifié avant que vous touchiez Importer.';
-
-  @override
-  String get providerImportAction => 'Importer';
-
-  @override
-  String get providerImportDone => 'Réglages des services importés.';
-
-  @override
   String get providerImportFailed =>
       'Import impossible. Vos réglages n’ont pas changé.';
 
@@ -1261,4 +1251,81 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get providerPasteNone =>
       'Aucun lien de configuration dans le presse-papiers.';
+
+  @override
+  String get settingsServiceConfig => 'Configuration du service';
+
+  @override
+  String get providerConfigsTitle => 'Configurations du service';
+
+  @override
+  String get providerConfigsIntro =>
+      'Chaque configuration garde ses propres clés, serveurs et modèles pour la reconnaissance et le post-traitement. Touchez-en une pour l’utiliser ; le clavier l’utilise aussi.';
+
+  @override
+  String get providerConfigDefaultName => 'Ma configuration';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Options de $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Renommer';
+
+  @override
+  String get providerConfigRenameTitle => 'Renommer la configuration';
+
+  @override
+  String get providerConfigNameLabel => 'Nom';
+
+  @override
+  String get providerConfigDeleteTitle => 'Supprimer la configuration ?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '« $name » et ses clés seront supprimés de cet iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'La configuration utilisée ne peut pas être supprimée. Passez d’abord à une autre.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '$name est maintenant utilisée.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Changement impossible. $name reste utilisée.';
+  }
+
+  @override
+  String get providerConfigSaveFailed =>
+      'Impossible d’enregistrer la modification.';
+
+  @override
+  String get providerImportAddAndUse => 'Ajouter et utiliser';
+
+  @override
+  String get providerImportAddOnly => 'Ajouter seulement';
+
+  @override
+  String get providerImportUpdate => 'Mettre à jour';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'Ajoutée comme nouvelle configuration, « $name ». Vos autres configurations gardent leurs clés. Ce que le lien ne définit pas est copié de la configuration utilisée.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'Vous avez déjà « $name » de cette source. Mettre à jour remplace ses réglages et l’utilise. Les autres configurations gardent leurs clés.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '$name ajoutée. Changez-la dans Configuration du service.';
+  }
 }

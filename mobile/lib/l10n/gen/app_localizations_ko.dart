@@ -1151,16 +1151,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerImportKeyReplaced => 'API 키: 교체됨';
 
   @override
-  String get providerImportOthersKept =>
-      '다른 설정은 그대로예요. 가져오기를 탭하기 전에는 아무것도 바뀌지 않아요.';
-
-  @override
-  String get providerImportAction => '가져오기';
-
-  @override
-  String get providerImportDone => '서비스 설정을 가져왔어요.';
-
-  @override
   String get providerImportFailed => '가져오지 못했어요. 설정은 바뀌지 않았어요.';
 
   @override
@@ -1191,4 +1181,80 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get providerPasteNone => '클립보드에 설정 링크가 없어요.';
+
+  @override
+  String get settingsServiceConfig => '서비스 구성';
+
+  @override
+  String get providerConfigsTitle => '서비스 구성';
+
+  @override
+  String get providerConfigsIntro =>
+      '구성마다 음성 인식과 후처리의 API 키, 서버, 모델을 따로 저장해요. 탭하면 전환되고 키보드도 같은 구성을 사용해요.';
+
+  @override
+  String get providerConfigDefaultName => '내 구성';
+
+  @override
+  String providerConfigOptions(String name) {
+    return '$name 옵션';
+  }
+
+  @override
+  String get providerConfigRename => '이름 변경';
+
+  @override
+  String get providerConfigRenameTitle => '구성 이름 변경';
+
+  @override
+  String get providerConfigNameLabel => '이름';
+
+  @override
+  String get providerConfigDeleteTitle => '구성을 삭제할까요?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '‘$name’과(와) API 키가 이 iPhone에서 삭제돼요.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      '사용 중인 구성은 삭제할 수 없어요. 먼저 다른 구성으로 전환하세요.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '이제 $name을(를) 사용해요.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return '전환하지 못했어요. $name을(를) 계속 사용해요.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => '변경 사항을 저장하지 못했어요.';
+
+  @override
+  String get providerImportAddAndUse => '추가하고 사용';
+
+  @override
+  String get providerImportAddOnly => '추가만';
+
+  @override
+  String get providerImportUpdate => '업데이트';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return '새 구성 ‘$name’(으)로 추가해요. 다른 구성의 키는 그대로예요. 링크에 없는 항목은 사용 중인 구성에서 복사해요.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return '이 출처의 ‘$name’이(가) 이미 있어요. 업데이트하면 설정을 바꾸고 전환해요. 다른 구성의 키는 그대로예요.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '$name을(를) 추가했어요. 서비스 구성에서 전환할 수 있어요.';
+  }
 }

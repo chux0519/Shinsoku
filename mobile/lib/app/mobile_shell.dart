@@ -20,6 +20,7 @@ import 'package:shinsoku_mobile/l10n/failure_text.dart';
 import 'package:shinsoku_mobile/l10n/l10n.dart';
 import 'package:shinsoku_mobile/features/settings/profile_chooser_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
+import 'package:shinsoku_mobile/features/settings/provider_configs_page.dart';
 import 'package:shinsoku_mobile/features/settings/provider_import_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
@@ -33,6 +34,7 @@ import 'package:shinsoku_mobile/services/recovered_dictations.dart';
 import 'package:shinsoku_mobile/services/shortcuts.dart';
 import 'package:shinsoku_mobile/services/smoke_test.dart';
 import 'package:shinsoku_mobile/services/transcription_service.dart';
+import 'package:shinsoku_mobile/services/provider_configs.dart';
 import 'package:shinsoku_mobile/services/provider_link.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/region_defaults_store.dart';
@@ -116,10 +118,19 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   /// (Settings on each change, profiles turning post-processing on).
   /// S4: each value carries whether it was made on loaded settings.
   late final _providerSettingsWriter =
-      LatestWriter<
-        ({ProviderSettings settings, bool onLoaded, bool allOrNothing})
-      >(_storeProviderSettings);
+      LatestWriter<({ProviderSettings settings, bool onLoaded})>(
+        _storeProviderSettings,
+      );
   ProviderSettings _providerSettings = ProviderSettings.defaults();
+
+  /// provider-configs-01: the service configurations (C1–C4). Its lock also
+  /// serializes every provider-settings store, so the active entry follows
+  /// the live settings.
+  late final _providerConfigs = ProviderConfigs(live: _ShellLiveSettings(this));
+
+  /// The configuration and recognition provider of the current recording,
+  /// for its draft (resolved at the start, like the profile).
+  ({String config, String provider})? _recordingSource;
 
   /// What the keychain holds as far as this shell knows (last read or
   /// stored); a failed all-or-nothing store (a setup link) writes it back.
@@ -286,6 +297,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     DeepLinkBridge.channel.setMethodCallHandler(null);
     _recovered.removeListener(_recoveredChanged);
     _recovered.dispose();
+    _providerConfigs.dispose();
     _pipeline?.live.removeListener(_onPipelineLive);
     unawaited(_pipeline?.dispose());
     _live.dispose();
@@ -300,7 +312,11 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       unawaited(_consumeInitialDeepLink());
       unawaited(_recovered.refresh());
       // S4: e.g. launched in the background before first unlock.
-      if (!_providerSettingsLoaded) unawaited(_loadProviderSettings());
+      if (!_providerSettingsLoaded) {
+        unawaited(_loadProviderSettings());
+      } else if (!_providerConfigs.loaded) {
+        unawaited(_providerConfigs.load());
+      }
     }
   }
 
@@ -349,11 +365,12 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     }
   }
 
-  /// provider-import-01: `<scheme>://setup?c=…` → confirm sheet → one store
-  /// of everything the link names. S4: waits for the launch read; settings
-  /// still unread (keychain locked) → read once more, else refused with a
-  /// message and nothing changes. A failed store writes the previous values
-  /// back and says so.
+  /// provider-import-01 / provider-configs-01: `<scheme>://setup?c=…` →
+  /// confirm sheet → a new configuration (Add and use / Add only), or Update
+  /// of the one from the same source; never overwrites the one in use (C2).
+  /// S4/C3: waits for the launch read; settings or list still unread
+  /// (keychain locked) → read once more, else refused with a message and
+  /// nothing changes. A failed store keeps everything as it was and says so.
   Future<void> _importProviderLink(Uri uri, {bool pasted = false}) async {
     if (!mounted || _importingLink) return;
     final raw = uri.toString();
@@ -373,35 +390,105 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     if (link == null) return;
     _importingLink = true;
     try {
-      await _providerSettingsReady;
-      if (!_providerSettingsLoaded && !await _loadProviderSettings()) {
+      if (!await _providerConfigsReady()) {
         say(l.providerImportNotLoaded);
         return;
       }
       if (!mounted) return;
       _lastImportLink = (link: raw, at: DateTime.now());
-      final confirmed = await showProviderImportSheet(
+      final existing = _providerConfigs.sameOrigin(link);
+      final newName = link.label.isNotEmpty
+          ? link.label
+          : providerLinkOriginHost(link);
+      final choice = await showProviderImportSheet(
         context,
         link: link,
-        current: _providerSettings,
+        current: existing == null
+            ? _providerSettings
+            : applyConfigValues(_providerSettings, existing.values),
+        newName: newName,
+        existingName: existing == null ? null : providerConfigName(l, existing),
       );
-      if (!confirmed || !mounted) return;
+      if (choice == null || !mounted) return;
+      final ProviderSettings next;
       try {
-        await _providerSettingsWriter.write((
-          settings: link.applyTo(_providerSettings),
-          onLoaded: true,
-          allOrNothing: true,
-        ));
+        next = switch (choice) {
+          ProviderImportChoice.update => await _providerConfigs.updateFromLink(
+            existing!.id,
+            link,
+          ),
+          ProviderImportChoice.addAndUse => await _providerConfigs.addFromLink(
+            link,
+            use: true,
+          ),
+          ProviderImportChoice.addOnly => await _providerConfigs.addFromLink(
+            link,
+            use: false,
+          ),
+        };
       } catch (_) {
         say(l.providerImportFailed);
         return;
       }
-      say(l.providerImportDone);
+      if (choice == ProviderImportChoice.addOnly) {
+        say(l.providerImportAdded(newName));
+        return;
+      }
+      _publishProviderSettings(next);
+      say(
+        l.providerConfigSwitched(
+          existing == null ? newName : providerConfigName(l, existing),
+        ),
+      );
       _selectTab(3);
       _revealRecognition.value++;
     } finally {
       _importingLink = false;
     }
+  }
+
+  /// C3: true once the stored settings and the configuration list were read
+  /// (waits for the launch read, then reads once more if needed).
+  Future<bool> _providerConfigsReady() async {
+    await _providerSettingsReady;
+    if (!_providerSettingsLoaded && !await _loadProviderSettings()) {
+      return false;
+    }
+    if (!_providerConfigs.loaded) await _providerConfigs.load();
+    return _providerConfigs.loaded;
+  }
+
+  /// Settings shows [settings] (stored by a configuration operation).
+  void _publishProviderSettings(ProviderSettings settings) {
+    if (!mounted) return;
+    setState(() {
+      _providerSettings = settings;
+      _cloudProcessingEnabled = settings.activeProviderConfigured;
+    });
+  }
+
+  /// provider-configs-01: Settings › Service configuration › tap (C2). A
+  /// failed store keeps the previous configuration in use and says so.
+  Future<void> _switchProviderConfig(String id) async {
+    final messenger = ScaffoldMessenger.of(context);
+    void say(String text) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+    final l = context.l10n;
+    if (!await _providerConfigsReady()) {
+      say(l.providerImportNotLoaded);
+      return;
+    }
+    final list = _providerConfigs.list!;
+    final target = list.byId(id);
+    if (target == null) return;
+    try {
+      _publishProviderSettings(await _providerConfigs.switchTo(id));
+    } catch (_) {
+      say(l.providerConfigSwitchFailed(providerConfigName(l, list.active)));
+      return;
+    }
+    say(l.providerConfigSwitched(providerConfigName(l, target)));
   }
 
   /// provider-import-01 r2: Settings › "Paste setup link". Reads the
@@ -429,7 +516,12 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
   }
 
   /// Sub-pages reachable by `<scheme>://settings/<page>` (scheme per flavor). Unknown pages are ignored.
-  static const settingsLinkPages = {'field-rules', 'use-in-apps'};
+  static const settingsLinkPages = {
+    'field-rules',
+    'use-in-apps',
+    // provider-configs-01 (scenes open it without scrolling, M07).
+    'service-configs',
+  };
 
   /// polish-01: `<scheme>://settings/post-processing` selects Settings and
   /// scrolls to the post-processing card (a removed model's warning).
@@ -466,6 +558,10 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
                   profiles: _profiles,
                   rules: _fieldRules,
                   onChanged: _saveFieldRules,
+                ),
+                'service-configs' => ProviderConfigsPage(
+                  configs: _providerConfigs,
+                  onSwitch: _switchProviderConfig,
                 ),
                 _ => UseInAppsView.withSystemVersion(
                   onOpenShortcuts: openShortcutsApp,
@@ -605,6 +701,17 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       widget.pipelineFactory != null ||
       _liveFixture != null;
 
+  /// provider-configs-01: what a new draft records (configuration name in
+  /// the UI's language, recognition provider). Null before the list is read.
+  ({String config, String provider})? _currentSource() {
+    final list = _providerConfigs.list;
+    if (list == null) return null;
+    return (
+      config: providerConfigName(context.l10n, list.active),
+      provider: _providerSettings.speechProvider,
+    );
+  }
+
   RecordingPipeline _newPipeline() {
     final debug = widget.debugCapture;
     if (debug != null) return DebugCapturePipeline(debug);
@@ -667,6 +774,7 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     setState(() {
       _captureState = CaptureState.listening;
       _recordingProfile = profile;
+      _recordingSource = _currentSource();
       _smokeTestStatus = null;
     });
     final started = pipeline.start();
@@ -785,11 +893,14 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
     debugPrint('SHINSOKU_RECORDING_E2E ${result.detail}');
     // The draft holds the plain text; the profile's suffix is added when it
     // is published or copied (decision 2026-11-19).
+    final source = _recordingSource;
     final draft = DraftEntry(
       text: result.text.trim(),
       profileName: result.provider,
       createdAt: DateTime.now(),
       commitSuffix: profile.commitSuffix,
+      configName: source?.config ?? '',
+      recognitionProvider: source?.provider ?? '',
     );
     pipeline.live.removeListener(_onPipelineLive);
     setState(() {
@@ -830,6 +941,8 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
             profileName: profile.name,
             createdAt: DateTime.now(),
             commitSuffix: profile.commitSuffix,
+            configName: _recordingSource?.config ?? '',
+            recognitionProvider: _recordingSource?.provider ?? '',
           );
     setState(() {
       _captureState = CaptureState.idle;
@@ -1137,14 +1250,16 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       final settings = await _providerSettingsStore.load();
       _providerSettingsLoaded = true;
       _storedProviderSettings = settings;
-      if (!mounted) {
-        return true;
+      if (mounted) {
+        setState(() {
+          _providerSettings = settings;
+          _providerSettingsLoading = false;
+          _cloudProcessingEnabled = settings.activeProviderConfigured;
+        });
       }
-      setState(() {
-        _providerSettings = settings;
-        _providerSettingsLoading = false;
-        _cloudProcessingEnabled = settings.activeProviderConfigured;
-      });
+      // C3/C4: the list only after the settings were read (never throws;
+      // an unreadable list is retried on resume).
+      await _providerConfigs.load();
       return true;
     } catch (_) {
       if (!mounted) {
@@ -1163,11 +1278,10 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       _providerSettingsWriter.write((
         settings: settings,
         onLoaded: _providerSettingsLoaded,
-        allOrNothing: false,
       ));
 
   Future<void> _storeProviderSettings(
-    ({ProviderSettings settings, bool onLoaded, bool allOrNothing}) change,
+    ({ProviderSettings settings, bool onLoaded}) change,
   ) async {
     final settings = change.settings;
     // Never race the launch load (it would replace what is stored here).
@@ -1180,18 +1294,12 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       final loaded = _providerSettingsLoaded || await _loadProviderSettings();
       throw ProviderSettingsNotLoaded(reloaded: loaded);
     }
-    // Also clears a stale "model unavailable" flag (polish-01).
-    final previous = _storedProviderSettings;
-    try {
+    // C1: inside the configurations' lock; the active entry follows.
+    await _providerConfigs.storeLive(settings, () async {
+      // Also clears a stale "model unavailable" flag (polish-01).
       await _providerSettingsStore.save(settings);
-    } catch (_) {
-      // provider-import-01: no half-applied link; best effort.
-      if (change.allOrNothing && previous != null) {
-        await _providerSettingsStore.save(previous).catchError((Object _) {});
-      }
-      rethrow;
-    }
-    _storedProviderSettings = settings;
+      _storedProviderSettings = settings;
+    });
     // A newer value is queued: Settings shows that one already; publishing
     // this one would hand the form an older value.
     if (!mounted || _providerSettingsWriter.hasQueued) return;
@@ -1425,6 +1533,8 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
         revealPostProcessing: _revealPostProcessing,
         revealRecognition: _revealRecognition,
         onPasteSetupLink: _pasteSetupLink,
+        providerConfigs: _providerConfigs,
+        onSwitchProviderConfig: _switchProviderConfig,
       ),
     ];
 
@@ -1436,5 +1546,23 @@ class _MobileShellState extends State<MobileShell> with WidgetsBindingObserver {
       holdRecord: _captureState != CaptureState.idle,
       pages: pages,
     );
+  }
+}
+
+/// provider-configs-01: the shell's live settings as the configurations see
+/// them (last stored values; a raw store that throws on failure).
+class _ShellLiveSettings implements LiveProviderSettings {
+  _ShellLiveSettings(this._shell);
+
+  final _MobileShellState _shell;
+
+  @override
+  ProviderSettings get stored =>
+      _shell._storedProviderSettings ?? _shell._providerSettings;
+
+  @override
+  Future<void> save(ProviderSettings settings) async {
+    await _shell._providerSettingsStore.save(settings);
+    _shell._storedProviderSettings = settings;
   }
 }

@@ -40,6 +40,7 @@ API key (kept as "API" + the local word for key), Wi-Fi (de: WLAN, as on iOS), i
 | unlock (Pro) | ロック解除 / 購入 (button) | 解鎖 | 잠금 해제 | freischalten | desbloquear | 解锁 | débloquer | desbloquear | sbloccare |
 | custom profiles | カスタムプロファイル | 自訂模式 | 사용자 프로필 | eigene Profile | perfiles propios | 自定模式 | profils personnalisés | perfis personalizados | profili personalizzati |
 | automation | オートメーション | 自動化操作 | 자동화 | Automation | automatización | 自动化 | automatisation | automação | automazione |
+| service configuration (a set of provider keys/servers/models; provider-configs-01) | サービス構成 | 服務設定檔 | 서비스 구성 | Dienstkonfiguration | configuración del servicio | 服务配置 | configuration du service | configuração de serviço | configurazione del servizio |
 
 ## Built-in profile names
 

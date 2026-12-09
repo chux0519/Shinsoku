@@ -1156,15 +1156,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get providerImportKeyReplaced => 'APIキー: 置き換え';
 
   @override
-  String get providerImportOthersKept => 'ほかの設定はそのままです。「読み込む」をタップするまで何も変わりません。';
-
-  @override
-  String get providerImportAction => '読み込む';
-
-  @override
-  String get providerImportDone => 'サービスの設定を読み込みました。';
-
-  @override
   String get providerImportFailed => '読み込めませんでした。設定は変わっていません。';
 
   @override
@@ -1195,4 +1186,79 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get providerPasteNone => 'クリップボードに設定リンクがありません。';
+
+  @override
+  String get settingsServiceConfig => 'サービス構成';
+
+  @override
+  String get providerConfigsTitle => 'サービス構成';
+
+  @override
+  String get providerConfigsIntro =>
+      '構成ごとに、音声認識と後処理のAPIキー・サーバ・モデルを保存します。タップすると切り替わり、キーボードもその構成を使います。';
+
+  @override
+  String get providerConfigDefaultName => 'マイ構成';
+
+  @override
+  String providerConfigOptions(String name) {
+    return '$nameのオプション';
+  }
+
+  @override
+  String get providerConfigRename => '名前を変更';
+
+  @override
+  String get providerConfigRenameTitle => '構成の名前を変更';
+
+  @override
+  String get providerConfigNameLabel => '名前';
+
+  @override
+  String get providerConfigDeleteTitle => '構成を削除しますか？';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '「$name」とそのAPIキーをこのiPhoneから削除します。';
+  }
+
+  @override
+  String get providerConfigInUseNote => '使用中の構成は削除できません。先に別の構成に切り替えてください。';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '$nameを使用中です。';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return '切り替えられませんでした。$nameを引き続き使用します。';
+  }
+
+  @override
+  String get providerConfigSaveFailed => '変更を保存できませんでした。';
+
+  @override
+  String get providerImportAddAndUse => '追加して使用';
+
+  @override
+  String get providerImportAddOnly => '追加のみ';
+
+  @override
+  String get providerImportUpdate => '更新';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return '新しい構成「$name」として追加します。ほかの構成のAPIキーはそのままです。リンクで指定されていない項目は使用中の構成からコピーします。';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'このリンク元の「$name」がすでにあります。「更新」で設定を置き換えて切り替えます。ほかの構成のAPIキーはそのままです。';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '$nameを追加しました。「サービス構成」で切り替えられます。';
+  }
 }

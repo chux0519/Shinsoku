@@ -1223,16 +1223,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get providerImportKeyReplaced => 'API-Schlüssel: ersetzt';
 
   @override
-  String get providerImportOthersKept =>
-      'Alles andere bleibt, wie es ist. Erst „Importieren“ ändert etwas.';
-
-  @override
-  String get providerImportAction => 'Importieren';
-
-  @override
-  String get providerImportDone => 'Diensteinstellungen importiert.';
-
-  @override
   String get providerImportFailed =>
       'Import fehlgeschlagen. Deine Einstellungen sind unverändert.';
 
@@ -1268,4 +1258,81 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get providerPasteNone =>
       'Kein Einrichtungslink in der Zwischenablage.';
+
+  @override
+  String get settingsServiceConfig => 'Dienstkonfiguration';
+
+  @override
+  String get providerConfigsTitle => 'Dienstkonfigurationen';
+
+  @override
+  String get providerConfigsIntro =>
+      'Jede Konfiguration speichert eigene Schlüssel, Server und Modelle für Spracherkennung und Nachbearbeitung. Tippe auf eine, um sie zu verwenden – auch die Tastatur nutzt sie.';
+
+  @override
+  String get providerConfigDefaultName => 'Meine Konfiguration';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Optionen für $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Umbenennen';
+
+  @override
+  String get providerConfigRenameTitle => 'Konfiguration umbenennen';
+
+  @override
+  String get providerConfigNameLabel => 'Name';
+
+  @override
+  String get providerConfigDeleteTitle => 'Konfiguration löschen?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '„$name“ und die zugehörigen Schlüssel werden von diesem iPhone entfernt.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'Die verwendete Konfiguration kann nicht gelöscht werden. Wechsle zuerst zu einer anderen.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return '$name wird jetzt verwendet.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Wechsel fehlgeschlagen. $name bleibt in Verwendung.';
+  }
+
+  @override
+  String get providerConfigSaveFailed =>
+      'Änderung konnte nicht gesichert werden.';
+
+  @override
+  String get providerImportAddAndUse => 'Hinzufügen und verwenden';
+
+  @override
+  String get providerImportAddOnly => 'Nur hinzufügen';
+
+  @override
+  String get providerImportUpdate => 'Aktualisieren';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'Wird als neue Konfiguration „$name“ hinzugefügt. Deine anderen Konfigurationen behalten ihre Schlüssel. Was der Link nicht festlegt, wird aus der verwendeten Konfiguration übernommen.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return '„$name“ aus dieser Quelle gibt es schon. Aktualisieren ersetzt ihre Einstellungen und wechselt zu ihr. Andere Konfigurationen behalten ihre Schlüssel.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '$name hinzugefügt. Wechseln kannst du unter Dienstkonfiguration.';
+  }
 }

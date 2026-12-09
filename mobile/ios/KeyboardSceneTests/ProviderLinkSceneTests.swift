@@ -1,6 +1,7 @@
 import XCTest
 
-/// Tier-B scene for provider-import-01: a provider setup link opened from outside the app.
+/// Tier-B scene for provider-import-01 / provider-configs-01: a provider setup link opened from outside the app adds
+/// a service configuration; switching back restores the person's own.
 ///
 /// Run by the coordinator only: `SCENE_TEST=KeyboardSceneTests/ProviderLinkSceneTests tool/ios_keyboard_scene.sh
 /// <UDID> <out-dir>`. Every step attaches `PHASE-xx-<name>`; a failed wait attaches `FAIL-<step>`. Helpers live in
@@ -13,24 +14,28 @@ import XCTest
 /// Steps:
 /// 1. Open `<scheme>://setup?c=…` through the system (accept "Open in Shinsoku?"), the confirm sheet lists the
 ///    changes (Soniox · example-relay.net · stt-rt-v6, "API key: replaced") and never the token.
-/// 2. Import → "Provider settings imported.", Settings shows Server = example-relay.net and the model stt-rt-v6.
-/// 3. Reset to default → the server row is gone.
+/// 2. Add and use → "Now using Example relay.", Settings shows Server = example-relay.net and the model stt-rt-v6.
+/// 3. `<scheme>://settings/service-configs` opens the configurations page (no scrolling): "My configuration" and
+///    "Example relay · example-relay.net", the new one in use (selected).
+/// 4. Tap "My configuration" → "Now using My configuration.", it is selected; back in Settings the relay server row
+///    is gone (the person's own settings are live again).
 ///
 /// Leaves nothing behind: the first launch takes `-ShinsokuSceneProviderSettings snapshot` (every stored provider
-/// setting, before Dart reads them) and the teardown, which also runs after a failure, relaunches with `restore`.
+/// setting and the configuration list, before Dart reads them) and the teardown, which also runs after a failure, relaunches with `restore`.
 /// KeyboardSceneTests / InlineDictationSceneTests expect the simulator's no-key state; the fake token left in place
 /// made the keyboard pass the key check and stop at the simulator's memory check ("Not enough memory here").
 final class ProviderLinkSceneTests: SceneTestCase {
     private static let host = "example-relay.net"
     private static let model = "stt-rt-v6"
     private static let token = "example-relay-token-0001"
-    private static let imported = "Provider settings imported."
+    private static let label = "Example relay"
+    private static let mine = "My configuration"
 
     /// `tool/provider_link.py` output for the scene's link JSON.
     static func setupLink() -> URL {
         let payload: [String: Any] = [
             "v": 1,
-            "label": "Example relay",
+            "label": label,
             "asr": [
                 "provider": "soniox",
                 "url": "wss://\(host)/soniox-rt/transcribe-websocket",
@@ -75,9 +80,11 @@ final class ProviderLinkSceneTests: SceneTestCase {
         check(!tokenOnScreen(), "import-no-token", "the token must never show on the sheet")
         shot("import-sheet")
 
-        // 2. Import → Settings, scrolled to the Soniox card.
+        require(runnerText("Add only"), "import-add-only", timeout: 5)
+
+        // 2. Add and use → Settings, scrolled to the Soniox card.
         tap(runner.descendants(matching: .any).matching(identifier: "import.confirm").firstMatch, "import-confirm")
-        require(runnerText(Self.imported), "imported-snackbar", timeout: 10)
+        require(runnerText("Now using \(Self.label)."), "imported-snackbar", timeout: 10)
         let server = runner.descendants(matching: .any).matching(identifier: "settings.server").firstMatch
         require(server, "settings-server-row", timeout: 10)
         let shown = waitUntil(timeout: 5) { self.label(of: server).contains(Self.host) }
@@ -88,12 +95,32 @@ final class ProviderLinkSceneTests: SceneTestCase {
         check(!tokenOnScreen(), "settings-no-token", "the token must not show in Settings (fields are obscured)")
         shot("settings-imported")
 
-        // 3. Reset to default → the row is gone.
-        tap(runner.descendants(matching: .any).matching(identifier: "settings.server-reset").firstMatch,
-            "server-reset")
+        // 3. The configurations page (deep link, no scrolling): the new one is in use.
+        openDeepLink(Self.appURL("settings/service-configs"), step: "open-configs")
+        check(runner.wait(for: .runningForeground, timeout: 20), "configs-foreground", "Shinsoku not in front")
+        let entries = runner.descendants(matching: .any).matching(identifier: "configs.entry")
+        require(entries.firstMatch, "configs-page", timeout: 10)
+        let relayEntry = entries.matching(labelContainsAny: [Self.label]).firstMatch
+        let mineEntry = entries.matching(labelContainsAny: [Self.mine]).firstMatch
+        require(relayEntry, "configs-relay", timeout: 5)
+        require(mineEntry, "configs-mine", timeout: 5)
+        check(label(of: relayEntry).contains(Self.host), "configs-relay-host",
+              "the linked entry should show \(Self.host): '\(label(of: relayEntry))'")
+        check(relayEntry.isSelected, "configs-relay-selected", "the imported configuration should be in use")
+        check(!tokenOnScreen(), "configs-no-token", "the token must never show on the configurations page")
+        shot("configs-imported")
+
+        // 4. Switch back to the person's own configuration.
+        tap(mineEntry, "configs-switch-mine")
+        require(runnerText("Now using \(Self.mine)."), "switched-snackbar", timeout: 10)
+        let selected = waitUntil(timeout: 5) { mineEntry.isSelected && !relayEntry.isSelected }
+        check(selected, "configs-mine-selected", "My configuration should be in use after the switch")
+        shot("configs-switched")
+        let back = runner.buttons.matching(labelEquals: ["Back"]).firstMatch
+        tap(back, "configs-back")
         let gone = waitUntil(timeout: 5) { !server.exists }
-        check(gone, "settings-server-gone", "the server row should be gone after Reset to default")
-        shot("settings-server-reset")
+        check(gone, "settings-server-gone", "the relay server row should be gone after switching back")
+        shot("settings-switched-back")
     }
 
     // MARK: Helpers

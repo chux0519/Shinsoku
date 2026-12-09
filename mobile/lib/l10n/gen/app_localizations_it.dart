@@ -1217,16 +1217,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get providerImportKeyReplaced => 'Chiave API: sostituita';
 
   @override
-  String get providerImportOthersKept =>
-      'Il resto non cambia. Nulla viene modificato finché non tocchi Importa.';
-
-  @override
-  String get providerImportAction => 'Importa';
-
-  @override
-  String get providerImportDone => 'Impostazioni dei servizi importate.';
-
-  @override
   String get providerImportFailed =>
       'Importazione non riuscita. Le tue impostazioni non sono cambiate.';
 
@@ -1262,4 +1252,80 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get providerPasteNone =>
       'Nessun link di configurazione negli appunti.';
+
+  @override
+  String get settingsServiceConfig => 'Configurazione del servizio';
+
+  @override
+  String get providerConfigsTitle => 'Configurazioni del servizio';
+
+  @override
+  String get providerConfigsIntro =>
+      'Ogni configurazione conserva chiavi, server e modelli propri per il riconoscimento e la post-elaborazione. Toccane una per usarla; la usa anche la tastiera.';
+
+  @override
+  String get providerConfigDefaultName => 'La mia configurazione';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Opzioni di $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Rinomina';
+
+  @override
+  String get providerConfigRenameTitle => 'Rinomina configurazione';
+
+  @override
+  String get providerConfigNameLabel => 'Nome';
+
+  @override
+  String get providerConfigDeleteTitle => 'Eliminare la configurazione?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name” e le sue chiavi verranno rimosse da questo iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'La configurazione in uso non può essere eliminata. Passa prima a un’altra.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return 'Ora in uso: $name.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'Impossibile cambiare. $name resta in uso.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => 'Impossibile salvare la modifica.';
+
+  @override
+  String get providerImportAddAndUse => 'Aggiungi e usa';
+
+  @override
+  String get providerImportAddOnly => 'Aggiungi soltanto';
+
+  @override
+  String get providerImportUpdate => 'Aggiorna';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'Verrà aggiunta come nuova configurazione, “$name”. Le altre configurazioni mantengono le loro chiavi. Ciò che il link non imposta viene copiato da quella in uso.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'Hai già “$name” da questa fonte. Aggiorna ne sostituisce le impostazioni e la attiva. Le altre configurazioni mantengono le loro chiavi.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '$name aggiunta. Puoi attivarla in Configurazione del servizio.';
+  }
 }

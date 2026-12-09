@@ -1215,16 +1215,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get providerImportKeyReplaced => 'Clave API: reemplazada';
 
   @override
-  String get providerImportOthersKept =>
-      'Todo lo demás se mantiene. Nada cambia hasta que toques Importar.';
-
-  @override
-  String get providerImportAction => 'Importar';
-
-  @override
-  String get providerImportDone => 'Ajustes de proveedores importados.';
-
-  @override
   String get providerImportFailed =>
       'No se pudo importar. Tus ajustes no han cambiado.';
 
@@ -1260,4 +1250,80 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get providerPasteNone =>
       'No hay ningún enlace de configuración en el portapapeles.';
+
+  @override
+  String get settingsServiceConfig => 'Configuración del servicio';
+
+  @override
+  String get providerConfigsTitle => 'Configuraciones del servicio';
+
+  @override
+  String get providerConfigsIntro =>
+      'Cada configuración guarda sus propias claves, servidores y modelos de reconocimiento y posprocesado. Toca una para usarla; el teclado también la usa.';
+
+  @override
+  String get providerConfigDefaultName => 'Mi configuración';
+
+  @override
+  String providerConfigOptions(String name) {
+    return 'Opciones de $name';
+  }
+
+  @override
+  String get providerConfigRename => 'Renombrar';
+
+  @override
+  String get providerConfigRenameTitle => 'Renombrar configuración';
+
+  @override
+  String get providerConfigNameLabel => 'Nombre';
+
+  @override
+  String get providerConfigDeleteTitle => '¿Eliminar configuración?';
+
+  @override
+  String providerConfigDeleteMessage(String name) {
+    return '“$name” y sus claves se eliminarán de este iPhone.';
+  }
+
+  @override
+  String get providerConfigInUseNote =>
+      'No se puede eliminar la configuración en uso. Cambia primero a otra.';
+
+  @override
+  String providerConfigSwitched(String name) {
+    return 'Ahora usas $name.';
+  }
+
+  @override
+  String providerConfigSwitchFailed(String name) {
+    return 'No se pudo cambiar. Sigues usando $name.';
+  }
+
+  @override
+  String get providerConfigSaveFailed => 'No se pudo guardar el cambio.';
+
+  @override
+  String get providerImportAddAndUse => 'Añadir y usar';
+
+  @override
+  String get providerImportAddOnly => 'Solo añadir';
+
+  @override
+  String get providerImportUpdate => 'Actualizar';
+
+  @override
+  String providerImportAddsConfig(String name) {
+    return 'Se añade como nueva configuración, “$name”. Tus otras configuraciones conservan sus claves. Lo que el enlace no define se copia de la configuración en uso.';
+  }
+
+  @override
+  String providerImportUpdatesConfig(String name) {
+    return 'Ya tienes “$name” de este origen. Actualizar reemplaza sus ajustes y cambia a ella. Las demás configuraciones conservan sus claves.';
+  }
+
+  @override
+  String providerImportAdded(String name) {
+    return '$name añadida. Cámbiala en Configuración del servicio.';
+  }
 }

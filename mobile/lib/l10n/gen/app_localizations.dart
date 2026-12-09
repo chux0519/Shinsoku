@@ -2120,24 +2120,6 @@ abstract class AppLocalizations {
   /// **'API key: replaced'**
   String get providerImportKeyReplaced;
 
-  /// Setup link sheet: note under the list of changes.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything else stays as it is. Nothing changes until you tap Import.'**
-  String get providerImportOthersKept;
-
-  /// Setup link sheet: the button that applies the link's settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Import'**
-  String get providerImportAction;
-
-  /// Snackbar after a setup link was imported.
-  ///
-  /// In en, this message translates to:
-  /// **'Provider settings imported.'**
-  String get providerImportDone;
-
   /// Snackbar when storing an imported setup link failed; the old settings are kept.
   ///
   /// In en, this message translates to:
@@ -2197,6 +2179,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No setup link on the clipboard.'**
   String get providerPasteNone;
+
+  /// Settings › Recognition, first row: opens the list of service configurations (sets of keys, servers and models for recognition and post-processing); its value is the name of the one in use (provider-configs-01).
+  ///
+  /// In en, this message translates to:
+  /// **'Service configuration'**
+  String get settingsServiceConfig;
+
+  /// Title of the page listing the service configurations.
+  ///
+  /// In en, this message translates to:
+  /// **'Service configurations'**
+  String get providerConfigsTitle;
+
+  /// Service configurations page: intro above the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Each configuration keeps its own keys, servers and models for recognition and post-processing. Tap one to use it; the keyboard uses it too.'**
+  String get providerConfigsIntro;
+
+  /// Name of the configuration made from the settings a person had before configurations existed (until renamed).
+  ///
+  /// In en, this message translates to:
+  /// **'My configuration'**
+  String get providerConfigDefaultName;
+
+  /// Service configurations page: tooltip / VoiceOver label of the button that opens Rename and Delete for one configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String providerConfigOptions(String name);
+
+  /// Service configurations page: action that renames a configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get providerConfigRename;
+
+  /// Title of the sheet that renames a service configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename configuration'**
+  String get providerConfigRenameTitle;
+
+  /// Rename sheet: label of the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get providerConfigNameLabel;
+
+  /// Title of the confirmation before deleting a service configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete configuration?'**
+  String get providerConfigDeleteTitle;
+
+  /// Confirmation message before deleting a service configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” and its keys will be removed from this iPhone.'**
+  String providerConfigDeleteMessage(String name);
+
+  /// Options sheet of the configuration in use: why Delete is not offered.
+  ///
+  /// In en, this message translates to:
+  /// **'The configuration in use can’t be deleted. Switch to another one first.'**
+  String get providerConfigInUseNote;
+
+  /// Snackbar after switching to (or importing and using) a service configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Now using {name}.'**
+  String providerConfigSwitched(String name);
+
+  /// Snackbar when storing the chosen configuration failed; the previous one stays in use.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t switch. {name} is still in use.'**
+  String providerConfigSwitchFailed(String name);
+
+  /// Snackbar when renaming or deleting a configuration could not be stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the change.'**
+  String get providerConfigSaveFailed;
+
+  /// Setup link sheet: primary button; adds a new configuration from the link and switches to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add and use'**
+  String get providerImportAddAndUse;
+
+  /// Setup link sheet: secondary button; adds the configuration without switching to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add only'**
+  String get providerImportAddOnly;
+
+  /// Setup link sheet: primary button when a configuration from the same source exists; replaces its settings and switches to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get providerImportUpdate;
+
+  /// Setup link sheet: note under the list of changes (new configuration).
+  ///
+  /// In en, this message translates to:
+  /// **'This adds a new configuration, “{name}”. Your other configurations keep their keys. What the link doesn’t set is copied from the one in use.'**
+  String providerImportAddsConfig(String name);
+
+  /// Setup link sheet: note when a configuration from the same link source exists.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have “{name}” from this source. Update replaces its settings and switches to it. Other configurations keep their keys.'**
+  String providerImportUpdatesConfig(String name);
+
+  /// Snackbar after Add only.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {name}. Switch to it in Service configuration.'**
+  String providerImportAdded(String name);
 }
 
 class _AppLocalizationsDelegate
