@@ -180,6 +180,84 @@ final class DivisionRegionStream: NSObject, FlutterStreamHandler {
     )
     applySceneKeyboardScript(value(after: "-ShinsokuSceneKeyboardFakeScript"))
     applySceneChineseOutput(value(after: "-ShinsokuSceneChineseOutput"))
+    applySceneProviderSettings(value(after: "-ShinsokuSceneProviderSettings"))
+  }
+
+  /// provider-import-01 scene hook: `-ShinsokuSceneProviderSettings snapshot|restore`. `snapshot` copies every
+  /// `provider_settings.*` item of the shared keychain group (keys included, never logged) to
+  /// `scene.snapshot.provider_settings.*` plus a marker; `restore` deletes every `provider_settings.*` item, puts the
+  /// copies back with their attributes and removes the copies and the marker. A scene that changes provider
+  /// settings through the UI (ProviderLinkSceneTests) leaves the dev app exactly as it found it. Runs before the
+  /// Flutter engine reads the settings.
+  private static func applySceneProviderSettings(_ action: String?) {
+    guard let action, action == "snapshot" || action == "restore" else { return }
+    guard let group = KeychainGroupChannel.groups()?["shared"] else {
+      log.error("scene provider settings: no shared keychain group in this build")
+      return
+    }
+    let service = "flutter_secure_storage_service"
+    let prefix = "provider_settings."
+    let copyPrefix = "scene.snapshot."
+    let marker = "scene.snapshot.taken"
+    func base(_ account: String) -> [CFString: Any] {
+      [kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecAttrAccount: account,
+       kSecAttrAccessGroup: group]
+    }
+    /// account → (data, accessibility) of the items whose account starts with `start`.
+    func items(startingWith start: String) -> [String: (Data, Any?)] {
+      let query: [CFString: Any] = [
+        kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecAttrAccessGroup: group,
+        kSecMatchLimit: kSecMatchLimitAll, kSecReturnAttributes: true, kSecReturnData: true,
+      ]
+      var result: CFTypeRef?
+      guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
+            let rows = result as? [[CFString: Any]] else { return [:] }
+      var out: [String: (Data, Any?)] = [:]
+      for row in rows {
+        guard let account = row[kSecAttrAccount] as? String, account.hasPrefix(start),
+              let data = row[kSecValueData] as? Data else { continue }
+        out[account] = (data, row[kSecAttrAccessible])
+      }
+      return out
+    }
+    func put(_ account: String, _ data: Data, _ accessible: Any?) -> OSStatus {
+      SecItemDelete(base(account) as CFDictionary)
+      var add = base(account)
+      add[kSecValueData] = data
+      add[kSecAttrAccessible] = accessible ?? kSecAttrAccessibleWhenUnlocked
+      return SecItemAdd(add as CFDictionary, nil)
+    }
+    let markerData = Data("1".utf8)
+    if action == "snapshot" {
+      for account in items(startingWith: copyPrefix).keys { SecItemDelete(base(account) as CFDictionary) }
+      var failed = 0
+      let current = items(startingWith: prefix)
+      for (account, (data, accessible)) in current where put(copyPrefix + account, data, accessible) != errSecSuccess {
+        failed += 1
+      }
+      let status = put(marker, markerData, nil)
+      log.notice("scene provider settings snapshot: items=\(current.count) failed=\(failed) marker=\(status)")
+      return
+    }
+    guard !items(startingWith: marker).isEmpty else {
+      log.error("scene provider settings restore: no snapshot, nothing changed")
+      return
+    }
+    for account in items(startingWith: prefix).keys { SecItemDelete(base(account) as CFDictionary) }
+    var restored = 0
+    var failed = 0
+    for (account, (data, accessible)) in items(startingWith: copyPrefix) where account != marker {
+      let original = String(account.dropFirst(copyPrefix.count))
+      // A copy that could not be put back stays, with the marker, for the next restore.
+      if put(original, data, accessible) == errSecSuccess {
+        restored += 1
+        SecItemDelete(base(account) as CFDictionary)
+      } else {
+        failed += 1
+      }
+    }
+    if failed == 0 { SecItemDelete(base(marker) as CFDictionary) }
+    log.notice("scene provider settings restore: items=\(restored) failed=\(failed)")
   }
 
   /// zh-hant-01 Z5 scene hook: `-ShinsokuSceneKeyboardFakeScript zh|reset` sets / removes the App Group string

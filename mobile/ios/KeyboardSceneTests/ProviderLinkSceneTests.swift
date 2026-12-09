@@ -14,9 +14,12 @@ import XCTest
 /// 1. Open `<scheme>://setup?c=…` through the system (accept "Open in Shinsoku?"), the confirm sheet lists the
 ///    changes (Soniox · example-relay.net · stt-rt-v6, "API key: replaced") and never the token.
 /// 2. Import → "Provider settings imported.", Settings shows Server = example-relay.net and the model stt-rt-v6.
-/// 3. Reset to default → the server row is gone (the dev app's Soniox server is the default again).
-///    Left behind: the active provider Soniox, the fake Soniox token and the Custom post-processing preset (not
-///    used by the other scenes, which run on launch-argument fixtures).
+/// 3. Reset to default → the server row is gone.
+///
+/// Leaves nothing behind: the first launch takes `-ShinsokuSceneProviderSettings snapshot` (every stored provider
+/// setting, before Dart reads them) and the teardown, which also runs after a failure, relaunches with `restore`.
+/// KeyboardSceneTests / InlineDictationSceneTests expect the simulator's no-key state; the fake token left in place
+/// made the keyboard pass the key check and stop at the simulator's memory check ("Not enough memory here").
 final class ProviderLinkSceneTests: SceneTestCase {
     private static let host = "example-relay.net"
     private static let model = "stt-rt-v6"
@@ -49,10 +52,16 @@ final class ProviderLinkSceneTests: SceneTestCase {
     }
 
     func testProviderLinkScene() throws {
-        addTeardownBlock { [unowned self] in self.runner.terminate() }
+        addTeardownBlock { [unowned self] in
+            self.runner.terminate()
+            // Put the provider settings back exactly as the snapshot found them (see the type comment).
+            self.launchRunner(["-ShinsokuSceneProviderSettings", "restore"], shotName: "runner-restored")
+            self.runner.terminate()
+        }
 
-        // 0. The app running (English UI), Record in front.
-        launchRunner([], shotName: "runner-start")
+        // 0. The app running (English UI), Record in front; the stored provider settings snapshotted first.
+        runner.terminate()
+        launchRunner(["-ShinsokuSceneProviderSettings", "snapshot"], shotName: "runner-start")
 
         // 1. The link from outside → confirm sheet.
         openDeepLink(Self.setupLink(), step: "open-link")

@@ -77,3 +77,23 @@ coordinator's scope add (default Soniox model `stt-rt-v6`).
   `import.changes`, `import.confirm`, `settings.server`, `settings.server-reset`.
   Left behind after the scene: provider Soniox, the fake Soniox token, the Custom post-processing preset.
 - `--build-only` under Xcode 27.2: TEST BUILD SUCCEEDED, 0 warnings. No simulator booted.
+
+## Fix round (tier B at 4521cd1: Keyboard / InlineDictation failed after ProviderLink)
+- Cause: ProviderLinkSceneTests left provider = Soniox + the fake token + Custom polish. KeyboardSceneTests 7b and
+  InlineDictationSceneTests expect the simulator's no-key state. `内存不足 · 录音将打开 Shinsoku` is **not a
+  regression**: `KeyboardRecordGate.fallbackReason` checks the key before memory; with a (fake) key present it
+  reached the memory check, and the simulator reports less than `KeyboardMemory.startMinimum` free (40 MB).
+- Fix: Debug-only hook `-ShinsokuSceneProviderSettings snapshot|restore` (`AppDelegate.applySceneProviderSettings`,
+  inside `#if DEBUG`, R10): snapshot copies every `provider_settings.*` keychain item of the shared group (with its
+  accessibility) to `scene.snapshot.*` + a marker; restore deletes every `provider_settings.*` item and puts the
+  copies back (a copy that fails stays with the marker for the next restore). Values are never logged, only counts.
+  The scene snapshots on its first launch (before Dart reads the settings) and restores in its teardown block,
+  which also runs after a failure.
+- Order: from the code, no other suite writes keys. Keyboard 7b and InlineDictation rely on the no-key state of the
+  simulator itself; PolishModel and ChineseOutput reset their own values (`-ShinsokuScenePolishModel reset`,
+  `-ShinsokuSceneChineseOutput reset`) at the start; Live / ProfileKeyboard / Pro / Store use fixtures and reset
+  only the selection/profiles. With the restore, ProviderLink leaves the settings as it found them, so order no
+  longer matters.
+- The iPhone 17 dev app still holds the fake token from the 4521cd1 run (no snapshot existed then): clear it once
+  before the next run (e.g. uninstall the dev app), otherwise the snapshot preserves it.
+- `--build-only` under Xcode 27.2: TEST BUILD SUCCEEDED, 0 warnings; review_lint all ok.

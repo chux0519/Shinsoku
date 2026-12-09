@@ -45,7 +45,7 @@ read -r -a SIGN_ARGS <<<"${SCENE_SIGN_ARGS:-$DEFAULT_SIGN_ARGS}"
 # SCENE_TEST=KeyboardSceneTests/ChineseOutputSceneTests
 # (TEST_RUNNER_STORE_LOCALES limits the locales).
 # provider-import-01 (setup link from outside → confirm sheet → Import → Settings server row → Reset to default):
-# SCENE_TEST=KeyboardSceneTests/ProviderLinkSceneTests
+# SCENE_TEST=KeyboardSceneTests/ProviderLinkSceneTests (snapshots the stored provider settings and restores them at the end)
 SCENE_TEST=${SCENE_TEST:-KeyboardSceneTests/KeyboardSceneTests}
 # SCENE_STATUS_BAR=clean: 9:41, full bars, charged battery for the run (simctl status_bar override, cleared on exit).
 STATUS_BAR=${SCENE_STATUS_BAR:-}
