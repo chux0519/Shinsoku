@@ -39,7 +39,7 @@ description: |
 
   Os idiomas reconhecidos dependem do provedor. A Soniox reconhece dezenas de idiomas, entre eles português, inglês, chinês, japonês, coreano, alemão, francês, espanhol e italiano.
 whats_new: |
-  A opção “Saída em chinês” agora vale assim que você escolhe, sem tocar em “Salvar Ajustes”.
+  Os ajustes agora valem assim que você os muda; o botão “Salvar Ajustes” saiu. Isso inclui “Saída em chinês”.
   Nova configuração “Saída em chinês”: chinês tradicional (Taiwan), tradicional (Hong Kong) ou simplificado, no app e no teclado.
   O teclado agora mostra sua própria tecla de globo onde o iOS não mostra, como no iPhone Duo.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.

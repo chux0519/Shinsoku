@@ -39,7 +39,7 @@ description: |
 
   Le lingue riconosciute dipendono dal fornitore. Soniox riconosce decine di lingue, tra cui italiano, inglese, cinese, giapponese, coreano, tedesco, francese, spagnolo e portoghese.
 whats_new: |
-  La scelta «Output in cinese» ora vale subito, senza toccare «Salva impostazioni».
+  Le impostazioni ora valgono subito appena le cambi; il pulsante «Salva impostazioni» non c’è più. Vale anche per «Output in cinese».
   Nuova impostazione «Output in cinese»: cinese tradizionale (Taiwan), tradizionale (Hong Kong) o semplificato, nell’app e nella tastiera.
   La tastiera mostra il proprio tasto globo dove iOS non lo mostra, ad esempio su iPhone Duo.
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.

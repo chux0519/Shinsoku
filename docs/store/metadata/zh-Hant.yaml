@@ -39,7 +39,7 @@ description: |
 
   能辨識哪些語言取決於你的服務商。Soniox 支援數十種語言，包括中文、英文、日文、韓文、德文、法文、西班牙文、葡萄牙文和義大利文。
 whats_new: |
-  「中文輸出」選好後立即生效，不必再點「儲存設定」。
+  設定改了即生效，不再需要「儲存設定」按鈕，「中文輸出」也一樣。
   新增「中文輸出」設定：繁體中文（台灣用語）、繁體中文（香港）或簡體中文，App 和鍵盤裡都適用。
   在 iOS 不會顯示地球鍵的裝置（例如 iPhone Duo）上，鍵盤會自己顯示地球鍵。
 # Screenshot captions (R3), in upload order; tool/store_frames.py wraps them to at most 2 lines.
