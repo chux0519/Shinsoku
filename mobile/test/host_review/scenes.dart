@@ -19,6 +19,7 @@ import 'package:shinsoku_mobile/features/settings/post_processing_section.dart';
 import 'package:shinsoku_mobile/features/settings/use_in_apps_view.dart';
 import 'package:shinsoku_mobile/services/field_rules.dart';
 import 'package:shinsoku_mobile/features/settings/chinese_output_row.dart';
+import 'package:shinsoku_mobile/features/settings/profile_chooser_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/profile_editor_sheet.dart';
 import 'package:shinsoku_mobile/features/settings/settings_view.dart';
 import 'package:shinsoku_mobile/nearby/nearby_microphone_view.dart';
@@ -404,6 +405,22 @@ final scenes = <String, SceneBuilder>{
   // Profiles section follows directly (no Save Settings button).
   'settings-autosave': () =>
       _pro(_tab(3, settings: _settingsView(reveal: ValueNotifier(1)))),
+  'profile-chooser': () =>
+      _pro(_sheetOver(_settings(), const ProfileChooserSheet())),
+  'profile-chooser-targets': () => _pro(
+    _sheetOver(_settings(), const ProfileChooserSheet(showTargets: true)),
+  ),
+  'profile-translate-prefill': () => _pro(
+    _sheetOver(
+      _settings(),
+      ProfileEditorSheet(
+        prefill: translateToProfile(
+          lookupAppLocalizations(const Locale('en')),
+          translationTargets[2],
+        ),
+      ),
+    ),
+  ),
   'profile-editor-locked': () => _pro(
     _sheetOver(_settings(), const ProfileEditorSheet(profile: _dictation)),
     owned: false,

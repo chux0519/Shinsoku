@@ -504,6 +504,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileNewTitle => '新規プロファイル';
 
   @override
+  String get profileBlankTitle => '空白';
+
+  @override
+  String get profileBlankSubtitle => '既定の指示から始める';
+
+  @override
+  String get profileTranslateTitle => '翻訳先…';
+
+  @override
+  String get profileTranslateSubtitle => '選んだ言語で文字になります';
+
+  @override
+  String profileTranslateToName(String language) {
+    return '$languageへ翻訳';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return '音声を$languageに翻訳';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '$name のコピー';
+  }
+
+  @override
+  String get profileDuplicate => 'プロファイルを複製';
+
+  @override
   String get profileEditTitle => 'プロファイルを編集';
 
   @override

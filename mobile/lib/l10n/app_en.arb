@@ -664,6 +664,53 @@
   "@profileNewTitle": {
     "description": "Sheet title."
   },
+  "profileBlankTitle": "Blank",
+  "@profileBlankTitle": {
+    "description": "Add-profile chooser row: a new profile with the default instruction."
+  },
+  "profileBlankSubtitle": "Start from the default instruction",
+  "@profileBlankSubtitle": {
+    "description": "Subtitle of the Blank row."
+  },
+  "profileTranslateTitle": "Translate to…",
+  "@profileTranslateTitle": {
+    "description": "Add-profile chooser row and the title of the target-language list."
+  },
+  "profileTranslateSubtitle": "Speech comes out in the language you pick",
+  "@profileTranslateSubtitle": {
+    "description": "Subtitle of the Translate to… row."
+  },
+  "profileTranslateToName": "To {language}",
+  "@profileTranslateToName": {
+    "description": "Name of a translation profile created from the target list. {language} is the target language in its own name (日本語, Deutsch).",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTranslateToDescription": "Translate speech into {language}",
+  "@profileTranslateToDescription": {
+    "description": "List description of a translation profile whose instruction is unchanged. {language} is the target language in its own name.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCopyName": "{name} copy",
+  "@profileCopyName": {
+    "description": "Name of a duplicated profile. {name} is the original name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileDuplicate": "Duplicate profile",
+  "@profileDuplicate": {
+    "description": "Button in the profile editor that opens a new profile prefilled with a copy."
+  },
   "profileEditTitle": "Edit profile",
   "@profileEditTitle": {
     "description": "Sheet title."

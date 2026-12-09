@@ -300,7 +300,8 @@ final _scenes = <String, _Scene>{
           serviceName: 'example-mac',
           host: '192.0.2.10',
           port: 39273,
-          certificateSha256: '3f9a1c2b7d4e8f60a1b2c3d4e5f60718293a4b5c6d7e8f9012a3b4c5d6e7f809',
+          certificateSha256:
+              '3f9a1c2b7d4e8f60a1b2c3d4e5f60718293a4b5c6d7e8f9012a3b4c5d6e7f809',
           instanceId: 'example-instance',
         ),
       ],
@@ -750,8 +751,9 @@ void main() {
                 theme: buildSkTheme(brightness),
                 themeAnimationStyle: AnimationStyle.noAnimation,
                 builder: (context, page) => MediaQuery(
-                  data: MediaQuery.of(context)
-                      .copyWith(disableAnimations: true),
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(disableAnimations: true),
                   child: Stack(
                     children: [
                       page!,

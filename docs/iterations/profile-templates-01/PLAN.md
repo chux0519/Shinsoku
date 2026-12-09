@@ -7,14 +7,17 @@ no concurrency or native code).
 ## Scope
 1. **Add profile → chooser.** Settings › Profiles › Add profile (Pro, unchanged gate) opens a small sheet with two
    rows: **Blank** (today's editor, default prompt) and **Translate to…**.
-2. **Translate to…** shows a target list, names in their own language: English, 简体中文, 繁體中文（台灣）, 日本語,
+2. **Translate to…** shows a target list, names in their own language: English, 中文, 日本語,
    한국어, Deutsch, Español, Français, Português, Italiano. Picking one opens the **New profile editor prefilled**
    (nothing is stored until Save):
    - name: `profileTranslateToName(<endonym>)`, e.g. zh "翻译→日本語", en "To 日本語"… (per locale, one ARB string);
    - prompt (English, like the built-in translation profile, because it goes to the model):
      "Translate the speech into natural {Target}, whatever language it is in. Preserve the meaning, keep it
      concise, and return only the {Target} text." where {Target} is the English name ("Japanese",
-     "Traditional Chinese as used in Taiwan (Taiwan vocabulary)", "Simplified Chinese", …);
+     "Simplified Chinese", …);
+   - Only ONE Chinese entry (user, 2026-12-09): 中文, English name "Simplified Chinese". The profile never picks a
+     script: the global Chinese output setting (zh-hant-01) converts the post-processed text to Taiwan / HK
+     Traditional afterwards.
    - after text: Space for Latin-script targets, Nothing for zh / ja / ko; auto-commit on (as the built-in).
    - The list description of such a profile shows the localized "Translation" description while its prompt is
      unchanged (extend `profileListDescription`).

@@ -525,6 +525,37 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileNewTitle => 'Novo perfil';
 
   @override
+  String get profileBlankTitle => 'Em branco';
+
+  @override
+  String get profileBlankSubtitle => 'Começar com a instrução padrão';
+
+  @override
+  String get profileTranslateTitle => 'Traduzir para…';
+
+  @override
+  String get profileTranslateSubtitle =>
+      'A fala sai no idioma que você escolher';
+
+  @override
+  String profileTranslateToName(String language) {
+    return 'Para $language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return 'Traduzir a fala para $language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return 'Cópia de $name';
+  }
+
+  @override
+  String get profileDuplicate => 'Duplicar perfil';
+
+  @override
   String get profileEditTitle => 'Editar perfil';
 
   @override
@@ -1679,6 +1710,37 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get profileNewTitle => 'Novo perfil';
+
+  @override
+  String get profileBlankTitle => 'Em branco';
+
+  @override
+  String get profileBlankSubtitle => 'Começar com a instrução padrão';
+
+  @override
+  String get profileTranslateTitle => 'Traduzir para…';
+
+  @override
+  String get profileTranslateSubtitle =>
+      'A fala sai no idioma que você escolher';
+
+  @override
+  String profileTranslateToName(String language) {
+    return 'Para $language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return 'Traduzir a fala para $language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return 'Cópia de $name';
+  }
+
+  @override
+  String get profileDuplicate => 'Duplicar perfil';
 
   @override
   String get profileEditTitle => 'Editar perfil';

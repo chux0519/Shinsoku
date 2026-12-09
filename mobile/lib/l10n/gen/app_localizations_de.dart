@@ -529,6 +529,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileNewTitle => 'Neues Profil';
 
   @override
+  String get profileBlankTitle => 'Leer';
+
+  @override
+  String get profileBlankSubtitle => 'Mit der Standardanweisung beginnen';
+
+  @override
+  String get profileTranslateTitle => 'Übersetzen in…';
+
+  @override
+  String get profileTranslateSubtitle =>
+      'Das Gesprochene wird in die gewählte Sprache übersetzt';
+
+  @override
+  String profileTranslateToName(String language) {
+    return 'Nach $language';
+  }
+
+  @override
+  String profileTranslateToDescription(String language) {
+    return 'Sprache übersetzen nach $language';
+  }
+
+  @override
+  String profileCopyName(String name) {
+    return '$name Kopie';
+  }
+
+  @override
+  String get profileDuplicate => 'Profil duplizieren';
+
+  @override
   String get profileEditTitle => 'Profil bearbeiten';
 
   @override
