@@ -695,6 +695,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failureQuota => '服务提示额度已用完或请求过多。请检查你的账户。';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard => '没有识别到语音。请再试一次。';
 
   @override

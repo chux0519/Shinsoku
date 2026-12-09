@@ -738,6 +738,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'O provedor informa que a cota acabou ou que há solicitações demais. Verifique sua conta.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard =>
       'Nenhuma fala foi reconhecida. Tente de novo.';
 

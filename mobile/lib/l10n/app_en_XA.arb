@@ -208,6 +208,7 @@
   "failureModelUnavailable": "[Möđél “ lö{model}” îš ñö löñĝér àvàîlàblé. Çhööšé àñöţhér îñ Šéţţîñĝš. lörém îpšüm đölör šî]",
   "failurePolishEndpointNotFound": "[Ţhé pöšţ-pröçéššîñĝ šérvér đîđ ñöţ fîñđ ţhîš àđđréšš. Çhéçk ţhé bàšé ÜRL îñ Šéţţîñĝš. lörém îpšüm đölör šîţ àméţ çöñšéç]",
   "failureQuota": "[Ţhé prövîđér répörţš ñö qüöţà léfţ ör ţöö màñý réqüéšţš. Çhéçk ýöür àççöüñţ. lörém îpšüm đölör šîţ àméţ çö]",
+  "failureProviderMessage": "[Prövîđér:  lör{message}]",
   "failureNothingHeard": "[Ñö špééçh wàš réçöĝñîzéđ. Ţrý àĝàîñ. lörém îpšüm đ]",
   "failureRecording": "[Ţhé réçörđîñĝ çöülđ ñöţ bé çömpléţéđ. Ţrý àĝàîñ. lörém îpšüm đölör]",
   "failureMicrophone": "[Ţhé mîçröphöñé îš ñöţ àvàîlàblé. Çhéçk mîçröphöñé àççéšš îñ Šéţţîñĝš. lörém îpšüm đölör šîţ àméţ]",

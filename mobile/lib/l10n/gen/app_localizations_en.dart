@@ -731,6 +731,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The provider reports no quota left or too many requests. Check your account.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard => 'No speech was recognized. Try again.';
 
   @override
@@ -1934,6 +1939,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get failureQuota =>
       '[Ţhé prövîđér répörţš ñö qüöţà léfţ ör ţöö màñý réqüéšţš. Çhéçk ýöür àççöüñţ. lörém îpšüm đölör šîţ àméţ çö]';
+
+  @override
+  String failureProviderMessage(String message) {
+    return '[Prövîđér:  lör$message]';
+  }
 
   @override
   String get failureNothingHeard =>

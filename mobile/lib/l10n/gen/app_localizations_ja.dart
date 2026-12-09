@@ -709,6 +709,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get failureQuota => '利用枠の上限に達したか、リクエストが多すぎます。アカウントを確認してください。';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard => '音声を認識できませんでした。もう一度お試しください。';
 
   @override

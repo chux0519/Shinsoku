@@ -741,6 +741,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il servizio segnala quota esaurita o troppe richieste. Controlla il tuo account.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard => 'Nessun parlato riconosciuto. Riprova.';
 
   @override

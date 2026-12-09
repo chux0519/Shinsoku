@@ -745,6 +745,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Dienst meldet kein Kontingent mehr oder zu viele Anfragen. Prüfe dein Konto.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard =>
       'Es wurde keine Sprache erkannt. Versuche es erneut.';
 

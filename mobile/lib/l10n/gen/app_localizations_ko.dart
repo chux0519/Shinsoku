@@ -706,6 +706,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get failureQuota => '사용량이 남아 있지 않거나 요청이 너무 많다고 해요. 계정을 확인하세요.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard => '인식된 음성이 없어요. 다시 시도하세요.';
 
   @override

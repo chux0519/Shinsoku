@@ -1364,6 +1364,12 @@ abstract class AppLocalizations {
   /// **'The provider reports no quota left or too many requests. Check your account.'**
   String get failureQuota;
 
+  /// Failure line when the recognition or post-processing server refused (quota, rate limit, a relay's limit) with its own readable message. {message} is the server's text, shown as is (often English).
+  ///
+  /// In en, this message translates to:
+  /// **'Provider: {message}'**
+  String failureProviderMessage(String message);
+
   /// Friendly error: empty result.
   ///
   /// In en, this message translates to:

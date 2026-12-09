@@ -945,6 +945,16 @@
   "@failureQuota": {
     "description": "Friendly error: quota or rate limit."
   },
+  "failureProviderMessage": "Provider: {message}",
+  "@failureProviderMessage": {
+    "description": "Failure line when the recognition or post-processing server refused (quota, rate limit, a relay's limit) with its own readable message. {message} is the server's text, shown as is (often English).",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Daily limit reached. Try again tomorrow."
+      }
+    }
+  },
   "failureNothingHeard": "No speech was recognized. Try again.",
   "@failureNothingHeard": {
     "description": "Friendly error: empty result."

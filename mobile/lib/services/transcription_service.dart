@@ -8,8 +8,10 @@ import 'package:shinsoku_mobile/services/capture_types.dart';
 import 'package:shinsoku_mobile/services/live_transcript.dart';
 import 'package:shinsoku_mobile/services/on_device_speech.dart';
 import 'package:shinsoku_mobile/services/polish_provider.dart';
+import 'package:shinsoku_mobile/services/provider_message.dart';
 import 'package:shinsoku_mobile/services/region_defaults.dart';
 import 'package:shinsoku_mobile/services/wav.dart';
+import 'package:shinsoku_mobile/services/provider_message.dart';
 import 'package:shinsoku_mobile/services/provider_settings.dart';
 import 'package:shinsoku_mobile/services/voice_profiles.dart';
 import 'package:shinsoku_mobile/services/zh_script_converter.dart';
@@ -405,7 +407,15 @@ class SonioxLiveSession extends _SocketLiveSession {
   void onMessage(Map<String, dynamic> message) {
     final errorMessage = message['error_message'];
     if (errorMessage is String && errorMessage.isNotEmpty) {
-      fail(StateError(errorMessage));
+      final code = message['error_code'];
+      final status = code is int ? code : int.tryParse('$code') ?? 0;
+      // scope 3: a readable 402/403/429 (quota, a relay's limit) is shown.
+      fail(
+        providerMessageStatuses.contains(status) &&
+                plainProviderMessage(errorMessage).isNotEmpty
+            ? ProviderMessageFailure(status, plainProviderMessage(errorMessage))
+            : StateError(errorMessage),
+      );
       return;
     }
     final tokens = message['tokens'];
@@ -782,6 +792,13 @@ class RealTranscriptionService {
           )
           .timeout(const Duration(seconds: 45));
       watch.stop();
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        final refusal = providerMessageFailure(
+          response.statusCode,
+          utf8.decode(response.bodyBytes, allowMalformed: true),
+        );
+        if (refusal != null) throw refusal;
+      }
       final decoded = jsonDecode(response.body) as Map<String, dynamic>;
       if (response.statusCode < 200 || response.statusCode >= 300) {
         final error = decoded['error'];

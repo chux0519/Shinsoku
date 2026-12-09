@@ -740,6 +740,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El proveedor indica que no queda cuota o que hay demasiadas solicitudes. Revisa tu cuenta.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard =>
       'No se reconoció ninguna voz. Inténtalo de nuevo.';
 

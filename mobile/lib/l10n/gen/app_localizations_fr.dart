@@ -742,6 +742,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le service signale un quota épuisé ou trop de requêtes. Vérifiez votre compte.';
 
   @override
+  String failureProviderMessage(String message) {
+    return 'Provider: $message';
+  }
+
+  @override
   String get failureNothingHeard => 'Aucune parole reconnue. Réessayez.';
 
   @override

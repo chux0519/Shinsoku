@@ -302,11 +302,19 @@ enum PolishFailureKind {
 
 /// A failed polish call. [message] is the provider's text (log only, M10).
 class PolishFailure implements Exception {
-  const PolishFailure(this.kind, this.message, {this.model = ''});
+  const PolishFailure(
+    this.kind,
+    this.message, {
+    this.model = '',
+    this.status = 0,
+  });
 
   final PolishFailureKind kind;
   final String message;
   final String model;
+
+  /// HTTP status (0 = none).
+  final int status;
 
   @override
   String toString() => message;
@@ -358,7 +366,7 @@ PolishFailure parsePolishError(int status, Object? decoded, String model) {
   } else {
     kind = PolishFailureKind.other;
   }
-  return PolishFailure(kind, message, model: model);
+  return PolishFailure(kind, message, model: model, status: status);
 }
 
 /// The optional field a 400/422 complains about (one we sent), else null.
