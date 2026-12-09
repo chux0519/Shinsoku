@@ -316,4 +316,79 @@ void main() {
     expect(bad.exitCode, isNot(0));
     expect('${bad.stdout}${bad.stderr}', isNot(contains(_key)));
   });
+
+  group('extractSetupLink (r2 A2: pasted text)', () {
+    const link = 'shinsoku://setup?c=eyJ2IjoxfQ';
+    Uri? extract(String text, {String? scheme = 'shinsoku'}) =>
+        extractSetupLink(text, scheme: scheme);
+
+    test('the link alone, with whitespace around it', () {
+      expect(extract(link), Uri.parse(link));
+      expect(extract('  \n$link\n\t'), Uri.parse(link));
+    });
+
+    test('inside a sentence (Latin and CJK punctuation)', () {
+      expect(extract('Open this: $link. Thanks!'), Uri.parse(link));
+      expect(extract('链接：$link，打开就行。'), Uri.parse(link));
+      expect(extract('(「$link」)'), Uri.parse(link));
+      expect(extract('<$link>'), Uri.parse(link));
+    });
+
+    test('padding, + and /, and other query fields are kept', () {
+      expect(
+        extract('x shinsoku://setup?c=ab+c/d== y'),
+        Uri.parse('shinsoku://setup?c=ab+c/d=='),
+      );
+      expect(
+        extract('shinsoku://setup?v=1&c=abc%3D'),
+        Uri.parse('shinsoku://setup?v=1&c=abc%3D'),
+      );
+    });
+
+    test('wrong scheme or no link → null', () {
+      expect(extract('shinsoku-dev://setup?c=abc'), isNull);
+      expect(extract('x-shinsoku://setup?c=abc'), isNull);
+      expect(extract('otherapp://setup?c=abc'), isNull);
+      expect(extract('shinsoku://settings/field-rules'), isNull);
+      expect(extract('shinsoku://setup?c='), isNull);
+      expect(extract('https://example-relay.net/s/abc#key'), isNull);
+      expect(extract(''), isNull);
+      expect(
+        extract('shinsoku-dev://setup?c=abc', scheme: 'shinsoku-dev'),
+        Uri.parse('shinsoku-dev://setup?c=abc'),
+      );
+    });
+
+    test('two links → the first', () {
+      expect(
+        extract('shinsoku://setup?c=first then shinsoku://setup?c=second'),
+        Uri.parse('shinsoku://setup?c=first'),
+      );
+    });
+
+    test('no scheme known (tests, other hosts) → any scheme', () {
+      expect(
+        extract('a otherapp://setup?c=abc b', scheme: null),
+        Uri.parse('otherapp://setup?c=abc'),
+      );
+    });
+
+    test('the extracted link parses like the deep link', () {
+      final json = base64Url
+          .encode(
+            utf8.encode(
+              jsonEncode({
+                'v': 1,
+                'asr': {'provider': 'soniox', 'key': _key},
+              }),
+            ),
+          )
+          .replaceAll('=', '');
+      final parsed = parseProviderLink(
+        extract('Here: shinsoku://setup?c=$json 谢谢')!,
+      );
+      expect(parsed.asr?.provider, 'soniox');
+      expect(parsed.asr?.key, _key);
+    });
+  });
 }

@@ -1244,6 +1244,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsServerReset => 'Redefinir para o padrão';
+
+  @override
+  String get settingsPasteSetupLink => 'Colar link de configuração';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      'Para um link de um app de chat que não o abre';
+
+  @override
+  String get providerPasteNone =>
+      'Nenhum link de configuração na área de transferência.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -2486,4 +2497,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsServerReset => 'Redefinir para o padrão';
+
+  @override
+  String get settingsPasteSetupLink => 'Colar link de configuração';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      'Para um link de um app de chat que não o abre';
+
+  @override
+  String get providerPasteNone =>
+      'Nenhum link de configuração na área de transferência.';
 }

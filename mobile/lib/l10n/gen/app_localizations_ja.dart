@@ -1186,4 +1186,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsServerReset => 'デフォルトに戻す';
+
+  @override
+  String get settingsPasteSetupLink => '設定リンクをペースト';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle => 'チャットアプリで開けないリンク用';
+
+  @override
+  String get providerPasteNone => 'クリップボードに設定リンクがありません。';
 }

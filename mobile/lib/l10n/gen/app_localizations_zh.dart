@@ -1158,6 +1158,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsServerReset => '恢复默认';
+
+  @override
+  String get settingsPasteSetupLink => '粘贴设置链接';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle => '用于聊天 App 里打不开的链接';
+
+  @override
+  String get providerPasteNone => '剪贴板里没有设置链接。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -2314,6 +2323,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get settingsServerReset => '恢复默认';
+
+  @override
+  String get settingsPasteSetupLink => '粘贴设置链接';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle => '用于聊天 App 里打不开的链接';
+
+  @override
+  String get providerPasteNone => '剪贴板里没有设置链接。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3471,4 +3489,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsServerReset => '還原為預設值';
+
+  @override
+  String get settingsPasteSetupLink => '貼上設定連結';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle => '用於聊天 App 裡打不開的連結';
+
+  @override
+  String get providerPasteNone => '剪貼簿裡沒有設定連結。';
 }

@@ -1237,6 +1237,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsServerReset => 'Reset to default';
+
+  @override
+  String get settingsPasteSetupLink => 'Paste setup link';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      'For a link from a chat app that can\'t open it';
+
+  @override
+  String get providerPasteNone => 'No setup link on the clipboard.';
 }
 
 /// The translations for English (`en_XA`).
@@ -2512,4 +2522,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get settingsServerReset => '[Réšéţ ţö đéfàülţ lörém]';
+
+  @override
+  String get settingsPasteSetupLink => '[Pàšţé šéţüp lîñk lörém]';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      '[För à lîñk fröm à çhàţ àpp ţhàţ çàñ\'ţ öpéñ îţ lörém îpšüm đölör]';
+
+  @override
+  String get providerPasteNone =>
+      '[Ñö šéţüp lîñk öñ ţhé çlîpböàrđ. lörém îpšüm]';
 }

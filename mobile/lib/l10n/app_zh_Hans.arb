@@ -343,5 +343,8 @@
   "providerImportInsecure": "此设置链接不安全：地址必须以 https:// 或 wss:// 开头。",
   "providerImportInvalid": "此设置链接已损坏或不完整。",
   "settingsServer": "服务器",
-  "settingsServerReset": "恢复默认"
+  "settingsServerReset": "恢复默认",
+  "settingsPasteSetupLink": "粘贴设置链接",
+  "settingsPasteSetupLinkSubtitle": "用于聊天 App 里打不开的链接",
+  "providerPasteNone": "剪贴板里没有设置链接。"
 }

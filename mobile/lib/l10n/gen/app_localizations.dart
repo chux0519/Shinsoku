@@ -2179,6 +2179,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset to default'**
   String get settingsServerReset;
+
+  /// Settings › Recognition: row that reads the clipboard (only on tap) for a provider setup link copied from a chat app.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste setup link'**
+  String get settingsPasteSetupLink;
+
+  /// Settings › Recognition: subtitle of the paste-setup-link row.
+  ///
+  /// In en, this message translates to:
+  /// **'For a link from a chat app that can\'t open it'**
+  String get settingsPasteSetupLinkSubtitle;
+
+  /// Snackbar after tapping Paste setup link when the clipboard holds no setup link; nothing was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'No setup link on the clipboard.'**
+  String get providerPasteNone;
 }
 
 class _AppLocalizationsDelegate

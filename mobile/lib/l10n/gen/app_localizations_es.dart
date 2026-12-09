@@ -1249,4 +1249,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsServerReset => 'Restablecer';
+
+  @override
+  String get settingsPasteSetupLink => 'Pegar enlace de configuración';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      'Para un enlace de una app de chat que no lo abre';
+
+  @override
+  String get providerPasteNone =>
+      'No hay ningún enlace de configuración en el portapapeles.';
 }

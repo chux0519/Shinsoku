@@ -343,5 +343,8 @@
   "providerImportInsecure": "[Ţhîš šéţüp lîñk îšñ'ţ šéçüré: îţš àđđréššéš müšţ šţàrţ wîţh hţţpš:// ör wšš://. lörém îpšüm đölör šîţ àméţ çöñš]",
   "providerImportInvalid": "[Ţhîš šéţüp lîñk îš đàmàĝéđ ör îñçömpléţé. lörém îpšüm đöl]",
   "settingsServer": "[Šérvér lö]",
-  "settingsServerReset": "[Réšéţ ţö đéfàülţ lörém]"
+  "settingsServerReset": "[Réšéţ ţö đéfàülţ lörém]",
+  "settingsPasteSetupLink": "[Pàšţé šéţüp lîñk lörém]",
+  "settingsPasteSetupLinkSubtitle": "[För à lîñk fröm à çhàţ àpp ţhàţ çàñ'ţ öpéñ îţ lörém îpšüm đölör]",
+  "providerPasteNone": "[Ñö šéţüp lîñk öñ ţhé çlîpböàrđ. lörém îpšüm]"
 }

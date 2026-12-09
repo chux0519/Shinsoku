@@ -1257,4 +1257,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsServerReset => 'Auf Standard zurücksetzen';
+
+  @override
+  String get settingsPasteSetupLink => 'Einrichtungslink einfügen';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      'Für einen Link aus einer Chat-App, die ihn nicht öffnen kann';
+
+  @override
+  String get providerPasteNone =>
+      'Kein Einrichtungslink in der Zwischenablage.';
 }

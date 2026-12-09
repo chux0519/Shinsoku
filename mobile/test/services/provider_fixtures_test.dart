@@ -114,6 +114,7 @@ void main() {
         connect: socket.connect,
       );
       expect(socket.uri.toString(), c['expected_url']);
+      expect(socket.headers, c['expected_headers']);
       expect(jsonDecode(socket.sent.first as String), c['expected_frame']);
       session.addPcm(Uint8List(320));
       // finish() waits for the provider; only the frame it sends matters here.

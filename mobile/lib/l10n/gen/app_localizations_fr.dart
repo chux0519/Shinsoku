@@ -1250,4 +1250,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsServerReset => 'Rétablir par défaut';
+
+  @override
+  String get settingsPasteSetupLink => 'Coller le lien de configuration';
+
+  @override
+  String get settingsPasteSetupLinkSubtitle =>
+      'Pour un lien venant d’une app de messagerie qui ne l’ouvre pas';
+
+  @override
+  String get providerPasteNone =>
+      'Aucun lien de configuration dans le presse-papiers.';
 }

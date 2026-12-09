@@ -45,6 +45,7 @@ class SettingsView extends StatefulWidget {
     this.polishFlaggedModel,
     this.revealPostProcessing,
     this.revealRecognition,
+    this.onPasteSetupLink,
     this.initialScrollOffset = 0,
     super.key,
   });
@@ -95,6 +96,10 @@ class SettingsView extends StatefulWidget {
   /// provider-import-01: bumped after a setup link was imported; scrolls to
   /// the recognition provider's card (key, model, server row).
   final ValueListenable<int>? revealRecognition;
+
+  /// provider-import-01 r2: "Paste setup link" (reads the clipboard only on
+  /// the tap). Null hides the row.
+  final Future<void> Function()? onPasteSetupLink;
 
   /// Where the page starts scrolled to (host review scenes).
   @visibleForTesting
@@ -484,6 +489,19 @@ class _SettingsViewState extends State<SettingsView>
               value: widget.cloudProcessingEnabled,
               onChanged: widget.onCloudProcessingChanged,
             ),
+            if (widget.onPasteSetupLink case final paste?)
+              // Scenes find the row here (M17).
+              Semantics(
+                identifier: 'settings.paste-setup',
+                child: SkListRow(
+                  key: const ValueKey('settings-paste-setup'),
+                  leading: Icons.content_paste_rounded,
+                  title: l.settingsPasteSetupLink,
+                  subtitle: l.settingsPasteSetupLinkSubtitle,
+                  accentTitle: true,
+                  onTap: paste,
+                ),
+              ),
           ],
         ),
         gap,

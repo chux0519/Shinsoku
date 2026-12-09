@@ -1,5 +1,5 @@
 {
- "description": "First frame of a Soniox realtime session (PCM streaming). `settings` uses ProviderSettings field names; absent fields take the defaults.",
+ "description": "First frame of a Soniox realtime session (PCM streaming). The key goes in the handshake's Authorization header, never in the frame (Soniox deprecated `api_key`). `settings` uses ProviderSettings field names; absent fields take the defaults.",
  "cases": [
   {
    "name": "no_hints",
@@ -11,8 +11,10 @@
     "speechProvider": "soniox"
    },
    "expected_url": "wss://stt-rt.soniox.com/transcribe-websocket",
+   "expected_headers": {
+    "Authorization": "Bearer example-key"
+   },
    "expected_frame": {
-    "api_key": "example-key",
     "model": "stt-rt-v6",
     "audio_format": "pcm_s16le",
     "sample_rate": 16000,
@@ -35,8 +37,10 @@
     "sonioxLanguageHints": "ja, en"
    },
    "expected_url": "wss://stt-rt.soniox.com/transcribe-websocket",
+   "expected_headers": {
+    "Authorization": "Bearer example-key"
+   },
    "expected_frame": {
-    "api_key": "example-key",
     "model": "example-model",
     "audio_format": "pcm_s16le",
     "sample_rate": 16000,
@@ -62,8 +66,10 @@
     "sonioxRealtimeUrl": "wss://example-relay.net/soniox-rt/transcribe-websocket"
    },
    "expected_url": "wss://example-relay.net/soniox-rt/transcribe-websocket",
+   "expected_headers": {
+    "Authorization": "Bearer example-key"
+   },
    "expected_frame": {
-    "api_key": "example-key",
     "model": "stt-rt-v6",
     "audio_format": "pcm_s16le",
     "sample_rate": 16000,

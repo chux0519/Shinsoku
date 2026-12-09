@@ -4,7 +4,7 @@ import Foundation
 /// port of `mobile/lib/services/transcription_service.dart` and `live_transcript.dart`. Pure functions only
 /// (no sockets), so `ClientChecks` runs them on the Mac against the shared fixtures in
 /// `mobile/test/fixtures/providers/` and `mobile/test/fixtures/streaming/`, the same files Dart tests.
-/// Keep both sides in step. Nothing here logs; keys only go into headers / the Soniox config frame.
+/// Keep both sides in step. Nothing here logs; keys only go into headers.
 enum ProviderWire {
     /// Default of `KeyboardProviderConfig.sonioxRealtimeUrl`.
     static let sonioxRealtimeURL = URL(string: "wss://stt-rt.soniox.com/transcribe-websocket")!
@@ -14,10 +14,15 @@ enum ProviderWire {
 
     // MARK: Soniox
 
+    /// Handshake headers of a Soniox realtime session: the key goes here, never in the config frame (Soniox
+    /// deprecated `api_key`; a relay can then connect upstream at once).
+    static func sonioxHeaders(_ c: KeyboardProviderConfig) -> [String: String] {
+        ["Authorization": "Bearer \(c.sonioxApiKey.value)"]
+    }
+
     /// First frame of a Soniox realtime session (`SonioxLiveSession.start`, PCM streaming).
     static func sonioxConfig(_ c: KeyboardProviderConfig, sampleRate: Int = sampleRate) -> [String: Any] {
         var frame: [String: Any] = [
-            "api_key": c.sonioxApiKey.value,
             "model": c.sonioxModel,
             "audio_format": "pcm_s16le",
             "sample_rate": sampleRate,

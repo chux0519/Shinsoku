@@ -258,3 +258,24 @@ String _label(Object? value) {
 
 /// The host a URL names, for display ('' when none).
 String providerLinkHost(String url) => Uri.tryParse(url)?.host ?? '';
+
+/// provider-import-01 r2: the first `<scheme>://setup?…c=…` link in pasted
+/// text (a chat message may wrap it in other words). [scheme] is this
+/// build's; null (tests, a host that doesn't say) accepts any scheme, as
+/// `DeepLinkBridge.isAppLink` does. Null when there is none. The link is not
+/// validated here; [parseProviderLink] does that.
+Uri? extractSetupLink(String text, {required String? scheme}) {
+  final name = scheme == null
+      ? r'[A-Za-z][A-Za-z0-9+.-]*'
+      : RegExp.escape(scheme);
+  // The scheme must not continue a longer one (`x-<scheme>://`), and the
+  // query stops at the first character a link can't hold (space, CJK
+  // punctuation, quotes, brackets).
+  final match = RegExp(
+    '(?<![A-Za-z0-9+.-])(?:$name)://setup\\?'
+    r'(?:[A-Za-z0-9_.~-]+=[A-Za-z0-9_.~%-]*&)*'
+    r'c=[A-Za-z0-9_\-+/=%]+',
+    caseSensitive: false,
+  ).firstMatch(text);
+  return match == null ? null : Uri.tryParse(match.group(0)!);
+}

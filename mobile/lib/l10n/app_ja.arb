@@ -343,5 +343,8 @@
   "providerImportInsecure": "この設定リンクは安全ではありません。アドレスは https:// または wss:// で始まる必要があります。",
   "providerImportInvalid": "この設定リンクは壊れているか、不完全です。",
   "settingsServer": "サーバ",
-  "settingsServerReset": "デフォルトに戻す"
+  "settingsServerReset": "デフォルトに戻す",
+  "settingsPasteSetupLink": "設定リンクをペースト",
+  "settingsPasteSetupLinkSubtitle": "チャットアプリで開けないリンク用",
+  "providerPasteNone": "クリップボードに設定リンクがありません。"
 }

@@ -89,7 +89,7 @@ final class RealtimeSession {
         if kind == .soniox {
             // An invalid stored URL fails at open, like the Bailian one below.
             let url = URL(string: config.sonioxRealtimeUrl) ?? URL(string: "wss://invalid.invalid/")!
-            socket = connect(url, [:])
+            socket = connect(url, ProviderWire.sonioxHeaders(config))
         } else {
             // An invalid stored URL fails at open (the socket reports it), like Dart's connect.
             let url = URL(string: config.bailianRealtimeUrl) ?? URL(string: "wss://invalid.invalid/")!
@@ -97,6 +97,8 @@ final class RealtimeSession {
         }
     }
 
+    /// Called only when a recording starts: the socket opens here, never earlier (Soniox bills every open
+    /// stream, so nothing is pre-connected or kept warm).
     func start() {
         socket.onText = { [weak self] in self?.received($0) }
         socket.onClose = { [weak self] error in self?.socketClosed(error) }

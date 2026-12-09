@@ -343,5 +343,8 @@
   "providerImportInsecure": "Dieser Link ist nicht sicher: Adressen müssen mit https:// oder wss:// beginnen.",
   "providerImportInvalid": "Dieser Link ist beschädigt oder unvollständig.",
   "settingsServer": "Server",
-  "settingsServerReset": "Auf Standard zurücksetzen"
+  "settingsServerReset": "Auf Standard zurücksetzen",
+  "settingsPasteSetupLink": "Einrichtungslink einfügen",
+  "settingsPasteSetupLinkSubtitle": "Für einen Link aus einer Chat-App, die ihn nicht öffnen kann",
+  "providerPasteNone": "Kein Einrichtungslink in der Zwischenablage."
 }
